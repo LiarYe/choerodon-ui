@@ -106,6 +106,10 @@ module.exports = {
     config.resolve.alias = {
       ...config.resolve.alias,
       webpack: legacy.packageDirectory('webpack'),
+      // Webpack 4 cannot resolve package exports; let Node resolve the public entries.
+      'yet-another-react-lightbox$': require.resolve('yet-another-react-lightbox'),
+      'yet-another-react-lightbox/plugins/zoom$': require.resolve('yet-another-react-lightbox/plugins/zoom'),
+      'yet-another-react-lightbox/styles.css$': require.resolve('yet-another-react-lightbox/styles.css'),
       'choerodon-ui/dataset': path.resolve('components-dataset'),
       'choerodon-ui/shared': path.resolve('components-shared'),
       'choerodon-ui/pro/lib': path.resolve('components-pro'),
@@ -142,8 +146,19 @@ module.exports = {
     };
 
     config.module.rules.unshift(rcComponentsRule);
-
     alertBabelConfig(config.module.rules);
+
+    // Webpack 4's parser cannot read the class fields and optional chains in Quill 2.
+    config.module.rules.unshift({
+      test: /\.m?js$/,
+      include: /[\\/]node_modules[\\/](react-quill-new|quill|parchment)[\\/]/,
+      loader: babelLoader,
+      options: {
+        babelrc: false,
+        configFile: false,
+        presets: [[require.resolve('@babel/preset-env'), { targets: { ie: '11' }, modules: false }]],
+      },
+    });
 
     rcComponentsRule.options.plugins.push(
       legacy.resolve('@babel/plugin-transform-proto-to-assign'),

@@ -1,11 +1,10 @@
 import React, { Component } from 'react';
-import { findDOMNode } from 'react-dom';
-import LightBox from 'react-image-lightbox';
 import omit from 'lodash/omit';
 import { toJS } from 'mobx';
 import classNames from 'classnames';
-import 'react-quill/dist/quill.snow.css';
+import 'react-quill-new/dist/quill.snow.css';
 import { delta2Html } from './utils';
+import ImagePreview from './ImagePreview';
 
 export interface RichTextViewerProps {
   deltaOps?: any;
@@ -13,92 +12,31 @@ export interface RichTextViewerProps {
   style?: React.CSSProperties;
 }
 
+// Internal presentation shared by the Delta viewer and the editor's HTML preview.
+export function PreviewContent({ content, className, ...rest }: React.HTMLAttributes<HTMLDivElement> & { content: string }) {
+  return (
+    <div {...rest} className={classNames(className, 'quill')}>
+      <ImagePreview>
+        {onClick => (
+          <div className="ql-container ql-snow" onClick={onClick}>
+            <div dangerouslySetInnerHTML={{ __html: content }} className="ql-editor" />
+          </div>
+        )}
+      </ImagePreview>
+    </div>
+  );
+}
+
 class RichTextViewer extends Component<RichTextViewerProps> {
-  state = {
-    open: false,
-    images: [],
-    srcIndex: 0,
-  };
-
-  componentDidMount() {
-    const { deltaOps } = this.props;
-    const thisNode = findDOMNode(this);
-    if (thisNode && deltaOps) {
-      thisNode.addEventListener('click', this.open);
-    }
-  }
-
-  componentWillUnmount() {
-    const thisNode = findDOMNode(this);
-    if (thisNode) thisNode.removeEventListener('click', this.open);
-  }
-
-  open = (e) => {
-    const { target } = e;
-    if (target && target.nodeName === 'IMG') {
-      e.stopPropagation();
-      const { deltaOps } = this.props;
-      const imgArr: string[] = [];
-      deltaOps.forEach(item => {
-        const image = item.insert.image;
-        if (image) {
-          imgArr.push(image);
-        }
-      });
-      const { src } = target;
-      const index = imgArr.findIndex(img => img === src);
-      this.setState({
-        open: true,
-        images: imgArr,
-        srcIndex: index,
-      });
-    }
-  };
-
   escape = str => str.replace(/<\/script/g, '<\\/script').replace(/<!--/g, '<\\!--');
 
   getOtherProps() {
     return omit(this.props, ['deltaOps']);
   }
 
-  render() {
-    const { deltaOps, className } = this.props;
-    const { open, images, srcIndex } = this.state;
-    const html = delta2Html(toJS(deltaOps));
-
-    const classString = classNames(
-      className,
-      'quill',
-    );
-
-    return (
-      <div {...this.getOtherProps()} className={classString}>
-        <div className="ql-container ql-snow">
-          <div dangerouslySetInnerHTML={{ __html: `${this.escape(html)}` }} className="ql-editor" />
-          {
-            open ? (
-              <LightBox
-                mainSrc={images[srcIndex]}
-                onCloseRequest={() => this.setState({ open: false })}
-                imageTitle="images"
-                prevSrc={images[srcIndex - 1]}
-                nextSrc={images[srcIndex + 1]}
-                onMovePrevRequest={
-                  () => {
-                    this.setState({ srcIndex: srcIndex - 1 });
-                  }
-                }
-                onMoveNextRequest={
-                  () => {
-                    this.setState({ srcIndex: srcIndex + 1 });
-                  }
-                }
-              />
-            ) : null
-          }
-        </div>
-      </div>
-    );
+  render(): React.ReactElement {
+    const { deltaOps } = this.props;
+    return <PreviewContent {...this.getOtherProps()} content={this.escape(delta2Html(toJS(deltaOps)))} />;
   }
 }
 

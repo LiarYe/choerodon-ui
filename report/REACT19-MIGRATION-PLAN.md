@@ -103,12 +103,14 @@ P 阶段使用测试工程的候选包时，**从正式源码导入它**，在 J
 | C6 类型 | 使用根 19 声明，逐族处理 `React.JSX`、useRef 初值、ref 返回值、unknown props；Picture 公开类型直接引用 `csstype` 时在发布声明补齐。19 类型声明支持 TS ≥5.6，根满足；站点 TS 4.9.5 单独处理。 | 每族记录 `npm run tsc -- --noEmit` 对应诊断归零；最后全量零错。独立消费者编译 Table/CodeArea/QRCode/Picture，不用 SWC 或 any 代替。 |
 | C7 自建与业务集成 | 分目录复验 B/P 需组合的真实路径；扫 vendored rc 和 Pro 的旧 Context、字符串 ref、`element.ref`、被移除 ReactDOM API。 | **Pro Table：**回调否决时顺序不变，改写时按返回结果排序；虚拟行自定义 clone 使用完整 `TableRow`，拖动前后及拖动中列宽、单元格均对齐。树节点合并或移回根后父子关系和顺序正确，原位释放或 Esc 取消不改变两者；覆盖 `childrenField` 嵌套输入和无业务 ID 的新根节点。<br>**PerformanceTable：**起拖占位、切换单表/跨表及改宽后布局稳定；默认单表有效落行时，顺序随拖拽清理同步更新，不回跳；有异步前置回调时须等其放行。覆盖拖动中虚拟源行滚出窗口后的落行与清理。<br>**Board 与列表：**用键盘和指针拖动 Board 虚拟行，验证跨列结果及工厂回调；无未分组聚合记录时也能首次拖入空列再拖回，业务分组值不得使用保留标识 `_empty`。验证 Upload、Tabs、Attachment 拖后顺序，Tabs 保存后顺序不变。<br>Board、Transfer、编辑器分别有浏览器证据；每个执行路径有用例，StrictMode 重挂载不重复监听；历史文本不当作可执行命中。 |
 
+**C7 富文本集成（P3–P5）：** 用根 React 19.x 的 `StrictMode` 复验模块注册和 ref 的挂载、清理，确认工具栏和图片监听器不重复。用内容相同的两条真实 DataSet 记录切行，确认未完成的粘图、拖图和撤销历史不会进入下一条，且新记录内仍可撤销。只有在保留首次挂载前同步 `RichText.Quill.register(...)` 的前提下，才考虑简化编辑器加载边界。
+
 ## D｜根已是 19；这里只有验收，没有第二次切换
 
 | 步骤 | 操作及完成条件 |
 |---|---|
 | D1 整库 | 新环境重新根严格 ci，跑 C0c 入口和组件用例；记录单实例、根类型检查及 A3 套件覆盖。不要用只装锁或 `--ignore-scripts` 替代。 |
-| D2 发布产物 | 依次 `npm run compile`、`npm run dist`；跑 `node tools/tests/webpack5.test.js` 和 `node tools/tests/dist-contract.test.js`。先改后者的 React 16 UMD/旧 render 宿主，用本轮产物测 ESM/CJS、SSR 及真实浏览器挂载；React 19 不发布 UMD，不等于本库要删 UMD。 |
+| D2 发布产物 | 依次 `npm run compile`、`npm run dist`；跑 `node tools/tests/webpack5.test.js` 和 `node tools/tests/dist-contract.test.js`。先改后者的 React 16 UMD/旧 render 宿主，用本轮产物测 ESM/CJS、SSR 及真实浏览器挂载；React 19 不发布 UMD，不等于本库要删 UMD。<br>**P3–P5 富文本：** 用真实 ES/CJS 产物在无 DOM 环境渲染，再用 `hydrateRoot` 接管；独立 Viewer 和 HTML 只读预览应有正文且不执行编辑器包装器。 |
 | D3 站点 | 先让 `npm run site` 的 SSR 组件页含正文；再修 BiSheng 生成的客户端入口（旧 render）、Router/Intl 与 Layout Context，锁定可复现的模板/工具改动，不手改 node_modules。浏览器接管后无 hydration 错误、demo 可点、页面仅一份根 React。 |
 | D4 外部消费者 | `npm pack` 后在仓库外严格安装 tarball，验证基础/Pro/DataSet/Shared、字体 CSS、公开类型、真实 MobX observer。无 alias、无手补依赖。若声明 `^19.0.0`，须另加配对的 React/DOM 19.0.0 消费者通过；否则不扩范围。 |
 | D4a JSX 转换终验 | 复用 C5 的 TSX、vendored JSX 样例，核对 D4 实际安装包的 ESM/CJS 对应代码均使用 `react/jsx-runtime`；`tsc --noEmit` 通过不算产物证据。若仍是经典转换，回到 C5 修正实际生成 JS 的环节（TS 用 `react-jsx`，Babel 用 `runtime: "automatic"`）。配置对齐后仅清理确实未使用的 React 导入，复跑 TS、ESLint 和受影响的发布验收。 |

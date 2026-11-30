@@ -12,7 +12,13 @@ const demos = require.context('./components', true, /^\.\/[^/]+\/index\.[jt]sx$/
 const titles: Record<string, string> = { menu: 'Menu 容器', avatar: 'Avatar 头像', icon: 'Icon 图标' };
 
 const P2Demo = React.lazy(() => import('./p2'));
+const P3Demo = React.lazy(() => import('./p3'));
+const P4P5Demo = React.lazy(() => import('./p4-p5'));
+const RichTextDemo = React.lazy(() => import('./p3-p5'));
 const pages = [
+  { hash: '#/p3-p5', title: 'P3–P5 富文本综合示例', Demo: RichTextDemo },
+  { hash: '#/p4-p5', title: 'P4/P5 富文本编辑与保存', Demo: P4P5Demo },
+  { hash: '#/p3', title: 'P3 富文本图片预览', Demo: P3Demo },
   { hash: '#/p2', title: 'P2 拖拽', Demo: P2Demo },
   { hash: '#/b6', title: 'B6 Carousel 轮播', Demo: B6Demo },
   { hash: '#/b5', title: 'B5 Tree / Menu 虚拟布局', Demo: B5Demo },

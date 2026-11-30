@@ -1,11 +1,11 @@
 import React, { ReactNode } from 'react';
 import { observer } from 'mobx-react';
 import { action, observable, toJS, makeObservable } from 'mobx';
-import { ReactQuillProps } from 'react-quill/lib';
-import 'react-quill/dist/quill.snow.css';
+import type Quill from 'quill';
+import type { Op } from 'quill';
 import isEqual from 'lodash/isEqual';
 import noop from 'lodash/noop';
-import { Delta } from './quill';
+import type { ReactQuillProps } from './quill';
 import DataSet from '../data-set/DataSet';
 import { showValidationMessage } from '../field/utils';
 import { ShowValidation } from '../form/enum';
@@ -16,6 +16,8 @@ import RichTextViewer from './RichTextViewer';
 import { randomWord } from './utils';
 import { RichTextMode, RichTextToolbarType } from './enum';
 
+export type { ReactQuillProps } from './quill';
+
 export interface RichTextToolbarHookProps {
   id?: string;
   dataSet?: DataSet;
@@ -25,8 +27,8 @@ export type RichTextToolbarHook = (props: RichTextToolbarHookProps) => ReactNode
 
 export interface RichTextProps extends FormFieldProps {
   options?: ReactQuillProps;
-  mode?: RichTextMode;
-  toolbar?: RichTextToolbarType | RichTextToolbarHook;
+  mode?: `${RichTextMode}`;
+  toolbar?: `${RichTextToolbarType}` | RichTextToolbarHook;
   /**
    * 是否显示边框
    * @default true
@@ -53,7 +55,9 @@ export default class RichText extends FormField<RichTextProps> {
 
   static displayName = 'RichText';
 
-  static Quill = BaseEditor.Quill;
+  static get Quill(): typeof Quill {
+    return BaseEditor.Quill;
+  }
 
   static RichTextViewer = RichTextViewer;
 
@@ -72,24 +76,12 @@ export default class RichText extends FormField<RichTextProps> {
 
   toolbarId: string = randomWord(false, 32, 64);
 
-  rtOptions: ReactQuillProps = this.getRichTextOptions();
+  rtOptions: ReactQuillProps = this.getRichTextOptions(this.props.options);
 
-  getRichTextOptions(options: ReactQuillProps = this.props.options!): ReactQuillProps {
-    if (options) {
-      if (options.modules && options.modules.imageDropAndPaste !== false) {
-        options.modules.imageDropAndPaste = true;
-      }
-    } else {
-      options = {
-        modules: {
-          toolbar: {
-            container: `#${this.toolbarId}`,
-          },
-          imageDropAndPaste: true,
-        },
-      };
-    }
-    return { ...defaultRichTextOptions, ...options };
+  getRichTextOptions(options?: ReactQuillProps, toolbar = this.props.toolbar): ReactQuillProps {
+    const modules: NonNullable<ReactQuillProps['modules']> = { toolbar: toolbar === RichTextToolbarType.none ? false : { container: `#${this.toolbarId}` }, ...options?.modules };
+    const imageDropAndPaste = modules.imageDropAndPaste === false ? { enabled: false } : modules.imageDropAndPaste ?? true;
+    return { ...defaultRichTextOptions, ...options, modules: { ...modules, imageDropAndPaste } };
   }
 
   get border(): boolean | undefined {
@@ -122,8 +114,8 @@ export default class RichText extends FormField<RichTextProps> {
   }
 
   @autobind
-  handleChange(value: Delta) {
-    if (value && Number(value.length) === 1 && value[0].insert === '\n') {
+  handleChange(value: Op[]) {
+    if (value.length === 0 || (value.length === 1 && value[0].insert === '\n')) {
       this.setValue(null);
     } else {
       this.setValue(value);
@@ -140,9 +132,7 @@ export default class RichText extends FormField<RichTextProps> {
 
   @autobind
   elementReference(node) {
-    if (node && node.editor) {
-      this.element = node.editor;
-    }
+    this.element = node?.editor;
   }
 
   getWrapperClassNames(...args): string {
@@ -158,20 +148,16 @@ export default class RichText extends FormField<RichTextProps> {
 
   componentWillReceiveProps(nextProps, nextContext) {
     const { options } = nextProps;
-    if (!isEqual(options, this.props.options)) {
-      this.rtOptions = this.getRichTextOptions(options);
+    if (!isEqual(options, this.props.options) || nextProps.toolbar !== this.props.toolbar) {
+      this.rtOptions = this.getRichTextOptions(options, nextProps.toolbar);
     }
     super.componentWillReceiveProps(nextProps, nextContext);
   }
 
   handleRichTextBlur(props) {
-    const { onBlur = noop, defaultValue } = this.reactiveProps;
+    const { onBlur = noop } = this.reactiveProps;
     this.focused = false;
     onBlur(props);
-    const deltaOps = this.getValue() || defaultValue || [];
-    if (props.length === 0 && props.index === 0 && deltaOps.length === 0) {
-      this.setValue(null);
-    }
   }
 
   handleRichTextFocus(props) {
@@ -181,9 +167,9 @@ export default class RichText extends FormField<RichTextProps> {
   }
 
   renderWrapper(): ReactNode {
-    const { defaultValue, dataSet } = this.reactiveProps;
-    this.rtOptions.readOnly = this.disabled || this.readOnly;
-    const deltaOps = this.getValue() || defaultValue;
+    const { dataSet } = this.reactiveProps;
+    const { ref, onChange, ...fieldProps } = this.getOtherProps();
+    const deltaOps = this.getValue();
     return (
       <div
         {...this.getWrapperProps()}
@@ -191,9 +177,13 @@ export default class RichText extends FormField<RichTextProps> {
         onMouseLeave={this.handleMouseLeave}
       >
         <BaseEditor
-          {...this.getOtherProps()}
+          {...fieldProps}
           {...this.rtOptions}
-          saveRef={this.getOtherProps().ref}
+          key={JSON.stringify([this.record?.id, this.name])}
+          readOnly={this.disabled || this.readOnly || this.rtOptions.readOnly}
+          onChange={onChange}
+          onEditorChange={this.rtOptions.onChange}
+          saveRef={ref}
           toolbarId={this.toolbarId}
           value={toJS(deltaOps)}
           dataSet={dataSet}

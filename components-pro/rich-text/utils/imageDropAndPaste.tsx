@@ -1,3 +1,4 @@
+import isEqual from 'lodash/isEqual';
 import { transformZoomData } from '../../_util/DocumentUtils';
 
 class ImageData {
@@ -111,92 +112,94 @@ class ImageData {
   }
 }
 
-class ImageDropAndPaste {
-
-  constructor(quill, options = {}) {
-    // @ts-ignore
-    this.quill = quill;
-    // @ts-ignore
-    this.options = options;
-    this.handleDrop = this.handleDrop.bind(this);
-    this.handlePaste = this.handlePaste.bind(this);
-    // @ts-ignore
-    this.quill.root.addEventListener('drop', this.handleDrop, false);
-    // @ts-ignore
-    this.quill.root.addEventListener('paste', this.handlePaste, false);
-  }
-
-  /* handle image drop event
-  */
-  handleDrop(e) {
-    e.preventDefault();
-    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
-      if (document.caretRangeFromPoint) {
-        const selection = document.getSelection();
-        const range = document.caretRangeFromPoint(transformZoomData(e.clientX), transformZoomData(e.clientY));
-        if (selection && range) {
-          selection.setBaseAndExtent(range.startContainer, range.startOffset, range.startContainer, range.startOffset);
-        }
-      }
-      this.readFiles(e.dataTransfer.files, (dataUrl, type) => {
-        type = type || 'image/png';
-        // @ts-ignore
-        if (typeof this.options.handler === 'function') {
-          // @ts-ignore
-          this.options.handler.call(this, dataUrl, type, new ImageData(dataUrl, type));
-        } else {
-          this.insert.call(this, dataUrl, type);
-        }
-      }, e);
-    }
-  }
-
-  /* handle image paste event
-  */
-  handlePaste(e) {
-    if (e.clipboardData && e.clipboardData.items && e.clipboardData.items.length) {
-      this.readFiles(e.clipboardData.items, (dataUrl, type) => {
-        type = type || 'image/png';
-        // @ts-ignore
-        if (typeof this.options.handler === 'function') {
-          // @ts-ignore
-          this.options.handler.call(this, dataUrl, type, new ImageData(dataUrl, type));
-        } else {
-          this.insert(dataUrl);
-        }
-      }, e);
-    }
-  }
-
-  /* read the files
-  */
-  readFiles(files, callback, e) {
-    [].forEach.call(files, file => {
-      var type = file.type;
-      if (!type.match(/^image\/(gif|jpe?g|a?png|svg|webp|bmp)/i)) return;
-      e.preventDefault();
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        // @ts-ignore
-        callback(e.target.result, type);
-      };
-      const blob = file.getAsFile ? file.getAsFile() : file;
-      if (blob instanceof Blob) reader.readAsDataURL(blob);
-    });
-  }
-
-  /* insert into the editor
-  */
-  insert(dataUrl) {
-    // @ts-ignore
-    const index = (this.quill.getSelection() || {}).index || this.quill.getLength();
-    // @ts-ignore
-    this.quill.insertEmbed(index, 'image', dataUrl, 'user');
-  }
-
+interface ImageOptions {
+  enabled?: boolean;
+  handler?: (this: ImageDropAndPaste, dataUrl: string, type: string, data: ImageData) => void;
 }
 
-// @ts-ignore
-ImageDropAndPaste.ImageData = ImageData;
+const imageType = /^image\/(gif|jpe?g|a?png|svg\+xml|webp|bmp)$/i;
+
+function firstImage(data: DataTransfer) {
+  const file = Array.from(data.files || []).find(item => imageType.test(item.type));
+  if (file) return file;
+  const item = Array.from(data.items || []).find(entry => imageType.test(entry.type));
+  return item && item.getAsFile();
+}
+
+class ImageDropAndPaste {
+  static ImageData = ImageData;
+
+  private readers = new Set<FileReader>();
+
+  constructor(readonly quill: any, readonly options: ImageOptions = {}) {
+    // Capture before Quill 2's clipboard and uploader listeners, regardless of module order.
+    quill.root.addEventListener('drop', this.handleDrop, true);
+    quill.root.addEventListener('paste', this.handlePaste, true);
+  }
+
+  private handlePaste = (event: ClipboardEvent) => {
+    if (event.clipboardData) this.handleImage(event, event.clipboardData);
+  };
+
+  private handleDrop = (event: DragEvent) => {
+    if (event.dataTransfer) this.handleImage(event, event.dataTransfer, event);
+  };
+
+  private handleImage(event: Event, data: DataTransfer, drop?: DragEvent) {
+    if (event.defaultPrevented) return;
+    const file = firstImage(data);
+    if (!file) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const { quill, options } = this;
+    if (options.enabled === false || !quill.isEnabled()) return;
+    if (drop) {
+      const doc = quill.root.ownerDocument;
+      const x = transformZoomData(drop.clientX);
+      const y = transformZoomData(drop.clientY);
+      const caret = doc.caretRangeFromPoint && doc.caretRangeFromPoint(x, y);
+      const position = !caret && doc.caretPositionFromPoint && doc.caretPositionFromPoint(x, y);
+      const node = caret ? caret.startContainer : position && position.offsetNode;
+      const selection = doc.getSelection();
+      if (selection && node && quill.root.contains(node)) {
+        selection.collapse(node, caret ? caret.startOffset : position.offset);
+      }
+    }
+    const range = quill.getSelection() || { index: quill.getLength() - 1, length: 0 };
+    const originalContents = quill.getContents();
+    const reader = new FileReader();
+    this.readers.add(reader);
+    reader.onloadend = () => this.readers.delete(reader);
+    reader.onload = () => {
+      if (!this.readers.has(reader) || !quill.isEnabled() || typeof reader.result !== 'string') return;
+      // The saved range is only valid for the document in which the read started.
+      if (!isEqual(originalContents.ops, quill.getContents().ops)) return;
+      if (options.handler) {
+        options.handler.call(this, reader.result, file.type, new ImageData(reader.result, file.type));
+      } else {
+        this.insert(reader.result, range);
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
+  insert(dataUrl: string, range = this.quill.getSelection() || { index: this.quill.getLength() - 1, length: 0 }) {
+    const { quill } = this;
+    const Delta = quill.constructor.import('delta');
+    quill.updateContents(new Delta().retain(range.index).delete(range.length).insert({ image: dataUrl }), 'user');
+    quill.setSelection(range.index + 1, 0, 'silent');
+  }
+
+  destroy() {
+    this.quill.root.removeEventListener('drop', this.handleDrop, true);
+    this.quill.root.removeEventListener('paste', this.handlePaste, true);
+    this.readers.forEach(reader => {
+      reader.onload = null;
+      reader.onloadend = null;
+      reader.abort();
+    });
+    this.readers.clear();
+  }
+}
 
 export default ImageDropAndPaste;

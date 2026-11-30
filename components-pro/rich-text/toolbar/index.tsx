@@ -1,13 +1,13 @@
 import React, { Component } from 'react';
 import { observer } from 'mobx-react';
-import { RichTextToolbarHook, RichTextToolbarHookProps } from '../RichText';
+import type { RichTextToolbarHook, RichTextToolbarHookProps } from '../RichText';
 import { RichTextToolbarType } from '../enum';
 import DataSet from '../../data-set/DataSet';
 
 export interface RichTextToolbarProps {
   prefixCls?: string;
   id?: string;
-  toolbar?: RichTextToolbarType | RichTextToolbarHook;
+  toolbar?: `${RichTextToolbarType}` | RichTextToolbarHook;
   dataSet?: DataSet;
   fontFamilies?: ({ name: string; family: string })[];
 }
@@ -45,7 +45,7 @@ const Toolbar = (props) => {
 export default class RichTextToolbar extends Component<RichTextToolbarProps> {
   static displayName = 'RichTextToolbar';
 
-  renderToolBar(props: RichTextToolbarHookProps) {
+  renderToolBar(props: RichTextToolbarHookProps): React.ReactElement {
     const { prefixCls, fontFamilies } = this.props;
     return <Toolbar key="toolbar" prefixCls={prefixCls} fontFamilies={fontFamilies} {...props} />;
   }

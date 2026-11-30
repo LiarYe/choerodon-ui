@@ -1,4 +1,23 @@
 import QuillDeltaToHtmlConverter from 'quill-delta-to-html';
+import { FilterXSS, safeAttrValue } from 'xss';
+
+export const previewHtmlFilter = new FilterXSS({
+  whiteList: {
+    p: [], div: [], span: [], br: [], h1: [], h2: [], h3: [], h4: [], h5: [], h6: [],
+    b: [], strong: [], i: [], em: [], u: [], s: [], strike: [], sub: [], sup: [],
+    ol: [], ul: [], li: [], pre: [], code: [], blockquote: [], a: ['href', 'title'],
+    img: ['src', 'alt', 'title', 'width', 'height'],
+  },
+  stripIgnoreTag: true,
+  stripIgnoreTagBody: ['script', 'style'],
+  safeAttrValue(tag, name, value, cssFilter) {
+    const safe = safeAttrValue(tag, name, value, cssFilter);
+    if ((name === 'src' || name === 'href') && /^data:/i.test(safe)) {
+      return tag === 'img' && /^data:image\/(png|jpeg|gif|webp);base64,/i.test(safe) ? safe : '';
+    }
+    return safe;
+  },
+});
 
 export function text2Delta(description) {
   if (!description) {

@@ -1,239 +1,202 @@
-import React, { Component, ComponentClass } from 'react';
+import React, { Component } from 'react';
 import { observer } from 'mobx-react';
-import { findDOMNode } from 'react-dom';
-import { Range, ReactQuillProps, UnprivilegedEditor } from 'react-quill/lib';
-import 'react-quill/dist/quill.snow.css';
+import type ReactQuillComponent from 'react-quill-new';
+import type Quill from 'quill';
+import type { Op, Range } from 'quill';
+import 'react-quill-new/dist/quill.snow.css';
 import isEqual from 'lodash/isEqual';
-import isObject from 'lodash/isObject';
 import omit from 'lodash/omit';
-import LightBox from 'react-image-lightbox';
 import { getConfig } from 'choerodon-ui/lib/configure/utils';
+import type { EditorRef, EditorView, ReactQuillProps } from './quill';
+import ImagePreview from './ImagePreview';
 import QuillImageDropAndPaste from './utils/imageDropAndPaste';
-import { DeltaOperation, DeltaStatic, Sources, StringMap } from './quill';
 import autobind from '../_util/autobind';
-import RichTextViewer from './RichTextViewer';
+import RichTextViewer, { PreviewContent } from './RichTextViewer';
+import { previewHtmlFilter } from './utils';
 import { RichTextToolbarType } from './enum';
-import { RichTextToolbarHook } from './RichText';
+import type { RichTextToolbarHook } from './RichText';
 import Toolbar from './toolbar';
 import DataSet from '../data-set/DataSet';
 import Record from '../data-set/Record';
 
-let ReactQuill: ComponentClass<ReactQuillProps>;
+let wrapper: typeof ReactQuillComponent | undefined;
 
-let Quill: any;
-
-if (typeof window !== 'undefined') {
-  // eslint-disable-next-line global-require, @typescript-eslint/no-var-requires
-  ReactQuill = require('react-quill');
-  // eslint-disable-next-line global-require, @typescript-eslint/no-var-requires
-  Quill = require('react-quill').Quill;
-
-  /**
-   * 注册图片拖拽、粘贴
-   */
-  Quill.register('modules/imageDropAndPaste', QuillImageDropAndPaste);
+function getReactQuill() {
+  if (!wrapper && typeof window !== 'undefined' && typeof document !== 'undefined') {
+    // Keep the DOM-dependent ESM package behind a synchronous browser bundler boundary.
+    // eslint-disable-next-line global-require, @typescript-eslint/no-var-requires
+    const { default: ReactQuill }: typeof import('react-quill-new') = require('react-quill-new');
+    ReactQuill.Quill.register('modules/imageDropAndPaste', QuillImageDropAndPaste);
+    wrapper = class extends ReactQuill {
+      destroyEditor() {
+        const module = this.editor?.getModule('imageDropAndPaste') as QuillImageDropAndPaste | undefined;
+        module?.destroy?.();
+        super.destroyEditor();
+      }
+    };
+  }
+  return wrapper;
 }
 
-export interface BaseEditorProps {
+export type RichTextValue = string | Op[] | { ops: Op[] } | null;
+
+export interface BaseEditorProps extends Omit<ReactQuillProps, 'value' | 'defaultValue' | 'onChange'> {
   dataSet?: DataSet;
   record?: Record;
-  value: DeltaStatic;
-  saveRef?: Function;
-  onChange?: Function;
-  bounds?: string | HTMLElement;
-  children?: React.ReactElement<any>;
-  className?: string;
-  defaultValue?: string | DeltaStatic;
-  formats?: string[];
-  id?: string;
-  modules?: StringMap;
-
-  onChangeSelection?(selection: Range, source: Sources, editor: UnprivilegedEditor): void;
-
-  onFocus?(selection: Range, source: Sources, editor: UnprivilegedEditor): void;
-
-  onBlur?(previousSelection: Range, source: Sources, editor: UnprivilegedEditor): void;
-
-  onKeyDown?: React.EventHandler<any>;
-  onKeyPress?: React.EventHandler<any>;
-  onKeyUp?: React.EventHandler<any>;
-  placeholder?: string;
-  preserveWhitespace?: boolean;
-  readOnly?: boolean;
+  value?: RichTextValue;
+  defaultValue?: RichTextValue;
+  saveRef?: (ref: EditorRef | null) => void;
+  onChange?: (ops: Op[]) => void;
+  onEditorChange?: ReactQuillProps['onChange'];
   scrollingContainer?: string | HTMLElement;
-  style?: React.CSSProperties;
-  tabIndex?: number;
-  theme?: string;
   autoFocus?: boolean;
   mode?: 'preview' | 'editor';
   toolbarId?: string;
-  toolbar?: RichTextToolbarType | RichTextToolbarHook;
+  toolbar?: `${RichTextToolbarType}` | RichTextToolbarHook;
+}
+
+function editorConfig({ modules, formats, bounds, theme, children, toolbarId, toolbar }: BaseEditorProps) {
+  return { modules, formats, bounds, theme, children, toolbarId, toolbar };
+}
+
+function restoreSelection(editor: Quill, selection: Range) {
+  const end = editor.getLength() - 1;
+  const index = Math.min(selection.index, end);
+  editor.setSelection(index, Math.min(selection.length, end - index), 'silent');
 }
 
 @observer
 export default class BaseEditor extends Component<BaseEditorProps> {
-  state = {
-    imgOpen: false,
-    images: [],
-    srcIndex: 0,
-  };
+  static get Quill(): typeof Quill {
+    const ReactQuill = getReactQuill();
+    if (!ReactQuill) throw new Error('RichText.Quill is only available in the browser');
+    return ReactQuill.Quill;
+  }
 
-  static Quill = Quill;
+  state = { mounted: false, generation: 0, config: editorConfig(this.props) };
 
-  editor: any;
+  static getDerivedStateFromProps(props: BaseEditorProps, state: BaseEditor['state']) {
+    const config = editorConfig(props);
+    return isEqual(config, state.config) ? null : { config, generation: state.generation + 1 };
+  }
 
-  deltaOps?: DeltaOperation[];
+  private snapshot?: { ops: Op[]; selection: Range | null };
+
+  editor: EditorRef | null = null;
+
+  // Quill may canonicalize the input (notably by appending a terminal newline).
+  private applied?: { input: RichTextValue | undefined; ops: Op[] };
+
+  private writing = false;
+
+  private attachedRef?: BaseEditorProps['saveRef'];
 
   @autobind
-  setValue(value) {
-    if (this.editor) {
-      this.editor.getEditor().setContents(value);
+  setValue(value?: RichTextValue) {
+    const editor = this.editor?.editor;
+    if (!editor) return;
+    const current = editor.getContents().ops;
+    if (this.applied && isEqual(value, this.applied.input) && isEqual(current, this.applied.ops)) return;
+    const ops = typeof value === 'string' ? editor.clipboard.convert({ html: value }).ops : (Array.isArray(value) ? value : value?.ops) || [];
+    if (!isEqual(current, ops)) {
+      const selection = editor.getSelection();
+      this.writing = true;
+      try {
+        editor.setContents(ops, 'silent');
+        if (selection) restoreSelection(editor, selection);
+      } finally {
+        this.writing = false;
+      }
     }
+    this.applied = { input: value, ops: editor.getContents().ops };
   }
 
   @autobind
-  handleRichTextChange(_, __, ___, editor: UnprivilegedEditor) {
-    const rtDelta = editor.getContents();
-    this.deltaOps = rtDelta.ops;
-    const { onChange } = this.props;
-    if (onChange && rtDelta && rtDelta.ops) {
-      onChange(rtDelta.ops);
+  handleRichTextChange(html, delta, source, editor: EditorView) {
+    if (!this.editor || this.writing || source === 'silent') return;
+    const ops = editor.getContents().ops;
+    const { onChange, onEditorChange } = this.props;
+    onEditorChange?.(html, delta, source, editor);
+    onChange?.(ops);
+  }
+
+  getSnapshotBeforeUpdate(prevProps: BaseEditorProps, prevState: BaseEditor['state']) {
+    const { generation } = this.state;
+    const { mode } = this.props;
+    const editor = this.editor?.editor;
+    if (editor && (prevState.generation !== generation || prevProps.mode !== mode)) {
+      this.snapshot = { ops: editor.getContents().ops, selection: editor.getSelection() };
     }
+    return null;
   }
 
   componentDidUpdate() {
-    const { value } = this.props;
-    let deltaOps;
-    if (!isObject(value) && this.editor) {
-      deltaOps = this.editor.getEditor().clipboard.convert(value).ops;
-    }
-    if ('value' in this.props && !isEqual(this.deltaOps, deltaOps || value) && this.editor) {
-      this.editor.getEditor().setContents(deltaOps || value);
-    }
-  }
-
-  getOtherProps() {
-    return omit(this.props, ['toolbar', 'className', 'defaultValue', 'onChange', 'value', 'ref']);
-  }
-
-  handleOpenLightBox = (e) => {
-    if (e.target.nodeName === 'IMG' && this.deltaOps) {
-      e.stopPropagation();
-      const src = e.target.src;
-      const imgArr: string[] = [];
-      this.deltaOps.forEach(item => {
-        const image = item.insert.image;
-        if (image) {
-          imgArr.push(image);
-        }
-      });
-      const index = imgArr.findIndex(img => img === src);
-      this.setState({
-        imgOpen: true,
-        images: imgArr,
-        srcIndex: index,
-      });
-    }
-  };
-
-  componentWillUnmount() {
-    const thisNode = findDOMNode(this);
-    if (thisNode) {
-      thisNode.removeEventListener('click', this.handleOpenLightBox);
+    const { value, saveRef } = this.props;
+    if ('value' in this.props) this.setValue(value);
+    if (this.editor && this.attachedRef !== saveRef) {
+      this.attachedRef?.(null);
+      this.attachedRef = saveRef;
+      saveRef?.(this.editor);
     }
   }
 
   componentDidMount() {
-    const { autoFocus } = this.props;
-    if (autoFocus && this.editor) {
-      setTimeout(() => {
-        this.editor.focus();
-      });
-    }
-    const thisNode = findDOMNode(this);
-    if (thisNode) {
-      thisNode.addEventListener('click', this.handleOpenLightBox);
-    }
+    this.setState({ mounted: true });
   }
 
   blur() {
-    if (this.editor) {
-      this.editor.blur();
-    }
+    this.editor?.blur();
   }
 
   @autobind
-  renderContent() {
-    const { style, className, toolbarId, toolbar, dataSet, value, mode } = this.props;
-    const richTextFontFamilies = getConfig('richTextFontFamilies');
-    let deltaOps;
-    if (!isObject(value) && this.editor) {
-      deltaOps = this.editor.getEditor().clipboard.convert(value).ops;
-    }
-    if (mode === 'preview') {
-      return (
-        <RichTextViewer
-          style={style}
-          deltaOps={deltaOps || value}
-        />
-      );
-    }
-    if (ReactQuill) {
-      return (
-        <>
-          <Toolbar id={toolbarId} dataSet={dataSet} toolbar={toolbar} prefixCls={className} fontFamilies={richTextFontFamilies} />
-          <ReactQuill
-            {...this.getOtherProps()}
-            className={`${className}-quill`}
-            defaultValue={value}
-            ref={this.saveRef('editor')}
-            onChange={this.handleRichTextChange}
-            bounds={className}
-          />
-        </>
-      );
+  saveRef(ref: EditorRef | null) {
+    this.editor = ref;
+    const { value, defaultValue, autoFocus, saveRef } = this.props;
+    if (ref) {
+      const snapshot = this.snapshot;
+      this.snapshot = undefined;
+      this.applied = undefined;
+      this.setValue('value' in this.props ? value : snapshot?.ops ?? defaultValue);
+      ref.getEditor().history?.clear();
+      if (snapshot?.selection) restoreSelection(ref.getEditor(), snapshot.selection);
+      else if (!snapshot && autoFocus) ref.focus();
+      this.attachedRef = saveRef;
+      saveRef?.(ref);
+    } else {
+      this.attachedRef?.(null);
+      this.attachedRef = undefined;
     }
   }
 
-  render() {
-    const { imgOpen, images, srcIndex } = this.state;
-    const { className } = this.props;
-    const content = this.renderContent();
+  renderContent(): React.ReactElement | null {
+    const { style, className, toolbarId, toolbar, dataSet, value, defaultValue, mode } = this.props;
+    const { mounted } = this.state;
+    if (mode === 'preview') {
+      const input = 'value' in this.props ? value : this.editor?.editor?.getContents().ops ?? this.snapshot?.ops ?? defaultValue;
+      if (typeof input === 'string') return <PreviewContent style={style} content={previewHtmlFilter.process(input)} />;
+      return <RichTextViewer style={style} deltaOps={Array.isArray(input) ? input : input?.ops} />;
+    }
+    const { generation } = this.state;
+    if (!mounted) return null;
+    const ReactQuill = getReactQuill();
+    if (!ReactQuill) return null;
+    const options = omit(this.props, ['toolbar', 'toolbarId', 'dataSet', 'record', 'className', 'defaultValue', 'onChange', 'onEditorChange', 'value', 'saveRef', 'autoFocus', 'mode', 'scrollingContainer']);
     return (
-      <>
-        <div className={className}>
-          {content}
-        </div>
-        {
-          imgOpen && (
-            <LightBox
-              mainSrc={images[srcIndex]}
-              onCloseRequest={() => this.setState({ imgOpen: false })}
-              imageTitle="images"
-              prevSrc={images[srcIndex - 1]}
-              nextSrc={images[srcIndex + 1]}
-              onMovePrevRequest={
-                () => {
-                  this.setState({ srcIndex: srcIndex - 1 });
-                }
-              }
-              onMoveNextRequest={
-                () => {
-                  this.setState({ srcIndex: srcIndex + 1 });
-                }
-              }
-            />
-          )
-        }
-      </>
+      <React.Fragment key={generation}>
+        <Toolbar id={toolbarId} dataSet={dataSet} toolbar={toolbar} prefixCls={className} fontFamilies={getConfig('richTextFontFamilies')} />
+        <ReactQuill {...options} className={`${className}-quill`} ref={this.saveRef} onChange={this.handleRichTextChange} />
+      </React.Fragment>
     );
   }
 
-  saveRef = name => (ref) => {
-    this[name] = ref;
-    const { saveRef } = this.props;
-    if (saveRef) {
-      saveRef(ref);
-    }
-  };
+  render(): React.ReactElement {
+    const { className, mode } = this.props;
+    const content = this.renderContent();
+    if (mode === 'preview') return <div className={className}>{content}</div>;
+    return (
+      <ImagePreview>
+        {onClick => <div className={className} onClick={onClick}>{content}</div>}
+      </ImagePreview>
+    );
+  }
 }

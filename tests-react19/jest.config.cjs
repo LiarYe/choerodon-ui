@@ -1,11 +1,13 @@
 module.exports = {
-  roots: ['<rootDir>/cases'],
+  roots: ['<rootDir>/cases', '<rootDir>/shared/rich-text'],
   testMatch: ['**/*.test.[jt]s?(x)'],
   testEnvironment: 'jsdom',
   setupFiles: ['<rootDir>/../components/configure/index.tsx'],
   // Apply to imports from repository source as well as imports from the tests.
   moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'json', 'node'],
+  transformIgnorePatterns: ['[/\\\\]node_modules[/\\\\](?!(?:yet-another-react-lightbox|react-quill-new|quill|parchment|lodash-es)[/\\\\])'],
   moduleNameMapper: {
+    '\\.css$': 'identity-obj-proxy',
     '^choerodon-ui/pro/lib/(.*)$': '<rootDir>/../components-pro/$1',
     '^choerodon-ui/lib/(.*)$': '<rootDir>/../components/$1',
     '^choerodon-ui/shared/(.*)$': '<rootDir>/../components-shared/$1',

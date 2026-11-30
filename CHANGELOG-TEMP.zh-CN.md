@@ -1,3 +1,11 @@
+## 2026-11-30
+
+- RichText 编辑器和只读预览改用 `yet-another-react-lightbox@3.33.1`，不新增业务属性。重复或相对 URL 的图片按实际点击位置打开，保留缩放、首尾不循环和 Esc 关闭回焦，修复预览模式重复打开灯箱的问题。
+- 将富文本编辑器升级至 `react-quill-new@3.8.3`、`quill@2.0.3` 和 `quill-delta@5.1.0`。仅在浏览器加载编辑器，保留首次挂载前同步调用 `RichText.Quill.register(...)` 的能力；独立 Viewer 和 HTML 只读预览可在服务端输出正文，无需加载 Quill。
+- DataSet 继续保存全文 `ops[]`，清空时保存 `null`，历史图文无需迁移。修复同时更换记录与编辑配置时旧正文覆盖新值的问题；切换记录或字段时隔离撤销历史，并取消未完成的粘图、拖图，避免写入下一条记录。
+- 回调兼容提示：旧版 `options.onChange` 实际只接收全文 `ops[]`，现接收 `(html, delta, source, editor)`，其中 `delta` 仅为本次增量。保存全文请使用顶层 `RichText.onChange` 的字段值，或读取 `editor.getContents().ops`。修复非受控编辑器通过 API 改回初值时漏发回调的问题。
+- 根包的 React 和 ReactDOM 最低支持版本由 16.9.0 提高至 16.14.0；Webpack 4 使用方需按富文本文档配置转译和入口别名。新增独立 React 19 图文编辑、保存、重载与预览综合示例，并在 React 16.14.0 和 19.3.1 下补充回归测试。
+
 ## 2026-11-27
 
 - 统一表格、Board、Tabs、Upload 和 Attachment 的拖拽入口。跨表拖拽可从 `choerodon-ui` 导入 `DragDropContext`，保留 `customDragDropContenxt` 和现有回调签名。独立 React 19 工程锁定 `@hello-pangea/dnd@18.0.1`；根项目仍使用 React 16.14.0 和 `react-beautiful-dnd@13.0.0`。

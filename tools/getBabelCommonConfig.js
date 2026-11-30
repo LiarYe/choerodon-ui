@@ -30,6 +30,8 @@ module.exports = function(modules = 'commonjs') {
         resolve('@babel/preset-env'),
         {
           modules,
+          // Keep import() as the bridge from published CommonJS to ESM-only dependencies.
+          exclude: ['transform-dynamic-import'],
           bugfixes: true,
           targets: isThereHaveBrowserslistConfig()
             ? undefined
