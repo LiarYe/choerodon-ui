@@ -1,123 +1,133 @@
-# React 19 专线升级计划
+# React 19 升级计划
 
-**根项目在 C0 切到 React 19，不等 D1。** `master` 维护 16；`react-19-feature` 不做双版本 shim，不发布 React 18 过渡版。顺序：A 固定基线 → B 在 16 根工程逐包升级 → P 准备严格安装所必需的替换 → C0 一次切根 → C 在根 19 上逐组件验收 → D 验发布物。正式源码始终改原目录，不复制到测试工程。
+**从 A1 开始。** 在 `react-19-feature` 分支执行；`master` 继续维护 React 16。本文的“切根”指把仓库根工程的 React 和 ReactDOM 一次性升级到 19，不发布 React 18 过渡版，也不新增长期双版本兼容层。
 
-## 背景与目的
+- 每次只领取一个编号。完成时在交付回复中说明修改文件、实际命令、结果和未覆盖项；不要把执行日志追加到本计划。遇到阻塞，停在该项，不用跳过测试、模拟第三方包装器或放宽 peer 约束代替修复。
+- 领取待办后先定位已有用例，按该项指定的 React 版本与入口单跑。已有断言满足完成条件就不改源码；缺断言先补测试，只有行为不符才修实现。交付时给出可复跑命令、实际执行的断言和未覆盖范围；零用例、只完成编译或只看到页面均不算通过。
+- 除非另有说明，命令在仓库根执行。改正式组件请改原源码；React 19 定向测试放在 `tests-react19/cases/` 对应组件目录。单文件示例：`npm --prefix tests-react19 test -- --runTestsByPath cases/components/avatar/image.test.tsx`。
+- jsdom 用于值、事件和 ref 断言；尺寸、滚动、指针拖拽、样式和浏览器接管须使用真实浏览器。源码预览入口：`npm --prefix tests-react19 run preview`，打开 <http://localhost:4191/>。预览不能替代发布物验收。
 
-本项目为 React 组件库，改造前使用的是 React 16.x，最终要升级 React 19。
-此文是升级的计划，需要逐步完成。
+## 已完成的工作（保留，不重复执行）
 
-## 执行规则与本次证据
+本节的 **16 / 19** 分别指根 React 16.14.0 和独立 React 19.3.1。下列结果只覆盖注明的用例；根 19、发布物和消费者验收仍按后续编号执行。
 
-- 每次领取一个编号；表中明确分批的项，每个子项单独执行。交付记录：**改了哪些文件 / 实际命令 / 结果 / 未覆盖项**。前置未过则停在该项；不把跳过、mock 包装器或 `npm install` 成功记作交互通过。
-- 组件测试放 `tests-react19/cases/<源码目录>/<组件>/`。在根运行 `npm --prefix tests-react19 test -- cases/components/avatar/`（目录），或 `npm --prefix tests-react19 test -- --runTestsByPath cases/components/avatar/image.test.tsx`（文件）。表中的新场景是**要新增的测试**。宽高、真实滚动、指针拖拽须在浏览器测，jsdom 不提供真实布局。
-- **已验证（2026-11-20，Node 20.19.6 / npm 10.8.2）：** A2 已建，本次重跑 2 个文件、3 条均通过。下列目标已查 npm 精确版本；B 阶段目标包组合在临时 16.14.0、19.3.1 环境严格安装通过，19 环境加上 P 阶段替代包、RTL 和类型也通过。**不是整库运行认证。**
-- **根清单预演：** 原 16 清单带原锁严格解析通过。临时副本换成 19 候选、沿用原锁时出现 `ERESOLVE`（旧 16.14.0 与新 DnD peer）；无锁重算虽通过，但 `react-document-title → react-side-effect` 又带入 16。隔离该站点链后得到单 React/DOM 19 的候选锁。实验只跑 `--package-lock-only --strict-peer-deps --ignore-scripts`；根正式 `ci`、构建、交互仍待执行。
+### A｜已可复用的测试与预览入口
 
-## A｜在现有分支固定参照，不升级根 React
+- **A2｜独立 Jest。** [配置](../tests-react19/jest.config.cjs) 固定 React/DOM 19.3.1、RTL 16.3.3、DOM Testing Library 10.4.2，不加载根 Enzyme setup。原基线为 [runtime](../tests-react19/cases/runtime/runtime.test.tsx) 与 [Avatar](../tests-react19/cases/components/avatar/image.test.tsx) 两个文件、3 条通过，不代表整库通过。
+- **A5｜浏览器手测。** 根和子工程安装后运行 `npm --prefix tests-react19 run preview`，打开 <http://localhost:4191/>；改源码后等编译完成再刷新，只查编译用 `preview:build`。[Avatar 示例](../tests-react19/preview/main.tsx) 渲染真实 Avatar → Icon：点击切换圆形/方形，实测头像保持 64×64 px、圆角 50% → 2 px，人像字体仍显示。[预览配置](../tests-react19/preview.cjs) 先加载库默认配置，将基础、Pro、DataSet、Shared 指向源码，React/DOM 及子入口统一到独立实例并检查重复副本。新增示例直接挂载真实子类、样式及所需 Provider/DataSet/容器，用 focus/blur 等操作触发基类，不复制或 mock。C0c 再将 Jest 与预览一起切到根实例。
 
-| 步骤 | 动作 | 完成条件 |
+### B｜根 16 已交付的组件改动
+
+**B1a｜移除源码对 `rc-util` 的直接导入。** Avatar.Group 复用仓内 `Children/toArray`；Typography 和 Base 共用 `useMergedRef`，保留 `setContentRef` 与内部测量 ref。不新增或升级 `rc-util`，也不要求传递依赖树为空。**待补 B1a：** 空项占位、Fragment 计数与折叠结果；在 16/19 验证[内容及测量 ref](../tests-react19/cases/components/typography/refs.test.tsx) 的挂载、替换、解绑及 19 callback cleanup，浏览器验省略测量。
+
+**B2｜宿主 DOM。** [基础 Trigger](../tests-react19/cases/components/trigger/host.test.tsx)、[Pro TriggerField/ViewComponent](../tests-react19/cases/components/trigger-field/group.test.tsx)、[vendored MenuItem/DOMWrap](../tests-react19/cases/components/menu/domRefs.test.tsx) 显式传递节点并组合原 ref，不加 wrapper。16 定向用例已通过；契约分别是首次挂载及外点、Lov/Select 聚焦、菜单滚入与容器测量。共享 [ResizeObserver](../components/_util/resizeObserver.tsx) 已改为监听显式 DOM；**根 19 待验 C0d/e：** [首次测量、尺寸变化、禁用及卸载断开](../tests-react19/cases/components/resize-observer.test.jsx)，首次打开后内点不关、外点才关。宿主、公开实例 ref 与清理验过再移除 `LegacyHost` 和 16 回退。
+
+**B3｜Menu store。** `mini-store` 2.0.0 → 3.0.6；仅 `SubPopupMenu.connect` 开启 `forwardRef`，根 Menu 直接委派原四个实例方法，不改公开属性。[共享交互用例](../tests-react19/cases/components/menu/connectedMenu.test.jsx) 在 16/19 验证嵌套选中、上下键、实例方法及滚动目标；[19 菜单预览](../tests-react19/preview/components/menu/index.tsx) 的 `scrollTop` 为 0 → 522 → 0 px，横向收窄显示“更多”，放宽恢复五项。
+
+**B4｜Tree 动画。** `rc-motion` 2.4.1 → 2.9.5；NodeList 按当前方向与上次展开数据渲染动画行，沿用动画 `div` 的 ref，不改 Tree 属性。[16/19 事件用例](../tests-react19/cases/components/tree/motion.test.jsx) 覆盖正常展开及受控展开中反向收起：子节点冒泡不提前结束，容器 `transitionend` 只结算一次，最终节点正确。jsdom 不验视觉和布局。
+
+**B5｜Tree / Menu 虚拟列表。** `rc-virtual-list` 3.2.6 → 3.19.2，传递的 `rc-resize-observer` 1.0.0 → 1.4.3，无 overrides。Tree 保留虚拟和非虚拟滚动接口；Menu 用稳定 key 和原 `li` 测量，不加包装、不改公开 ref。[16/19 浏览器用例](../tests-react19/preview-b5.cjs)：视口 120 → 240 px，Tree 挂载 6 → 10 行（子行高 28 px），Menu 5 → 8 行（行高 40 px）；两者第 200 项整行可见，返回首行 `scrollTop` 均为 0。禁用波纹均可选中菜单第 200 项，默认波纹见 B10。16 的字符串 `attribute.ref` 不能与测量回调合并；C0e 须分别验 `Menu.Item` ref 指向实例、虚拟行回调/对象 `attribute.ref` 与测量回调收到同一 `li`，再删字符串分支。
+
+**B6｜Carousel。** `react-slick` 0.25.2 → 0.31.0；挂载时取最小匹配断点，避免最大断点查询重叠，沿用 Slick 渲染与实例方法。[16/19 Edge 用例](../tests-react19/preview-b6.cjs)：390 px 首帧 1 张 × 358 px，1280 px 为 2 张 × 304 px；从 767 或 769 px 进入 768 px 均为 1 张 × 608 px。箭头、圆点悬停和 `prev/next/goTo` 的回调顺序、最终索引一致。
+
+**B7｜Board 测量。** `react-virtualized` 保留 `~`，锁 9.22.6。Column 和 KanbanColumn 均用 List 的 `elementRef` 向 DnD 提供真实滚动节点；前者固定尺寸，后者保留 AutoSizer 和行高刷新时机，不改公开属性。[根 16 Edge 用例](../tests-react19/preview-b7.cjs)：空列和 100 条记录的列均从 400×240 缩至 320×240 px；非空列滚动 0 → 7596 → 0 px，首尾卡片正确；键盘投放回调指向固定 332×500 px 的 Column 空列。根 19 完整键盘与指针跨列拖拽留 C7c。
+
+**B8｜二维码。** `qrcode.react` 保留 `^`，锁 4.2.0，移除 `@types/qrcode.react`；改具名 Canvas/SVG 导出，保留 `renderAs`、原纠错级别和嵌图可选尺寸。[共享用例](../tests-react19/cases/components/bar-code/qr.test.tsx) 在 16/19 各通过 4/4：默认 canvas 绘制、显式 SVG 属性与边距、只传 `src` 的嵌图、BAR 分流。根类型检查、旧属性 TS 样例及变更文件 ESLint 已过；jsdom 不验真实扫码，消费者声明留 C6。
+
+**B9｜CodeArea。** `react-codemirror2` 5.1.0 → 9.0.1，保留 `codemirror@5.58.2`；`@types/codemirror` 0.0.72 → 5.60.15，随公开 `Editor` 类型发布。保留 `editorDidMount(editor, value, cb)`；失焦只认当前实例及已有 wrapper，不用 `findDOMNode`，卸载后的延迟事件不提交。[真实编辑器用例](../tests-react19/cases/components-pro/code-area/editor.test.jsx) 在 16/19 各通过 5 项：挂载回调、受控输入、失焦提交、快捷键、卸载；[公开属性类型样例](../tests-react19/cases/components-pro/code-area/public-props.types.ts) 通过，16 下新旧包装器渲染一致。不含布局、滚动及 IME；根 19 与 Pro Tooltip 的组合留 C3b。
+
+**B10｜本地旧写法。** 已处理 [TimePicker 字符串 ref 与 focus](../tests-react19/cases/components/time-picker/focus.test.jsx)、[Result 默认值](../tests-react19/cases/components/result/status.test.jsx)、[RC Trigger、Align/Animate 弹层与动画结束](../tests-react19/cases/components/trigger/rc-popup.test.jsx)、[TableRow 行节点与 Form 滚到错误项](../tests-react19/cases/components/table-form/b10.test.jsx)、[iframe 上传](../tests-react19/cases/components/upload/iframe.test.jsx) 和[独立列宽拖柄](../tests-react19/cases/components-pro/performance-table/resize.test.jsx)。19 专项 22/22，根类型检查与变更文件 ESLint 通过；16/19 默认菜单波纹及选中均已验证。不机械改类组件 `defaultProps` 或 `declare context`。19 不能从实例反查 DOM：自定义触发器、行、需滚动定位的字段要暴露宿主；iframe 标签不转发外层 DOM ref 时按 CSS 定位包含块布局。公开实例 ref、回调清理语义不变；C0d/e 验根 19 首次弹层和 ref 清理后再删旧读取方式，独立拖柄不代替 C7b 整表拖宽。
+
+### P｜切根前已接入的替代包
+
+**P1｜可见性。** 根 16 保留 `react-intersection-observer@^8.31.1`（锁 8.34.0），独立 19 锁 11.0.1。[Picture](../tests-react19/cases/components-pro/picture/intersection.test.jsx) 和站点 Demo 用具名 `InView`；[Pro Table 虚拟行、单元格、表头](../tests-react19/cases/components-pro/table/intersection.test.jsx) 用 `observe` 保留首次不可见通知；[Transfer](../tests-react19/cases/components/transfer/lazy.test.jsx) 已移除 `react-lazy-load` 及本地声明。P1 类型诊断尚待关闭；C0b 才换根依赖，C0c 删 Jest、预览与 TS 候选映射。C7d 验搜索清空、移回左栏、滚出再滚回保留选中及 501 px 占位 / 500 px 挂载；C7a 验整表滚动时两个 ref 指向同一实际单元格。
+
+**P2｜拖拽。** 独立 19 用 `@hello-pangea/dnd@18.0.1`，根 16 仍用 `react-beautiful-dnd@13.0.0`。[模块解析用例](../tests-react19/cases/runtime/dnd-resolution.test.ts) 对应公开 Context 与内部拖拽组件共用一个模块的契约。默认单表用法不变；跨表从 `choerodon-ui` 导入 `DragDropContext`，保留 `customDragDropContenxt` 拼写、回调签名及自定义 clone。可从 [Pro Table](../components-pro/table/demo/multi-table-drag.md) 和 [PerformanceTable](../components-pro/performance-table/demo/multi-table-drag.md) 示例检查单表排序、跨表数据顺序、Esc 取消后两侧不变。P2 根 16 旧测试入口及定向类型检查仍待关闭；C0b/c 换根依赖并撤别名，C7a–c 验真实拖放。
+
+**P3｜图片预览。** 根 `react-image-lightbox` 4.6.0 → `yet-another-react-lightbox@3.33.1`。Editor/Viewer 将图片列表及点击位置映射为 `slides/index`，设置 `carousel.finite`，接入 Zoom 与 CSS；在已有容器处理点击，替换两处 `findDOMNode`，不增业务 props。[灯箱预览](../tests-react19/preview-p3.cjs) 可查中间图、重复/相对 URL、首尾不循环、缩放、Esc 关闭回焦及只读模式不叠两层。**待验：** 本轮 ES/CJS 发布入口及浏览器样式，不能用 Jest 别名替代 CJS 消费。
+
+**P4｜富文本入口。** 根 `react-quill` 1.3.5 → `react-quill-new@3.8.3`，其 Quill `~2.0.3` 锁 2.0.3，必需 peer `quill-delta@5.1.0`。编辑器包装器限浏览器加载，Viewer 分离，保留 `options`、toolbar hook、ref 及首次挂载前同步 `RichText.Quill.register(...)`。无 DOM 直接加载旧路径会报 `document is not defined`；[源码预览](../tests-react19/preview-p4-p5.cjs) 不代替产物验收。**待验：** ES/CJS 服务端 Viewer 输出正文且不执行包装器，浏览器接管后注册模块与 Snow CSS 可用；发布声明无 `react-quill/lib` 或 Parchment 私有路径。异步注册不算兼容。
+
+**P5｜富文本数据。** 已适配 Quill 2 剪贴板及插件接口，DataSet 仍存完整 `ops[]` 或 `null`，不改存 HTML，不要求业务传 Delta 实例。[富文本用例](../tests-react19/cases/components-pro/rich-text/preview.test.jsx) 与[浏览器入口](../tests-react19/preview-p4-p5.cjs) 可复用。**待补数据验收：** 含图、带格式及无末尾换行的历史正文，从加载、局部编辑、保存到重载和 Viewer 均比对全文而非本次增量，清空为 `null`；另验外部赋值、选区、双编辑器工具栏、单次粘图/拖图只插一张、禁用插件，并说明 `scrollingContainer` 等移除选项的替代方式。丢数据不进 C0b；根 19 StrictMode 重挂载、同正文记录切行后异步图片及撤销历史不串行留 C7e。
+
+## 一、切根前：保留根 React 16.14.0
+
+### A｜补测试基线，拆开根与站点安装
+
+- [ ] **A1｜建立可比较的基线。** 在独立工作目录检出 B 阶段前的 `5de67a4e5`，不要回退当前工作树。在两份工作目录使用相同 Node/npm、各自的根锁和同一组命令：`node -v`、`npm -v`、`npm ls react react-dom --all`、`npm run tsc -- --noEmit`、`npm run test:mobx-source`、`npm run compile`，再用根 Jest 跑本批组件的旧用例。**完成条件：** 每条命令能对照提交、锁版本、退出状态；列明哪些失败原本就存在，哪些是新增的。
+- [ ] **A3｜让普通测试和 MobX 测试脱离 React 16 adapter。** 从 `.jest.js`、`.jest.mobx.js`、`tests/setup.js`、`tests/mobxSetup.js` 找出 Enzyme adapter 和快照 serializer 的使用方。列出每组旧测试对应的 19 用例，或仅留在 `master` 的理由。先迁两条：（1）参照 `components-dataset/data-set/__tests__/Record.ReactNode.test.js`，通过真实 Record 写入元素和 Fragment，读取时应为同一引用且不被转为 observable，普通嵌套数据仍可观察；（2）挂载由 `mobx-react` 包装的 observer 组件，修改其读取的 observable，断言页面文字从旧值变为新值。若第一条被旧 `react-is` 阻塞，先用独立 19 工程解析目标 `react-is@19.3.1` 并核对实际路径；不提前升级根 16 的 `react-is`，C0c 移除该临时映射。**完成条件：** 两条用例在独立 19 工程均可单跑，不加载 Enzyme setup。
+- [ ] **A4｜分开安装根依赖和站点工具。** 修改根 `postinstall`、`site/legacy-build/install.js` 和 `tools/tests/install.test.js`。根安装不得隐式执行站点的 `ci --legacy-peer-deps`；为旧站点保留显式安装入口。逐项安排站点依赖：`react-copy-to-clipboard` 对应 Demo/IconSet，`react-infinite-scroller` 对应 List 的 `demo/infinite-load.md`，`react-intl` 对应 Layout，`react-document-title` 对应 Home/Content。**完成条件：** `node tools/tests/install.test.js` 通过；根和站点可分别安装；从实际站点构建入口能解析四个包，不依赖偶然提升到根的副本。
+
+### B｜补直接依赖和缺少的行为用例
+
+- [ ] **B1a｜补 Avatar.Group 与 Typography 的验收。** 给 Avatar.Group 新增一条共享用例：显式传入空项、含两个头像的 Fragment 和普通头像，设置折叠上限；空项占一个计数位置但不要求生成空 DOM，Fragment 作为一个分组项计数，断言可见头像及 `+N`。Typography 先单跑 `npm --prefix tests-react19 test -- --runTestsByPath cases/components/typography/refs.test.tsx`，复用已有断言，不重复编写；确认内容 ref 和内部测量 ref 都收到真实节点，替换或卸载时正确清理；在浏览器触发省略测量。**完成条件：** 16/19 均保留原语义，19 的 callback ref cleanup 被调用。不为通过测试重新引入 `rc-util`。
+- [ ] **B1b-1｜Form。** 为 `components/rc-components/form/utils.jsx` 使用的 `hoist-non-react-statics@3.3.2` 增加根运行时依赖并更新锁；用包装后的表单组件验证自定义静态属性仍可访问。
+- [ ] **B1b-2｜Calendar。** 为 `components/rc-components/calendar/YearCalendar.jsx` 显式声明 `prop-types@15.8.1` 并更新根锁；直接挂载导入该包的内部 `YearCalendar`，点击一个不同年份，断言 `onSelect` 被调用一次且首参的 `.year()` 等于所选年份。不要用公开 `<Calendar mode="year">` 的月份格测试代替。
+- [ ] **B1b-3｜PerformanceTable。** 检查 `components-pro/performance-table/SelectionCheckboxAll.tsx`。保留 `polyfill` 调用就声明 `react-lifecycles-compat@3.0.4` 并更新根锁；若移除调用，则不加依赖。两种做法都须验证全选、取消及外部选中状态变化。
+
+### P｜关闭候选包遗留问题
+
+本阶段不要将 `react-intersection-observer@11.0.1` 或 `@hello-pangea/dnd@18.0.1` 安装进 React 16 根工程；使用 `tests-react19` 的候选包。富文本和灯箱继续使用根依赖，不在子工程再装一套。
+
+- [ ] **P1｜处理可见性组件的类型问题。** 运行 `node tests-react19/node_modules/typescript/bin/tsc -p tests-react19/tsconfig.p1.json --noEmit --incremental false`。优先检查 `components/transfer/list.tsx` 的 TS2769，以及 Picture、虚拟行、单元格和表头的诊断。与 A1 和变更前同一检查对照。**完成条件：** 本次调整引入的诊断归零；仅属于全库 19 类型迁移的诊断逐项归入 C6。复跑 Transfer、Picture 和 Table 的 intersection 用例，保留首次不可见通知。
+- [ ] **P2｜恢复根 16 的表格测试入口。** 在干净工作目录运行 `npm run compile`，再运行 `node node_modules/jest/bin/jest.js --config .jest.js --runInBand --runTestsByPath components-pro/performance-table/__tests__/migration.test.js components-pro/table/__tests__/virtual-props.test.js`。若加载 `pro/lib/attachment/Attachment.js` 时找不到 `../../components/_util/warning`，检查源码导入与产物目录的对应关系；不要手改 `pro/lib`。**完成条件：** 两个套件都进入断言并通过；`node tests-react19/node_modules/typescript/bin/tsc -p tests-react19/tsconfig.dnd.json --noEmit` 通过。
+**P3–P5 共用入口：** 先运行 `npm --prefix tests-react19 test -- --runTestsByPath cases/components-pro/rich-text/preview.test.jsx shared/rich-text/document.test.jsx`。源码浏览器回归用两个终端：启动上述预览后，分别运行 `node tests-react19/preview-p3.cjs http://localhost:4191`、`node tests-react19/preview-p4-p5.cjs http://localhost:4191`，必须传 URL。P3/P4 的**产物**验收另建临时消费者入口，分别直接引用本轮生成的 `pro/es/rich-text` 和 `pro/lib/rich-text`；从构建模块清单核对实际加载路径，不启用预览的源码别名。SSR 在无 `window`、`document` 的 Node 进程执行；ES 入口按消费者构建链加载，浏览器使用真实 CSS，不用 jsdom 样式代理。
+
+- [ ] **P3｜验证灯箱的真实产物。** 用本轮 `npm run compile` 生成的 ES、CJS 入口分别加载 Editor/Viewer，在浏览器确认 Zoom 与 CSS 生效。点击中间图、重复 URL 和相对 URL，确认打开的是点击位置；首尾不循环，Esc 关闭后焦点返回触发处，只读预览不打开两层。**停止条件：** 发布的 CJS 无法消费时先修发布入口，不用 Jest 别名绕过。
+- [ ] **P4｜验证富文本入口。** 用同批 ES/CJS 产物在无 DOM 进程导入并渲染 Viewer，断言输出包含正文，且未执行 `react-quill-new`。在浏览器首次挂载前同步调用 `RichText.Quill.register(...)`，确认编辑器能用该模块，原 `options`、toolbar hook、ref、Snow 样式可用。检查发布声明无 `react-quill/lib` 和 Parchment 私有路径。不能保留同步注册时先报告公开 API 影响，不默认为兼容。
+- [ ] **P5｜关闭数据兼容项。** 对照现有富文本用例补齐未覆盖情形，不重写编辑器：含图片/格式的历史数据及无末尾换行的数据，从加载、局部编辑、保存到重载和 Viewer，将预期全文（未编辑的操作、格式、嵌图属性和本次修改）与 DataSet 保存值及重载值分别做深比较，不能用 `some(...)` 抽查；未编辑直接加载时不应触发 `onChange` 或置脏，清空须为 `null`。检查外部赋值、选区、双编辑器工具栏、单次粘图/拖图只插一张及禁用插件。列出已移除的 Quill 选项（如 `scrollingContainer`）和调用方改法。**停止条件：** 全文被本次增量替换或重载丢数据，不进入 C0b。
+
+## 二、C0：正式把根工程切到 React 19
+
+**顺序：C0a 可以在临时目录提前预演；只有上一阶段的切根前事项关闭、候选锁可接受后才执行 C0b。C0b 完成后做 C0c，不在这三步顺带改 Modal 或全库类型。**
+
+### C0a｜在临时目录生成可用的候选锁
+
+1. 固定 Node 20.19.6、npm 10.8.2，在三个临时目录分别准备：原根清单＋原锁、C0b 候选清单＋原锁、同一候选清单但不带锁。此步不覆盖正式根锁。
+2. 候选清单采用 C0b 指定版本；按 A3 迁出依赖旧 renderer 的 Enzyme 16 adapter，核对 serializer、setup 和 `@types/enzyme`、`@types/react-is` 带入的旧 React 类型。仅在 A4 验证站点能独立解析后，才从候选根移出站点包。
+3. 各目录运行 `npm install --package-lock-only --strict-peer-deps --ignore-scripts`。遇到 `ERESOLVE`，查明具体 peer 和引入链。对无锁结果与原锁按安装路径比较新增、删除、换版；优先保留兼容的原版本，缩小无关改动。不要直接采用整树重算结果，不用 `--force`、`--legacy-peer-deps` 或全树 overrides。
+4. 在选定候选目录运行 `npm ci --strict-peer-deps --ignore-scripts` 和 `npm ls react react-dom @types/react @types/react-dom --all`。**完成条件：** 候选可复装，React/DOM 运行时各只有一份 19.3.1；旧类型链已移除或明确隔离，不混入公开类型；能解释保留的锁差异。这不是含生命周期的正式安装。
+
+### C0b｜一次修改正式根清单、DnD 入口和锁
+
+1. 根开发依赖 `react`、`react-dom` 精确固定 `19.3.1`，消费者仍使用 `peerDependencies`，范围先限 `^19.3.1`。根运行时依赖 `react-is` 固定 `19.3.1`，根 `@types/react`、`@types/react-dom` 固定 `19.3.0`；不要强制改其他包私有的 `react-is`。
+2. 根运行时依赖改用 `react-intersection-observer@11.0.1`、`@hello-pangea/dnd@18.0.1`。修改 [拖拽统一入口](../components/drag-drop-context/index.tsx) 从新包导出；保留公开 `DragDropContext`、`customDragDropContenxt` 的拼写、回调和自定义 clone。移除根旧 DnD、`@types/react-beautiful-dnd` 和无其他调用方的 `react-redux@7.2.0`。保留根锁中的 Lightbox 3.33.1、react-quill-new 3.8.3、Quill 2.0.3、quill-delta 5.1.0，不重装旧包。
+3. 应用 C0a 确定的锁，在干净工作目录运行 `npm ci --strict-peer-deps`（**不加** `--ignore-scripts`），再运行 `npm ls react react-dom react-is mobx mobx-react mobx-react-lite --all`。**完成条件：** 安装及生命周期成功、根不触发站点宽松安装、React/DOM 各一份；MobX 继续使用 6.16.1、mobx-react 9.2.2、mobx-react-lite 4.1.1。
+
+### C0c｜让测试、类型检查、浏览器预览使用同一个根实例
+
+1. 保留 `tests-react19/cases`。调整 `tests-react19/jest.config.cjs`、`preview.cjs`、`tsconfig*.json` 和子工程清单/锁：React、ReactDOM、JSX runtime、DOM/client 和类型统一到根；删除 observer 候选映射及旧 DnD 名到 Pangea 的别名。若 RTL 的 peer 会在子工程重新安装 React，迁移相关测试依赖，不只改版本字符串。
+2. 更新 runtime 测试：断言正式组件、RTL、ReactDOM 实际使用同一根 React；Picture 使用根 observer；公开 Context 与内部 `Draggable`、`Droppable` 来自同一根 DnD。检查 TS 的实际解析路径及预览 bundle，不允许混入第二份运行时。
+3. 运行 `npm --prefix tests-react19 test` 和 `npm --prefix tests-react19 run preview:build`；启用 A3 的普通/MobX 入口。**必须通过：** runtime、Avatar、DataSet element/Fragment、observer 更新、P1–P5 定向用例及浏览器 Avatar 渲染。对其他组件按下列 C 项处理，不把安装成功当作组件通过。
+
+## 三、C：在根 React 19 上逐项改造和验收
+
+| 编号 | 执行内容 | 完成条件 |
 |---|---|---|
-| A1 基线 | 记录 Node/npm、根 lock 和 `npm ls`；跑 `npm run tsc -- --noEmit`、`npm run test:mobx-source`、`npm run compile` 及本批组件旧用例。 | 按命令留存通过或既有失败；后续用同一条命令比较。裸 `npm run tsc` 可能生成文件。 |
-| A2 已完成 | 复用 [独立 Jest](../tests-react19/jest.config.cjs)：React/DOM 19.3.1、RTL 16.3.3、DOM Testing Library 10.4.2。不要重建或加载根 Enzyme setup。 | `npm --prefix tests-react19 test`；runtime 和 Avatar 通过，只证明这两组。 |
-| A3 测试入口 | 盘点根普通 Jest 与 MobX setup、serializer、adapter；标记每个套件的替代用例或留在 master 的理由。先迁一条 DataSet 元素判断和一条 observer 更新断言。 | 这两条真实行为在 19 入口可单跑；清单可追踪，不以整批 skip 代替迁移。 |
-| A4 安装边界 | 将站点工具安装从根 postinstall 隔离：当前 `site/legacy-build/install.js` 显式使用 `ci --legacy-peer-deps`。同步调整 `tools/tests/install.test.js`；梳理站点专属 dev 依赖的真实引入方。 | `node tools/tests/install.test.js` 通过；能分别安装/报告根与站点，不将站点的宽松安装称为根全链严格。 |
+| C0d｜尺寸监听与首次弹层 | 用根实例运行 `npm --prefix tests-react19 test -- --runTestsByPath cases/components/resize-observer.test.jsx cases/components/trigger/host.test.tsx`。只在失败时改尺寸监听或宿主传递，不加 DOM 包装。 | 首次立即测量、尺寸变化、禁用及卸载断开监听正确；首次打开弹层后，点击触发器或弹层不关闭，点击外部才关闭。 |
+| C0e｜收尾 DOM ref | 分批验证 Typography 复制按钮、Pro Button、自定义 highlight、Lov/Select 和 Menu。能转发 DOM 就组合已有 ref；需要公开组件实例就显式提供宿主。契约验证后删除 `LegacyHost`、`findDOMNode` 回退、`element.ref`/`child.ref` 读取、字符串 ref 和 `mergeRefs` 的版本判断，改读 `props.ref`。 | 定位、聚焦和外点行为不变，不加 wrapper；ref 替换与卸载时 callback cleanup 执行、对象 ref 清空。分别验证 `Menu.Item` 的 ref 仍指向实例、虚拟行 `attribute.ref` 与测量回调收到同一个 `li`。不暴露宿主的限制须说明。 |
+| C1｜基础 Modal | 修改 `components/modal/confirm.tsx`：每个容器保存自己的 root，关闭动画结束后卸载。公开句柄只保留 `destroy`。 | 打开后取消、同轮打开即销毁、再打开三种场景中回调次数正确，动画后容器清理。 |
+| C2｜Notification、Message | 将同步取得实例改为通过 ref 异步交付；处理尚未完成的 Promise，已销毁实例不能写回缓存。两组件分别验收。 | 同键 open → destroy → open，中间不等待首次提交，最终仅新实例可见；Message 连发与立即关闭均无残留。 |
+| C3a｜Pro Modal | 无 Provider 时共用正在创建的 root；有 Provider 时继续使用原 portal。 | 同轮两次 open 后立即 update/close 只创建一个 root；有 Provider 不创建额外容器。 |
+| C3b｜Pro Tooltip | 修改 `components-pro/tooltip/singleton.tsx` 的旧 render callback、首次创建和延迟任务；重跑 CodeArea 真实编辑器用例。 | 首次 show 即 hide、连续 show、无 DOM 调用均不悬挂；CodeArea 与 Tooltip 组合时挂载、输入、失焦提交、快捷键和卸载正常。 |
+| C4｜文本提取 | 保持 `getReactNodeText` 的 Promise 接口，等提交后再读 DOM 并卸载。 | await 字符串、0（保持 `''`）、非零数、复合节点和无 DOM 场景；用 Tabs 或 TableStore 验一个真实调用，无节点残留。 |
+| C5｜JSX 编译 | 分别检查 gulp 的 TSX、Babel 的 vendored JSX、Jest 转换和 webpack externals。实际生成 JS 的 TS 链使用 `react-jsx`，Babel 使用 automatic runtime。 | 从 TSX 和 vendored JSX 各选一个样例，在 ES/CJS 输出中检查 `react/jsx-runtime`；更新并运行 `node tools/tests/webpack5.test.js`，确认未打入私有 React。 |
+| C6｜类型 | 使用根 19 类型，按 `React.JSX`、`useRef` 初值、ref 返回值、unknown props 分批修复，接收 P1 的剩余诊断。Picture 发布声明若引用 `csstype`，将其列为正式依赖。站点 TS 4.9.5 单独处理。 | 每批运行 `npm run tsc -- --noEmit`，最终全库零错；独立消费者能编译 Table、CodeArea、QRCode、Picture 的公开类型，不用 `any` 或 SWC 转译代替类型检查。 |
 
-### A5 浏览器手测入口（已实现，A2 后即可使用）
+### C7｜根 19 真实业务交互（每次领取一个子项）
 
-- **启动：** 根项目与 `tests-react19` 均安装依赖后，在仓库根运行 `npm --prefix tests-react19 run preview`，打开 <http://localhost:4191/>。保存源码后等待终端编译完成，刷新浏览器。仅检查编译可运行 `npm --prefix tests-react19 run preview:build`。
-- **Avatar 验收：** [示例入口](../tests-react19/preview/main.tsx) 渲染真实 Avatar → Icon，点击按钮切换圆形/方形。React 19.3.1 下实测头像为 64×64，圆角从 50% 变为 2px，人像字体仍显示；不能只看按钮文字变化。
-- **增加组件：** 按 AvatarDemo 的形式在入口挂载目标组件和对应样式；示例增多时可按组件拆文件。继承组件直接渲染真实子类，按需传入 Provider、DataSet、父容器等，并执行能触发基类行为的操作（如 focus/blur）。跨组件引用走真实源码，不 mock、不复制父类或从全库总入口批量导入；未迁移依赖导致的报错按实际链路记录。
-- **解析边界：** [预览配置](../tests-react19/preview.cjs) 先加载组件库默认配置，再加载手测入口；基础、Pro、DataSet、Shared 映射到源码，React/DOM 及子入口统一到独立 19 实例，编译检查是否混入第二份。P 阶段新包如只装在子工程，其预览解析也要明确指向候选版本；C0c 同步将预览与 Jest 切到根 React，再重跑本例。
+- [ ] **C7a Pro Table：** 浏览器验证单表排序、跨表移动、Esc 取消；回调否决时顺序不变、改写时按返回值排序。虚拟行 clone 使用完整 `TableRow`，拖动前中后单元格对齐、列宽不变。树节点合并或提升到根后检查父子关系和顺序；覆盖原位释放、取消、`childrenField` 嵌套数据和无业务 ID 的新根节点。滚动时外部 ref 和测量 ref 必须指向同一实际单元格。
+- [ ] **C7b PerformanceTable：** 在整表实际拖动列宽，检查宽度确实变化。测试单表/跨表切换、起拖占位、落行、取消，以及虚拟源行滚出窗口后落行。默认排序随拖拽清理更新、不回跳；异步前置回调放行前不得变更数据。
+- [ ] **C7c Board 与列表：** 用键盘和指针把 Board 虚拟行跨列移动，检查两列数据和工厂回调；无未分组记录时可首次拖入空列再拖回，业务分组值不能占用 `_empty`。分别验 Upload、Tabs、Attachment 拖后顺序，Tabs 保存重载后顺序不变。复用 `tests-react19/preview-p2-table.cjs` 和 `preview-p2-list-drag.cjs`。
+- [ ] **C7d Transfer：** 用真实浏览器验证搜索后清空、移回左栏、滚出再滚回仍保留选中；距视口 501px 为占位、500px 开始挂载。使用根 observer，不恢复候选别名。
+- [ ] **C7e 富文本：** 根 19 `StrictMode` 下验证首次挂载前同步注册模块、ref 挂载与清理，工具栏和图片监听器不重复。用正文相同的两条 DataSet 记录切行，未完成的粘图、拖图和撤销历史均不能串行；新记录仍可撤销。复用 `tests-react19/preview-p3.cjs`、`preview-p4-p5.cjs`。
+- [ ] **C7f 其余兼容路径：** 扫描正式源码（含 vendored rc、Pro）的旧 Context、字符串 ref、`element.ref`、已移除的 ReactDOM API；逐个验证可执行调用，不统计历史文本。对保留版本的 `react-easy-crop`、`rmc-feedback`、`dom-lib`、`create-react-class` 分别验证裁剪导出、长按、尺寸、Calendar/Form；不顺带升级无关包。涉及监听器的路径验证 StrictMode 重挂载不会重复订阅。
 
-## B｜可跨版本的改动：在根加依赖，每次只动一个调用面
+## 四、D：发布前验收，不再切换 React 版本
 
-**此阶段根仍是 React 16.14.0。** 下列包在根升级并更新 lock，不在测试目录复制一份。每项先用 16 验等价行为；在 19 下能独立运行的再跑同一场景。若整组件被尚未迁移的共享路径阻塞，本项只验注明的局部契约，最终组合测试在指明的后续步骤关闭。
-
-| 步骤 | 改动（当前锁版 → 目标） | 本项验收 |
-|---|---|---|
-| B1a 移除源码对 `rc-util` 的直接导入 | Avatar.Group 复用仓内 `Children/toArray`；Typography 和 Base 共用 `useMergedRef`，保留 `setContentRef` 和内部测量 ref。不新增或升级 `rc-util`，不改其他包的传递依赖。 | Avatar 验证空项占位、Fragment 计数和折叠结果；Typography 在 React 16/19 下验证 ref 挂载和解绑、19 的 callback cleanup，以及省略测量。以源码无直接导入为准，不要求 `npm ls rc-util` 为空。 |
-| B1b 其他直接依赖 | Form 显式声明 `hoist-non-react-statics@3.3.2`；Calendar 声明 `prop-types@15.8.1`；PerformanceTable 若保留 polyfill 则声明 `react-lifecycles-compat@3.0.4`。 | 每项验证实际调用方的导入和行为。不强行覆盖其他包的 `react-is`。（暂不执行，后续其他包升级后验证） |
-| B2 公共 DOM ref | 按序各一项：基础 Trigger → Pro TriggerField/ViewComponent → vendored MenuItem/DOMWrap。显式传递真实节点并组合已有 ref，不随意新增 wrapper。 | 依次验首次挂载/外部点击；Lov/Select 无 wrapper 的聚焦；菜单滚入与容器测量。真实尺寸在浏览器验。 |
-| B3 Menu store（已完成） | 根 `mini-store` 2.0.0 → 3.0.6。仅 `SubPopupMenu` 的 `connect` 开启 `forwardRef`；根 Menu 的四个实例方法直接委派，不改公开属性。 | [同一交互用例](../tests-react19/cases/components/menu/connectedMenu.test.jsx) 在 16.14.0 / 19.3.1 验证嵌套选中、上下键、实例方法及滚动目标。19 的[真实菜单预览](../tests-react19/preview/components/menu/index.tsx) 实测 `scrollTop` 为 0 → 522 → 0 px；横向收窄后显示“更多”，展开恢复五项。 |
-| B4 Tree 动画（已完成） | 根 `rc-motion` 2.4.1 → 2.9.5；沿用动画 `div` 的 ref。NodeList 按当前方向和上次展开数据渲染动画行，不改 Tree 属性。 | [共享用例](../tests-react19/cases/components/tree/motion.test.jsx) 在 React 16.14.0 / 19.3.1 均通过：正常展开、受控展开中反向收起；子节点冒泡不提前结束，容器 `transitionend` 只结算一次，最终节点正确。jsdom 验事件，不验视觉和布局；虚拟列表留 B5。 |
-| B5 虚拟列表（已完成） | 根 `rc-virtual-list` 3.2.6 → 3.19.2，传递 `rc-resize-observer` 1.0.0 → 1.4.3，无 overrides。Tree 保留虚拟和非虚拟滚动接口；Menu 用稳定 key 和原有 li 测量，不改变公开 ref 或增加 DOM 包装。 | [真实浏览器验收](../tests-react19/preview-b5.cjs)：16.14.0 / 19.3.1 的视口由 120 增至 240 px，Tree 挂载行 6 → 10（子行 28 px），Menu 5 → 8（40 px）；两者第 200 项整行可见，返回首行后 scrollTop 均为 0。禁用波纹时两版均可选中菜单 200；19 默认波纹问题留 B10。 |
-| B6 Carousel（已完成） | 根 `react-slick` 0.25.2 → 0.31.0；[Carousel](../components/carousel/index.tsx) 在挂载时选择最小匹配断点，避免上游查询在最大断点重叠；沿用 Slick 的渲染与实例方法。 | [Edge 同场景验收](../tests-react19/preview-b6.cjs)：React 16.14.0 / 19.3.1 下，390px 首帧为 1 × 358px，1280px 为 2 × 304px；从 767px 或 769px 进入 768px 均为 1 × 608px。箭头、圆点悬停及 `prev/next/goTo` 的回调顺序、最终索引一致。 |
-| B7 Board 测量（已完成） | 根 `react-virtualized` 保留 `~`，锁定 9.22.6。Column、KanbanColumn 均通过 List 的 `elementRef` 将真实滚动节点交给 DnD；前者保持固定尺寸，后者保留 AutoSizer 和原行高刷新时机，不改公开属性。 | [Edge 验收脚本](../tests-react19/preview-b7.cjs)：React 16.14.0 下，空列和 100 条记录的列均从 400×240 缩至 320×240；非空列滚动 0 → 7596 → 0 px，首尾卡片正确，键盘投放回调目标为固定 332×500 的 Column 空列。完整 React 19 键盘及指针拖拽留 C7。 |
-| B8 二维码（已完成） | 根 `qrcode.react` 保留 `^`，锁定 4.2.0，移除 `@types/qrcode.react`。使用具名 Canvas/SVG 导出；保留 `renderAs`、原纠错级别和嵌图可选尺寸。 | [共享用例](../tests-react19/cases/components/bar-code/qr.test.tsx) 在 React 16.14.0 / 19.3.1 各通过 4/4：默认 canvas 绘制、显式 SVG 属性与边距、仅传 src 的嵌图和 BAR 分流。根 `npm run tsc -- --noEmit`、旧属性 TS 样例、变更文件 ESLint 通过；jsdom 不验证真实扫码。 |
-| B9 CodeArea（已完成） | 根 `react-codemirror2` 5.1.0 → 9.0.1，保留 `codemirror@5.58.2`。`@types/codemirror` 0.0.72 → 5.60.15，随公开 `Editor` 类型发布；`editorDidMount(editor, value, cb)` 不变。失焦只使用已有 wrapper，不回退到 `findDOMNode`。 | [真实编辑器交互](../tests-react19/cases/components-pro/code-area/editor.test.jsx)；[公开属性类型样例](../tests-react19/cases/components-pro/code-area/public-props.types.ts)。React 19 整体在 C3b 后复跑。 |
-| B10 剩余本地旧写法 | 按目录单做：TimePicker 字符串 ref；Result 函数组件默认值；RC Trigger/TableRow/Form；Align/Animate、上传与列宽拖柄。类组件 `defaultProps` 和 `declare context` 不需机械改写。 | 每批至少触发一次旧路径：focus、默认值、行节点、滚到错误项、动画结束或实际列宽变化，分别记录。 |
-
-### B5 复核记录
-
-- **已验证：** React 16/19 下，Tree 和 Menu 虚拟列表随视口调整挂载行数，可滚到第 200 项并返回首行。默认菜单波纹与选中行为已在 B10 验证。
-- **兼容边界：** React 16 保留虚拟 MenuItem 的字符串 `attribute.ref`，但它不能与行测量回调合并。需要测量时应使用回调或对象 ref。
-- **切根后待验：** C0e 验证调用方 ref 与测量回调收到同一 `li`，再移除字符串 ref 分支；React 19 全库类型检查留 C6。
-
-### B9 复核记录
-
-- **已验证：** CodeArea 在 React 16/19 下均通过 5 项真实编辑器用例，覆盖挂载回调、受控输入、失焦提交、快捷键和卸载。公开属性类型检查通过；React 16 下新旧包装器的渲染输出一致。
-- **兼容边界：** 只处理当前编辑器实例的 `blur`，避免卸载后的延迟事件触发提交。现有用例不覆盖浏览器布局、滚动或输入法组合输入（IME）。
-- **切根后待验：** C3b 完成 Pro Tooltip 改造后，在根 React 19 上复验 CodeArea 与 Tooltip 的组合交互。
-
-### B10 复核记录
-
-- **已验证：** React 19.3.1 专项 22/22 通过，根工程类型检查和变更文件 ESLint 通过。B5 遗留的默认菜单波纹与选中行为已在 React 16/19 验证。
-- **兼容边界：** React 19 不能从组件实例反查 DOM。自定义触发器、表格行和需滚动定位的表单字段须暴露真实节点；iframe 上传标签若要精确覆盖外层，须转发外层 DOM ref，否则按 CSS 定位包含块布局。公开实例 ref 和回调清理语义不变。
-- **切根后待验：** C0d 修复共享尺寸监听后复验基础 Trigger 首次打开及外部点击；C7 验证完整 PerformanceTable 拖宽，独立拖柄通过不算整表通过。按 C0e 验证函数组件转发 ref、实例 ref 和卸载清理后，再移除 React 16 的 `findDOMNode` 回退和旧 ref 读取方式。
-
-## P｜在 C0 之前解除 peer 冲突，不让根切换变成一次业务重写
-
-**为什么需要 P：** 新 DnD 和 InView 11 不能装进 16 根；旧 DnD、懒加载、编辑器等又不能留在 19 根做严格安装。两边都不接受的依赖不能靠调整 `npm install` 顺序解决。以下是少数需要提前验证的例外。能双端运行的直接在根完成；不能的在同一分支准备可单独验证的改动，先不合入要求 16 可安装的基线，C0 一起落正式声明。无需长期分支。
-
-| 步骤 | 准备什么 | 如何关闭本项 |
-|---|---|---|
-| P1 可见性组件（已完成） | 根 16 保留 `react-intersection-observer` `^8.31.1`（锁 8.34.0），独立 19 精确锁 11.0.1。Picture、站点 Demo 用具名 `InView`；Pro Table 虚拟行、单元格、表头用 `observe` 保留首次不可见通知；基础 Transfer 替换 `react-lazy-load`，移除旧依赖及本地声明。 | C0b 将 observer 11 写入根；C0c 删除 Jest、预览及 TS 的候选映射。切根后复验搜索清空、移回左栏及 500px 边界；C7 验整表滚动时外部 ref 与测量 ref 均指向实际单元格。 |
-| P2 拖拽 | 在独立 19 工程装 `@hello-pangea/dnd@18.0.1` 替换 `react-beautiful-dnd@13.0.0`。默认单表用法不变；跨表从 `choerodon-ui` 导入 `DragDropContext`，保留 `customDragDropContenxt`、回调签名和自定义 clone。 | [Pro Table](../components-pro/table/demo/multi-table-drag.md) 和 [PerformanceTable](../components-pro/performance-table/demo/multi-table-drag.md) 单表排序、跨表移动后数据顺序正确，取消后两侧数据不变。 |
-| P3 图片预览 | `react-image-lightbox` 4.6.0 → `yet-another-react-lightbox@3.33.1`。在 Editor/Viewer 内部将图片列表、点击索引映射到 `slides/index`，设 `carousel.finite`，接入 Zoom、CSS；在已有 DOM 容器处理点击，替换两处 `findDOMNode`。不新增业务 props。 | 先验本库 ES/CJS 发布入口及浏览器样式，再验两个入口从中间图打开、首尾不循环、缩放、Esc 关闭回焦。覆盖重复/相对 URL、预览模式不打开两层。若仅 16 工具链不通，在独立 19 预验；若发布的 CJS 仍不能消费，不以 Jest 映射放行。 |
-| P4 富文本入口 | `react-quill` 1.3.5 → `react-quill-new@3.8.3`：验证其 Quill `~2.0.3`（锁 2.0.3）及必需 peer `quill-delta@5.1.0`。把编辑器加载限制在浏览器，Viewer 不加载 Quill。保留 `options`、toolbar hook、ref 和 `RichText.Quill` 注册能力；发布类型不能引用旧 `react-quill/lib` 或 Parchment 私有路径。 | 此前无 DOM 直接加载包装器报 `document is not defined`。验**本库产物** ES/CJS 服务端导入、Viewer 输出正文、浏览器接管后 Snow CSS/插件可用。用现有业务写法在首个编辑器挂载前注册模块，验证实例能使用；若只能改为异步注册，列为公开破坏项，不得默认为兼容。 |
-| P5 富文本行为 | 保持 DataSet 的完整 `ops[]` 或 `null`，不改存 HTML，不要求业务传 Delta 实例。适配 Quill 2 的剪贴板和插件接口；列明已移除的旧 options（如 `scrollingContainer`）及影响。 | 历史记录（含图片、格式）及仓内无末尾换行样例：加载 → 局部编辑 → 保存 → 重载 → Viewer；核对完整 ops 而非本次增量，清空为 `null`。另验外部赋值、选区、双编辑器工具栏、粘图/拖图一次只插一张、插件禁用。数据丢失不进 C0。 |
-
-P 阶段使用测试工程的候选包时，**从正式源码导入它**，在 Jest 为该包（包括用到的导出子路径）显式解析到子工程安装位置，断言实际解析路径和版本；测试文件能直接 import 不算。依赖样式可在 jsdom 隔离，但必须另验真实构建。C0 删除临时候选映射。对已经在根完成的项，不再重复安装。
-
-## C0｜正式切根：只验依赖和测试入口，不夹带 Modal 改造
-
-| 步骤 | 操作 | 完成条件 |
-|---|---|---|
-| C0a 候选锁预检 | 临时复制当前根清单/锁；应用 B/P 已验版本及下行运行时。迁出旧 Enzyme16 adapter、旧 renderer；逐项隔离站点专用 `react-copy-to-clipboard`、`react-infinite-scroller`、`react-intl`、`react-document-title`，查实际消费者再移，不能只删声明。同步检查站点仍能取得这些工具。 | `npm install --package-lock-only --strict-peer-deps --ignore-scripts`。比较保留旧锁与无锁解析；列出所有 React/DOM 安装路径。如需重算，审查无关漂移并缩小差异，不能盲交新锁。失败不进入 C0b。 |
-| **C0b 根升级** | 合入准备好的 P 改动；根 dev React/DOM 与根 `react-is` 锁 **19.3.1**，`@types/react`、`@types/react-dom` **19.3.0**；React/DOM 保持消费者 peer，先限 `^19.3.1`。正式依赖写根。根安装 `@hello-pangea/dnd@18.0.1`，[拖拽统一入口](../components/drag-drop-context/index.tsx)改为从 `@hello-pangea/dnd` 导出，保留现有导出和导入路径。根清单移除 `react-beautiful-dnd`、`@types/react-beautiful-dnd` 和无引用的 `react-redux@7.2.0`（新 DnD 自带类型，使用 Redux 5 和 React Redux 9）。 | 从干净工作树执行根 `npm ci --strict-peer-deps`（含生命周期）；`npm ls react react-dom react-is mobx mobx-react mobx-react-lite --all`。React/DOM 各一个实例，嵌套 react-is 可不同。若失败在本步解决，不用 force/全树 overrides。 |
-| C0c 测试改用根实例 | 保留 `tests-react19/cases`，将 Jest 的 React/DOM 及 JSX/client 子入口统一映射到**根**，替代包也从根解析。移除独立工程 Jest、浏览器预览和 TypeScript 中将 `react-beautiful-dnd` 指向 `@hello-pangea/dnd` 的临时别名，并更新 runtime 断言，确认公开 `DragDropContext` 与内部 `Draggable`、`Droppable` 共用根安装的同一份 DnD 模块。启用 A3 迁好的普通/MobX 入口。 | 从组件、RTL、ReactDOM 的测试运行环境证明使用同一根 React；重跑 runtime、Avatar、DataSet element/Fragment、observer 更新以及 P 的定向用例。不要求所有组件此时已兼容。 |
-
-## C｜此后直接改根源码与依赖；每行验完即可关闭
-
-| 步骤 | 只改什么 | 单独验收 |
-|---|---|---|
-| C0d 共享尺寸监听（关闭 B2 弹层阻塞） | C0c 后将 [ReactResizeObserver](../components/_util/resizeObserver.tsx) 的 `findDOMNode(this)` 改为观察显式传入的真实 DOM 节点，不新增 wrapper。React 16 的 B2 定向用例已通过；React 19 在 `PopupInner` 挂载时抛错，尚未执行外点断言。 | 验证 `immediately` 首次测量、尺寸变化回调、禁用及卸载时断开监听。重跑 [Trigger 首次可见用例](../tests-react19/cases/components/trigger/host.test.tsx)：弹层成功挂载，点击触发器或弹层不关闭，点击外部才关闭。 |
-| C0e Trigger 宿主 ref 收尾（C0d 后） | 核对 Tooltip 等真实调用方：能透传 DOM 的子项组合原 ref；返回组件实例的子项显式提供宿主，不改变公开 ref 或新增 wrapper。仅在宿主契约验证后删除 B2 的 `LegacyHost`、旧 `element.ref` 读取和自定义 highlight 的 `findDOMNode` 回退；停止支持旧 React 后直接读 `props.ref`，删除 `mergeRefs` 的版本判断、Typography 专用的旧版 cleanup 参数和 MenuItem 的字符串 ref 分支，保留回调 cleanup 与对象 ref 清空行为。 | 用 Typography 复制按钮（TransButton）、Pro Button 和自定义 highlight 验证首次定位、内外点击、原 ref 值与替换/卸载 cleanup；外部组件不暴露宿主的限制须明确，不以回退到空节点作为通过。切根后同步清理 `SubPopupMenu` 对 `child.ref` 的读取：以直接传给 `Menu.Item` 的 callback/object ref 验证实例值、替换和卸载，不触发 React 19 的 `element.ref` 告警；与 `attribute.ref` 指向行 DOM 的契约分别验证：针对 B5 的字符串 ref 限制，切根后用回调/对象 `attribute.ref` 验证虚拟行测量同时收到同一 `li`，不再兼容字符串。 |
-| C1 基础静态 Modal | [confirm](../components/modal/confirm.tsx) 按容器保存 root，关闭动画后卸载。公开句柄只有 destroy，不新增 update。 | 打开→取消；同轮打开即 destroy；再打开。验回调次数、动画后节点清理。 |
-| C2 Notification / Message | 实例通过 ref 异步交付；处理待定 Promise，旧 ref 不得回写已销毁缓存。 | 同键 open→destroy→open，中间不等待首次提交；只留下新实例。Message 连发、立即关闭单验。 |
-| C3a Pro Modal | 无 Provider 冷启动共享待创建的 root；保留 Provider portal。 | 同轮两次 open、立即 update/close，只建一个 root；已有 Provider 不建额外容器。 |
-| C3b Pro Tooltip | 改 `components-pro/tooltip/singleton.tsx` 的旧 render callback、首次创建及延迟任务。 | 首次 show 即 hide、连续 show、无 DOM 不悬挂；重跑 B9 CodeArea。 |
-| C4 文本提取 | `getReactNodeText` **已返回 Promise**；在提交完成后读 DOM，再卸载。保留已有值语义。 | await 字符串、0（现为 `''`）、非零数、复合节点、无 DOM；用 Tabs 或 TableStore 验一个真实调用且无节点残留。 |
-| C5 JSX 编译 | 根 TS 5.9.3 已足够；分别处理 gulp TSX 与 Babel vendored JSX、Jest 和 webpack externals，不能只改 TS。 | 每条编译链各取样例，检查 ES/CJS 的 JSX runtime 解析；更新并跑 `node tools/tests/webpack5.test.js`，不把 React 私有副本打包。 |
-| C6 类型 | 使用根 19 声明，逐族处理 `React.JSX`、useRef 初值、ref 返回值、unknown props；Picture 公开类型直接引用 `csstype` 时在发布声明补齐。19 类型声明支持 TS ≥5.6，根满足；站点 TS 4.9.5 单独处理。 | 每族记录 `npm run tsc -- --noEmit` 对应诊断归零；最后全量零错。独立消费者编译 Table/CodeArea/QRCode/Picture，不用 SWC 或 any 代替。 |
-| C7 自建与业务集成 | 分目录复验 B/P 需组合的真实路径；扫 vendored rc 和 Pro 的旧 Context、字符串 ref、`element.ref`、被移除 ReactDOM API。 | **Pro Table：**回调否决时顺序不变，改写时按返回结果排序；虚拟行自定义 clone 使用完整 `TableRow`，拖动前后及拖动中列宽、单元格均对齐。树节点合并或移回根后父子关系和顺序正确，原位释放或 Esc 取消不改变两者；覆盖 `childrenField` 嵌套输入和无业务 ID 的新根节点。<br>**PerformanceTable：**起拖占位、切换单表/跨表及改宽后布局稳定；默认单表有效落行时，顺序随拖拽清理同步更新，不回跳；有异步前置回调时须等其放行。覆盖拖动中虚拟源行滚出窗口后的落行与清理。<br>**Board 与列表：**用键盘和指针拖动 Board 虚拟行，验证跨列结果及工厂回调；无未分组聚合记录时也能首次拖入空列再拖回，业务分组值不得使用保留标识 `_empty`。验证 Upload、Tabs、Attachment 拖后顺序，Tabs 保存后顺序不变。<br>Board、Transfer、编辑器分别有浏览器证据；每个执行路径有用例，StrictMode 重挂载不重复监听；历史文本不当作可执行命中。 |
-
-**C7 富文本集成（P3–P5）：** 用根 React 19.x 的 `StrictMode` 复验模块注册和 ref 的挂载、清理，确认工具栏和图片监听器不重复。用内容相同的两条真实 DataSet 记录切行，确认未完成的粘图、拖图和撤销历史不会进入下一条，且新记录内仍可撤销。只有在保留首次挂载前同步 `RichText.Quill.register(...)` 的前提下，才考虑简化编辑器加载边界。
-
-## D｜根已是 19；这里只有验收，没有第二次切换
-
-| 步骤 | 操作及完成条件 |
-|---|---|
-| D1 整库 | 新环境重新根严格 ci，跑 C0c 入口和组件用例；记录单实例、根类型检查及 A3 套件覆盖。不要用只装锁或 `--ignore-scripts` 替代。 |
-| D2 发布产物 | 依次 `npm run compile`、`npm run dist`；跑 `node tools/tests/webpack5.test.js` 和 `node tools/tests/dist-contract.test.js`。先改后者的 React 16 UMD/旧 render 宿主，用本轮产物测 ESM/CJS、SSR 及真实浏览器挂载；React 19 不发布 UMD，不等于本库要删 UMD。<br>**P3–P5 富文本：** 用真实 ES/CJS 产物在无 DOM 环境渲染，再用 `hydrateRoot` 接管；独立 Viewer 和 HTML 只读预览应有正文且不执行编辑器包装器。 |
-| D3 站点 | 先让 `npm run site` 的 SSR 组件页含正文；再修 BiSheng 生成的客户端入口（旧 render）、Router/Intl 与 Layout Context，锁定可复现的模板/工具改动，不手改 node_modules。浏览器接管后无 hydration 错误、demo 可点、页面仅一份根 React。 |
-| D4 外部消费者 | `npm pack` 后在仓库外严格安装 tarball，验证基础/Pro/DataSet/Shared、字体 CSS、公开类型、真实 MobX observer。无 alias、无手补依赖。若声明 `^19.0.0`，须另加配对的 React/DOM 19.0.0 消费者通过；否则不扩范围。 |
-| D4a JSX 转换终验 | 复用 C5 的 TSX、vendored JSX 样例，核对 D4 实际安装包的 ESM/CJS 对应代码均使用 `react/jsx-runtime`；`tsc --noEmit` 通过不算产物证据。若仍是经典转换，回到 C5 修正实际生成 JS 的环节（TS 用 `react-jsx`，Babel 用 `runtime: "automatic"`）。配置对齐后仅清理确实未使用的 React 导入，复跑 TS、ESLint 和受影响的发布验收。 |
-| D5 发布决策 | 对照 A3 关闭剩余行为回归；列出未测/失败和消费者迁移点（拖拽 Context、富文本、类型）。所有发布门槛通过再声明兼容，master 不接收新锁。 |
-
-## 版本依据与复核入口
-
-用 `npm view <包名>@<目标版本> version peerDependencies dependencies engines --json --registry=https://registry.npmjs.org` 复查固定版本，不用 latest 代替。关键边界：[React 19 升级指南](https://react.dev/blog/2024/04/25/react-19-upgrade-guide)、[ReactDOM 19.3.1](https://registry.npmjs.org/react-dom/19.3.1)、[React 类型](https://registry.npmjs.org/@types%2freact/19.3.0)、[CodeMirror 包装器](https://registry.npmjs.org/react-codemirror2/9.0.1)、[InView](https://registry.npmjs.org/react-intersection-observer/11.0.1)、[DnD](https://registry.npmjs.org/@hello-pangea%2fdnd/18.0.1)、[Lightbox](https://registry.npmjs.org/yet-another-react-lightbox/3.33.1)、[Quill 包装器](https://registry.npmjs.org/react-quill-new/3.8.3)、[Quill 2 迁移指南](https://quilljs.com/docs/upgrading-to-2-0)。
-
-保持不动：`mobx@6.16.1`、`mobx-react@9.2.2`、`mobx-react-lite@4.1.1`（绑定 peer 含 19）；沿用[项目 MobX 自查](MOBX6-MAINTENANCE.md)。`react-easy-crop@3.3.2`、`rmc-feedback@1.0.4`、`dom-lib@1.3.1`、`create-react-class@15.6.3` 分别验裁剪导出、长按、尺寸和 Calendar/Form；不因 19 顺带升级 `async-validator@1.12.2` 等无关包。
+- [ ] **D1｜干净环境整库回归。** 从根锁执行 `npm ci --strict-peer-deps`（含生命周期）。重跑 C0c 普通/MobX/组件测试、根类型检查和单实例检查；对照 A3 的旧套件清单确认替代用例实际执行。失败归回对应 C 项。
+- [ ] **D2｜发布物与 SSR。** 顺序执行 `npm run compile`、`npm run dist`。将 `tools/tests/dist-contract.test.js` 的 React 16 UMD/旧 render 测试宿主更新为 19，再运行该脚本和 `node tools/tests/webpack5.test.js`。用本轮 ES/CJS 产物在无 DOM 环境导入并服务端渲染，浏览器用 `hydrateRoot` 接管；独立 Viewer 和 HTML 只读预览应输出正文、不执行编辑器包装器。验证样式和挂载；不要因为 React 19 不发 UMD 就删本库 UMD。
+- [ ] **D3｜站点。** 通过 A4 的显式入口安装站点工具，运行 `npm run site`。先验 SSR 组件页含正文，再修改 BiSheng 客户端入口、Router/Intl 和 Layout Context。修复写入可复现的模板或工具配置，不手改 `node_modules`。浏览器无 hydration 错误、demo 可交互、页面只有一份根 React。
+- [ ] **D4｜外部消费者。** `npm pack` 后在仓库外新建消费者，使用配对的 React/DOM 19.3.1 严格安装 tarball，不加 alias、不手补依赖。验证基础、Pro、DataSet、Shared、字体 CSS、公开类型及真实 MobX observer。若要把 peer 放宽到 `^19.0.0`，先用 React/DOM 19.0.0 单独完成同样验收。
+- [ ] **D4a｜验证实际安装包的 JSX。** 在 D4 消费者的 `node_modules` 检查 C5 的两个样例，ES/CJS 均须使用 `react/jsx-runtime`。若仍是经典转换，返回 C5 修实际生成 JS 的链路；仅清理确已无用的 React 导入，重跑 TS、ESLint 和受影响的发布验收。
+- [ ] **D5｜发布决策。** 对照 A3 关闭行为回归，列出消费者需要改动的拖拽 Context、富文本配置及类型。存在未关闭的发布门槛时不声明 React 19 兼容；不把专线锁文件合入维护 React 16 的 `master`。
