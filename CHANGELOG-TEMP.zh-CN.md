@@ -1,5 +1,11 @@
 ## 2026-11-30
 
+- 将 Form 使用的 `hoist-non-react-statics@3.3.2` 和 Calendar 使用的 `prop-types@15.8.1` 声明为根包运行时依赖，不再依赖间接安装。修复内部 YearCalendar 的 `KeyCode` 导入路径，验证选择新年份时 `onSelect` 仅触发一次并返回所选年份对应的 Moment 对象。
+- 移除 PerformanceTable 表头复选框不需要的生命周期兼容调用，保留全选、取消全选，以及外部更新 `selectedRowKeys` 时表头与各行的选中状态同步。
+- 新增独立 React 19 交互示例和 React 16.14.0、19.3.1 共享回归用例，验证 Form 包装后的静态属性、Avatar.Group 折叠时空项和 Fragment 各占一个名额，以及 Typography 的 ref 替换与卸载清理。浏览器验证了容器收窄时文本省略、放宽后恢复全文。
+
+## 2026-11-30
+
 - RichText 编辑器和只读预览改用 `yet-another-react-lightbox@3.33.1`，不新增业务属性。重复或相对 URL 的图片按实际点击位置打开，保留缩放、首尾不循环和 Esc 关闭回焦，修复预览模式重复打开灯箱的问题。
 - 将富文本编辑器升级至 `react-quill-new@3.8.3`、`quill@2.0.3` 和 `quill-delta@5.1.0`。仅在浏览器加载编辑器，保留首次挂载前同步调用 `RichText.Quill.register(...)` 的能力；独立 Viewer 和 HTML 只读预览可在服务端输出正文，无需加载 Quill。
 - DataSet 继续保存全文 `ops[]`，清空时保存 `null`，历史图文无需迁移。修复同时更换记录与编辑配置时旧正文覆盖新值的问题；切换记录或字段时隔离撤销历史，并取消未完成的粘图、拖图，避免写入下一条记录。

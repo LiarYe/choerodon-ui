@@ -1,6 +1,6 @@
 # React 19 升级计划
 
-**从 A1 开始。** 在 `react-19-feature` 分支执行；`master` 继续维护 React 16。本文的“切根”指把仓库根工程的 React 和 ReactDOM 一次性升级到 19，不发布 React 18 过渡版，也不新增长期双版本兼容层。
+**从 A3 开始。** 在 `react-19-feature` 分支执行；`master` 继续维护 React 16。本文的“切根”指把仓库根工程的 React 和 ReactDOM 一次性升级到 19，不发布 React 18 过渡版，也不新增长期双版本兼容层。
 
 - 每次只领取一个编号。完成时在交付回复中说明修改文件、实际命令、结果和未覆盖项；不要把执行日志追加到本计划。遇到阻塞，停在该项，不用跳过测试、模拟第三方包装器或放宽 peer 约束代替修复。
 - 领取待办后先定位已有用例，按该项指定的 React 版本与入口单跑。已有断言满足完成条件就不改源码；缺断言先补测试，只有行为不符才修实现。交付时给出可复跑命令、实际执行的断言和未覆盖范围；零用例、只完成编译或只看到页面均不算通过。
@@ -18,7 +18,14 @@
 
 ### B｜根 16 已交付的组件改动
 
-**B1a｜移除源码对 `rc-util` 的直接导入。** Avatar.Group 复用仓内 `Children/toArray`；Typography 和 Base 共用 `useMergedRef`，保留 `setContentRef` 与内部测量 ref。不新增或升级 `rc-util`，也不要求传递依赖树为空。**待补 B1a：** 空项占位、Fragment 计数与折叠结果；在 16/19 验证[内容及测量 ref](../tests-react19/cases/components/typography/refs.test.tsx) 的挂载、替换、解绑及 19 callback cleanup，浏览器验省略测量。
+**B1a｜移除源码对 `rc-util` 的直接导入。** Avatar.Group 复用仓内 `Children/toArray`；Typography 和 Base 共用 `useMergedRef`，保留 `setContentRef` 与内部测量 ref。不新增或升级 `rc-util`，也不要求传递依赖树为空。
+
+- [x] **B1a｜补 Avatar.Group 与 Typography 的验收。** 给 Avatar.Group 新增一条共享用例：显式传入空项、含两个头像的 Fragment 和普通头像，设置折叠上限；空项占一个计数位置但不要求生成空 DOM，Fragment 作为一个分组项计数，断言可见头像及 `+N`。Typography 先单跑 `npm --prefix tests-react19 test -- --runTestsByPath cases/components/typography/refs.test.tsx`，复用已有断言，不重复编写；确认内容 ref 和内部测量 ref 都收到真实节点，替换或卸载时正确清理；在浏览器触发省略测量。**完成条件：** 16/19 均保留原语义，19 的 callback ref cleanup 被调用。不为通过测试重新引入 `rc-util`。
+- [x] **B1b-1｜Form。** 为 `components/rc-components/form/utils.jsx` 使用的 `hoist-non-react-statics@3.3.2` 增加根运行时依赖并更新锁；用包装后的表单组件验证自定义静态属性仍可访问。
+- [x] **B1b-2｜Calendar。** 为 `components/rc-components/calendar/YearCalendar.jsx` 显式声明 `prop-types@15.8.1` 并更新根锁；直接挂载导入该包的内部 `YearCalendar`，点击一个不同年份，断言 `onSelect` 被调用一次且首参的 `.year()` 等于所选年份。不要用公开 `<Calendar mode="year">` 的月份格测试代替。
+- [x] **B1b-3｜PerformanceTable。** 检查 `components-pro/performance-table/SelectionCheckboxAll.tsx`。保留 `polyfill` 调用就声明 `react-lifecycles-compat@3.0.4` 并更新根锁；若移除调用，则不加依赖。两种做法都须验证全选、取消及外部选中状态变化。
+
+根 16 与独立 19 均已验证：[Avatar.Group 共享用例](../tests-react19/cases/components/avatar/group.test.tsx) 覆盖 `maxCount=1` 和 `maxCount=2`；Typography 验证了[内容及测量 ref](../tests-react19/cases/components/typography/refs.test.tsx)，并在[浏览器用例](../tests-react19/preview-b1a.cjs)中将宽度从 560 px 收至 160 px 再恢复至 560 px，确认省略随之生效并解除。[Form 静态属性](../tests-react19/cases/components/form/statics.test.jsx)、[YearCalendar 选年](../tests-react19/cases/components/calendar/year.test.jsx)及 [PerformanceTable 选择状态](../tests-react19/cases/components-pro/performance-table/selection.test.jsx)均在两个版本通过；`SelectionCheckboxAll` 已移除 `polyfill` 调用，未新增该依赖。
 
 **B2｜宿主 DOM。** [基础 Trigger](../tests-react19/cases/components/trigger/host.test.tsx)、[Pro TriggerField/ViewComponent](../tests-react19/cases/components/trigger-field/group.test.tsx)、[vendored MenuItem/DOMWrap](../tests-react19/cases/components/menu/domRefs.test.tsx) 显式传递节点并组合原 ref，不加 wrapper。16 定向用例已通过；契约分别是首次挂载及外点、Lov/Select 聚焦、菜单滚入与容器测量。共享 [ResizeObserver](../components/_util/resizeObserver.tsx) 已改为监听显式 DOM；**根 19 待验 C0d/e：** [首次测量、尺寸变化、禁用及卸载断开](../tests-react19/cases/components/resize-observer.test.jsx)，首次打开后内点不关、外点才关。宿主、公开实例 ref 与清理验过再移除 `LegacyHost` 和 16 回退。
 
@@ -52,24 +59,16 @@
 
 ## 一、切根前：保留根 React 16.14.0
 
-### A｜补测试基线，拆开根与站点安装
+### A｜迁移测试入口，拆开根与站点安装
 
-- [ ] **A1｜建立可比较的基线。** 在独立工作目录检出 B 阶段前的 `5de67a4e5`，不要回退当前工作树。在两份工作目录使用相同 Node/npm、各自的根锁和同一组命令：`node -v`、`npm -v`、`npm ls react react-dom --all`、`npm run tsc -- --noEmit`、`npm run test:mobx-source`、`npm run compile`，再用根 Jest 跑本批组件的旧用例。**完成条件：** 每条命令能对照提交、锁版本、退出状态；列明哪些失败原本就存在，哪些是新增的。
 - [ ] **A3｜让普通测试和 MobX 测试脱离 React 16 adapter。** 从 `.jest.js`、`.jest.mobx.js`、`tests/setup.js`、`tests/mobxSetup.js` 找出 Enzyme adapter 和快照 serializer 的使用方。列出每组旧测试对应的 19 用例，或仅留在 `master` 的理由。先迁两条：（1）参照 `components-dataset/data-set/__tests__/Record.ReactNode.test.js`，通过真实 Record 写入元素和 Fragment，读取时应为同一引用且不被转为 observable，普通嵌套数据仍可观察；（2）挂载由 `mobx-react` 包装的 observer 组件，修改其读取的 observable，断言页面文字从旧值变为新值。若第一条被旧 `react-is` 阻塞，先用独立 19 工程解析目标 `react-is@19.3.1` 并核对实际路径；不提前升级根 16 的 `react-is`，C0c 移除该临时映射。**完成条件：** 两条用例在独立 19 工程均可单跑，不加载 Enzyme setup。
 - [ ] **A4｜分开安装根依赖和站点工具。** 修改根 `postinstall`、`site/legacy-build/install.js` 和 `tools/tests/install.test.js`。根安装不得隐式执行站点的 `ci --legacy-peer-deps`；为旧站点保留显式安装入口。逐项安排站点依赖：`react-copy-to-clipboard` 对应 Demo/IconSet，`react-infinite-scroller` 对应 List 的 `demo/infinite-load.md`，`react-intl` 对应 Layout，`react-document-title` 对应 Home/Content。**完成条件：** `node tools/tests/install.test.js` 通过；根和站点可分别安装；从实际站点构建入口能解析四个包，不依赖偶然提升到根的副本。
-
-### B｜补直接依赖和缺少的行为用例
-
-- [ ] **B1a｜补 Avatar.Group 与 Typography 的验收。** 给 Avatar.Group 新增一条共享用例：显式传入空项、含两个头像的 Fragment 和普通头像，设置折叠上限；空项占一个计数位置但不要求生成空 DOM，Fragment 作为一个分组项计数，断言可见头像及 `+N`。Typography 先单跑 `npm --prefix tests-react19 test -- --runTestsByPath cases/components/typography/refs.test.tsx`，复用已有断言，不重复编写；确认内容 ref 和内部测量 ref 都收到真实节点，替换或卸载时正确清理；在浏览器触发省略测量。**完成条件：** 16/19 均保留原语义，19 的 callback ref cleanup 被调用。不为通过测试重新引入 `rc-util`。
-- [ ] **B1b-1｜Form。** 为 `components/rc-components/form/utils.jsx` 使用的 `hoist-non-react-statics@3.3.2` 增加根运行时依赖并更新锁；用包装后的表单组件验证自定义静态属性仍可访问。
-- [ ] **B1b-2｜Calendar。** 为 `components/rc-components/calendar/YearCalendar.jsx` 显式声明 `prop-types@15.8.1` 并更新根锁；直接挂载导入该包的内部 `YearCalendar`，点击一个不同年份，断言 `onSelect` 被调用一次且首参的 `.year()` 等于所选年份。不要用公开 `<Calendar mode="year">` 的月份格测试代替。
-- [ ] **B1b-3｜PerformanceTable。** 检查 `components-pro/performance-table/SelectionCheckboxAll.tsx`。保留 `polyfill` 调用就声明 `react-lifecycles-compat@3.0.4` 并更新根锁；若移除调用，则不加依赖。两种做法都须验证全选、取消及外部选中状态变化。
 
 ### P｜关闭候选包遗留问题
 
 本阶段不要将 `react-intersection-observer@11.0.1` 或 `@hello-pangea/dnd@18.0.1` 安装进 React 16 根工程；使用 `tests-react19` 的候选包。富文本和灯箱继续使用根依赖，不在子工程再装一套。
 
-- [ ] **P1｜处理可见性组件的类型问题。** 运行 `node tests-react19/node_modules/typescript/bin/tsc -p tests-react19/tsconfig.p1.json --noEmit --incremental false`。优先检查 `components/transfer/list.tsx` 的 TS2769，以及 Picture、虚拟行、单元格和表头的诊断。与 A1 和变更前同一检查对照。**完成条件：** 本次调整引入的诊断归零；仅属于全库 19 类型迁移的诊断逐项归入 C6。复跑 Transfer、Picture 和 Table 的 intersection 用例，保留首次不可见通知。
+- [ ] **P1｜处理可见性组件的类型问题。** 运行 `node tests-react19/node_modules/typescript/bin/tsc -p tests-react19/tsconfig.p1.json --noEmit --incremental false`。优先检查 `components/transfer/list.tsx` 的 TS2769，以及 Picture、虚拟行、单元格和表头的诊断。**完成条件：** 本批可见性组件适配相关的诊断归零；仅属于全库 19 类型迁移的诊断逐项归入 C6。复跑 Transfer、Picture 和 Table 的 intersection 用例，保留首次不可见通知。
 - [ ] **P2｜恢复根 16 的表格测试入口。** 在干净工作目录运行 `npm run compile`，再运行 `node node_modules/jest/bin/jest.js --config .jest.js --runInBand --runTestsByPath components-pro/performance-table/__tests__/migration.test.js components-pro/table/__tests__/virtual-props.test.js`。若加载 `pro/lib/attachment/Attachment.js` 时找不到 `../../components/_util/warning`，检查源码导入与产物目录的对应关系；不要手改 `pro/lib`。**完成条件：** 两个套件都进入断言并通过；`node tests-react19/node_modules/typescript/bin/tsc -p tests-react19/tsconfig.dnd.json --noEmit` 通过。
 **P3–P5 共用入口：** 先运行 `npm --prefix tests-react19 test -- --runTestsByPath cases/components-pro/rich-text/preview.test.jsx shared/rich-text/document.test.jsx`。源码浏览器回归用两个终端：启动上述预览后，分别运行 `node tests-react19/preview-p3.cjs http://localhost:4191`、`node tests-react19/preview-p4-p5.cjs http://localhost:4191`，必须传 URL。P3/P4 的**产物**验收另建临时消费者入口，分别直接引用本轮生成的 `pro/es/rich-text` 和 `pro/lib/rich-text`；从构建模块清单核对实际加载路径，不启用预览的源码别名。SSR 在无 `window`、`document` 的 Node 进程执行；ES 入口按消费者构建链加载，浏览器使用真实 CSS，不用 jsdom 样式代理。
 

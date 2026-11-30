@@ -1,6 +1,5 @@
 import * as React from 'react';
 import classNames from 'classnames';
-import { polyfill } from 'react-lifecycles-compat';
 import { observer } from 'mobx-react';
 import Checkbox from 'choerodon-ui/lib/checkbox';
 import { CheckboxChangeEvent } from 'choerodon-ui/lib/checkbox';
@@ -201,7 +200,5 @@ class SelectionCheckboxAll extends React.Component<SelectionCheckboxAllProps,
     );
   }
 }
-
-polyfill(SelectionCheckboxAll);
 
 export default SelectionCheckboxAll;

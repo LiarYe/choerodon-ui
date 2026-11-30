@@ -9,6 +9,7 @@
     "lint": "eslint --max-warnings 0 --ext .ts,.tsx cases preview",
     "preview": "node preview.cjs",
     "preview:build": "node preview.cjs --build",
+    "test:dual": "jest --config jest.dual.config.cjs --runInBand",
     "test": "jest --config jest.config.cjs --runInBand"
   },
   "devDependencies": {
