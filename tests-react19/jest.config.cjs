@@ -2,6 +2,7 @@ module.exports = {
   roots: ['<rootDir>/cases', '<rootDir>/shared/rich-text'],
   testMatch: ['**/*.test.[jt]s?(x)'],
   testEnvironment: 'jsdom',
+  resolver: '<rootDir>/jest.resolver.cjs',
   setupFiles: ['<rootDir>/../components/configure/index.tsx'],
   // Apply to imports from repository source as well as imports from the tests.
   moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'json', 'node'],

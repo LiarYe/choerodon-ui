@@ -1,8 +1,8 @@
 # React 19 升级计划
 
-**从 A3 开始。** 在 `react-19-feature` 分支执行；`master` 继续维护 React 16。本文的“切根”指把仓库根工程的 React 和 ReactDOM 一次性升级到 19，不发布 React 18 过渡版，也不新增长期双版本兼容层。
+**下一步：C0a，在临时目录预演候选锁。** 在 `react-19-feature` 分支执行；`master` 继续维护 React 16。本文的“切根”指把仓库根工程的 React 和 ReactDOM 一次性升级到 19，不发布 React 18 过渡版，也不新增长期双版本兼容层。
 
-- 每次只领取一个编号。完成时在交付回复中说明修改文件、实际命令、结果和未覆盖项；不要把执行日志追加到本计划。遇到阻塞，停在该项，不用跳过测试、模拟第三方包装器或放宽 peer 约束代替修复。
+- 每次只领取一个编号。完成即将该项移入「已完成的工作」对应小节，保留计划描述、技术要求和完成条件，待办区不留副本。修改文件、实际命令、结果和未覆盖项只在交付回复中说明，计划不留执行过程。遇到阻塞，停在该项，不用跳过测试、模拟第三方包装器或放宽 peer 约束代替修复。
 - 领取待办后先定位已有用例，按该项指定的 React 版本与入口单跑。已有断言满足完成条件就不改源码；缺断言先补测试，只有行为不符才修实现。交付时给出可复跑命令、实际执行的断言和未覆盖范围；零用例、只完成编译或只看到页面均不算通过。
 - 除非另有说明，命令在仓库根执行。改正式组件请改原源码；React 19 定向测试放在 `tests-react19/cases/` 对应组件目录。单文件示例：`npm --prefix tests-react19 test -- --runTestsByPath cases/components/avatar/image.test.tsx`。
 - jsdom 用于值、事件和 ref 断言；尺寸、滚动、指针拖拽、样式和浏览器接管须使用真实浏览器。源码预览入口：`npm --prefix tests-react19 run preview`，打开 <http://localhost:4191/>。预览不能替代发布物验收。
@@ -14,6 +14,19 @@
 ### A｜已可复用的测试与预览入口
 
 - **A2｜独立 Jest。** [配置](../tests-react19/jest.config.cjs) 固定 React/DOM 19.3.1、RTL 16.3.3、DOM Testing Library 10.4.2，不加载根 Enzyme setup。原基线为 [runtime](../tests-react19/cases/runtime/runtime.test.tsx) 与 [Avatar](../tests-react19/cases/components/avatar/image.test.tsx) 两个文件、3 条通过，不代表整库通过。
+- [x] **A3｜让普通测试和 MobX 测试脱离 React 16 adapter。** 对应 [Record](../tests-react19/cases/components-dataset/record.test.tsx)、[observer](../tests-react19/cases/runtime/mobx-observer.test.tsx) 和[交互示例](../tests-react19/preview/components/record-observer/index.jsx)。从 `.jest.js`、`.jest.mobx.js`、`tests/setup.js`、`tests/mobxSetup.js` 找出 Enzyme adapter 和快照 serializer 的使用方。列出每组旧测试对应的 19 用例，或仅留在 `master` 的理由。先迁两条：（1）参照 `components-dataset/data-set/__tests__/Record.ReactNode.test.js`，通过真实 Record 写入元素和 Fragment，读取时应为同一引用且不被转为 observable，普通嵌套数据仍可观察；（2）挂载由 `mobx-react` 包装的 observer 组件，修改其读取的 observable，断言页面文字从旧值变为新值。若第一条被旧 `react-is` 阻塞，先用独立 19 工程解析目标 `react-is@19.3.1` 并核对实际路径；不提前升级根 16 的 `react-is`，C0c 移除该临时映射。**完成条件：** 两条用例在独立 19 工程均可单跑，不加载 Enzyme setup。
+
+**A3 旧测试去向（供 D1 按行为核对，不能用同名组件代替断言）：** 普通 `.jest.js` → `tests/setup.js`；`.jest.mobx.js` → `tests/mobxSetup.js`；两者均注册 `enzyme-to-json/serializer`。`.jest.components.js`、`.jest.mobx-source.js` 继承后者；`.jest.node.js` 另用普通 setup 和同一 serializer。切根前不拆根 16 的回归入口。
+
+| 旧组 | 19 的对应入口 / 保留范围 |
+|---|---|
+| 基础 / Pro 的 Markdown demo（51 / 30 个 `demo.test.js`） | `tests/shared/demoTest.js` 的 Enzyme 渲染树快照仅作 `master` 的 16 基线；19 的预览验证交互，D2/D3 另验产物和站点 SSR，不以预览替代 SSR。 |
+| 基础 / Pro 非 demo（76 / 98 个） | 仅依赖 wrapper 结构的断言留 `master`；焦点、弹层、选择、编辑、挂载和卸载等公共行为按 `tests-react19/cases/{components,components-pro}` 对照，未覆盖的旧行为保留至 D1 核对，不能批量删。共享 `mountTest`、`focusTest`、`triggerPopTest` 也计入，不只搜索直接导入。 |
+| DataSet（22 个） | `Record.ReactNode` 的节点引用与嵌套观察性归 A3；其他纯逻辑、pristine/reset 等断言继续保留，不能因全局 setup 安装 adapter 就视为过时。 |
+| MobX 窄入口和源码门禁（与上述组重叠） | A3 验真实 `mobx-react` observer 的 DOM 更新，不代替原 `mobx6-initialization` 或使用 `mobx-react-lite` 的 `use-computed`。按 `tests/mobx-source-manifest.json` 保留别名、冷启动和订阅生命周期断言。 |
+| 导出与产物 / 工具 | `tests/index.test.js` 对导出键的数组快照不依赖 wrapper；保留导出契约，产物断言归 D2，`tools/tests` 仍走各自 Node 入口。 |
+
+- [x] **A4｜分开安装根依赖和站点工具。** 修改根 `postinstall`、`site/legacy-build/install.js` 和 `tools/tests/install.test.js`。根安装不得隐式执行站点的 `ci --legacy-peer-deps`；为旧站点保留显式安装入口。逐项安排站点依赖：`react-copy-to-clipboard` 对应 Demo/IconSet，`react-infinite-scroller` 对应 List 的 `demo/infinite-load.md`，`react-intl` 对应 Layout，`react-document-title` 对应 Home/Content。**完成条件：** `node tools/tests/install.test.js` 通过；根和站点可分别安装；从实际站点构建入口能解析四个包，不依赖偶然提升到根的副本。
 - **A5｜浏览器手测。** 根和子工程安装后运行 `npm --prefix tests-react19 run preview`，打开 <http://localhost:4191/>；改源码后等编译完成再刷新，只查编译用 `preview:build`。[Avatar 示例](../tests-react19/preview/main.tsx) 渲染真实 Avatar → Icon：点击切换圆形/方形，实测头像保持 64×64 px、圆角 50% → 2 px，人像字体仍显示。[预览配置](../tests-react19/preview.cjs) 先加载库默认配置，将基础、Pro、DataSet、Shared 指向源码，React/DOM 及子入口统一到独立实例并检查重复副本。新增示例直接挂载真实子类、样式及所需 Provider/DataSet/容器，用 focus/blur 等操作触发基类，不复制或 mock。C0c 再将 Jest 与预览一起切到根实例。
 
 ### B｜根 16 已交付的组件改动
@@ -70,13 +83,6 @@
 - [x] **P4｜验证富文本入口。** 用同批 ES/CJS 产物在无 DOM 进程导入并渲染 Viewer，断言输出包含正文，且未执行 `react-quill-new`。在浏览器首次挂载前同步调用 `RichText.Quill.register(...)`，确认编辑器能用该模块，原 `options`、toolbar hook、ref、Snow 样式可用。检查发布声明无 `react-quill/lib` 和 Parchment 私有路径。不能保留同步注册时先报告公开 API 影响，不默认为兼容。
 - [x] **P5｜关闭数据兼容项。** 对照现有富文本用例补齐未覆盖情形，不重写编辑器：含图片/格式的历史数据及无末尾换行的数据，从加载、局部编辑、保存到重载和 Viewer，将预期全文（未编辑的操作、格式、嵌图属性和本次修改）与 DataSet 保存值及重载值分别做深比较，不能用 `some(...)` 抽查；未编辑直接加载时不应触发 `onChange` 或置脏，清空须为 `null`。检查外部赋值、选区、双编辑器工具栏、单次粘图/拖图只插一张及禁用插件。列出已移除的 Quill 选项（如 `scrollingContainer`）和调用方改法。**停止条件：** 全文被本次增量替换或重载丢数据，不进入 C0b。
 
-## 一、切根前：保留根 React 16.14.0
-
-### A｜迁移测试入口，拆开根与站点安装
-
-- [ ] **A3｜让普通测试和 MobX 测试脱离 React 16 adapter。** 从 `.jest.js`、`.jest.mobx.js`、`tests/setup.js`、`tests/mobxSetup.js` 找出 Enzyme adapter 和快照 serializer 的使用方。列出每组旧测试对应的 19 用例，或仅留在 `master` 的理由。先迁两条：（1）参照 `components-dataset/data-set/__tests__/Record.ReactNode.test.js`，通过真实 Record 写入元素和 Fragment，读取时应为同一引用且不被转为 observable，普通嵌套数据仍可观察；（2）挂载由 `mobx-react` 包装的 observer 组件，修改其读取的 observable，断言页面文字从旧值变为新值。若第一条被旧 `react-is` 阻塞，先用独立 19 工程解析目标 `react-is@19.3.1` 并核对实际路径；不提前升级根 16 的 `react-is`，C0c 移除该临时映射。**完成条件：** 两条用例在独立 19 工程均可单跑，不加载 Enzyme setup。
-- [ ] **A4｜分开安装根依赖和站点工具。** 修改根 `postinstall`、`site/legacy-build/install.js` 和 `tools/tests/install.test.js`。根安装不得隐式执行站点的 `ci --legacy-peer-deps`；为旧站点保留显式安装入口。逐项安排站点依赖：`react-copy-to-clipboard` 对应 Demo/IconSet，`react-infinite-scroller` 对应 List 的 `demo/infinite-load.md`，`react-intl` 对应 Layout，`react-document-title` 对应 Home/Content。**完成条件：** `node tools/tests/install.test.js` 通过；根和站点可分别安装；从实际站点构建入口能解析四个包，不依赖偶然提升到根的副本。
-
 ## 二、C0：正式把根工程切到 React 19
 
 **顺序：C0a 可以在临时目录提前预演；只有上一阶段的切根前事项关闭、候选锁可接受后才执行 C0b。C0b 完成后做 C0c，不在这三步顺带改 Modal 或全库类型。**
@@ -96,7 +102,7 @@
 
 ### C0c｜让测试、类型检查、浏览器预览使用同一个根实例
 
-1. 保留 `tests-react19/cases`。调整 `tests-react19/jest.config.cjs`、`preview.cjs`、`tsconfig*.json` 和子工程清单/锁：React、ReactDOM、JSX runtime、DOM/client 和类型统一到根；删除 observer 候选映射及旧 DnD 名到 Pangea 的别名。若 RTL 的 peer 会在子工程重新安装 React，迁移相关测试依赖，不只改版本字符串。
+1. 保留 `tests-react19/cases`。调整 `tests-react19/jest.config.cjs`、`preview.cjs`、`tsconfig*.json` 和子工程清单/锁：React、ReactDOM、JSX runtime、DOM/client 和类型统一到根；删除 observer 候选映射、A3 仅对 DataSet 生效的 Jest/webpack `react-is` 解析及旧 DnD 名到 Pangea 的别名。若 RTL 的 peer 会在子工程重新安装 React，迁移相关测试依赖，不只改版本字符串。
 2. 更新 runtime 测试：断言正式组件、RTL、ReactDOM 实际使用同一根 React；Picture 使用根 observer；公开 Context 与内部 `Draggable`、`Droppable` 来自同一根 DnD。检查 TS 的实际解析路径及预览 bundle，不允许混入第二份运行时。
 3. 运行 `npm --prefix tests-react19 test` 和 `npm --prefix tests-react19 run preview:build`；启用 A3 的普通/MobX 入口。**必须通过：** runtime、Avatar、DataSet element/Fragment、observer 更新、P1–P5 定向用例及浏览器 Avatar 渲染。对其他组件按下列 C 项处理，不把安装成功当作组件通过。
 

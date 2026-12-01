@@ -38,6 +38,7 @@ elif [ "$TEST_TYPE" = test:dom ]; then
     bash <(curl -s https://codecov.io/bash)
   fi
 elif [ "$TEST_TYPE" = bisheng:build ]; then
+  npm run install:legacy
   npm run site
 elif [ "$TEST_TYPE" = test:node ]; then
   run_test_node

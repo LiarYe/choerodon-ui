@@ -11,6 +11,7 @@ const testMatch = [
 module.exports = {
   projects: [16, 19].map(major => ({
     ...base,
+    ...(major === 16 && { resolver: undefined }),
     rootDir: __dirname,
     displayName: `react${major}`,
     testMatch,

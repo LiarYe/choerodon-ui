@@ -4,13 +4,13 @@
 
 ## 安装
 
-根目录安装依赖时，`postinstall` 会自动执行独立工具树的 `npm ci`。发布包不包含站点目录，安装钩子会安全跳过。已用 `--ignore-scripts` 准备根 `node_modules` 或需要重新安装站点依赖时，在仓库根目录执行：
+根目录安装依赖不会安装站点工具。需要启动或构建站点时，请先安装根依赖，再在仓库根目录显式安装站点依赖：
 
 ```powershell
 npm run install:legacy
 ```
 
-安装入口向子进程传递 `C7N_LEGACY_INSTALL_ACTIVE=1`，避免本地 `choerodon-ui` 链接触发根安装钩子后递归安装。通过 npm 运行入口，以提供 `npm_execpath`。更新子项目依赖时使用 `npm install --prefix site/legacy-build --legacy-peer-deps --ignore-scripts`，同时保留子目录的 `package-lock.json`。`--legacy-peer-deps` 用于兼容旧插件的 peer 声明，仅作用于这次子项目安装。不要使用 `npm audit fix --force` 自动升级这套 webpack 4 工具链。
+显式入口使用当前 npm 对站点锁执行 `ci`。更新子项目依赖时使用 `npm install --prefix site/legacy-build --legacy-peer-deps --ignore-scripts`，同时保留子目录的 `package-lock.json`。`--legacy-peer-deps` 用于兼容旧插件的 peer 声明，仅作用于这次子项目安装。不要使用 `npm audit fix --force` 自动升级这套 webpack 4 工具链。
 
 ## 启动与构建
 

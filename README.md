@@ -60,10 +60,13 @@ See [i18n](https://open-hand.github.io/choerodon-ui/en/docs/other/i18n).
 $ git clone https://github.com/open-hand/choerodon-ui.git
 $ cd choerodon-ui
 $ npm install
+$ npm run install:legacy  # documentation site only
 $ npm start
 ```
 
 ## Deployment
+
+On a fresh checkout, install the root dependencies and run `npm run install:legacy` before deploying the site.
 
 ```bash
 $ npm run deploy

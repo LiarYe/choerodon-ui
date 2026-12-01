@@ -120,6 +120,10 @@ module.exports = {
       'react-router': legacy.resolve('react-router/umd/ReactRouter'),
     };
 
+    ['react-copy-to-clipboard', 'react-document-title', 'react-infinite-scroller', 'react-intl'].forEach(name => {
+      config.resolve.alias[name] = legacy.packageDirectory(name);
+    });
+
     ['react', 'react-dom', 'mobx', 'mobx-react', 'mobx-react-lite'].forEach(name => {
       config.resolve.alias[name] = path.dirname(require.resolve(`${name}/package.json`, { paths: [legacy.root] }));
     });

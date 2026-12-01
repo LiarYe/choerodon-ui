@@ -60,10 +60,13 @@ import 'choerodon-ui/dist/choerodon-ui-pro.css'; // or 'choerodon-ui/dist/choero
 $ git clone https://github.com/open-hand/choerodon-ui.git
 $ cd choerodon-ui
 $ npm install
+$ npm run install:legacy  # 仅开发或构建文档站点时需要
 $ npm start
 ```
 
 ## 部署
+
+首次部署站点前，请先安装根依赖，再运行 `npm run install:legacy`。
 
 ```bash
 $ npm run deploy

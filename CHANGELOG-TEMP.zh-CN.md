@@ -1,5 +1,11 @@
 ## 2026-12-01
 
+- 在独立 React 19 工程中补充 DataSet Record 和 MobX `observer` 的回归用例及交互示例：元素和 Fragment 写入 Record 后保留原引用，不被转为 observable；普通嵌套数据仍可观察，修改后页面文字随之更新。
+- 为独立工程的 DataSet 测试和预览指定 `react-is@19.3.1`，并同步 `@types/react-is@19.3.0`；根工程继续使用 React 16.14.0，不改变组件公共 API。
+- 根依赖安装不再自动安装文档站工具。开发、构建或部署站点前需显式运行 `npm run install:legacy`；站点直接声明复制、无限滚动、国际化和文档标题依赖，客户端与服务端渲染不再依赖根目录中的副本。
+
+## 2026-12-01
+
 - 为 Animate 显式声明 `children` 类型，修复 Transfer 在 React 19 类型检查下传入列表项时报错的问题，不改变渲染或懒加载行为。
 - 修复 Attachment 在 CommonJS 发布包中找不到内部 `warning` 模块的问题；重新编译后验证 Pro Table、PerformanceTable 和附件生命周期用例均可正常运行。
 - 在独立 React 19 工程中补充富文本编辑态示例，直接验证 ES 和 CommonJS 发布入口：灯箱按点击位置打开重复图片，Esc 关闭后焦点返回编辑区；首次挂载前可同步注册 Quill 模块，服务端渲染 Viewer 可输出正文且不加载编辑器。

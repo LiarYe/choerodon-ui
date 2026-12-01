@@ -52,7 +52,14 @@ const compiler = webpack({
     { test: /\.(woff2?|ttf|eot|svg|png|gif|jpe?g)$/i, type: 'asset/resource' },
     { test: /\.html$/, type: 'asset/resource', generator: { filename: '[name][ext]' } },
   ] },
-  plugins: [new MiniCssExtractPlugin({ filename: 'preview.css' })],
+  plugins: [
+    new MiniCssExtractPlugin({ filename: 'preview.css' }),
+    ...(!legacy ? [new webpack.NormalModuleReplacementPlugin(/^react-is$/, resource => {
+      if (resource.context.startsWith(source('components-dataset') + path.sep)) {
+        resource.request = require.resolve('react-is');
+      }
+    })] : []),
+  ],
   stats: 'errors-warnings',
 });
 

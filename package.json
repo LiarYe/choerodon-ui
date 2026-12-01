@@ -295,7 +295,6 @@
     "site": "cross-env NODE_ENV=production node ./site/legacy-build/start.js build --ssr",
     "site-with-test": "npm run site && jest choerodon-ui --notify --config=.jest.js --no-cache --coverage",
     "site-dev": "cross-env NODE_ENV=development node ./site/legacy-build/start.js build --ssr && node ./scripts/generateColorLess.js",
-    "postinstall": "node -e \"const fs = require('fs'); const script = './site/legacy-build/install.js'; if (fs.existsSync(script)) require(script);\"",
     "install:legacy": "node ./site/legacy-build/install.js",
     "predeploy": "npm run site",
     "deploy": "gh-pages -d _site",

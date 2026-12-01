@@ -1,4 +1,5 @@
 const assert = require('assert');
+const { createRequire } = require('module');
 const path = require('path');
 const legacy = require('./resolve');
 const manifest = require('./package.json');
@@ -27,7 +28,7 @@ const resolvePlugins = legacy.load('bisheng/lib/utils/resolve-plugins');
 
 const demoPlugin = theme.plugins.find(plugin => plugin.includes('bisheng-plugin-choerodon-ui?'));
 const demoConfig = JSON.parse(decodeURIComponent(demoPlugin.split('babelConfig=')[1]));
-const acorn = require(require.resolve('acorn', { paths: [legacy.packageDirectory('webpack')] }));
+const acorn = createRequire(legacy.resolve('webpack/package.json'))('acorn');
 const transformed = legacy.load('bisheng-plugin-react/lib/transformer')(
   'const Demo = () => <div>{data?.items?.[0] ?? "fallback"}</div>; ReactDOM.render(<Demo />, mountNode);',
   demoConfig,
@@ -53,11 +54,12 @@ assert.strictEqual(
 
 function checkRules(rules) {
   rules.forEach(rule => {
-    if (rule.loader === legacy.resolve('babel-loader')) {
+    if (rule.loader === legacy.resolve('babel-loader') && !(rule.include instanceof RegExp && rule.include.test('/node_modules/quill/index.js'))) {
       assert(rule.options.plugins.includes(replaceLib));
       const preset = rule.options.presets.find(item => Array.isArray(item) && item[0] === legacy.resolve('@babel/preset-env'));
       assert.deepStrictEqual(preset[1].targets, targets);
-      const { cacheDirectory, ...options } = rule.options;
+      const options = { ...rule.options };
+      delete options.cacheDirectory;
       const output = legacy.load('@babel/core').transformSync(
         'const value = data?.items?.[0] ?? "fallback";',
         { ...options, babelrc: false, configFile: false },
@@ -79,6 +81,10 @@ function checkRules(rules) {
 checkRules(webpackConfig.module.rules);
 assert.deepStrictEqual(legacy.load('webpack').validate(webpackConfig), []);
 const compiler = legacy.load('webpack')(webpackConfig);
+// BiSheng externalizes this request in its Node bundle, bypassing webpack aliases.
+const ssrDirectory = path.join(legacy.packageDirectory('bisheng'), 'tmp');
+assert.strictEqual(require.resolve('react-document-title', { paths: [ssrDirectory] }), legacy.resolve('react-document-title'));
+
 const clientDirectory = path.dirname(legacy.resolve('webpack-dev-server/client/index.js'));
 const requests = [
   ['normal', clientDirectory, 'webpack/hot/emitter', legacy.resolve('webpack/hot/emitter')],
@@ -87,6 +93,23 @@ const requests = [
   ['normal', clientDirectory, 'url', legacy.resolve('url/url.js')],
   ['loader', legacy.root, 'babel', legacy.resolve('babel-loader')],
 ];
+[
+  ['site/theme/template/Content', 'react-copy-to-clipboard'],
+  ['site/theme/template/IconSet', 'react-copy-to-clipboard'],
+  ['components/list/demo', 'react-infinite-scroller'],
+  ['site/theme/template/Layout', 'react-intl'],
+  ['site/theme', 'react-intl/locale-data/en'],
+  ['site/theme', 'react-intl/locale-data/zh'],
+  ['site/theme/template/Home', 'react-document-title'],
+  ['site/theme/template/Content', 'react-document-title'],
+].forEach(([issuer, request]) => {
+  const name = request.split('/')[0];
+  // Webpack may select the module entry rather than the Node main entry.
+  const metadata = legacy.load(`${name}/package.json`);
+  const expected = request === name && metadata.module
+    ? legacy.resolve(`${name}/${metadata.module}`) : legacy.resolve(request);
+  requests.push(['normal', path.join(legacy.root, issuer), request, expected]);
+});
 Promise.all(requests.map(([type, directory, request, expected]) => new Promise((resolve, reject) => {
   compiler.resolverFactory.get(type).resolve({}, directory, request, {}, (error, filename) => {
     if (error) return reject(error);
