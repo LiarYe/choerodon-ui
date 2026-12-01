@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import RichText from '../../components-pro/rich-text';
+import RichText from 'choerodon-ui/pro/lib/rich-text';
 import repeated from './p3-detail.svg';
 
 function marker(label, color) {
@@ -30,6 +30,8 @@ export default function P3Demo() {
       <h3>挂载后异步填值</h3>
       <button type="button" disabled={loading} onClick={() => setLoading(true)}>加载图片</button>
       <RichText.RichTextViewer deltaOps={value} />
+      <h3>可编辑 Editor</h3>
+      <RichText toolbar="none" defaultValue={previewImages} />
     </section>
   );
 }

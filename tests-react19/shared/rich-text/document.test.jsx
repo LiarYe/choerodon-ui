@@ -42,19 +42,30 @@ test('registered modules receive independent real editors; a local edit saves an
   expect(first.root.querySelector('strong').textContent).toBe('历史标题');
   expect(first.root.querySelector('img').getAttribute('width')).toBe('28');
   act(() => { first.insertText(6, '改', 'user'); first.setSelection(6, 1, 'silent'); });
-  const ops = saved();
+  const expectedOps = [
+    { insert: '历史标题', attributes: { bold: true } },
+    { insert: '\n正改文' },
+    { insert: { image: history[2].insert.image }, attributes: { width: '28' } },
+    { insert: '\n' },
+  ];
+  const expectViewer = () => {
+    const viewer = ui.getByLabelText('全文 Viewer').querySelector('.ql-editor');
+    expect(Array.from(viewer.childNodes, node => [node.nodeName, node.textContent])).toEqual([
+      ['STRONG', '历史标题'], ['BR', ''], ['#text', '正改文'], ['IMG', ''], ['P', ''],
+    ]);
+    const image = viewer.querySelector('img');
+    expect(image.getAttribute('src')).toBe(expectedOps[2].insert.image);
+    expect(image.getAttribute('width')).toBe('28');
+  };
+  expect(saved()).toEqual(expectedOps);
   expect(first.getSelection()).toMatchObject({ index: 6, length: 1 });
-  expect(ops).toEqual(first.getContents().ops);
-  expect(ops[0]).toEqual(history[0]);
-  expect(ops).toContainEqual(history[2]);
-  expect(first.getText()).toContain('正改文');
-  const viewer = host.querySelector('.ql-editor:not([contenteditable])') || host.querySelectorAll('.ql-editor')[2];
-  expect(viewer.textContent).toContain('正改文');
-  expect(viewer.querySelector('strong').textContent).toBe('历史标题');
-  expect(viewer.querySelector('img').getAttribute('src')).toBe(history[2].insert.image);
+  expect(first.getContents().ops).toEqual(expectedOps);
+  expectViewer();
   click('重载全文');
+  expect(JSON.parse(ui.getByLabelText('已重载的操作').textContent)).toEqual(expectedOps);
   expect(editor()).not.toBe(first);
-  expect(editor().getContents().ops).toEqual(ops);
+  expect(editor().getContents().ops).toEqual(expectedOps);
+  expectViewer();
   click('外部赋值');
   expect(editor().getText()).toBe('外部赋值\n');
   act(() => { editor().deleteText(0, editor().getLength(), 'user'); });

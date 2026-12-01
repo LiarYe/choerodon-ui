@@ -6,7 +6,7 @@ import ConfigProvider from '../../../components/config-provider';
 import DataSet from '../../data-set';
 import AttachmentFile from '../../data-set/AttachmentFile';
 import attachmentStore from '../../stores/AttachmentStore';
-import * as attachmentWarning from '../../../components/_util/warning';
+import * as attachmentWarning from 'choerodon-ui/lib/_util/warning';
 
 function deferred() {
   let resolve;

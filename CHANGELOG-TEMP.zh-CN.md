@@ -1,3 +1,10 @@
+## 2026-12-01
+
+- 为 Animate 显式声明 `children` 类型，修复 Transfer 在 React 19 类型检查下传入列表项时报错的问题，不改变渲染或懒加载行为。
+- 修复 Attachment 在 CommonJS 发布包中找不到内部 `warning` 模块的问题；重新编译后验证 Pro Table、PerformanceTable 和附件生命周期用例均可正常运行。
+- 在独立 React 19 工程中补充富文本编辑态示例，直接验证 ES 和 CommonJS 发布入口：灯箱按点击位置打开重复图片，Esc 关闭后焦点返回编辑区；首次挂载前可同步注册 Quill 模块，服务端渲染 Viewer 可输出正文且不加载编辑器。
+- 补充 React 16 和 19 的富文本数据回归：对无末尾换行的历史图文做局部编辑后，逐项核对 DataSet 保存和重载的全文 `ops[]`，并验证 Viewer 保留标题格式、换行和嵌图属性，清空后字段值为 `null`。
+
 ## 2026-11-30
 
 - 将 Form 使用的 `hoist-non-react-statics@3.3.2` 和 Calendar 使用的 `prop-types@15.8.1` 声明为根包运行时依赖，不再依赖间接安装。修复内部 YearCalendar 的 `KeyCode` 导入路径，验证选择新年份时 `onSelect` 仅触发一次并返回所选年份对应的 Moment 对象。

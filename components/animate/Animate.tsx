@@ -34,6 +34,7 @@ function getChildrenFromProps(props): ReactNode {
 }
 
 export interface AnimateProps {
+  children?: ReactNode;
   className?: string;
   component?: any;
   componentProps?: object;

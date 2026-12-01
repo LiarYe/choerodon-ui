@@ -15,6 +15,7 @@ import { PopconfirmProps } from 'choerodon-ui/lib/popconfirm';
 import { AttachmentConfig } from 'choerodon-ui/lib/configure';
 import { getConfig as getConfigDefault } from 'choerodon-ui/lib/configure/utils';
 import { Size } from 'choerodon-ui/lib/_util/enum';
+import warning from 'choerodon-ui/lib/_util/warning';
 import Trigger from 'choerodon-ui/lib/trigger/Trigger';
 import RcUpload from 'choerodon-ui/lib/rc-components/upload';
 import { Action } from 'choerodon-ui/lib/trigger/enum';
@@ -52,7 +53,6 @@ import OverflowTip from '../overflow-tip';
 import Dropdown from '../dropdown';
 import { DropdownButtonProps } from '../dropdown/interface';
 import Menu from '../menu';
-import warning from '../../components/_util/warning';
 
 function reportAttachmentError(error: unknown) {
   warning(false, error instanceof Error ? error.message || String(error) : String(error));

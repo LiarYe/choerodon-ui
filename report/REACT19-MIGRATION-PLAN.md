@@ -47,15 +47,28 @@
 
 ### P｜切根前已接入的替代包
 
-**P1｜可见性。** 根 16 保留 `react-intersection-observer@^8.31.1`（锁 8.34.0），独立 19 锁 11.0.1。[Picture](../tests-react19/cases/components-pro/picture/intersection.test.jsx) 和站点 Demo 用具名 `InView`；[Pro Table 虚拟行、单元格、表头](../tests-react19/cases/components-pro/table/intersection.test.jsx) 用 `observe` 保留首次不可见通知；[Transfer](../tests-react19/cases/components/transfer/lazy.test.jsx) 已移除 `react-lazy-load` 及本地声明。P1 类型诊断尚待关闭；C0b 才换根依赖，C0c 删 Jest、预览与 TS 候选映射。C7d 验搜索清空、移回左栏、滚出再滚回保留选中及 501 px 占位 / 500 px 挂载；C7a 验整表滚动时两个 ref 指向同一实际单元格。
+**P1｜可见性。** 根 16 保留 `react-intersection-observer@^8.31.1`（锁 8.34.0），独立 19 锁 11.0.1。[Picture](../tests-react19/cases/components-pro/picture/intersection.test.jsx) 和站点 Demo 用具名 `InView`；[Pro Table 虚拟行、单元格、表头](../tests-react19/cases/components-pro/table/intersection.test.jsx) 用 `observe` 保留首次不可见通知；[Transfer](../tests-react19/cases/components/transfer/lazy.test.jsx) 已移除 `react-lazy-load` 及本地声明。P1 的可见性适配诊断已关闭，剩余全库类型诊断归入 C6；C0b 才换根依赖，C0c 删 Jest、预览与 TS 候选映射。C7d 验搜索清空、移回左栏、滚出再滚回保留选中及 501 px 占位 / 500 px 挂载；C7a 验整表滚动时两个 ref 指向同一实际单元格。
 
-**P2｜拖拽。** 独立 19 用 `@hello-pangea/dnd@18.0.1`，根 16 仍用 `react-beautiful-dnd@13.0.0`。[模块解析用例](../tests-react19/cases/runtime/dnd-resolution.test.ts) 对应公开 Context 与内部拖拽组件共用一个模块的契约。默认单表用法不变；跨表从 `choerodon-ui` 导入 `DragDropContext`，保留 `customDragDropContenxt` 拼写、回调签名及自定义 clone。可从 [Pro Table](../components-pro/table/demo/multi-table-drag.md) 和 [PerformanceTable](../components-pro/performance-table/demo/multi-table-drag.md) 示例检查单表排序、跨表数据顺序、Esc 取消后两侧不变。P2 根 16 旧测试入口及定向类型检查仍待关闭；C0b/c 换根依赖并撤别名，C7a–c 验真实拖放。
+**P2｜拖拽。** 独立 19 用 `@hello-pangea/dnd@18.0.1`，根 16 仍用 `react-beautiful-dnd@13.0.0`。[模块解析用例](../tests-react19/cases/runtime/dnd-resolution.test.ts) 对应公开 Context 与内部拖拽组件共用一个模块的契约。默认单表用法不变；跨表从 `choerodon-ui` 导入 `DragDropContext`，保留 `customDragDropContenxt` 拼写、回调签名及自定义 clone。可从 [Pro Table](../components-pro/table/demo/multi-table-drag.md) 和 [PerformanceTable](../components-pro/performance-table/demo/multi-table-drag.md) 示例检查单表排序、跨表数据顺序、Esc 取消后两侧不变。P2 根 16 旧测试入口及定向类型检查已关闭；C0b/c 换根依赖并撤别名，C7a–c 验真实拖放。
 
-**P3｜图片预览。** 根 `react-image-lightbox` 4.6.0 → `yet-another-react-lightbox@3.33.1`。Editor/Viewer 将图片列表及点击位置映射为 `slides/index`，设置 `carousel.finite`，接入 Zoom 与 CSS；在已有容器处理点击，替换两处 `findDOMNode`，不增业务 props。[灯箱预览](../tests-react19/preview-p3.cjs) 可查中间图、重复/相对 URL、首尾不循环、缩放、Esc 关闭回焦及只读模式不叠两层。**待验：** 本轮 ES/CJS 发布入口及浏览器样式，不能用 Jest 别名替代 CJS 消费。
+**P3｜图片预览。** 根 `react-image-lightbox` 4.6.0 → `yet-another-react-lightbox@3.33.1`。Editor/Viewer 将图片列表及点击位置映射为 `slides/index`，设置 `carousel.finite`，接入 Zoom 与 CSS；在已有容器处理点击，替换两处 `findDOMNode`，不增业务 props。[灯箱预览](../tests-react19/preview-p3.cjs) 可查中间图、重复/相对 URL、首尾不循环、缩放、Esc 关闭回焦及只读模式不叠两层。本轮 ES/CJS 产物入口及浏览器样式已验收，不用 Jest 别名替代 CJS 消费。
 
-**P4｜富文本入口。** 根 `react-quill` 1.3.5 → `react-quill-new@3.8.3`，其 Quill `~2.0.3` 锁 2.0.3，必需 peer `quill-delta@5.1.0`。编辑器包装器限浏览器加载，Viewer 分离，保留 `options`、toolbar hook、ref 及首次挂载前同步 `RichText.Quill.register(...)`。无 DOM 直接加载旧路径会报 `document is not defined`；[源码预览](../tests-react19/preview-p4-p5.cjs) 不代替产物验收。**待验：** ES/CJS 服务端 Viewer 输出正文且不执行包装器，浏览器接管后注册模块与 Snow CSS 可用；发布声明无 `react-quill/lib` 或 Parchment 私有路径。异步注册不算兼容。
+**P4｜富文本入口。** 根 `react-quill` 1.3.5 → `react-quill-new@3.8.3`，其 Quill `~2.0.3` 锁 2.0.3，必需 peer `quill-delta@5.1.0`。编辑器包装器限浏览器加载，Viewer 分离，保留 `options`、toolbar hook、ref 及首次挂载前同步 `RichText.Quill.register(...)`。无 DOM 直接加载旧路径会报 `document is not defined`；[源码预览](../tests-react19/preview-p4-p5.cjs) 不代替产物验收。ES/CJS 服务端 Viewer 输出正文且不执行包装器，浏览器接管后注册模块与 Snow CSS 可用；发布声明无 `react-quill/lib` 或 Parchment 私有路径。异步注册不算兼容。
 
-**P5｜富文本数据。** 已适配 Quill 2 剪贴板及插件接口，DataSet 仍存完整 `ops[]` 或 `null`，不改存 HTML，不要求业务传 Delta 实例。[富文本用例](../tests-react19/cases/components-pro/rich-text/preview.test.jsx) 与[浏览器入口](../tests-react19/preview-p4-p5.cjs) 可复用。**待补数据验收：** 含图、带格式及无末尾换行的历史正文，从加载、局部编辑、保存到重载和 Viewer 均比对全文而非本次增量，清空为 `null`；另验外部赋值、选区、双编辑器工具栏、单次粘图/拖图只插一张、禁用插件，并说明 `scrollingContainer` 等移除选项的替代方式。丢数据不进 C0b；根 19 StrictMode 重挂载、同正文记录切行后异步图片及撤销历史不串行留 C7e。
+**P5｜富文本数据。** 已适配 Quill 2 剪贴板及插件接口，DataSet 仍存完整 `ops[]` 或 `null`，不改存 HTML，不要求业务传 Delta 实例。[富文本用例](../tests-react19/cases/components-pro/rich-text/preview.test.jsx) 与[浏览器入口](../tests-react19/preview-p4-p5.cjs) 可复用。含图、带格式及无末尾换行的历史正文，已验从加载、局部编辑、保存到重载和 Viewer 的全文一致性，清空为 `null`；外部赋值、选区、双编辑器工具栏、单次粘图/拖图只插一张、禁用插件及 `scrollingContainer` 等移除选项的替代方式均已验收。丢数据不进 C0b；根 19 StrictMode 重挂载、同正文记录切行后异步图片及撤销历史不串行留 C7e。
+
+### P｜切根前候选包遗留问题已关闭
+
+本阶段不要将 `react-intersection-observer@11.0.1` 或 `@hello-pangea/dnd@18.0.1` 安装进 React 16 根工程；使用 `tests-react19` 的候选包。富文本和灯箱继续使用根依赖，不在子工程再装一套。
+
+- [x] **P1｜处理可见性组件的类型问题。** 运行 `node tests-react19/node_modules/typescript/bin/tsc -p tests-react19/tsconfig.p1.json --noEmit --incremental false`。优先检查 `components/transfer/list.tsx` 的 TS2769，以及 Picture、虚拟行、单元格和表头的诊断。**完成条件：** 本批可见性组件适配相关的诊断归零；仅属于全库 19 类型迁移的诊断逐项归入 C6。复跑 Transfer、Picture 和 Table 的 intersection 用例，保留首次不可见通知。
+- [x] **P2｜恢复根 16 的表格测试入口。** 在干净工作目录运行 `npm run compile`，再运行 `node node_modules/jest/bin/jest.js --config .jest.js --runInBand --runTestsByPath components-pro/performance-table/__tests__/migration.test.js components-pro/table/__tests__/virtual-props.test.js`。若加载 `pro/lib/attachment/Attachment.js` 时找不到 `../../components/_util/warning`，检查源码导入与产物目录的对应关系；不要手改 `pro/lib`。**完成条件：** 两个套件都进入断言并通过；`node tests-react19/node_modules/typescript/bin/tsc -p tests-react19/tsconfig.dnd.json --noEmit` 通过。
+
+**P3–P5 共用入口：** 先运行 `npm --prefix tests-react19 test -- --runTestsByPath cases/components-pro/rich-text/preview.test.jsx shared/rich-text/document.test.jsx`。源码浏览器回归用两个终端：启动上述预览后，分别运行 `node tests-react19/preview-p3.cjs http://localhost:4191`、`node tests-react19/preview-p4-p5.cjs http://localhost:4191`，必须传 URL。P3/P4 的**产物**验收另建临时消费者入口，分别直接引用本轮生成的 `pro/es/rich-text` 和 `pro/lib/rich-text`；从构建模块清单核对实际加载路径，不启用预览的源码别名。SSR 在无 `window`、`document` 的 Node 进程执行；ES 入口按消费者构建链加载，浏览器使用真实 CSS，不用 jsdom 样式代理。
+
+- [x] **P3｜验证灯箱的真实产物。** 用本轮 `npm run compile` 生成的 ES、CJS 入口分别加载 Editor/Viewer，在浏览器确认 Zoom 与 CSS 生效。点击中间图、重复 URL 和相对 URL，确认打开的是点击位置；首尾不循环，Esc 关闭后焦点返回触发处，只读预览不打开两层。**停止条件：** 发布的 CJS 无法消费时先修发布入口，不用 Jest 别名绕过。
+- [x] **P4｜验证富文本入口。** 用同批 ES/CJS 产物在无 DOM 进程导入并渲染 Viewer，断言输出包含正文，且未执行 `react-quill-new`。在浏览器首次挂载前同步调用 `RichText.Quill.register(...)`，确认编辑器能用该模块，原 `options`、toolbar hook、ref、Snow 样式可用。检查发布声明无 `react-quill/lib` 和 Parchment 私有路径。不能保留同步注册时先报告公开 API 影响，不默认为兼容。
+- [x] **P5｜关闭数据兼容项。** 对照现有富文本用例补齐未覆盖情形，不重写编辑器：含图片/格式的历史数据及无末尾换行的数据，从加载、局部编辑、保存到重载和 Viewer，将预期全文（未编辑的操作、格式、嵌图属性和本次修改）与 DataSet 保存值及重载值分别做深比较，不能用 `some(...)` 抽查；未编辑直接加载时不应触发 `onChange` 或置脏，清空须为 `null`。检查外部赋值、选区、双编辑器工具栏、单次粘图/拖图只插一张及禁用插件。列出已移除的 Quill 选项（如 `scrollingContainer`）和调用方改法。**停止条件：** 全文被本次增量替换或重载丢数据，不进入 C0b。
 
 ## 一、切根前：保留根 React 16.14.0
 
@@ -63,18 +76,6 @@
 
 - [ ] **A3｜让普通测试和 MobX 测试脱离 React 16 adapter。** 从 `.jest.js`、`.jest.mobx.js`、`tests/setup.js`、`tests/mobxSetup.js` 找出 Enzyme adapter 和快照 serializer 的使用方。列出每组旧测试对应的 19 用例，或仅留在 `master` 的理由。先迁两条：（1）参照 `components-dataset/data-set/__tests__/Record.ReactNode.test.js`，通过真实 Record 写入元素和 Fragment，读取时应为同一引用且不被转为 observable，普通嵌套数据仍可观察；（2）挂载由 `mobx-react` 包装的 observer 组件，修改其读取的 observable，断言页面文字从旧值变为新值。若第一条被旧 `react-is` 阻塞，先用独立 19 工程解析目标 `react-is@19.3.1` 并核对实际路径；不提前升级根 16 的 `react-is`，C0c 移除该临时映射。**完成条件：** 两条用例在独立 19 工程均可单跑，不加载 Enzyme setup。
 - [ ] **A4｜分开安装根依赖和站点工具。** 修改根 `postinstall`、`site/legacy-build/install.js` 和 `tools/tests/install.test.js`。根安装不得隐式执行站点的 `ci --legacy-peer-deps`；为旧站点保留显式安装入口。逐项安排站点依赖：`react-copy-to-clipboard` 对应 Demo/IconSet，`react-infinite-scroller` 对应 List 的 `demo/infinite-load.md`，`react-intl` 对应 Layout，`react-document-title` 对应 Home/Content。**完成条件：** `node tools/tests/install.test.js` 通过；根和站点可分别安装；从实际站点构建入口能解析四个包，不依赖偶然提升到根的副本。
-
-### P｜关闭候选包遗留问题
-
-本阶段不要将 `react-intersection-observer@11.0.1` 或 `@hello-pangea/dnd@18.0.1` 安装进 React 16 根工程；使用 `tests-react19` 的候选包。富文本和灯箱继续使用根依赖，不在子工程再装一套。
-
-- [ ] **P1｜处理可见性组件的类型问题。** 运行 `node tests-react19/node_modules/typescript/bin/tsc -p tests-react19/tsconfig.p1.json --noEmit --incremental false`。优先检查 `components/transfer/list.tsx` 的 TS2769，以及 Picture、虚拟行、单元格和表头的诊断。**完成条件：** 本批可见性组件适配相关的诊断归零；仅属于全库 19 类型迁移的诊断逐项归入 C6。复跑 Transfer、Picture 和 Table 的 intersection 用例，保留首次不可见通知。
-- [ ] **P2｜恢复根 16 的表格测试入口。** 在干净工作目录运行 `npm run compile`，再运行 `node node_modules/jest/bin/jest.js --config .jest.js --runInBand --runTestsByPath components-pro/performance-table/__tests__/migration.test.js components-pro/table/__tests__/virtual-props.test.js`。若加载 `pro/lib/attachment/Attachment.js` 时找不到 `../../components/_util/warning`，检查源码导入与产物目录的对应关系；不要手改 `pro/lib`。**完成条件：** 两个套件都进入断言并通过；`node tests-react19/node_modules/typescript/bin/tsc -p tests-react19/tsconfig.dnd.json --noEmit` 通过。
-**P3–P5 共用入口：** 先运行 `npm --prefix tests-react19 test -- --runTestsByPath cases/components-pro/rich-text/preview.test.jsx shared/rich-text/document.test.jsx`。源码浏览器回归用两个终端：启动上述预览后，分别运行 `node tests-react19/preview-p3.cjs http://localhost:4191`、`node tests-react19/preview-p4-p5.cjs http://localhost:4191`，必须传 URL。P3/P4 的**产物**验收另建临时消费者入口，分别直接引用本轮生成的 `pro/es/rich-text` 和 `pro/lib/rich-text`；从构建模块清单核对实际加载路径，不启用预览的源码别名。SSR 在无 `window`、`document` 的 Node 进程执行；ES 入口按消费者构建链加载，浏览器使用真实 CSS，不用 jsdom 样式代理。
-
-- [ ] **P3｜验证灯箱的真实产物。** 用本轮 `npm run compile` 生成的 ES、CJS 入口分别加载 Editor/Viewer，在浏览器确认 Zoom 与 CSS 生效。点击中间图、重复 URL 和相对 URL，确认打开的是点击位置；首尾不循环，Esc 关闭后焦点返回触发处，只读预览不打开两层。**停止条件：** 发布的 CJS 无法消费时先修发布入口，不用 Jest 别名绕过。
-- [ ] **P4｜验证富文本入口。** 用同批 ES/CJS 产物在无 DOM 进程导入并渲染 Viewer，断言输出包含正文，且未执行 `react-quill-new`。在浏览器首次挂载前同步调用 `RichText.Quill.register(...)`，确认编辑器能用该模块，原 `options`、toolbar hook、ref、Snow 样式可用。检查发布声明无 `react-quill/lib` 和 Parchment 私有路径。不能保留同步注册时先报告公开 API 影响，不默认为兼容。
-- [ ] **P5｜关闭数据兼容项。** 对照现有富文本用例补齐未覆盖情形，不重写编辑器：含图片/格式的历史数据及无末尾换行的数据，从加载、局部编辑、保存到重载和 Viewer，将预期全文（未编辑的操作、格式、嵌图属性和本次修改）与 DataSet 保存值及重载值分别做深比较，不能用 `some(...)` 抽查；未编辑直接加载时不应触发 `onChange` 或置脏，清空须为 `null`。检查外部赋值、选区、双编辑器工具栏、单次粘图/拖图只插一张及禁用插件。列出已移除的 Quill 选项（如 `scrollingContainer`）和调用方改法。**停止条件：** 全文被本次增量替换或重载丢数据，不进入 C0b。
 
 ## 二、C0：正式把根工程切到 React 19
 
@@ -111,7 +112,7 @@
 | C3b｜Pro Tooltip | 修改 `components-pro/tooltip/singleton.tsx` 的旧 render callback、首次创建和延迟任务；重跑 CodeArea 真实编辑器用例。 | 首次 show 即 hide、连续 show、无 DOM 调用均不悬挂；CodeArea 与 Tooltip 组合时挂载、输入、失焦提交、快捷键和卸载正常。 |
 | C4｜文本提取 | 保持 `getReactNodeText` 的 Promise 接口，等提交后再读 DOM 并卸载。 | await 字符串、0（保持 `''`）、非零数、复合节点和无 DOM 场景；用 Tabs 或 TableStore 验一个真实调用，无节点残留。 |
 | C5｜JSX 编译 | 分别检查 gulp 的 TSX、Babel 的 vendored JSX、Jest 转换和 webpack externals。实际生成 JS 的 TS 链使用 `react-jsx`，Babel 使用 automatic runtime。 | 从 TSX 和 vendored JSX 各选一个样例，在 ES/CJS 输出中检查 `react/jsx-runtime`；更新并运行 `node tools/tests/webpack5.test.js`，确认未打入私有 React。 |
-| C6｜类型 | 使用根 19 类型，按 `React.JSX`、`useRef` 初值、ref 返回值、unknown props 分批修复，接收 P1 的剩余诊断。Picture 发布声明若引用 `csstype`，将其列为正式依赖。站点 TS 4.9.5 单独处理。 | 每批运行 `npm run tsc -- --noEmit`，最终全库零错；独立消费者能编译 Table、CodeArea、QRCode、Picture 的公开类型，不用 `any` 或 SWC 转译代替类型检查。 |
+| C6｜类型 | 使用根 19 类型，按 `React.JSX`、`useRef` 初值、ref 返回值、unknown props 分批修复。P1 直接输入仅余 TS6133：`transfer/list`、`picture/Picture`、`table/TableVirtual{Row,Cell,HeaderCell}` 各 1 处（`react-jsx` 下默认 React 导入未使用）；其余 466 条来自传递依赖，不涉及 observer API。Picture 发布声明若引用 `csstype`，将其列为正式依赖。站点 TS 4.9.5 单独处理。 | 每批运行 `npm run tsc -- --noEmit`，最终全库零错；独立消费者能编译 Table、CodeArea、QRCode、Picture 的公开类型，不用 `any` 或 SWC 转译代替类型检查。 |
 
 ### C7｜根 19 真实业务交互（每次领取一个子项）
 

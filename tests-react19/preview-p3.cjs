@@ -10,13 +10,18 @@ const { chromium } = require('playwright-core');
     page.setDefaultTimeout(10000);
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    await page.goto(new URL('/#/p3', process.argv[2] || 'http://localhost:4191').href, { timeout: 120000 });
-    await page.getByText(/React 运行版本：19\./).waitFor();
+    const target = process.argv[2] || 'http://localhost:4191';
+    const [, format, origin] = /^(es|lib)=(.+)$/.exec(target) || [null, null, target];
+    await page.goto(new URL('/#/p3', origin).href, { timeout: 120000 });
+    const runtime = page.getByText(/React 运行版本：19\./);
+    await runtime.waitFor();
+    assert.equal(await runtime.getAttribute('data-rich-text-entry'), format ? `pro/${format}/rich-text/index.js` : null, `Unexpected rich-text entry for ${target}`);
+    console.log(`Verified rich-text entry: ${format || 'source'} (${origin})`);
     const editors = page.locator('section .ql-editor');
     const dialog = page.getByRole('dialog');
     const button = name => dialog.getByRole('button', { name, exact: true });
     const slide = index => dialog.locator(`.yarl__slide_current[aria-label="${index} of 4"] img`);
-    for (const scenario of [0, 1, 2]) {
+    for (const scenario of [0, 1, 2, 3]) {
       if (scenario === 2) {
         assert.equal(await editors.nth(2).locator('img').count(), 0);
         await page.getByRole('button', { name: '加载图片' }).click();
@@ -24,11 +29,14 @@ const { chromium } = require('playwright-core');
       const images = editors.nth(scenario).locator('img');
       const trigger = images.nth(2);
       assert.equal(await trigger.getAttribute('src'), await images.nth(1).getAttribute('src'));
+      const src = await trigger.getAttribute('src');
+      if (scenario !== 3) assert(!/^[a-z]+:/i.test(src), `expected relative image: ${src}`);
       await trigger.click();
       await slide(3).waitFor();
       assert.equal(await page.locator('[role="dialog"]').count(), 1);
       assert.equal(await slide(3).getAttribute('src'), await trigger.evaluate(el => el.src));
-      if (scenario === 0) {
+      if (scenario === 0 || scenario === 3) {
+        assert.equal(await dialog.evaluate(el => getComputedStyle(el.closest('.yarl__portal') || el).position), 'fixed');
         const width = (await slide(3).boundingBox()).width;
         await button('Zoom in').click();
         await page.waitForFunction(w => document.querySelector('.yarl__slide_current img').getBoundingClientRect().width > w * 1.1, width);
@@ -46,10 +54,12 @@ const { chromium } = require('playwright-core');
         await button('Close').click();
       }
       await dialog.waitFor({ state: 'detached' });
-      assert(await trigger.evaluate(el => document.activeElement === el), `scenario ${scenario}: focus`);
+      const focus = scenario === 3 ? editors.nth(3) : trigger;
+      assert(await focus.evaluate(el => document.activeElement === el), `scenario ${scenario}: expected focus; active=${await page.evaluate(() => document.activeElement.outerHTML.slice(0, 220))}`);
+      if (scenario === 3) assert.equal(await trigger.getAttribute('tabindex'), null);
     }
     assert.deepEqual(errors, []);
-    process.stdout.write('PASS: standalone, nested and late-filled Viewer; one layer, finite navigation and trigger focus\n');
+    process.stdout.write('PASS: standalone, nested, late-filled Viewer and editable Editor; relative duplicate slide 3/4, fixed portal, Zoom > 110%, finite navigation, restored focus\n');
   } finally {
     await browser.close();
   }
