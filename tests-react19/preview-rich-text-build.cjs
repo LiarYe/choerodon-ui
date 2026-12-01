@@ -35,7 +35,7 @@ for (const file of declarations) {
   assert(!/['"](?:react-quill\/lib|parchment\/|quill\/(?:core|blots|modules))/.test(body), file);
 }
 console.log(`${format}: ${declarations.length} published declaration files checked`);
-const react = name => path.dirname(require.resolve(`${name}/package.json`, { paths: [__dirname] }));
+const react = name => path.dirname(require.resolve(`${name}/package.json`, { paths: [path.resolve(__dirname, '..')] }));
 
 function verifySsr(render) {
   assert.equal(typeof window, 'undefined');

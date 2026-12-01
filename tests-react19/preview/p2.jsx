@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { DragDropContext as PublicDragDropContext } from 'choerodon-ui';
+import { Observer } from 'mobx-react';
 import DataSet from '../../components-pro/data-set';
 import Table from '../../components-pro/table';
 import PerformanceTable from '../../components-pro/performance-table';
@@ -20,6 +22,8 @@ const sides = ['source', 'target'];
 function TableScenario({ scenario }) {
   const performance = scenario.startsWith('perf');
   const pair = scenario.endsWith('pair');
+  const publicPair = scenario === 'public-pair';
+  const Context = publicPair ? PublicDragDropContext : DragDropContext;
   const virtual = scenario === 'virtual' || scenario === 'virtual-default';
   const tree = scenario === 'tree';
   const [sets] = useState(() => ({ source: makeSet(virtual ? Array.from({ length: 100 }, (_, i) => `行${i}`) : ['A', 'B', 'C'], tree), target: makeSet(['D', 'E']) }));
@@ -61,10 +65,14 @@ function TableScenario({ scenario }) {
         </Table>}
     </div>
   ))}</div>;
-  return <>{pair ? <DragDropContext onDragEnd={endPair}>{tables}</DragDropContext> : tables}<output id="p2-result">{message}</output></>;
+  return <>{pair ? <Context onDragEnd={endPair}>{tables}</Context> : tables}
+    {publicPair && <Observer>{() => <p>{sides.map((id, i) => (
+      <span key={id}>{i ? ' 右表：' : '左表：'}{sets[id].map(r => r.get('name')).join('、') || '空'}</span>
+    ))}</p>}</Observer>}
+    <output id="p2-result">{message}</output></>;
 }
 
-const scenarios = { pro: 'Pro 单表', 'pro-pair': 'Pro 跨表', perf: 'Performance 单表', 'perf-pair': 'Performance 跨表', veto: 'Pro 否决', rewrite: 'Pro 改写', virtual: 'Pro 虚拟行自定义 clone', 'virtual-default': 'Pro 虚拟行默认 clone', tree: 'Pro 树合并' };
+const scenarios = { pro: 'Pro 单表', 'pro-pair': 'Pro 跨表', 'public-pair': '公开 Context 跨表拖拽', perf: 'Performance 单表', 'perf-pair': 'Performance 跨表', veto: 'Pro 否决', rewrite: 'Pro 改写', virtual: 'Pro 虚拟行自定义 clone', 'virtual-default': 'Pro 虚拟行默认 clone', tree: 'Pro 树合并' };
 export default function P2Demo() {
   const params = new URLSearchParams(window.location.search);
   const [scenario, setScenario] = useState(params.get('scenario') || 'lists');

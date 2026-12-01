@@ -1,4 +1,7 @@
+const legacy = require('./tests/legacy-renderer');
+
 const libDir = process.env.LIB_DIR;
+process.stderr.write(`[root Jest] ${legacy.files.length} React 16 renderer suites isolated; node scripts/test-react16.js --list for paths and reproduction.\n`);
 
 const transformIgnorePatterns = [
   '/dist/',
@@ -6,22 +9,29 @@ const transformIgnorePatterns = [
 ];
 module.exports = {
   verbose: true,
+  roots: ['components', 'components-pro', 'components-dataset', 'components-shared', 'tests', 'tools'].map(dir => `<rootDir>/${dir}`),
   testURL: 'http://localhost',
   setupFiles: ['./tests/setup.js'],
   moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'json', 'md'],
   modulePathIgnorePatterns: ['/_site/', '<rootDir>/tests-react19/'],
   moduleNameMapper: {
     '\\.(css|scss|less)$': 'identity-obj-proxy',
+    ...(!libDir || libDir === 'components' ? {
+      '^choerodon-ui/lib/(.*)$': '<rootDir>/components/$1',
+      '^choerodon-ui/pro/lib/(.*)$': '<rootDir>/components-pro/$1',
+      '^choerodon-ui/shared$': '<rootDir>/components-shared/index.ts',
+      '^choerodon-ui/shared/(.*)$': '<rootDir>/components-shared/$1',
+    } : {}),
     '^choerodon-ui/dataset$': '<rootDir>/components-dataset/index.ts',
     '^choerodon-ui/dataset/(.*)$': '<rootDir>/components-dataset/$1',
   },
-  testPathIgnorePatterns: ['/node_modules/', 'dekko', 'node'],
+  testPathIgnorePatterns: ['/node_modules/', 'dekko', 'node', ...legacy.files.map(file => `<rootDir>/${file.replace(/\./g, '\\.')}$`)],
   transform: {
     '\\.tsx?$': './tools/jest/codePreprocessor',
     '\\.jsx?$': './tools/jest/codePreprocessor',
     '\\.md$': './tools/jest/demoPreprocessor',
   },
-  testRegex: libDir === 'dist' ? 'demo\\.test\\.js$' : '.*\\.test\\.js$',
+  testRegex: libDir === 'dist' ? 'tests[/\\\\]index\\.test\\.js$' : '.*\\.test\\.js$',
   collectCoverageFrom: [
     'components/**/*.{ts,tsx}',
     '!components/*/style/index.tsx',
@@ -50,7 +60,6 @@ module.exports = {
     '!components-pro/_util/*.{ts,tsx}',
   ],
   transformIgnorePatterns,
-  snapshotSerializers: ['enzyme-to-json/serializer'],
   globals: {
     'ts-jest': {
       tsConfig: './tsconfig.test.json',

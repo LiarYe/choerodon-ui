@@ -4,6 +4,7 @@ import { version as domVersion } from 'react-dom';
 import { fireEvent, render, screen } from '@testing-library/react';
 import getContext from '../../../components-shared/context-manager/index.tsx';
 
+const root = createRequire(require.resolve('../../../package.json'));
 const Count = getContext(Symbol('react19-counter'), 0);
 
 function Counter() {
@@ -12,23 +13,38 @@ function Counter() {
   return <button type="button" onClick={() => setCount(count + 1)}>{count}</button>;
 }
 
-test('uses the isolated React 19 runtime', () => {
-  const local = createRequire(__filename);
+const runtimes = ['react', 'react/jsx-runtime', 'react-dom', 'react-dom/client'];
+
+test('loads React 19 and React DOM from the root installation', () => {
   expect(version).toBe('19.3.1');
   expect(domVersion).toBe(version);
-  for (const id of ['react', 'react/jsx-runtime', 'react-dom', 'react-dom/client']) {
-    expect(require.resolve(id)).toBe(local.resolve(id));
+  for (const id of runtimes) {
+    expect(jest.requireActual(id)).toBe(jest.requireActual(root.resolve(`./node_modules/${id}`)));
   }
 });
 
-test('resolves the P1 observer and its React peer from library source', () => {
-  const observer = require.resolve('react-intersection-observer');
-  jest.requireActual('../../../components-pro/picture/Picture.tsx');
-  expect(require.cache[observer]).toBeDefined();
-  expect(observer).toBe(createRequire(__filename).resolve('react-intersection-observer'));
-  const fromObserver = createRequire(observer);
-  expect(fromObserver('../package.json').version).toBe('11.0.1');
-  expect(fromObserver.resolve('react')).toBe(require.resolve('react'));
+test.each([
+  __filename,
+  require.resolve('@testing-library/react'),
+  require.resolve('../../../components/avatar'),
+  require.resolve('react-dom'),
+  require.resolve('react-dom/client'),
+])('shares the root React runtime from %s', entry => {
+  const caller = createRequire(entry);
+  for (const id of runtimes) {
+    const expected = root.resolve(`./node_modules/${id}`);
+    expect(caller.resolve(id)).toBe(expected);
+    expect(caller(id)).toBe(root(expected));
+  }
+});
+
+test('Picture loads the root observer and shares its React peer', () => {
+  const picture = require.resolve('../../../components-pro/picture/Picture.tsx');
+  const observer = createRequire(picture).resolve('react-intersection-observer');
+  expect(observer).toBe(root.resolve('./node_modules/react-intersection-observer'));
+  jest.requireActual(picture);
+  expect(require.cache[observer]?.exports).toBe(jest.requireActual(observer));
+  expect(createRequire(observer)('react')).toBe(root('./node_modules/react'));
 });
 
 test('mounts, increments and unmounts a counter', () => {

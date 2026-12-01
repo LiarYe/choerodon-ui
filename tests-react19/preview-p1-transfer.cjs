@@ -1,8 +1,7 @@
-// Start preview.cjs --p1-transfer on both ports (add --react16 on the first).
+// Start --p1-transfer in the React 16 baseline checkout (--react16) and in the current checkout.
 // Use the playwright-core NODE_PATH from preview-b5.cjs, then run:
 // node tests-react19/preview-p1-transfer.cjs http://localhost:4391 http://localhost:4392
 const assert = require('node:assert/strict');
-const path = require('node:path');
 const { chromium } = require('playwright-core');
 
 async function check(browser, url, major) {
@@ -13,9 +12,7 @@ async function check(browser, url, major) {
   try {
     await page.goto(url);
     const react = await page.locator('output').innerText();
-    const observer = require(path.resolve(__dirname, major === 16 ? '..' : '.', 'node_modules/react-intersection-observer/package.json')).version;
     assert.equal(parseInt(react, 10), major);
-    assert.equal(parseInt(observer, 10), major === 16 ? 8 : 11);
     const content = id => page.locator(`#${id} .c7n-transfer-list-content`).first();
     const list = content('near');
     const far = content('far');
@@ -64,7 +61,7 @@ async function check(browser, url, major) {
     const farAfter = await far.locator('li').count();
     assert(farAfter > 0 && farAfter < 120);
     assert.deepEqual(errors, []);
-    console.log(JSON.stringify({ react, observer, initial, outside, boundary, back, checkedOnReturn: true, farGap, farBefore, farAfter }));
+    console.log(JSON.stringify({ react, initial, outside, boundary, back, checkedOnReturn: true, farGap, farBefore, farAfter }));
   } finally { await page.close(); }
 }
 

@@ -1,5 +1,4 @@
 import React from 'react';
-import { mount, render } from "enzyme";
 import DataSet from "..";
 import Record from '../Record';
 import Tree from '../../../components-pro/tree';
@@ -249,7 +248,7 @@ describe('DataSet Events', () => {
 	})
 
 	describe('beforeDelete', () => {
-		it('beforeDelete-同步-是否会成功触发数据删除前的事件', () => {
+		it('beforeDelete-同步-是否会成功触发数据删除前的事件', async () => {
 			const ds = new DataSet({
 				...commonDs,
 				data: mockData,
@@ -263,9 +262,9 @@ describe('DataSet Events', () => {
 			});
 			const orderIndex = Math.floor((Math.random() * mockData.length));
 			expect(ds.length).toBe(mockData.length);
-			ds.delete(ds.get(orderIndex));
+			await ds.delete(ds.get(orderIndex), false);
 		})
-		it('beforeDelete-同步-是否会成功触发数据删除前的事件', () => {
+		it('beforeDelete-同步-是否会成功触发数据删除前的事件', async () => {
 			const ds = new DataSet({
 				...commonDs,
 				data: mockData,
@@ -277,7 +276,7 @@ describe('DataSet Events', () => {
 			});
 			const orderIndex = Math.floor((Math.random() * mockData.length));
 			expect(ds.length).toBe(mockData.length);
-			ds.delete(ds.get(orderIndex));
+			await ds.delete(ds.get(orderIndex), false);
 			expect(ds.length).toBe(mockData.length);
 		})
 	})

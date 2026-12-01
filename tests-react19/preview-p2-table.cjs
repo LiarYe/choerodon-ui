@@ -275,6 +275,20 @@ async function check(browser, url) {
     }
   }
   try {
+    if (!process.argv[3] || process.argv[3] === 'public-pair') {
+      await page.goto(new URL('/?scenario=public-pair#/p2', url).href);
+      await move('ArrowRight', true);
+      await page.getByText('CANCEL', { exact: true }).waitFor();
+      await order('source', ['A', 'B', 'C']);
+      await order('target', ['D', 'E']);
+      await move('ArrowRight');
+      await order('source', ['B', 'C']);
+      await order('target', ['A', 'D', 'E']);
+      await page.getByText('左表：B、C', { exact: true }).waitFor();
+      await page.getByText('右表：A、D、E', { exact: true }).waitFor();
+      assert.deepEqual(errors, []);
+      if (process.argv[3]) return;
+    }
     if (process.argv[3] === 'clone') {
       await page.goto(new URL('/?scenario=virtual#/p2', url).href);
       await virtualClones();

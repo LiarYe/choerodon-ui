@@ -1,8 +1,6 @@
-import React from 'react';
+import React, { act } from 'react';
 import PerformanceTable from 'choerodon-ui/pro/lib/performance-table';
-import { legacy, render } from '../../../shared/render';
-
-const act = legacy ? require('react-dom/test-utils').act : React.act;
+import { render } from '../../../shared/render';
 
 const data = [{ id: 'a', name: 'Alpha' }, { id: 'b', name: 'Beta' }];
 const columns = [{ key: 'name', dataIndex: 'name', title: 'Name', width: 160 }];

@@ -1,4 +1,4 @@
-export { DragDropContext as default, DragDropContext, Draggable, Droppable } from 'react-beautiful-dnd';
+export { DragDropContext as default, DragDropContext, Draggable, Droppable } from '@hello-pangea/dnd';
 export type {
   DragDropContextProps,
   DraggableChildrenFn,
@@ -15,4 +15,4 @@ export type {
   DropResult,
   NotDraggingStyle,
   ResponderProvided,
-} from 'react-beautiful-dnd';
+} from '@hello-pangea/dnd';

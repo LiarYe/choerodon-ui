@@ -1,5 +1,4 @@
 import React from 'react';
-import { mount, render } from "enzyme";
 import DataSet from "..";
 import Record from '../Record';
 import Field from '../Field';

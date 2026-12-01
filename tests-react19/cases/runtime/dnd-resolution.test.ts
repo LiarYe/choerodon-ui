@@ -1,20 +1,20 @@
 import { createRequire } from 'node:module';
-import * as candidate from '@hello-pangea/dnd';
-import Context, { DragDropContext, Draggable, Droppable } from '../../../components/drag-drop-context';
+import Context, { Draggable, Droppable } from '../../../components/drag-drop-context';
 
-// Type-check the source exports against the candidate's own declarations.
-const source: Pick<typeof candidate, 'DragDropContext' | 'Draggable' | 'Droppable'> = { DragDropContext, Draggable, Droppable };
-
-test('the source entry shares the isolated candidate and its React peers', () => {
-  const entry = require.resolve('@hello-pangea/dnd');
-  const fromCandidate = createRequire(entry);
-  expect(require.resolve('react-beautiful-dnd')).toBe(entry);
-  expect(fromCandidate('../package.json').version).toBe('18.0.1');
+test('public Context and internal drag components use the root Pangea instance', () => {
+  const root = createRequire(require.resolve('../../../package.json'));
+  const internal = createRequire(require.resolve('../../../components/drag-drop-context'));
+  const entry = root.resolve('./node_modules/@hello-pangea/dnd');
+  expect(internal.resolve('@hello-pangea/dnd')).toBe(entry);
+  const fromDnd = createRequire(entry);
   for (const peer of ['react', 'react-dom']) {
-    expect(fromCandidate.resolve(peer)).toBe(require.resolve(peer));
+    const expected = root.resolve(`./node_modules/${peer}`);
+    expect(fromDnd.resolve(peer)).toBe(expected);
+    expect(fromDnd(peer)).toBe(root(expected));
   }
-  expect(Context).toBe(candidate.DragDropContext);
-  expect(source.DragDropContext).toBe(candidate.DragDropContext);
-  expect(source.Draggable).toBe(candidate.Draggable);
-  expect(source.Droppable).toBe(candidate.Droppable);
+  const dnd = jest.requireActual<typeof import('@hello-pangea/dnd')>(entry);
+  expect(jest.requireActual('../../../components').DragDropContext).toBe(dnd.DragDropContext);
+  expect(Context).toBe(dnd.DragDropContext);
+  expect(Draggable).toBe(dnd.Draggable);
+  expect(Droppable).toBe(dnd.Droppable);
 });

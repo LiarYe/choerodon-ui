@@ -1,6 +1,6 @@
 # React 19 升级计划
 
-**下一步：C0a，在临时目录预演候选锁。** 在 `react-19-feature` 分支执行；`master` 继续维护 React 16。本文的“切根”指把仓库根工程的 React 和 ReactDOM 一次性升级到 19，不发布 React 18 过渡版，也不新增长期双版本兼容层。
+**下一步：C0d，在根 React 19 上验证尺寸监听与首次弹层。** 在 `react-19-feature` 分支执行；`master` 继续维护 React 16。本文的“切根”指把仓库根工程的 React 和 ReactDOM 一次性升级到 19，不发布 React 18 过渡版，也不新增长期双版本兼容层。
 
 - 每次只领取一个编号。完成即将该项移入「已完成的工作」对应小节，保留计划描述、技术要求和完成条件，待办区不留副本。修改文件、实际命令、结果和未覆盖项只在交付回复中说明，计划不留执行过程。遇到阻塞，停在该项，不用跳过测试、模拟第三方包装器或放宽 peer 约束代替修复。
 - 领取待办后先定位已有用例，按该项指定的 React 版本与入口单跑。已有断言满足完成条件就不改源码；缺断言先补测试，只有行为不符才修实现。交付时给出可复跑命令、实际执行的断言和未覆盖范围；零用例、只完成编译或只看到页面均不算通过。
@@ -9,7 +9,7 @@
 
 ## 已完成的工作（保留，不重复执行）
 
-本节的 **16 / 19** 分别指根 React 16.14.0 和独立 React 19.3.1。下列结果只覆盖注明的用例；根 19、发布物和消费者验收仍按后续编号执行。
+A、B、P 小节的 **16 / 19** 分别指根 React 16.14.0 和独立 React 19.3.1。下列结果只覆盖注明的用例；根 19、发布物和消费者验收仍按后续编号执行。
 
 ### A｜已可复用的测试与预览入口
 
@@ -83,24 +83,24 @@
 - [x] **P4｜验证富文本入口。** 用同批 ES/CJS 产物在无 DOM 进程导入并渲染 Viewer，断言输出包含正文，且未执行 `react-quill-new`。在浏览器首次挂载前同步调用 `RichText.Quill.register(...)`，确认编辑器能用该模块，原 `options`、toolbar hook、ref、Snow 样式可用。检查发布声明无 `react-quill/lib` 和 Parchment 私有路径。不能保留同步注册时先报告公开 API 影响，不默认为兼容。
 - [x] **P5｜关闭数据兼容项。** 对照现有富文本用例补齐未覆盖情形，不重写编辑器：含图片/格式的历史数据及无末尾换行的数据，从加载、局部编辑、保存到重载和 Viewer，将预期全文（未编辑的操作、格式、嵌图属性和本次修改）与 DataSet 保存值及重载值分别做深比较，不能用 `some(...)` 抽查；未编辑直接加载时不应触发 `onChange` 或置脏，清空须为 `null`。检查外部赋值、选区、双编辑器工具栏、单次粘图/拖图只插一张及禁用插件。列出已移除的 Quill 选项（如 `scrollingContainer`）和调用方改法。**停止条件：** 全文被本次增量替换或重载丢数据，不进入 C0b。
 
-## 二、C0：正式把根工程切到 React 19
+### C0｜正式把根工程切到 React 19
 
 **顺序：C0a 可以在临时目录提前预演；只有上一阶段的切根前事项关闭、候选锁可接受后才执行 C0b。C0b 完成后做 C0c，不在这三步顺带改 Modal 或全库类型。**
 
-### C0a｜在临时目录生成可用的候选锁
+#### C0a｜在临时目录生成可用的候选锁
 
 1. 固定 Node 20.19.6、npm 10.8.2，在三个临时目录分别准备：原根清单＋原锁、C0b 候选清单＋原锁、同一候选清单但不带锁。此步不覆盖正式根锁。
 2. 候选清单采用 C0b 指定版本；按 A3 迁出依赖旧 renderer 的 Enzyme 16 adapter，核对 serializer、setup 和 `@types/enzyme`、`@types/react-is` 带入的旧 React 类型。仅在 A4 验证站点能独立解析后，才从候选根移出站点包。
 3. 各目录运行 `npm install --package-lock-only --strict-peer-deps --ignore-scripts`。遇到 `ERESOLVE`，查明具体 peer 和引入链。对无锁结果与原锁按安装路径比较新增、删除、换版；优先保留兼容的原版本，缩小无关改动。不要直接采用整树重算结果，不用 `--force`、`--legacy-peer-deps` 或全树 overrides。
 4. 在选定候选目录运行 `npm ci --strict-peer-deps --ignore-scripts` 和 `npm ls react react-dom @types/react @types/react-dom --all`。**完成条件：** 候选可复装，React/DOM 运行时各只有一份 19.3.1；旧类型链已移除或明确隔离，不混入公开类型；能解释保留的锁差异。这不是含生命周期的正式安装。
 
-### C0b｜一次修改正式根清单、DnD 入口和锁
+#### C0b｜一次修改正式根清单、DnD 入口和锁
 
 1. 根开发依赖 `react`、`react-dom` 精确固定 `19.3.1`，消费者仍使用 `peerDependencies`，范围先限 `^19.3.1`。根运行时依赖 `react-is` 固定 `19.3.1`，根 `@types/react`、`@types/react-dom` 固定 `19.3.0`；不要强制改其他包私有的 `react-is`。
 2. 根运行时依赖改用 `react-intersection-observer@11.0.1`、`@hello-pangea/dnd@18.0.1`。修改 [拖拽统一入口](../components/drag-drop-context/index.tsx) 从新包导出；保留公开 `DragDropContext`、`customDragDropContenxt` 的拼写、回调和自定义 clone。移除根旧 DnD、`@types/react-beautiful-dnd` 和无其他调用方的 `react-redux@7.2.0`。保留根锁中的 Lightbox 3.33.1、react-quill-new 3.8.3、Quill 2.0.3、quill-delta 5.1.0，不重装旧包。
 3. 应用 C0a 确定的锁，在干净工作目录运行 `npm ci --strict-peer-deps`（**不加** `--ignore-scripts`），再运行 `npm ls react react-dom react-is mobx mobx-react mobx-react-lite --all`。**完成条件：** 安装及生命周期成功、根不触发站点宽松安装、React/DOM 各一份；MobX 继续使用 6.16.1、mobx-react 9.2.2、mobx-react-lite 4.1.1。
 
-### C0c｜让测试、类型检查、浏览器预览使用同一个根实例
+#### C0c｜让测试、类型检查、浏览器预览使用同一个根实例
 
 1. 保留 `tests-react19/cases`。调整 `tests-react19/jest.config.cjs`、`preview.cjs`、`tsconfig*.json` 和子工程清单/锁：React、ReactDOM、JSX runtime、DOM/client 和类型统一到根；删除 observer 候选映射、A3 仅对 DataSet 生效的 Jest/webpack `react-is` 解析及旧 DnD 名到 Pangea 的别名。若 RTL 的 peer 会在子工程重新安装 React，迁移相关测试依赖，不只改版本字符串。
 2. 更新 runtime 测试：断言正式组件、RTL、ReactDOM 实际使用同一根 React；Picture 使用根 observer；公开 Context 与内部 `Draggable`、`Droppable` 来自同一根 DnD。检查 TS 的实际解析路径及预览 bundle，不允许混入第二份运行时。

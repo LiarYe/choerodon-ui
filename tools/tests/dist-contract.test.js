@@ -53,14 +53,31 @@ files.filter(file => /\.(js|css)$/.test(file)).forEach(file => {
 assert(!SideEffectsFlagPlugin.moduleHasSideEffects('es/button/index.js', manifest.sideEffects, new Map()));
 
 const dependencies = {
-  react: 'react/umd/react.production.min.js',
-  'react-dom': 'react-dom/umd/react-dom.production.min.js',
   mobx: 'mobx/dist/mobx.umd.production.min.js',
   moment: 'moment/min/moment.min.js',
 };
 const sources = Object.fromEntries(Object.entries(dependencies).map(([name, request]) => [
   name, fs.readFileSync(require.resolve(request), 'utf8'),
 ]));
+
+const needsNavigator = !global.navigator;
+
+function installHost(window) {
+  // The Node-loaded renderer needs the same DOM as the bundle under test.
+  global.window = window;
+  global.document = window.document;
+  if (needsNavigator) global.navigator = window.navigator;
+  window.React = require('react');
+  window.ReactDOM = require('react-dom');
+  Object.values(sources).forEach(source => window.eval(source));
+}
+
+function closeHost(window) {
+  window.close();
+  delete global.window;
+  delete global.document;
+  if (needsNavigator) delete global.navigator;
+}
 
 function assertProDefaults(window, value, label) {
   const context = value.Table.contextType._currentValue;
@@ -77,16 +94,17 @@ function assertProDefaults(window, value, label) {
   assert.strictEqual(getConfig('tableColumnAlign')({}, dataSet.getField('amount'), dataSet.current), 'right', `${label}: numeric alignment`);
   const container = window.document.createElement('div');
   window.document.body.appendChild(container);
+  const tableRoot = require('react-dom/client').createRoot(container);
   try {
-    window.ReactDOM.render(window.React.createElement(value.Table, {
+    window.ReactDOM.flushSync(() => tableRoot.render(window.React.createElement(value.Table, {
       dataSet,
       pagination: false,
       columns: [{ name: 'amount', header: 'Amount' }],
-    }), container);
+    })));
     assert(container.querySelector('.c7n-pro-table'), `${label}: mounted table`);
     assert(container.textContent.includes('42'), `${label}: rendered record`);
   } finally {
-    window.ReactDOM.unmountComponentAtNode(container);
+    tableRoot.unmount();
     container.remove();
   }
 }
@@ -96,7 +114,7 @@ for (const file of scripts.filter(name => !name.includes('demo-data-mock'))) {
     const dom = new JSDOM('', { url: 'http://localhost/', runScripts: 'outside-only' });
     const { window } = dom;
     try {
-      Object.values(sources).forEach(source => window.eval(source));
+      installHost(window);
       const modules = { react: window.React, 'react-dom': window.ReactDOM, mobx: window.mobx, moment: window.moment };
       let value;
       if (format === 'commonjs') {
@@ -128,7 +146,7 @@ for (const file of scripts.filter(name => !name.includes('demo-data-mock'))) {
       if (pro) assertProDefaults(window, value, `${file}: ${format}`);
       console.log(`PASS actual dist ${file}: ${format}, components${locales ? ' + locales' : ''}`);
     } finally {
-      window.close();
+      closeHost(window);
     }
   }
 }
@@ -137,7 +155,7 @@ for (const file of scripts.filter(name => name.includes('-pro'))) {
     const dom = new JSDOM('', { url: 'http://localhost/', runScripts: 'outside-only' });
     const { window } = dom;
     try {
-      Object.values(sources).forEach(source => window.eval(source));
+      installHost(window);
       const base = file.replace('-pro', '');
       const sequence = order === 'pro-only' ? [file] : order === 'base-pro' ? [base, file] : [file, base];
       sequence.forEach(name => window.eval(fs.readFileSync(path.join(directory, name), 'utf8')));
@@ -145,7 +163,7 @@ for (const file of scripts.filter(name => name.includes('-pro'))) {
       assertProDefaults(window, window[name], `${file}: ${order}`);
       console.log(`PASS actual dist ${file}: ${order}, default UI config + Table mount`);
     } finally {
-      window.close();
+      closeHost(window);
     }
   }
 }

@@ -1,5 +1,5 @@
 import React from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
+import { renderToStaticMarkup } from 'react-dom/server.node';
 import Result from 'choerodon-ui/lib/result/index.tsx';
 import defaults from 'choerodon-ui/lib/configure/default';
 

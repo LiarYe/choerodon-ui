@@ -19,10 +19,14 @@ manifest.cold.forEach(entry => assert(components.includes(entry.file), `Unlisted
 assert.strictEqual(manifest.cold.length, 2);
 fs.mkdirSync(output, { recursive: true });
 
+const legacy = require('../tests/legacy-renderer');
+const excluded = components.concat(dataset).filter(file => legacy.files.includes(file));
+process.stdout.write(`React 16 baseline only (${legacy.revision}):\n${excluded.join('\n')}\nRun node scripts/test-react16.js --list for reproduction.\n`);
+const onRoot = file => !excluded.includes(file);
 const stages = [
   { name: 'aliases', files: ['tests/mobx-source-alias.test.js'] },
-  { name: 'dataset', files: dataset },
-  { name: 'components', files: components },
+  { name: 'dataset', files: dataset.filter(onRoot) },
+  { name: 'components', files: [...components.filter(onRoot), 'tests/mobx-observer.test.js'] },
   ...manifest.cold.map(entry => ({ ...entry, files: [entry.file] })),
 ];
 const results = stages.map(stage => {

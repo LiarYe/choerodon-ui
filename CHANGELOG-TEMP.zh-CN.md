@@ -1,5 +1,11 @@
 ## 2026-12-01
 
+- 根工程从 React 16.14.0 切换到 React 和 React DOM 19.3.1，两者的 peer 依赖范围调整为 `^19.3.1`。同步升级根 `react-is` 至 19.3.1、React 和 React DOM 类型至 19.3.0；依赖旧 Enzyme 渲染器的测试保留在 React 16 环境中。
+- 根工程将 `react-beautiful-dnd` 替换为 `@hello-pangea/dnd@18.0.1`，并将 `react-intersection-observer` 升级至 11.0.1。跨表拖拽继续使用 `choerodon-ui` 导出的 `DragDropContext`，保留 `customDragDropContenxt`、原有回调和自定义拖拽副本。
+- 独立 React 19 工程的测试、类型检查和浏览器预览统一从根工程解析 React，移除临时依赖别名。新增跨表拖拽示例，覆盖取消与落行；CI 增加独立工程测试和预览构建，检查预览未打入第二份 React。全库类型适配和发布包验收仍按后续计划执行。
+
+## 2026-12-01
+
 - 在独立 React 19 工程中补充 DataSet Record 和 MobX `observer` 的回归用例及交互示例：元素和 Fragment 写入 Record 后保留原引用，不被转为 observable；普通嵌套数据仍可观察，修改后页面文字随之更新。
 - 为独立工程的 DataSet 测试和预览指定 `react-is@19.3.1`，并同步 `@types/react-is@19.3.0`；根工程继续使用 React 16.14.0，不改变组件公共 API。
 - 根依赖安装不再自动安装文档站工具。开发、构建或部署站点前需显式运行 `npm run install:legacy`；站点直接声明复制、无限滚动、国际化和文档标题依赖，客户端与服务端渲染不再依赖根目录中的副本。

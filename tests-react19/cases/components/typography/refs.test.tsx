@@ -1,5 +1,5 @@
 import { createRef } from 'react';
-import { legacy, render } from '../../../shared/render';
+import { render } from '../../../shared/render';
 import Typography from '../../../../components-pro/typography/Typography';
 import Base from '../../../../components-pro/typography/Base';
 
@@ -11,7 +11,7 @@ test('cleans up the previous pair before attaching replacement refs', () => {
   const events: string[] = [];
   const track = (name: string) => jest.fn((node: HTMLElement | null) => {
     events.push(node ? name : `${name} null`);
-    if (!legacy && node) return () => { events.push(`${name} cleanup`); };
+    if (node) return () => { events.push(`${name} cleanup`); };
     return undefined;
   });
   const ref = track('ref');
@@ -29,8 +29,7 @@ test('cleans up the previous pair before attaching replacement refs', () => {
   expect(content).toHaveBeenLastCalledWith(article);
   unmount();
   expect(objectRef.current).toBeNull();
-  const detach = legacy ? 'null' : 'cleanup';
-  expect(events).toEqual(['ref', 'content', `ref ${detach}`, `content ${detach}`, 'content', `content ${detach}`]);
+  expect(events).toEqual(['ref', 'content', 'ref cleanup', 'content cleanup', 'content', 'content cleanup']);
 });
 
 test('Base measures the forwarded DOM node without reattaching on update', () => {
@@ -38,7 +37,7 @@ test('Base measures the forwarded DOM node without reattaching on update', () =>
   const cleanup = jest.fn();
   const ref = jest.fn((node: HTMLDivElement | null) => {
     if (node) Object.defineProperty(node, 'scrollWidth', { get: measure });
-    return legacy ? undefined : cleanup;
+    return cleanup;
   });
   const { container, rerender, unmount } = render(<Base component="div" ellipsis ref={ref}>first</Base>);
   expect(ref).toHaveBeenCalledWith(container.firstChild);
@@ -46,6 +45,5 @@ test('Base measures the forwarded DOM node without reattaching on update', () =>
   rerender(<Base component="div" ellipsis ref={ref}>updated</Base>);
   expect(ref).toHaveBeenCalledTimes(1);
   unmount();
-  if (legacy) expect(ref).toHaveBeenLastCalledWith(null);
-  else expect(cleanup).toHaveBeenCalledTimes(1);
+  expect(cleanup).toHaveBeenCalledTimes(1);
 });

@@ -1,3 +1,4 @@
+const { realpathSync } = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
 const webpack = require('webpack');
@@ -6,27 +7,25 @@ const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const less = require('../tools/lessImplementation');
 
 const root = path.resolve(__dirname, '..');
-const legacy = process.argv.includes('--react16');
-const local = name => path.dirname(require.resolve(`${name}/package.json`, { paths: [legacy ? root : __dirname] }));
 const source = name => path.join(root, name);
-const defaultEntry = legacy && process.argv.includes('--b7') ? './preview/b7.jsx' : './preview/main.tsx';
+const local = name => source(`node_modules/${name}`);
+const version = require(path.join(local('react'), 'package.json')).version;
+if (process.argv.includes('--react16') || process.argv.includes('--b7') || !version.startsWith('19.')) {
+  throw new Error(`Root React is ${version}. For React 16 comparisons, run the preview from a React 16 baseline checkout.`);
+}
+const defaultEntry = './preview/main.tsx';
 const entry = process.argv.includes('--b10-resize-upload') ? './preview/b10-resize-upload.jsx' : defaultEntry;
 const tableFormEntry = process.argv.includes('--b10-table-form') ? './preview/b10-table-form.jsx' : entry;
-const p1Transfer = process.argv.includes('--p1-transfer');
+const demo = process.argv.includes('--p1-transfer') ? './preview/p1-transfer.jsx' : tableFormEntry;
 const compiler = webpack({
   context: __dirname,
   mode: 'development',
   // Direct component imports need the library's UI defaults before the first render.
-  entry: ['./preview/index.html', source('components/configure/index.tsx'), p1Transfer ? './preview/p1-transfer.jsx' : tableFormEntry],
+  entry: ['./preview/index.html', source('components/configure/index.tsx'), demo],
   output: { path: path.join(__dirname, 'dist'), publicPath: '/', filename: 'preview.js' },
   resolve: {
     extensions: ['.tsx', '.ts', '.jsx', '.js', '.json'],
     alias: {
-      ...(!legacy && { 'react-beautiful-dnd$': local('@hello-pangea/dnd') }),
-      ...(legacy && { 'react-dom/client$': path.join(__dirname, 'preview/client16.js') }),
-      'react-intersection-observer$': require.resolve('react-intersection-observer', { paths: [legacy ? root : __dirname] }),
-      react: local('react'),
-      'react-dom': local('react-dom'),
       'choerodon-ui$': source('components'),
       'choerodon-ui/lib': source('components'),
       'choerodon-ui/es': source('components'),
@@ -52,39 +51,40 @@ const compiler = webpack({
     { test: /\.(woff2?|ttf|eot|svg|png|gif|jpe?g)$/i, type: 'asset/resource' },
     { test: /\.html$/, type: 'asset/resource', generator: { filename: '[name][ext]' } },
   ] },
-  plugins: [
-    new MiniCssExtractPlugin({ filename: 'preview.css' }),
-    ...(!legacy ? [new webpack.NormalModuleReplacementPlugin(/^react-is$/, resource => {
-      if (resource.context.startsWith(source('components-dataset') + path.sep)) {
-        resource.request = require.resolve('react-is');
-      }
-    })] : []),
-  ],
+  plugins: [new MiniCssExtractPlugin({ filename: 'preview.css' })],
   stats: 'errors-warnings',
 });
 
-// Check the compiled graph, including dependencies imported from outside tests-react19.
+// webpack resolves symlinks by default; inspect actual modules, including async chunks.
 compiler.hooks.afterCompile.tap('React19Resolution', compilation => {
+  const tracked = ['react', 'react-dom', 'react-intersection-observer', '@hello-pangea/dnd'];
   const seen = new Set();
-  for (const { resource } of compilation.modules) {
-    if (resource && /[\\/]node_modules[\\/]react-intersection-observer[\\/]/.test(resource)) {
-      const expected = path.join(legacy ? root : __dirname, 'node_modules/react-intersection-observer') + path.sep;
-      if (!resource.startsWith(expected)) compilation.errors.push(new Error(`Unexpected observer: ${resource}`));
+  let transferObserver = false;
+  for (const mod of compilation.modules) {
+    const { resource, resourceResolveData: info } = mod;
+    const name = info?.descriptionFileData?.name;
+    if (name === 'react-beautiful-dnd') compilation.errors.push(new Error(`Legacy DnD: ${resource}`));
+    const hasImporter = predicate => [...compilation.moduleGraph.getIncomingConnections(mod)]
+      .some(({ originModule }) => originModule?.resource && predicate(originModule.resource));
+    if (name === 'react-intersection-observer' && hasImporter(file => path.relative(source('components/transfer/item.tsx'), file) === '')) {
+      transferObserver = true;
     }
-    if (resource && /[\\/]node_modules[\\/](?:react-beautiful-dnd|@hello-pangea[\\/]dnd)[\\/]/.test(resource)) {
-      const expected = local(legacy ? 'react-beautiful-dnd' : '@hello-pangea/dnd') + path.sep;
-      if (!resource.startsWith(expected)) compilation.errors.push(new Error(`Unexpected DnD implementation: ${resource}`));
-    }
-    const match = resource && resource.match(/[\\/]node_modules[\\/](react(?:-dom)?)[\\/]/);
-    if (!match) continue;
-    if (!resource.startsWith(local(match[1]) + path.sep)) {
-      compilation.errors.push(new Error(`Unexpected React module: ${resource}`));
-    }
-    seen.add(match[1]);
+    const sourceReactIs = name === 'react-is' && hasImporter(file => {
+      const parts = path.relative(root, file).split(path.sep);
+      return ['components', 'components-pro', 'components-dataset', 'components-shared'].includes(parts[0]) && !parts.includes('node_modules');
+    });
+    if (!tracked.includes(name) && !sourceReactIs) continue;
+    if (path.relative(realpathSync(local(name)), realpathSync(info.descriptionFileRoot)) !== '') {
+      compilation.errors.push(new Error(`Unexpected ${name}: ${resource}`));
+    } else seen.add(name);
   }
-  for (const pkg of ['react', 'react-dom']) {
-    if (!seen.has(pkg)) compilation.errors.push(new Error(`Missing preview dependency: ${pkg}`));
+  if (demo === './preview/p1-transfer.jsx' && !transferObserver) {
+    compilation.errors.push(new Error('Missing preview dependency: components/transfer/item.tsx -> react-intersection-observer'));
   }
+  for (const name of demo === defaultEntry ? [...tracked, 'react-is'] : ['react', 'react-dom']) {
+    if (!seen.has(name)) compilation.errors.push(new Error(`Missing preview dependency: ${name}`));
+  }
+  console.log('Preview module graph:', [...seen].sort().map(name => realpathSync(local(name))).join(', '));
 });
 
 if (process.argv.includes('--build')) {
@@ -97,5 +97,5 @@ if (process.argv.includes('--build')) {
   const serve = middleware(compiler);
   http.createServer((req, res) => serve(req, res, () => {
     res.writeHead(404).end();
-  })).listen(port, 'localhost', () => process.stdout.write(`React ${legacy ? 16 : 19} preview: http://localhost:${port}/\n`));
+  })).listen(port, 'localhost', () => process.stdout.write(`React ${version} preview: http://localhost:${port}/\n`));
 }

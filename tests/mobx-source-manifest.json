@@ -48,6 +48,7 @@
     "components-pro/table/__tests__/group-inputs.test.js",
     "components-pro/table/__tests__/customized-lifecycle.test.js",
     "components-pro/performance-table/__tests__/customization-debounce.test.js",
+    "components-pro/performance-table/__tests__/customization-cold.test.js",
     "components-pro/select/__tests__/selected-data.test.js",
     "components-pro/cascader/__tests__/selected-data.test.js",
     "components-pro/performance-table/__tests__/customized-lifecycle.test.js",
@@ -63,7 +64,7 @@
     },
     {
       "name": "performance-table-first-instance",
-      "file": "components-pro/performance-table/__tests__/customization-debounce.test.js",
+      "file": "components-pro/performance-table/__tests__/customization-cold.test.js",
       "testNamePattern": "^PerformanceTable customization debounce keeps the cold first and second instance saves inside actions with forwarded arguments$"
     }
   ]

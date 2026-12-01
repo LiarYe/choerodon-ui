@@ -1,8 +1,3 @@
-// const React = require('react');
-//
-// eslint-disable-next-line no-console
-// console.log('Current React Version:', React.version);
-
 import defaults from 'choerodon-ui/lib/configure/default';
 import configure from 'choerodon-ui/dataset/configure';
 
@@ -23,16 +18,7 @@ if (typeof window !== 'undefined') {
 global.requestAnimationFrame = cb => setTimeout(cb, 0);
 global.cancelAnimationFrame = cb => clearTimeout(cb, 0);
 
-const Enzyme = require('enzyme');
-
-let Adapter;
-if (process.env.REACT === '15') {
-  Adapter = require('enzyme-adapter-react-15'); // eslint-disable-line
-} else {
-  Adapter = require('enzyme-adapter-react-16');
-}
-
-Enzyme.configure({ adapter: new Adapter() });
+global.IS_REACT_ACT_ENVIRONMENT = true;
 
 if (typeof HTMLCanvasElement !== 'undefined') {
   HTMLCanvasElement.prototype.getContext = function getContext() {
