@@ -1,5 +1,12 @@
 ## 2026-12-02
 
+- Pro Modal 在无 Provider 时为同时打开的弹窗复用一个 React root，有 Provider 时仍使用指定的 portal。修复首次打开后立即关闭非顶层或无遮罩弹窗时漏调 `afterClose`、数字 key 关闭失效，以及旧关闭计时器误关同 key 重开弹窗的问题。
+- Pro Tooltip 单例等待首次挂载完成后按调用顺序处理显示和隐藏，保留可取消的延迟任务；修复鼠标快速进出浮层后提示不消失的问题。无 DOM 时调用 `show()`、`hide()` 均正常返回。
+- `getReactNodeText` 在 React 提交后读取复合节点文本，成功或渲染失败时均清理临时容器。保留 `Promise<string>` 接口、`0` 返回空字符串及无 DOM 回退行为；Tabs 的 `onTabsChange` 仍返回完整页签标题。
+- 在独立 React 19 工程中补充 Pro Modal、CodeArea 与 Tooltip 联动、Tabs 文本提取的回归用例和交互示例，将 C3a、C3b、C4 归入已完成工作。预览入口统一加载基础库和 Pro 样式，修复 Tabs、CodeArea 等示例缺少样式的问题，不改变使用方的样式引入方式。
+
+## 2026-12-02
+
 - 在 React 19 下，ResizeObserver 直接测量宿主节点，保留首次测量、尺寸变化通知及禁用或卸载时断开监听的行为，不新增 DOM 包装。Trigger 首次打开弹层后，点击触发器或弹层内部保持打开，点击外部才关闭。
 - 调整 Typography、AutoComplete、Pro 字段和 Menu 的 ref 处理：保留原有聚焦能力和公开实例，替换或卸载时执行回调 ref 的清理函数并清空对象 ref。`Menu.Item` 的 ref 仍指向组件实例，虚拟行的 `attribute.ref` 与测量回调收到同一个 `li`。
 - 基础 `Modal.confirm` 为每个弹窗创建独立的 React root。打开后立即调用 `destroy()` 不触发取消回调；已显示的弹窗在退出动画结束后卸载，修复关闭时闪现和退场期间重复点击触发回调的问题。

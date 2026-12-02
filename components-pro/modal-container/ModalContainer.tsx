@@ -1,5 +1,6 @@
 import React, { Component, CSSProperties, Key, memo, forwardRef, ForwardRefExoticComponent, PropsWithoutRef, RefAttributes } from 'react';
-import { createPortal, render } from 'react-dom';
+import { createPortal } from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import { action, observable, runInAction, makeObservable } from 'mobx';
 import { observer } from 'mobx-react';
 import classNames from 'classnames';
@@ -155,9 +156,28 @@ export class ModalContainerClass extends Component<ModalContainerProps> implemen
 
   isUnMount = false;
 
-  delayToActive?: boolean;
+  private readonly committedVisible = new Set<string>();
 
-  timeID?: number;
+  private readonly completedCloses = new Set<string>();
+
+  private readonly pendingCloses = new Map<string, { timer: number; delayActive: boolean }>();
+
+  private recordVisibleModals() {
+    const { modals } = this.state;
+    this.committedVisible.clear();
+    modals.forEach(({ key, hidden }) => {
+      if (!hidden) this.committedVisible.add(String(key));
+    });
+  }
+
+  private cancelPendingClose(key: string) {
+    const pending = this.pendingCloses.get(key);
+    if (pending) {
+      clearTimeout(pending.timer);
+      this.pendingCloses.delete(key);
+    }
+  }
+
 
   get baseOffsets() {
     const offsets = {
@@ -222,15 +242,19 @@ export class ModalContainerClass extends Component<ModalContainerProps> implemen
       this.maskHidden = true;
       this.active = false;
       this.drawerOffsets = { 'slide-up': [], 'slide-right': [], 'slide-down': [], 'slide-left': [] };
-      this.top();
-      ModalManager.registerMousePosition();
     });
   }
 
+  componentDidMount() {
+    this.recordVisibleModals();
+    this.isUnMount = false;
+    this.top();
+    ModalManager.registerMousePosition();
+  }
+
   handleAnimationEnd = (modalKey, isEnter) => {
-    if (this.timeID) {
-      clearTimeout(this.timeID);
-      delete this.timeID;
+    if (!isEnter) {
+      this.cancelPendingClose(String(modalKey));
     }
 
     const { modals } = this.state;
@@ -239,9 +263,10 @@ export class ModalContainerClass extends Component<ModalContainerProps> implemen
     if (index !== -1) {
       const props = modals[index];
       if (!isEnter) {
-        this.delayToActive = false;
+        if (!props.hidden || this.completedCloses.has(String(modalKey))) return;
         modals.splice(index, 1);
         if (!props.destroyOnClose) {
+          this.completedCloses.add(String(modalKey));
           modals.unshift(props);
         }
         if (props.afterClose) {
@@ -309,6 +334,7 @@ export class ModalContainerClass extends Component<ModalContainerProps> implemen
   }
 
   componentDidUpdate(prevProps) {
+    this.recordVisibleModals();
     const { location } = prevProps;
     const { location: currentLocation } = this.props;
     if (location && currentLocation && location.pathname !== currentLocation.pathname) {
@@ -317,10 +343,8 @@ export class ModalContainerClass extends Component<ModalContainerProps> implemen
   }
 
   componentWillUnmount() {
-    if (this.timeID) {
-      clearTimeout(this.timeID);
-      delete this.timeID;
-    }
+    this.pendingCloses.forEach(({ timer }) => clearTimeout(timer));
+    this.pendingCloses.clear();
 
     const { modals, mount } = this.state;
     this.isUnMount = true;
@@ -399,7 +423,7 @@ export class ModalContainerClass extends Component<ModalContainerProps> implemen
 
   findIndex(modalKey, forceString = false) {
     const { modals } = this.state;
-    return modals.findIndex(({ key }) => (forceString ? String(key) : key) === modalKey);
+    return modals.findIndex(({ key }) => forceString ? String(key) === String(modalKey) : key === modalKey);
   }
 
   open(props: ModalProps) {
@@ -415,6 +439,8 @@ export class ModalContainerClass extends Component<ModalContainerProps> implemen
         `The modal which opened has no key, please provide a key or set the \`destroyOnClose\` as true.`,
       );
     } else {
+      this.cancelPendingClose(String(props.key));
+      this.completedCloses.delete(String(props.key));
       const index = this.findIndex(props.key);
       if (index !== -1) {
         modals.splice(index, 1);
@@ -435,12 +461,12 @@ export class ModalContainerClass extends Component<ModalContainerProps> implemen
     if (target) {
       if (!target.hidden) {
         const activeModalIndex: number = isTop ? findLastIndex<ModalProps>(modals, ({ mask, hidden }) => Boolean(!hidden && mask)) : -1;
-        if (modals[activeModalIndex] === target) {
-          this.delayToActive = true;
-          // 存在打开 modal 又立马关闭的场景, Animate onEnd 无法保证执行, 导致 delayToActive 未清空, setTimeout 兜底
-          this.timeID = window.setTimeout(() => {
-            this.handleAnimationEnd(props.key, false);
-          }, 500);
+        const key = String(props.key);
+        const delayActive = modals[activeModalIndex] === target;
+        if (delayActive || !this.committedVisible.has(key)) {
+          // Animate cannot emit leave if its child was first committed hidden.
+          const timer = window.setTimeout(() => this.handleAnimationEnd(key, false), 500);
+          this.pendingCloses.set(key, { timer, delayActive });
         }
       }
       Object.assign(target, props, { hidden: true });
@@ -449,8 +475,8 @@ export class ModalContainerClass extends Component<ModalContainerProps> implemen
   }
 
   update(props: ModalProps) {
-    const { modals: originModals } = this.state;
-    const modals = [...originModals];
+    // Like open/close, keep same-turn changes visible before React commits setState.
+    const { modals } = this.state;
     if (props.key) {
       const index = this.findIndex(props.key);
       if (index !== -1) {
@@ -478,7 +504,8 @@ export class ModalContainerClass extends Component<ModalContainerProps> implemen
     const { modals } = this.state;
     const { context } = this;
     const indexes = { 'slide-up': 1, 'slide-right': 1, 'slide-down': 1, 'slide-left': 1 };
-    const activeModalIndex: number = isTop && !this.delayToActive ? findLastIndex<ModalProps>(modals, ({ mask, hidden }) => Boolean(!hidden && mask)) : -1;
+    const delayActive = Array.from(this.pendingCloses.values()).some(close => close.delayActive);
+    const activeModalIndex: number = isTop && !delayActive ? findLastIndex<ModalProps>(modals, ({ mask, hidden }) => Boolean(!hidden && mask)) : -1;
     const activeModal: ModalProps | undefined = modals[activeModalIndex];
     let maskTransition = true;
     const offsetContainer = this.getOffsetContainer();
@@ -700,6 +727,8 @@ ModalContainer.displayName = 'ModalContainer';
 
 export default ModalContainer;
 
+let pendingDefaultHost: Promise<void> | undefined;
+
 export async function getContainer(): Promise<IModalContainer> {
   const { length } = containerInstances;
   if (length) {
@@ -708,9 +737,13 @@ export async function getContainer(): Promise<IModalContainer> {
       return container ? container.tagName.toLowerCase() === 'body' : false;
     }) || containerInstances[0];
   }
-  await new Promise(resolve => {
-    render(<ModalContainer />, getRoot(), resolve as (() => void) | undefined);
-  });
+  if (!pendingDefaultHost) {
+    pendingDefaultHost = new Promise<void>(resolve => {
+      const root = createRoot(getRoot()!);
+      root.render(<ModalContainer ref={instance => { if (instance) resolve(); }} />);
+    }).finally(() => { pendingDefaultHost = undefined; });
+  }
+  await pendingDefaultHost;
   return getContainer();
 }
 

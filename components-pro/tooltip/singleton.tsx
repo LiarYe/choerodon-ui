@@ -1,16 +1,15 @@
 import React, {
-  createRef,
   forwardRef,
   ForwardRefExoticComponent,
-  RefObject,
   useCallback,
   useContext,
   useImperativeHandle,
+  useLayoutEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react';
-import { render } from 'react-dom';
-import defer from 'lodash/defer';
+import { createRoot } from 'react-dom/client';
 import { TooltipManager } from 'choerodon-ui/shared';
 import { TooltipContainerRef, TooltipManagerType } from 'choerodon-ui/shared/tooltip-manager';
 import ConfigContext from 'choerodon-ui/lib/config-provider/ConfigContext';
@@ -19,6 +18,7 @@ import { getGlobalPopupContainer } from 'choerodon-ui/lib/trigger/Popup';
 import Tooltip, { TooltipProps } from './Tooltip';
 import TaskRunner from '../_util/TaskRunner';
 import isMobile from '../_util/isMobile';
+import { canUseDom } from '../_util/styleChecker';
 
 export const suffixCls = 'singleton-tooltip';
 
@@ -51,12 +51,19 @@ const TooltipContainer: ForwardRefExoticComponent<any> = forwardRef<TooltipConta
     });
     return task;
   }, [task]);
+  const enterTimer = useRef<number | undefined>(undefined);
+  useLayoutEffect(() => () => {
+    window.clearTimeout(enterTimer.current);
+    task.cancel();
+  }, [task]);
   const handlePopupMouseEnter = useCallback(() => {
-    if (!isMobile()) {
-      task.cancel();
-    }
+    window.clearTimeout(enterTimer.current);
+    enterTimer.current = window.setTimeout(() => {
+      if (!isMobile()) task.cancel();
+    }, 1);
   }, [task]);
   const handlePopupMouseLeave = useCallback(() => {
+    window.clearTimeout(enterTimer.current);
     if (!isMobile()) {
       close();
     }
@@ -67,7 +74,7 @@ const TooltipContainer: ForwardRefExoticComponent<any> = forwardRef<TooltipConta
   }), [open, close]);
 
   return (
-    <Tooltip {...tooltipProps} onPopupMouseEnter={()=>defer(handlePopupMouseEnter)} onPopupMouseLeave={handlePopupMouseLeave} />
+    <Tooltip {...tooltipProps} onPopupMouseEnter={handlePopupMouseEnter} onPopupMouseLeave={handlePopupMouseLeave} />
   );
 });
 
@@ -90,33 +97,33 @@ function getRoot() {
   return root;
 }
 
-async function getContainer(): Promise<RefObject<TooltipContainerRef>> {
+let pending: Promise<TooltipContainerRef> | undefined;
+
+function getContainer(): Promise<TooltipContainerRef | undefined> {
+  if (!canUseDom()) return Promise.resolve(undefined);
   const { container } = TooltipManager;
-  if (container && container.current) {
-    return container;
+  if (container?.current) return Promise.resolve(container.current);
+  if (!pending) {
+    const root = createRoot(getRoot()!);
+    pending = new Promise(resolve => {
+      root.render(<TooltipContainer ref={(current: TooltipContainerRef | null) => {
+        TooltipManager.container = current ? { current } : undefined;
+        if (current) {
+          pending = undefined;
+          resolve(current);
+        }
+      }} />);
+    });
   }
-  return new Promise(resolve => {
-    const root = getRoot();
-    if (root) {
-      const ref = createRef<TooltipContainerRef>();
-      TooltipManager.container = ref;
-      render(<TooltipContainer ref={ref} />, root, () => resolve(ref));
-    }
-  });
+  return pending;
 }
 
 export async function show(target: HTMLElement, props: TooltipProps, duration = 100): Promise<TaskRunner | undefined> {
   const container = await getContainer();
-  const { current } = container;
-  if (current) {
-    return current.open(target, props, duration);
-  }
+  return container?.open(target, props, duration);
 }
 
 export async function hide(duration = 100): Promise<TaskRunner | undefined> {
   const container = await getContainer();
-  const { current } = container;
-  if (current) {
-    return current.close(duration);
-  }
+  return container?.close(duration);
 }

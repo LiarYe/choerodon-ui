@@ -87,6 +87,29 @@ test('commits real input and accepts external controlled values on the same edit
   expect(mounted).toHaveBeenCalledTimes(1);
 });
 
+test('label help opens over the real editor without interrupting Tab, input or blur commit', async () => {
+  const mounted = jest.fn();
+  const changed = jest.fn();
+  render(<CodeArea defaultValue="" label="Code" labelLayout="float" showHelp="label" help="Editor help" options={{ indentUnit: 2 }} editorDidMount={mounted} onChange={changed} />);
+  const help = container.querySelector('.icon-help');
+  const editor = mounted.mock.calls[0][0];
+  const input = editor.getInputField();
+  await act(async () => { help.dispatchEvent(new MouseEvent('mouseover', { bubbles: true })); });
+  act(() => { jest.advanceTimersByTime(100); });
+  expect(document.querySelector('.c7n-pro-tooltip-popup-help').textContent).toContain('Editor help');
+  type(input, 'x');
+  act(() => { input.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, cancelable: true, keyCode: 9 })); });
+  expect(editor.getValue()).toBe('x  ');
+  expect(changed).not.toHaveBeenCalled();
+  await act(async () => { help.dispatchEvent(new MouseEvent('mouseout', { bubbles: true })); input.blur(); });
+  act(() => { jest.advanceTimersByTime(1000); });
+  expect(changed.mock.calls.map(([value]) => value)).toEqual(['x']);
+  act(() => { jest.advanceTimersByTime(1000); });
+  expect(document.querySelector('.c7n-pro-tooltip-popup-help:not([hidden])')).toBeNull();
+  unmount();
+  expect(document.body.contains(editor.getWrapperElement())).toBe(false);
+});
+
 test('commits on blur by default, not while typing', () => {
   const mounted = jest.fn();
   const changed = jest.fn();
