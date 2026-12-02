@@ -1,4 +1,5 @@
 import isPromise from 'is-promise';
+import noop from 'lodash/noop';
 
 export type NotificationPlacement = 'topLeft' | 'topRight' | 'bottomLeft' | 'bottomRight';
 
@@ -27,6 +28,16 @@ export interface NotificationInterface {
   destroy();
 }
 
+export type NotificationInstance = NotificationInterface | Promise<NotificationInterface>;
+
+export function withNotificationInstance(instance: NotificationInstance, run: (api: NotificationInterface) => void, onReject: () => void = noop): void {
+  if (isPromise<NotificationInterface, NotificationInterface>(instance)) {
+    instance.then(run, onReject);
+  } else {
+    run(instance);
+  }
+}
+
 const now = Date.now();
 
 let seed = 0;
@@ -34,7 +45,9 @@ let seed = 0;
 export interface NotificationManagerType {
   config: ConfigProps,
 
-  instances: Map<string, NotificationInterface | Promise<NotificationInterface>>;
+  instances: Map<string, NotificationInstance>;
+
+  forget(cacheKey: string, instance: NotificationInstance): void;
 
   remove(key: string);
 
@@ -57,26 +70,17 @@ const manager: NotificationManagerType = {
       loading: 'loading',
     },
   },
-  instances: new Map<string, NotificationInterface | Promise<NotificationInterface>>(),
-  remove(key: string) {
-    this.instances.forEach(instance => {
-      if (isPromise<NotificationInterface, NotificationInterface>(instance)) {
-        instance.then(ins => ins.removeNotice(key));
-      } else {
-        instance.removeNotice(key);
-      }
-    });
+  instances: new Map<string, NotificationInstance>(),
+  forget(cacheKey, instance) {
+    if (this.instances.get(cacheKey) === instance) this.instances.delete(cacheKey);
   },
-  clear() {
-    const { instances } = this;
-    instances.forEach(instance => {
-      if (isPromise<NotificationInterface, NotificationInterface>(instance)) {
-        instance.then(ins => ins.destroy());
-      } else {
-        instance.destroy();
-      }
-    });
-    instances.clear();
+  remove(this: NotificationManagerType, key: string) {
+    this.instances.forEach((instance, cacheKey) => withNotificationInstance(instance, api => api.removeNotice(key), () => this.forget(cacheKey, instance)));
+  },
+  clear(this: NotificationManagerType) {
+    const previous = Array.from(this.instances.values());
+    this.instances.clear();
+    previous.forEach(instance => withNotificationInstance(instance, api => api.destroy()));
   },
   getUuid() {
     return `c7nNotification_${now}_${seed++}`;

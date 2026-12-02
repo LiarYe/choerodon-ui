@@ -1,15 +1,14 @@
 import React, { ReactNode } from 'react';
-import isPromise from 'is-promise';
 import noop from 'lodash/noop';
 import isString from 'lodash/isString';
 import { MessageManager } from 'choerodon-ui/shared';
-import { NotificationInterface } from 'choerodon-ui/shared/notification-manager';
+import { NotificationInstance, withNotificationInstance } from 'choerodon-ui/shared/notification-manager';
 import { MessagePlacement, ConfigProps } from 'choerodon-ui/shared/message-manager';
 import Icon from '../icon';
 import Progress from '../progress';
 import { ProgressType } from '../progress/enum';
 import { Size } from '../_util/enum';
-import { newNotificationInstance } from '../notification/Notification';
+import { prepareNotificationInstance } from '../notification/Notification';
 import { getPlacementStyle, getPlacementTransitionName } from './util';
 import { getPrefixCls } from '../configure/utils';
 
@@ -25,35 +24,25 @@ function getCustomizePrefixCls() {
   return getPrefixCls('message', config.prefixCls);
 }
 
-function getMessageInstance(placement: MessagePlacement, callback: (i: NotificationInterface) => void, contentClassName: string): Promise<NotificationInterface> {
-  const { instance } = MessageManager;
-  if (instance) {
-    if (isPromise<NotificationInterface, NotificationInterface>(instance)) {
-      instance.then(callback);
-      return instance;
-    }
-    callback(instance);
-    return Promise.resolve(instance);
+function getMessageInstance(placement: MessagePlacement, contentClassName: string): NotificationInstance {
+  if (MessageManager.instance) return MessageManager.instance;
+  const { instance, mount } = prepareNotificationInstance();
+  MessageManager.instance = instance;
+  try {
+    mount({
+      prefixCls: getCustomizePrefixCls(),
+      style: getPlacementStyle(placement, config.top, config.bottom),
+      transitionName: getPlacementTransitionName(placement, config.transitionName),
+      getContainer: config.getContainer,
+      contentClassName,
+      maxCount: config.maxCount,
+    });
+  } catch (error) {
+    MessageManager.forget(instance);
+    instance.destroy();
+    throw error;
   }
-  const promise: Promise<NotificationInterface> = new Promise((resolve) => {
-    newNotificationInstance(
-      {
-        prefixCls: getCustomizePrefixCls(),
-        style: getPlacementStyle(placement, config.top, config.bottom),
-        transitionName: getPlacementTransitionName(placement, config.transitionName),
-        getContainer: config.getContainer,
-        contentClassName,
-        maxCount: config.maxCount,
-      },
-      (instance: NotificationInterface) => {
-        resolve(instance);
-        MessageManager.instance = instance;
-        callback(instance);
-      },
-    );
-  });
-  MessageManager.instance = promise;
-  return promise;
+  return instance;
 }
 
 export interface ThenableArgument {
@@ -93,34 +82,28 @@ function notice(
   const icon = iconType === 'loading' ?
     <Progress type={ProgressType.loading} size={Size.small} /> :
     <Icon type={iconType} />;
-  let promise: Promise<NotificationInterface>;
+  const instance = getMessageInstance(placement || config.placement, `${prefixCls}-content-${type}`);
   const closePromise = new Promise<void>(resolve => {
-    promise = getMessageInstance(placement || config.placement, instance => {
-      instance.notice({
-        key: target,
-        duration,
-        style: {},
-        contentClassName: `${prefixCls}-content-${type}`,
-        children: (
-          <div className={`${prefixCls}-custom-content ${prefixCls}-${type}`}>
-            {icon}
-            <span>{content}</span>
-          </div>
-        ),
-        onClose() {
-          if (typeof onClose === 'function') {
-            onClose();
-          }
-          resolve();
-        },
-      });
-    }, `${prefixCls}-content-${type}`);
+    withNotificationInstance(instance, api => api.notice({
+      key: target,
+      duration,
+      style: {},
+      contentClassName: `${prefixCls}-content-${type}`,
+      children: (
+        <div className={`${prefixCls}-custom-content ${prefixCls}-${type}`}>
+          {icon}
+          <span>{content}</span>
+        </div>
+      ),
+      onClose() {
+        if (typeof onClose === 'function') {
+          onClose();
+        }
+        resolve();
+      },
+    }), () => MessageManager.forget(instance));
   });
-  const result: any = () => {
-    if (promise) {
-      promise.then((ins) => ins.removeNotice(target));
-    }
-  };
+  const result: any = () => withNotificationInstance(instance, api => api.removeNotice(target));
   result.then = (filled: ThenableArgument, rejected: ThenableArgument) => closePromise.then(filled, rejected);
   result.promise = closePromise;
   return result;

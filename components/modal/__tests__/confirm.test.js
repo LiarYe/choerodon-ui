@@ -1,86 +1,85 @@
+import { act } from 'react';
 import Modal from '..';
 
-const { confirm } = Modal;
+const buttons = () => document.querySelectorAll('.c7n-confirm .c7n-btn');
 
-describe('Modal.confirm triggers callbacks correctly', () => {
-  const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
-
-  afterEach(() => {
-    errorSpy.mockReset();
-    document.body.innerHTML = '';
-  });
-
-  afterAll(() => {
-    errorSpy.mockRestore();
-  });
-
-  function $$(className) {
-    return document.body.querySelectorAll(className);
-  }
-
-  function open(args) {
-    confirm({
-      title: 'Want to delete these items?',
-      content: 'some descriptions',
-      ...args,
-    });
-  }
-
-  it('trigger onCancel once when click on cancel button', () => {
-    const onCancel = jest.fn();
-    const onOk = jest.fn();
-    open({
-      onCancel,
-      onOk,
-    });
-    // first Modal
-    $$('.c7n-btn')[0].click();
-    expect(onCancel.mock.calls.length).toBe(1);
-    expect(onOk.mock.calls.length).toBe(0);
-  });
-
-  it('trigger onOk once when click on ok button', () => {
-    const onCancel = jest.fn();
-    const onOk = jest.fn();
-    open({
-      onCancel,
-      onOk,
-    });
-    // second Modal
-    $$('.c7n-btn-primary')[0].click();
-    expect(onCancel.mock.calls.length).toBe(0);
-    expect(onOk.mock.calls.length).toBe(1);
-  });
-
-  it('should allow Modal.comfirm without onCancel been set', () => {
-    open();
-    // Third Modal
-    $$('.c7n-btn')[0].click();
-    expect(errorSpy).not.toHaveBeenCalled();
-  });
-
-  it('should allow Modal.comfirm without onOk been set', () => {
-    open();
-    // Fourth Modal
-    $$('.c7n-btn-primary')[0].click();
-    expect(errorSpy).not.toHaveBeenCalled();
-  });
-
-  if (process.env.REACT !== '15') {
-    it('shows animation when close', () => {
-      jest.useFakeTimers();
-      open();
-      $$('.c7n-btn')[0].click();
-      expect($$('.c7n-confirm')).toHaveLength(1);
-      jest.runAllTimers();
-      expect($$('.c7n-confirm')).toHaveLength(0);
+describe('Modal.confirm', () => {
+  let handle;
+  const open = async args => {
+    await act(async () => { handle = Modal.confirm({ title: 'Delete?', ...args }); });
+  };
+  beforeEach(() => { jest.useFakeTimers(); });
+  const destroyAndFlush = async () => {
+    await act(async () => { handle.destroy(); });
+    await act(async () => { jest.runAllTimers(); });
+    handle = undefined;
+    return document.querySelector('.c7n-confirm');
+  };
+  afterEach(async () => {
+    try {
+      if (handle) await destroyAndFlush();
+    } finally {
       jest.useRealTimers();
-    });
-  }
+    }
+  });
 
-  it('ok only', () => {
-    open({ okCancel: false });
-    expect($$('.c7n-btn')).toHaveLength(1);
-    expect($$('.c7n-btn')[0].innerHTML).toContain('OK');
+  it.each([['cancel', 0], ['ok', 1]])('calls only the %s callback once', async (_, index) => {
+    const callbacks = [jest.fn(), jest.fn()];
+    await open({ onCancel: callbacks[0], onOk: callbacks[1] });
+    await act(async () => { buttons()[index].click(); });
+    expect(callbacks[index]).toHaveBeenCalledTimes(1);
+    expect(callbacks[1 - index]).not.toHaveBeenCalled();
+    expect(await destroyAndFlush()).toBeNull();
+  });
+
+  it.each([[1, 1], [0, 0], [1, 0], [0, 1]])('ignores a second click during leave (%i then %i)', async (first, second) => {
+    const callbacks = [jest.fn(), jest.fn()];
+    await open({ onCancel: callbacks[0], onOk: callbacks[1] });
+    await act(async () => { buttons()[first].click(); });
+    await act(async () => { buttons()[second].click(); });
+    expect(callbacks[first]).toHaveBeenCalledTimes(1);
+    expect(callbacks[1 - first]).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['rejected promise', () => Promise.reject(new Error('retry'))],
+    ['unused close argument', close => { expect(close).toBe(handle.destroy); }],
+    ['truthy return', () => true],
+  ])('keeps confirm open after %s and allows retry', async (_, keepOpen) => {
+    const onOk = jest.fn(keepOpen);
+    await open({ onOk });
+    await act(async () => { buttons()[1].click(); });
+    await act(async () => { jest.runAllTimers(); });
+    await act(async () => { buttons()[1].click(); });
+    expect(onOk).toHaveBeenCalledTimes(2);
+  });
+
+  it.each([0, 1])('allows button %i without a callback', async index => {
+    const errors = jest.spyOn(console, 'error');
+    try {
+      await open();
+      await act(async () => { buttons()[index].click(); });
+      await act(async () => { jest.runAllTimers(); });
+      expect(errors).not.toHaveBeenCalled();
+    } finally {
+      errors.mockRestore();
+    }
+    expect(await destroyAndFlush()).toBeNull();
+  });
+
+  it('shows animation when closing', async () => {
+    await open();
+    await act(async () => { buttons()[0].click(); });
+    expect(document.querySelectorAll('.c7n-confirm')).toHaveLength(1);
+    await act(async () => { jest.runAllTimers(); });
+    expect(document.querySelectorAll('.c7n-confirm')).toHaveLength(0);
+    expect(await destroyAndFlush()).toBeNull();
+  });
+
+  it('ok only', async () => {
+    await open({ okCancel: false });
+    expect(buttons()).toHaveLength(1);
+    expect(buttons()[0].textContent).toContain('OK');
+    expect(await destroyAndFlush()).toBeNull();
   });
 });

@@ -1,5 +1,4 @@
 ﻿import React, { CSSProperties, PureComponent, FocusEventHandler, ReactNode } from 'react';
-import { findDOMNode } from 'react-dom';
 import classNames from 'classnames';
 import animation from '../_util/openAnimation';
 import warning from '../_util/warning';
@@ -91,6 +90,8 @@ export default class Menu extends PureComponent<MenuProps, MenuState> {
 
   leaveAnimationExecutedWhenInlineCollapsed: boolean;
 
+  private menuRef = React.createRef<RcMenu>();
+
   inlineOpenKeys: string[] = [];
 
   constructor(props: MenuProps, context: LayoutSiderContextValue) {
@@ -147,12 +148,8 @@ export default class Menu extends PureComponent<MenuProps, MenuState> {
       (nextProps.inlineCollapsed && !inlineCollapsed) ||
       (nextContext.siderCollapsed && !siderCollapsed)
     ) {
-      const menuNode = findDOMNode(this) as Element;
-      this.switchModeFromInline =
-        !!openKeys.length &&
-        !!menuNode.querySelectorAll(
-          `.${this.getPrefixCls()}-submenu-open`,
-        ).length;
+      const menuNode = this.menuRef.current?.getLayoutRoot();
+      this.switchModeFromInline = !!openKeys.length && !!menuNode?.querySelector(`.${this.getPrefixCls()}-submenu-open`);
       this.inlineOpenKeys = openKeys;
       this.setState({ openKeys: [] });
     }
@@ -283,7 +280,7 @@ export default class Menu extends PureComponent<MenuProps, MenuState> {
 
     return (
       <MenuContextProvider {...this.getContextValue()}>
-        <RcMenu {...this.props} {...menuProps} prefixCls={prefixCls} />
+        <RcMenu {...this.props} {...menuProps} prefixCls={prefixCls} ref={this.menuRef} />
       </MenuContextProvider>
     );
   }

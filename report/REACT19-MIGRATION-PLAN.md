@@ -1,6 +1,6 @@
 # React 19 升级计划
 
-**下一步：C0d，在根 React 19 上验证尺寸监听与首次弹层。** 在 `react-19-feature` 分支执行；`master` 继续维护 React 16。本文的“切根”指把仓库根工程的 React 和 ReactDOM 一次性升级到 19，不发布 React 18 过渡版，也不新增长期双版本兼容层。
+**下一步：C3a，在根 React 19 上验证 Pro Modal 的 root 复用与 Provider 行为。** 在 `react-19-feature` 分支执行；`master` 继续维护 React 16。本文的“切根”指把仓库根工程的 React 和 ReactDOM 一次性升级到 19，不发布 React 18 过渡版，也不新增长期双版本兼容层。
 
 - 每次只领取一个编号。完成即将该项移入「已完成的工作」对应小节，保留计划描述、技术要求和完成条件，待办区不留副本。修改文件、实际命令、结果和未覆盖项只在交付回复中说明，计划不留执行过程。遇到阻塞，停在该项，不用跳过测试、模拟第三方包装器或放宽 peer 约束代替修复。
 - 领取待办后先定位已有用例，按该项指定的 React 版本与入口单跑。已有断言满足完成条件就不改源码；缺断言先补测试，只有行为不符才修实现。交付时给出可复跑命令、实际执行的断言和未覆盖范围；零用例、只完成编译或只看到页面均不算通过。
@@ -40,7 +40,7 @@ A、B、P 小节的 **16 / 19** 分别指根 React 16.14.0 和独立 React 19.3.
 
 根 16 与独立 19 均已验证：[Avatar.Group 共享用例](../tests-react19/cases/components/avatar/group.test.tsx) 覆盖 `maxCount=1` 和 `maxCount=2`；Typography 验证了[内容及测量 ref](../tests-react19/cases/components/typography/refs.test.tsx)，并在[浏览器用例](../tests-react19/preview-b1a.cjs)中将宽度从 560 px 收至 160 px 再恢复至 560 px，确认省略随之生效并解除。[Form 静态属性](../tests-react19/cases/components/form/statics.test.jsx)、[YearCalendar 选年](../tests-react19/cases/components/calendar/year.test.jsx)及 [PerformanceTable 选择状态](../tests-react19/cases/components-pro/performance-table/selection.test.jsx)均在两个版本通过；`SelectionCheckboxAll` 已移除 `polyfill` 调用，未新增该依赖。
 
-**B2｜宿主 DOM。** [基础 Trigger](../tests-react19/cases/components/trigger/host.test.tsx)、[Pro TriggerField/ViewComponent](../tests-react19/cases/components/trigger-field/group.test.tsx)、[vendored MenuItem/DOMWrap](../tests-react19/cases/components/menu/domRefs.test.tsx) 显式传递节点并组合原 ref，不加 wrapper。16 定向用例已通过；契约分别是首次挂载及外点、Lov/Select 聚焦、菜单滚入与容器测量。共享 [ResizeObserver](../components/_util/resizeObserver.tsx) 已改为监听显式 DOM；**根 19 待验 C0d/e：** [首次测量、尺寸变化、禁用及卸载断开](../tests-react19/cases/components/resize-observer.test.jsx)，首次打开后内点不关、外点才关。宿主、公开实例 ref 与清理验过再移除 `LegacyHost` 和 16 回退。
+**B2｜宿主 DOM。** [基础 Trigger](../tests-react19/cases/components/trigger/host.test.tsx)、[Pro TriggerField/ViewComponent](../tests-react19/cases/components/trigger-field/group.test.tsx)、[vendored MenuItem/DOMWrap](../tests-react19/cases/components/menu/domRefs.test.tsx) 显式传递节点并组合原 ref，不加 wrapper。16 定向用例已通过；契约分别是首次挂载及外点、Lov/Select 聚焦、菜单滚入与容器测量。共享 [ResizeObserver](../components/_util/resizeObserver.tsx) 已改为监听显式 DOM；**根 19 验收见 C0d/e：** [首次测量、尺寸变化、禁用及卸载断开](../tests-react19/cases/components/resize-observer.test.jsx)，首次打开后内点不关、外点才关。宿主、公开实例 ref 与清理验过再移除 `LegacyHost` 和 16 回退。
 
 **B3｜Menu store。** `mini-store` 2.0.0 → 3.0.6；仅 `SubPopupMenu.connect` 开启 `forwardRef`，根 Menu 直接委派原四个实例方法，不改公开属性。[共享交互用例](../tests-react19/cases/components/menu/connectedMenu.test.jsx) 在 16/19 验证嵌套选中、上下键、实例方法及滚动目标；[19 菜单预览](../tests-react19/preview/components/menu/index.tsx) 的 `scrollTop` 为 0 → 522 → 0 px，横向收窄显示“更多”，放宽恢复五项。
 
@@ -106,7 +106,7 @@ A、B、P 小节的 **16 / 19** 分别指根 React 16.14.0 和独立 React 19.3.
 2. 更新 runtime 测试：断言正式组件、RTL、ReactDOM 实际使用同一根 React；Picture 使用根 observer；公开 Context 与内部 `Draggable`、`Droppable` 来自同一根 DnD。检查 TS 的实际解析路径及预览 bundle，不允许混入第二份运行时。
 3. 运行 `npm --prefix tests-react19 test` 和 `npm --prefix tests-react19 run preview:build`；启用 A3 的普通/MobX 入口。**必须通过：** runtime、Avatar、DataSet element/Fragment、observer 更新、P1–P5 定向用例及浏览器 Avatar 渲染。对其他组件按下列 C 项处理，不把安装成功当作组件通过。
 
-## 三、C：在根 React 19 上逐项改造和验收
+### C｜根 React 19 的宿主与 ref、基础 Modal、Notification 和 Message
 
 | 编号 | 执行内容 | 完成条件 |
 |---|---|---|
@@ -114,6 +114,11 @@ A、B、P 小节的 **16 / 19** 分别指根 React 16.14.0 和独立 React 19.3.
 | C0e｜收尾 DOM ref | 分批验证 Typography 复制按钮、Pro Button、自定义 highlight、Lov/Select 和 Menu。能转发 DOM 就组合已有 ref；需要公开组件实例就显式提供宿主。契约验证后删除 `LegacyHost`、`findDOMNode` 回退、`element.ref`/`child.ref` 读取、字符串 ref 和 `mergeRefs` 的版本判断，改读 `props.ref`。 | 定位、聚焦和外点行为不变，不加 wrapper；ref 替换与卸载时 callback cleanup 执行、对象 ref 清空。分别验证 `Menu.Item` 的 ref 仍指向实例、虚拟行 `attribute.ref` 与测量回调收到同一个 `li`。不暴露宿主的限制须说明。 |
 | C1｜基础 Modal | 修改 `components/modal/confirm.tsx`：每个容器保存自己的 root，关闭动画结束后卸载。公开句柄只保留 `destroy`。 | 打开后取消、同轮打开即销毁、再打开三种场景中回调次数正确，动画后容器清理。 |
 | C2｜Notification、Message | 将同步取得实例改为通过 ref 异步交付；处理尚未完成的 Promise，已销毁实例不能写回缓存。两组件分别验收。 | 同键 open → destroy → open，中间不等待首次提交，最终仅新实例可见；Message 连发与立即关闭均无残留。 |
+
+## 三、C：在根 React 19 上逐项改造和验收
+
+| 编号 | 执行内容 | 完成条件 |
+|---|---|---|
 | C3a｜Pro Modal | 无 Provider 时共用正在创建的 root；有 Provider 时继续使用原 portal。 | 同轮两次 open 后立即 update/close 只创建一个 root；有 Provider 不创建额外容器。 |
 | C3b｜Pro Tooltip | 修改 `components-pro/tooltip/singleton.tsx` 的旧 render callback、首次创建和延迟任务；重跑 CodeArea 真实编辑器用例。 | 首次 show 即 hide、连续 show、无 DOM 调用均不悬挂；CodeArea 与 Tooltip 组合时挂载、输入、失焦提交、快捷键和卸载正常。 |
 | C4｜文本提取 | 保持 `getReactNodeText` 的 Promise 接口，等提交后再读 DOM 并卸载。 | await 字符串、0（保持 `''`）、非零数、复合节点和无 DOM 场景；用 Tabs 或 TableStore 验一个真实调用，无节点残留。 |

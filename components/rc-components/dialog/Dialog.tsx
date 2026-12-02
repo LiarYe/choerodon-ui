@@ -1,5 +1,4 @@
 import React, { Component, KeyboardEvent, MouseEventHandler } from 'react';
-import { findDOMNode } from 'react-dom';
 import isNumber from 'lodash/isNumber';
 import { EventManager } from 'choerodon-ui/dataset';
 import { transformZoomData } from 'choerodon-ui/shared/util';
@@ -90,7 +89,7 @@ export default class Dialog extends Component<IDialogPropTypes, any> {
 
   private wrap: HTMLElement;
 
-  private dialog: any;
+  private dialog: LazyRenderBox | null;
 
   private content: any;
 
@@ -113,7 +112,7 @@ export default class Dialog extends Component<IDialogPropTypes, any> {
 
   componentDidMount() {
     const { center } = this.props;
-    const dialogNode: any = findDOMNode(this.dialog);
+    const dialogNode: any = this.dialog?.getHostNode();
     if (center && dialogNode) {
       const { style } = dialogNode;
       this.center();
@@ -134,7 +133,7 @@ export default class Dialog extends Component<IDialogPropTypes, any> {
         this.lastOutSideFocusNode = document.activeElement as HTMLElement;
         this.addScrollingEffect();
         this.tryFocus();
-        const dialogNode = findDOMNode(this.dialog);
+        const dialogNode = this.dialog?.getHostNode();
         if (mousePosition) {
           const elOffset = offset(dialogNode);
           setTransformOrigin(
@@ -173,7 +172,7 @@ export default class Dialog extends Component<IDialogPropTypes, any> {
 
   center = () => {
     const { center } = this.props;
-    const dialogNode: any = findDOMNode(this.dialog);
+    const dialogNode: any = this.dialog?.getHostNode();
     if (center && dialogNode && typeof window !== 'undefined') {
       const { clientWidth: docWidth, clientHeight: docHeight } = window.document.documentElement;
       const { offsetWidth: width, offsetHeight: height, style } = dialogNode;
@@ -354,7 +353,7 @@ export default class Dialog extends Component<IDialogPropTypes, any> {
   handleHeaderMouseDown = (downEvent: React.MouseEvent) => {
     const { wrap, props: { movable } } = this;
     const { content } = this;
-    const dialogNode = findDOMNode(this.dialog);
+    const dialogNode = this.dialog?.getHostNode();
     if (wrap && content && dialogNode && movable) {
       const clientX = transformZoomData(downEvent.clientX);
       const clientY = transformZoomData(downEvent.clientY);
@@ -563,7 +562,10 @@ export default class Dialog extends Component<IDialogPropTypes, any> {
       style.display = null;
     }
     return (
-      <div>
+      <div
+        data-dialog-leaving={!props.visible && this.getTransitionName() === 'zoom' || undefined}
+        data-mask-leaving={!props.visible && this.getMaskTransitionName() === 'fade' || undefined}
+      >
         {this.getMaskElement()}
         <div
           tabIndex={-1}

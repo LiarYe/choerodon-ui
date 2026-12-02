@@ -1,6 +1,7 @@
 import React from 'react';
-import { render } from '@testing-library/react';
+import { act, render } from '@testing-library/react';
 import scrollIntoView from 'dom-scroll-into-view';
+import Menu from '../../../../components/menu';
 import DOMWrap from '../../../../components/rc-components/menu/DOMWrap';
 import { MenuItem } from '../../../../components/rc-components/menu/MenuItem';
 
@@ -57,6 +58,47 @@ it('keeps keyed virtual rows and their refs attached when the order changes', ()
   unmount();
   expect(instance.current).toBeNull();
   expect(row.current).toBeNull();
+});
+
+it('keeps public item refs separate from measured DOM refs during virtual reorder', async () => {
+  const cleanup = jest.fn();
+  const rowA = jest.fn((_node: HTMLLIElement | null) => cleanup);
+  const rowB = React.createRef<HTMLLIElement>();
+  const instanceCleanup = jest.fn();
+  const instance = jest.fn((_item: InstanceType<typeof Menu.Item> | null) => instanceCleanup);
+  const measured = jest.spyOn(HTMLElement.prototype, 'offsetParent', 'get');
+  const tree = (keys: string[]) => (
+    <Menu {...{ virtual: true, rippleDisabled: true }}>
+      {keys.map(key => <Menu.Item key={key} ref={key === 'a' ? instance : undefined}
+        attribute={{ ref: key === 'a' ? rowA : rowB }}>{key}</Menu.Item>)}
+    </Menu>
+  );
+  try {
+    const { container, rerender, unmount } = render(tree(['a', 'b']));
+    await act(async () => {});
+    const rows = () => Array.from(container.querySelectorAll('.rc-virtual-list-holder-inner > li'));
+    const [a, b] = rows();
+    expect(a).toBeInstanceOf(HTMLLIElement);
+    expect(b).toBeInstanceOf(HTMLLIElement);
+    expect(instance.mock.calls).toEqual([[expect.any(Menu.Item)]]);
+    expect(rowA.mock.calls).toEqual([[a]]);
+    expect(rowB.current).toBe(b);
+    expect(measured.mock.instances).toEqual(expect.arrayContaining([a, b]));
+    rerender(tree(['b', 'a']));
+    expect(rows()).toEqual([b, a]);
+    expect(rows()[1]).toBe(a);
+    expect(rowA).toHaveBeenCalledTimes(1);
+    expect(instance).toHaveBeenCalledTimes(1);
+    expect(cleanup).not.toHaveBeenCalled();
+    expect(instanceCleanup).not.toHaveBeenCalled();
+    expect(rowB.current).toBe(b);
+    unmount();
+    expect(cleanup).toHaveBeenCalledTimes(1);
+    expect(instanceCleanup).toHaveBeenCalledTimes(1);
+    expect(rowB.current).toBeNull();
+  } finally {
+    measured.mockRestore();
+  }
 });
 
 it('uses the existing tag and li without replacing the manual instance ref', () => {

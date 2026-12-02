@@ -111,7 +111,7 @@ const Base: IBase = forwardRef<HTMLDivElement, BaseBlockProps>((props, ref) => {
   const { getProPrefixCls } = useContext(ConfigContext);
 
   const typographyRef = useRef<HTMLDivElement>(null);
-  const mergedRef = useMergedRef(typographyRef, ref, true);
+  const mergedRef = useMergedRef(typographyRef, ref);
 
   // ============================ MISC ============================
   const prefixCls = getProPrefixCls('typography', customizePrefixCls);

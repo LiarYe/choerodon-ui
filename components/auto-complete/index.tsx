@@ -75,6 +75,7 @@ export default class AutoComplete extends Component<AutoCompleteProps, {}> {
     const elementProps = { ...(element as ReactElement<any>).props };
 
     delete elementProps.children;
+    delete elementProps.ref;
     return <InputElement {...elementProps}>{element}</InputElement>;
   };
 

@@ -21,9 +21,10 @@ export default function ReactResizeObserver(props: ResizeObserverProps) {
   const [node, setNode] = useState<Element | null>(null);
   const child = !getTarget && isValidElement<{ ref?: Ref<Element> }>(children) && acceptsHostRef(children.type) ? children : null;
   const original = child && elementRef(child);
-  const ref = useMergedRef<Element>(setNode, original);
+  const saveNode = React.useCallback((value: Element | null) => setNode(value?.nodeType === 1 ? value : null), []);
+  const ref = useMergedRef<Element>(saveNode, original);
   const latest = useRef({ onResize, resizeProp, boxSize });
-  const active = useRef<{ target: Element; observer: ResizeObserver }>();
+  const active = useRef<{ target: Element; observer: ResizeObserver } | undefined>(undefined);
 
   useLayout(() => {
     latest.current = { onResize, resizeProp, boxSize };
@@ -62,5 +63,5 @@ export default function ReactResizeObserver(props: ResizeObserverProps) {
     active.current = undefined;
   }, []);
 
-  return child && typeof original !== 'string' ? cloneElement(child, { ref }) : <>{children}</>;
+  return child ? cloneElement(child, { ref }) : <>{children}</>;
 }

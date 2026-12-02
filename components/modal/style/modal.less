@@ -1,5 +1,12 @@
 @dialog-prefix-cls: ~'@{c7n-prefix}-modal';
 
+// Hold the last frame between css-animation cleanup and Animate's hide commit.
+// Exclude motion classes: zoom inherits its starting opacity from the element.
+[data-dialog-leaving] > .@{dialog-prefix-cls}-wrap > .@{dialog-prefix-cls}:not(.zoom-leave):not(.zoom-enter):not(.zoom-appear),
+[data-mask-leaving] > .@{dialog-prefix-cls}-mask:not(.fade-leave):not(.fade-enter):not(.fade-appear) {
+  opacity: 0;
+}
+
 .@{dialog-prefix-cls} {
   .reset-component;
   position: relative;

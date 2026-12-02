@@ -109,6 +109,10 @@ export default class Menu extends Component {
     return this.innerMenu.onKeyDown(e, callback);
   };
 
+  getLayoutRoot() {
+    return this.innerMenu && this.innerMenu.getLayoutRoot();
+  }
+
   getFlatInstanceArray() {
     return this.innerMenu.getFlatInstanceArray();
   }

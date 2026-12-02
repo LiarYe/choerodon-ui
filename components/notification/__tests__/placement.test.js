@@ -1,158 +1,40 @@
+import { act } from 'react';
 import notification from '..';
 
 describe('Notification.placement', () => {
-  afterEach(() => notification.destroy());
+  afterEach(async () => { await act(async () => { notification.destroy(); }); });
 
-  function $$(className) {
-    return document.body.querySelectorAll(className);
-  }
-
-  function getStyle(el, prop, getComputedStyle, style) {
-    getComputedStyle = getComputedStyle || window.getComputedStyle;
-    style = getComputedStyle ? getComputedStyle(el) : el.currentStyle;
-
-    // If a css property's value is `auto`, it will return an empty string.
-    return prop ? style[prop] : style;
-  }
-
-  function open(args) {
-    notification.open({
-      message: 'Notification Title',
-      description: 'This is the content of the notification.',
-      ...args,
+  ['open', 'config'].forEach(method => {
+    ['topLeft', 'topRight', 'bottomRight', 'bottomLeft'].forEach(placement => {
+      it(`sets and reuses ${placement} by ${method}`, async () => {
+        const top = method === 'config' ? 50 : 24;
+        const bottom = method === 'config' ? 100 : 24;
+        await act(async () => {
+          if (method === 'config') notification.config({ placement, top, bottom });
+          const args = { message: 'Title', ...(method === 'open' ? { placement } : {}) };
+          notification.open(args);
+          notification.open(args);
+        });
+        const nodes = document.querySelectorAll(`.c7n-notification-${placement}`);
+        expect(nodes).toHaveLength(1);
+        const style = window.getComputedStyle(nodes[0]);
+        expect(style.top).toBe(placement.startsWith('top') ? `${top}px` : '');
+        expect(style.bottom).toBe(placement.startsWith('bottom') ? `${bottom}px` : '');
+        expect(style[placement.endsWith('Left') ? 'left' : 'right']).toBe('0px');
+      });
     });
-  }
-
-  function config(args) {
-    notification.config({
-      ...args,
-    });
-    open();
-  }
-
-  it('change notification placement by `open` method', () => {
-    const defaultTop = '24px';
-    const defaultBottom = '24px';
-    let style;
-
-    // topLeft
-    open({
-      placement: 'topLeft',
-    });
-    style = getStyle($$('.c7n-notification-topLeft')[0]);
-    expect(style.top).toBe(defaultTop);
-    expect(style.left).toBe('0px');
-    expect(style.bottom).toBe('');
-
-    open({
-      placement: 'topLeft',
-    });
-    expect($$('.c7n-notification-topLeft').length).toBe(1);
-
-
-    // topRight
-    open({
-      placement: 'topRight',
-    });
-    style = getStyle($$('.c7n-notification-topRight')[0]);
-    expect(style.top).toBe(defaultTop);
-    expect(style.right).toBe('0px');
-    expect(style.bottom).toBe('');
-
-    open({
-      placement: 'topRight',
-    });
-    expect($$('.c7n-notification-topRight').length).toBe(1);
-
-
-    // bottomRight
-    open({
-      placement: 'bottomRight',
-    });
-    style = getStyle($$('.c7n-notification-bottomRight')[0]);
-    expect(style.top).toBe('');
-    expect(style.right).toBe('0px');
-    expect(style.bottom).toBe(defaultBottom);
-
-    open({
-      placement: 'bottomRight',
-    });
-    expect($$('.c7n-notification-bottomRight').length).toBe(1);
-
-
-    // bottomLeft
-    open({
-      placement: 'bottomLeft',
-    });
-    style = getStyle($$('.c7n-notification-bottomLeft')[0]);
-    expect(style.top).toBe('');
-    expect(style.left).toBe('0px');
-    expect(style.bottom).toBe(defaultBottom);
-
-    open({
-      placement: 'bottomLeft',
-    });
-    expect($$('.c7n-notification-bottomLeft').length).toBe(1);
   });
 
-  it('change notification placement by `config` method', () => {
-    let style;
-
-    // topLeft
-    config({
-      placement: 'topLeft',
-      top: 50,
-      bottom: 50,
-    });
-    style = getStyle($$('.c7n-notification-topLeft')[0]);
-    expect(style.top).toBe('50px');
-    expect(style.left).toBe('0px');
-    expect(style.bottom).toBe('');
-
-    // topRight
-    config({
-      placement: 'topRight',
-      top: 100,
-      bottom: 50,
-    });
-    style = getStyle($$('.c7n-notification-topRight')[0]);
-    expect(style.top).toBe('100px');
-    expect(style.right).toBe('0px');
-    expect(style.bottom).toBe('');
-
-    // bottomRight
-    config({
-      placement: 'bottomRight',
-      top: 50,
-      bottom: 100,
-    });
-    style = getStyle($$('.c7n-notification-bottomRight')[0]);
-    expect(style.top).toBe('');
-    expect(style.right).toBe('0px');
-    expect(style.bottom).toBe('100px');
-
-    // bottomLeft
-    config({
-      placement: 'bottomLeft',
-      top: 100,
-      bottom: 50,
-    });
-    style = getStyle($$('.c7n-notification-bottomLeft')[0]);
-    expect(style.top).toBe('');
-    expect(style.left).toBe('0px');
-    expect(style.bottom).toBe('50px');
-  });
-  it('change notification mountNode by `config` method', () => {
-    const $container = document.createElement('div');
-    document.body.appendChild($container);
-    config({
-      top: 50,
-      bottom: 100,
-      getContainer() {
-        return $container;
-      },
-    });
-    expect($container.querySelector('.c7n-notification')).not.toBe(null);
-    $container.remove();
+  it('mounts inside the configured parent', async () => {
+    const parent = document.createElement('div');
+    document.body.appendChild(parent);
+    try {
+      notification.config({ getContainer: () => parent });
+      await act(async () => { notification.open({ message: 'Title' }); });
+      expect(parent.querySelector('.c7n-notification')).not.toBe(null);
+    } finally {
+      notification.config({ getContainer: () => document.body });
+      parent.remove();
+    }
   });
 });

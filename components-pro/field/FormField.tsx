@@ -16,6 +16,9 @@ import { observer } from 'mobx-react';
 import noop from 'lodash/noop';
 import KeyCode from 'choerodon-ui/lib/_util/KeyCode';
 import warning from 'choerodon-ui/lib/_util/warning';
+import acceptsHostRef from 'choerodon-ui/lib/_util/acceptsHostRef';
+import { mergeRefs } from 'choerodon-ui/lib/_util/useMergedRef';
+import isElement from 'lodash/isElement';
 import { pxToRem } from 'choerodon-ui/lib/_util/UnitConvertor';
 import { Tooltip as TextTooltip } from '../core/enum';
 import autobind from '../_util/autobind';
@@ -93,6 +96,8 @@ export type TagRendererProps = {
 
 export type Renderer<T extends RenderProps = RenderProps> = (props: T) => ReactNode;
 
+/** Return a native root or forward its DOM ref to use it for popup alignment.
+ * Opaque renderers can only fall back to a field host they keep mounted. */
 export type HighlightRenderer = (highlightProps: HighlightProps, element: ReactNode) => ReactNode;
 
 export function getFieldsById(id): FormField<FormFieldProps>[] {
@@ -1596,13 +1601,32 @@ export class FormField<T extends FormFieldProps = FormFieldProps> extends DataSe
     }
   }
 
+  protected highlightHost: HTMLElement | null = null;
+
+  private saveHighlightHost = (node: HTMLElement | null) => {
+    this.highlightHost = isElement(node) ? node : null;
+  };
+
+  private highlightRefs?: { original: React.Ref<HTMLElement>; merged: React.Ref<HTMLElement> };
+
+  private getHighlightRef(original?: React.Ref<HTMLElement>) {
+    if (!original) return this.saveHighlightHost;
+    if (this.highlightRefs?.original !== original) {
+      this.highlightRefs = { original, merged: mergeRefs(this.saveHighlightHost, original) };
+    }
+    return this.highlightRefs.merged;
+  }
+
   renderHighLight() {
     const wrapper = this.renderWrapper();
     const { highlight, dataSet, record, name } = this;
     if (highlight) {
       const hidden = !(this.hasFloatLabel || this.showValidation === ShowValidation.newLine || this.valid);
       const highlightWrapper = this.highlightRenderer(transformHighlightProps(highlight, { dataSet, record, name, hidden }), wrapper);
-      if (isValidElement(highlightWrapper)) {
+      if (isValidElement<{ ref?: React.Ref<HTMLElement> }>(highlightWrapper)) {
+        if (highlightWrapper !== wrapper && acceptsHostRef(highlightWrapper.type)) {
+          return cloneElement(highlightWrapper, { ref: this.getHighlightRef(highlightWrapper.props.ref) });
+        }
         return highlightWrapper;
       }
     }

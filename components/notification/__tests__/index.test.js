@@ -1,73 +1,50 @@
+import { act } from 'react';
 import notification from '..';
 
-describe('notification', () => {
-  beforeAll(() => {
-    jest.useFakeTimers();
-  });
+const notices = () => document.querySelectorAll('.c7n-notification-notice');
+const openPair = () => act(async () => {
+  ['1', '2'].forEach(key => notification.open({ message: 'Notification Title', duration: 0, key }));
+});
 
-  afterAll(() => {
+describe('notification', () => {
+  beforeEach(() => jest.useFakeTimers());
+  afterEach(async () => {
+    await act(async () => { notification.destroy(); });
     jest.useRealTimers();
   });
 
-  afterEach(() => {
-    notification.destroy();
+  it('should be able to hide manually', async () => {
+    await openPair();
+    expect(notices()).toHaveLength(2);
+    const close = async key => {
+      await act(async () => { notification.close(key); });
+      await act(async () => { jest.runAllTimers(); });
+    };
+    await close('1');
+    expect(notices()).toHaveLength(1);
+    await close('2');
+    expect(notices()).toHaveLength(0);
   });
 
-  it('should be able to hide manually', () => {
-    notification.open({
-      message: 'Notification Title',
-      duration: 0,
-      key: '1',
-    });
-    notification.open({
-      message: 'Notification Title',
-      duration: 0,
-      key: '2',
-    });
-    expect(document.querySelectorAll('.c7n-notification-notice').length).toBe(2);
-    notification.close('1');
-    jest.runAllTimers();
-    expect(document.querySelectorAll('.c7n-notification-notice').length).toBe(1);
-    notification.close('2');
-    jest.runAllTimers();
-    expect(document.querySelectorAll('.c7n-notification-notice').length).toBe(0);
-  });
-
-  it('should be able to destroy globally', () => {
-    notification.open({
-      message: 'Notification Title',
-      duration: 0,
-    });
-    notification.open({
-      message: 'Notification Title',
-      duration: 0,
-    });
-    expect(document.querySelectorAll('.c7n-notification').length).toBe(1);
-    expect(document.querySelectorAll('.c7n-notification-notice').length).toBe(2);
-    notification.destroy();
-    expect(document.querySelectorAll('.c7n-notification').length).toBe(0);
-    expect(document.querySelectorAll('.c7n-notification-notice').length).toBe(0);
+  it('should be able to destroy globally', async () => {
+    await openPair();
+    expect(document.querySelectorAll('.c7n-notification')).toHaveLength(1);
+    expect(notices()).toHaveLength(2);
+    await act(async () => { notification.destroy(); });
+    expect(document.querySelectorAll('.c7n-notification')).toHaveLength(0);
+    expect(notices()).toHaveLength(0);
   });
 
   it('should be able to destroy after config', () => {
-    notification.config({
-      bottom: 100,
-    });
+    notification.config({ bottom: 100 });
     notification.destroy();
   });
 
-  it('should be able to open with icon', () => {
-    const openNotificationWithIcon = (type) => {
-      const iconPrefix = '.c7n-notification-notice-icon';
-      notification[type]({
-        message: 'Notification Title',
-        duration: 0,
-        description: 'This is the content of the notification.',
-      });
-      expect(document.querySelectorAll(`${iconPrefix}-${type}`).length).toBe(1);
-    };
-    ['success', 'info', 'warning', 'error'].forEach((type) => {
-      openNotificationWithIcon(type);
+  it('should be able to open with icon', async () => {
+    const types = ['success', 'info', 'warning', 'error'];
+    await act(async () => {
+      types.forEach(type => notification[type]({ message: 'Title', description: 'Description', duration: 0 }));
     });
+    types.forEach(type => expect(document.querySelectorAll(`.c7n-notification-notice-icon-${type}`)).toHaveLength(1));
   });
 });

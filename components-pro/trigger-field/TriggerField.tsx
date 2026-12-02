@@ -1,5 +1,4 @@
 import React, { CSSProperties, ReactNode } from 'react';
-import * as ReactDOM from 'react-dom';
 import noop from 'lodash/noop';
 import { action, observable, runInAction, makeObservable } from 'mobx';
 import Trigger from 'choerodon-ui/lib/trigger/Trigger';
@@ -94,13 +93,7 @@ export default abstract class TriggerField<T extends TriggerFieldProps = Trigger
   trigger: Trigger | null;
 
   get domNode(): Element | Text | null {
-    // A highlight renderer may replace the field entirely. Only legacy React
-    // can resolve the outer host of an opaque renderer.
-    if (this.highlight) {
-      const { findDOMNode } = ReactDOM as { findDOMNode?: (instance: React.Component) => Element | Text | null };
-      if (findDOMNode) return findDOMNode(this);
-    }
-    return this.groupRef.current || this.getHostNode();
+    return this.highlightHost || this.groupRef.current || this.getHostNode();
   }
 
   statePopup: boolean;

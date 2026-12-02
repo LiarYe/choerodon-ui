@@ -3,7 +3,6 @@ import classNames from 'classnames';
 import noop from 'lodash/noop';
 import { connect } from 'mini-store';
 import KeyCode from '../../_util/KeyCode';
-import createChainedFunction from '../util/createChainedFunction';
 import { getKeyFromChildrenIndex, loopMenuItem, menuAllProps } from './util';
 import DOMWrap from './DOMWrap';
 
@@ -247,7 +246,7 @@ export class SubPopupMenu extends Component {
       parentMenu: props.parentMenu,
       getScrollContainer: this.getScrollContainer,
       // customized ref function, need to be invoked manually in child's componentDidMount
-      manualRef: childProps.disabled ? undefined : createChainedFunction(child.ref, saveRef.bind(this)),
+      manualRef: childProps.disabled ? undefined : saveRef.bind(this),
       eventKey: key,
       active: !childProps.disabled && isActive,
       multiple: props.multiple,

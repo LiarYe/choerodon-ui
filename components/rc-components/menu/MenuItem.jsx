@@ -29,7 +29,6 @@ export class MenuItem extends React.Component {
   itemRef = React.createRef();
 
   getItemRef(ref) {
-    if (typeof ref === 'string') return ref;
     const { virtualRowRef } = this.props;
     if (ref !== this.attributeRef || virtualRowRef !== this.virtualRowRef) {
       this.attributeRef = ref;
@@ -52,11 +51,10 @@ export class MenuItem extends React.Component {
   }
 
   componentDidUpdate() {
-    const { active, attribute, getScrollContainer } = this.props;
+    const { active, getScrollContainer } = this.props;
     const container = active && getScrollContainer && getScrollContainer();
     if (container) {
-      const { refs, itemRef } = this;
-      const item = attribute && typeof attribute.ref === 'string' ? refs[attribute.ref] : itemRef.current;
+      const item = this.itemRef.current;
       if (item) scrollIntoView(item, container, { onlyScrollIfNeeded: true });
     }
     this.callRef();

@@ -1,5 +1,5 @@
-import React, { useCallback, useContext } from 'react';
-import ReactDOM from 'react-dom';
+import React, { useCallback, useContext, useLayoutEffect } from 'react';
+import { createRoot } from 'react-dom/client';
 import classNames from 'classnames';
 import Icon from '../icon';
 import Dialog, { ModalFuncProps } from './Modal';
@@ -12,14 +12,15 @@ export interface ConfirmProps extends ModalFuncProps {
 }
 
 interface ConfirmDialogProps extends ConfirmProps {
+  onCommit: () => void;
+  isClosing: () => boolean;
   afterClose?: () => void;
   close: (...args: any[]) => void;
 }
 
-const IS_REACT_16 = !!ReactDOM.createPortal;
-
 const ConfirmDialog = (props: ConfirmDialogProps) => {
   const {
+    onCommit,
     prefixCls: customizePrefixCls,
     modalPrefixCls,
     onCancel,
@@ -43,7 +44,9 @@ const ConfirmDialog = (props: ConfirmDialogProps) => {
     content,
     okButtonProps,
     cancelButtonProps,
+    isClosing,
   } = props;
+  useLayoutEffect(onCommit, [onCommit]);
   const { getPrefixCls } = useContext(ConfigContext);
   const propOkType = okType || 'primary';
   const prefixCls = getPrefixCls('confirm', customizePrefixCls);
@@ -54,6 +57,7 @@ const ConfirmDialog = (props: ConfirmDialogProps) => {
   const propCancelText = cancelText || runtimeLocale.cancelText;
   const classString = classNames(prefixCls, `${prefixCls}-${type}`, className);
   const actionButtonProps: ActionButtonProps = {
+    isClosing,
     okProps: {
       buttonProps: okButtonProps,
       text: propOkText,
@@ -110,30 +114,43 @@ export default function confirm(config: ConfirmProps) {
   const div = document.createElement('div');
   document.body.appendChild(div);
 
-  function destroy(...args: any[]) {
-    const unmountResult = ReactDOM.unmountComponentAtNode(div);
-    if (unmountResult && div.parentNode) {
-      div.parentNode.removeChild(div);
-    }
-    const triggerCancel = args && args.length && args.some(param => param && param.triggerCancel);
-    if (config.onCancel && triggerCancel) {
-      config.onCancel(...args);
-    }
-  }
+  const root = createRoot(div);
+  let committed = false;
+  let closing = false;
+  let finished = false;
+  const onCommit = () => { committed = true; };
 
-  function render(props: any) {
-    ReactDOM.render(<ConfirmDialog {...props} />, div);
+  function finish(args: any[]) {
+    if (finished) return;
+    finished = true;
+    // afterClose may run during a React commit. Unmount outside that commit.
+    Promise.resolve().then(() => {
+      root.unmount();
+      div.remove();
+      if (args.some(param => param && param.triggerCancel)) {
+        config.onCancel?.(...args);
+      }
+    });
   }
 
   function close(...args: any[]) {
-    if (IS_REACT_16) {
-      render({ ...config, close, visible: false, afterClose: destroy.bind(this, ...args) });
-    } else {
-      destroy(...args);
+    if (closing) return;
+    closing = true;
+    if (!committed) {
+      // There is no visible Dialog to deliver an animation callback.
+      root.render(null);
+      finish(args);
+      return;
     }
+    renderDialog({ visible: false, afterClose: () => finish(args) });
   }
 
-  render({ ...config, visible: true, close });
+  function renderDialog(state: Pick<ConfirmDialogProps, 'visible' | 'afterClose'>) {
+    const dialogProps = { ...config, close, onCommit, isClosing: () => closing, ...state };
+    root.render(<ConfirmDialog {...dialogProps} />);
+  }
+
+  renderDialog({ visible: true });
 
   return {
     destroy: close,

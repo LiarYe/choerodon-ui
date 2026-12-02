@@ -1,10 +1,9 @@
 import React, { CSSProperties, ReactNode } from 'react';
-import isPromise from 'is-promise';
 import isFunction from 'lodash/isFunction';
 import { NotificationManager } from 'choerodon-ui/shared';
-import { ConfigProps as ConfigOptions, NotificationInterface, NotificationPlacement } from 'choerodon-ui/shared/notification-manager';
+import { ConfigProps as ConfigOptions, NotificationInterface, NotificationPlacement, withNotificationInstance } from 'choerodon-ui/shared/notification-manager';
 import Icon from '../icon';
-import { newNotificationInstance } from './Notification';
+import { prepareNotificationInstance } from './Notification';
 import { getPrefixCls } from '../configure/utils';
 
 export { NotificationPlacement };
@@ -86,33 +85,28 @@ function getNotificationInstance(
   callback: (n: NotificationInterface) => void,
 ) {
   const cacheKey = `${prefixCls}-${placement}`;
-  const instance = NotificationManager.instances.get(cacheKey);
-  if (instance) {
-    if (isPromise<NotificationInterface, NotificationInterface>(instance)) {
-      instance.then(callback);
-    } else {
-      callback(instance);
-    }
+  const cached = NotificationManager.instances.get(cacheKey);
+  if (cached) {
+    withNotificationInstance(cached, callback, () => NotificationManager.forget(cacheKey, cached));
     return;
   }
-  const { config } = NotificationManager;
-  NotificationManager.instances.set(cacheKey, new Promise((resolve) => {
-    newNotificationInstance(
-      {
-        prefixCls,
-        className: cacheKey,
-        style: getPlacementStyle(placement),
-        getContainer: config.getContainer,
-        maxCount: config.maxCount,
-        foldCount: config.foldCount,
-      },
-      (notification: any) => {
-        resolve(notification);
-        NotificationManager.instances.set(cacheKey, notification);
-        callback(notification);
-      },
-    );
-  }));
+  const { instance, mount } = prepareNotificationInstance();
+  NotificationManager.instances.set(cacheKey, instance);
+  try {
+    callback(instance);
+    mount({
+      prefixCls,
+      className: cacheKey,
+      style: getPlacementStyle(placement),
+      getContainer: config.getContainer,
+      maxCount: config.maxCount,
+      foldCount: config.foldCount,
+    });
+  } catch (error) {
+    NotificationManager.forget(cacheKey, instance);
+    instance.destroy();
+    throw error;
+  }
 }
 
 export interface ArgsProps {

@@ -2,6 +2,7 @@ import React, { CSSProperties, FunctionComponent, Key, memo, ReactNode, useCallb
 import classNames from 'classnames';
 import noop from 'lodash/noop';
 import Icon from '../icon';
+import useMergedRef from '../_util/useMergedRef';
 
 export interface NoticeProps {
   key?: Key;
@@ -38,7 +39,7 @@ class ErrorBoundary extends React.Component<{ children: ReactNode; }, { hasError
 }
 
 
-const Notice: FunctionComponent<NoticeProps> = function Notice(props) {
+const Notice: FunctionComponent<NoticeProps & { ref?: React.Ref<HTMLDivElement> }> = function Notice(props) {
   const {
     contentClassName,
     prefixCls,
@@ -53,10 +54,12 @@ const Notice: FunctionComponent<NoticeProps> = function Notice(props) {
     offset = 0,
     scrollHeight = 0,
     eventKey,
+    ref,
   } = props;
 
   const noticeRef = useRef<HTMLDivElement | null>(null);
 
+  const hostRef = useMergedRef(noticeRef, ref);
   const closeTimer = useRef<number | null>(null);
 
   const clearCloseTimer = useCallback(() => {
@@ -104,7 +107,7 @@ const Notice: FunctionComponent<NoticeProps> = function Notice(props) {
         style={style}
         onMouseEnter={clearCloseTimer}
         onMouseLeave={startCloseTimer}
-        ref={noticeRef}
+        ref={hostRef}
       >
         <div className={classNames(`${componentClass}-content`, contentClassName)}>
           {children}

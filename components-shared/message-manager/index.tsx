@@ -1,5 +1,4 @@
-import isPromise from 'is-promise';
-import { ConfigProps as NotificationConfigProps, NotificationInterface, NotificationPlacement } from '../notification-manager';
+import { ConfigProps as NotificationConfigProps, NotificationInstance, NotificationPlacement, withNotificationInstance } from '../notification-manager';
 
 export type MessagePlacement = NotificationPlacement
   | 'top'
@@ -22,7 +21,9 @@ export interface MessageManagerType {
 
   config: ConfigProps;
 
-  instance?: NotificationInterface | Promise<NotificationInterface>;
+  instance?: NotificationInstance;
+
+  forget(instance: NotificationInstance): void;
 
   remove(key: string);
 
@@ -47,26 +48,17 @@ const manager: MessageManagerType = {
       loading: 'loading',
     },
   },
+  forget(instance) {
+    if (this.instance === instance) delete this.instance;
+  },
   remove(key: string) {
     const { instance } = this;
-    if (instance) {
-      if (isPromise<NotificationInterface, NotificationInterface>(instance)) {
-        instance.then(ins => ins.removeNotice(key));
-      } else {
-        instance.removeNotice(key);
-      }
-    }
+    if (instance) withNotificationInstance(instance, api => api.removeNotice(key), () => this.forget(instance));
   },
   clear() {
     const { instance } = this;
-    if (instance) {
-      if (isPromise<NotificationInterface, NotificationInterface>(instance)) {
-        instance.then(ins => ins.destroy());
-      } else {
-        instance.destroy();
-      }
-      delete this.instance;
-    }
+    delete this.instance;
+    if (instance) withNotificationInstance(instance, api => api.destroy());
   },
   getUuid() {
     return `${this.key++}`;

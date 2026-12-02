@@ -32,7 +32,7 @@ const Typography: ITypographyProps = React.forwardRef<HTMLElement, TypographyPro
   } = props;
   const { getProPrefixCls } = React.useContext(ConfigContext);
 
-  const mergedRef = useMergedRef(ref, setContentRef, true);
+  const mergedRef = useMergedRef(ref, setContentRef);
   if (setContentRef) {
     warning(false, `[c7n: Typography] setContentRef is deprecated. Please use ref instead.`);
   }

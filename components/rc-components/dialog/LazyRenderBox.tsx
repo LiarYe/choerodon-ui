@@ -10,6 +10,12 @@ export interface ILazyRenderBoxPropTypes {
 }
 
 export default class LazyRenderBox extends Component<ILazyRenderBoxPropTypes, any> {
+  private host = React.createRef<HTMLDivElement>();
+
+  getHostNode() {
+    return this.host.current;
+  }
+
   shouldComponentUpdate(nextProps: ILazyRenderBoxPropTypes) {
     return !!nextProps.hiddenClassName || !nextProps.hidden;
   }
@@ -19,6 +25,6 @@ export default class LazyRenderBox extends Component<ILazyRenderBoxPropTypes, an
     const classString = classNames(className, {
       [hiddenClassName!]: hiddenClassName && hidden,
     });
-    return <div className={classString} {...otherProps} />;
+    return <div ref={this.host} className={classString} {...otherProps} />;
   }
 }

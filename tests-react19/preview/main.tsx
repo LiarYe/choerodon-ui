@@ -15,7 +15,9 @@ const P2Demo = React.lazy(() => import('./p2'));
 const P3Demo = React.lazy(() => import('./p3'));
 const P4P5Demo = React.lazy(() => import('./p4-p5'));
 const RichTextDemo = React.lazy(() => import('./p3-p5'));
+const LifecycleDemo = React.lazy(() => import('./c0d-c2'));
 const pages = [
+  { hash: '#/c0d-c2', title: 'C0d–C2 尺寸、宿主与弹层生命周期', Demo: LifecycleDemo },
   { hash: '#/p3-p5', title: 'P3–P5 富文本综合示例', Demo: RichTextDemo },
   { hash: '#/p4-p5', title: 'P4/P5 富文本编辑与保存', Demo: P4P5Demo },
   { hash: '#/p3', title: 'P3 富文本图片预览', Demo: P3Demo },

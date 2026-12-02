@@ -1,5 +1,5 @@
 import React, { CSSProperties, Key, PureComponent, ReactNode } from 'react';
-import { render, unmountComponentAtNode } from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import classNames from 'classnames';
 import { NotificationManager } from 'choerodon-ui/shared';
 import noop from 'lodash/noop';
@@ -12,40 +12,57 @@ import { getRuntimeLocale } from '../locale-provider/utils';
 import EventManager from '../_util/EventManager';
 import { getStyle } from '../rc-components/util/Dom/css';
 
-export function newNotificationInstance(properties: NotificationProps & { getContainer?: (() => HTMLElement) | undefined }, callback: (api: NotificationInterface) => void) {
-  const { getContainer, ...props } = properties || {};
-  const div = document.createElement('div');
-  if (getContainer) {
-    const root = getContainer();
-    root.appendChild(div);
-  } else {
-    document.body.appendChild(div);
-  }
-  let called = false;
+type InstanceProps = NotificationProps & { getContainer?: () => HTMLElement };
 
-  function ref(notification) {
-    if (called) {
-      return;
-    }
-    called = true;
-    callback({
-      notice(noticeProps) {
-        notification.add(noticeProps);
-      },
-      removeNotice(key) {
-        notification.remove(key);
-      },
-      destroy() {
-        unmountComponentAtNode(div);
-        const { parentNode } = div;
-        if (parentNode) {
-          parentNode.removeChild(div);
-        }
-      },
-    });
+// The cache owns this handle before mounting. Its ref only drains local work;
+// it never publishes an instance back into a manager that may have been cleared.
+export function prepareNotificationInstance() {
+  let root: ReturnType<typeof createRoot> | undefined;
+  let div: HTMLDivElement | undefined;
+  let current: Notification | null = null;
+  let destroyed = false;
+  const pending: Array<(notification: Notification) => void> = [];
+  function run(operation: (notification: Notification) => void) {
+    if (destroyed) return;
+    if (current) operation(current);
+    else pending.push(operation);
   }
+  const instance: NotificationInterface = {
+    notice: props => run(notification => notification.add(props)),
+    removeNotice: key => run(notification => notification.remove(key)),
+    destroy() {
+      if (destroyed) return;
+      destroyed = true;
+      pending.length = 0;
+      current = null;
+      // React cannot synchronously unmount another root during layout cleanup.
+      Promise.resolve().then(() => {
+        root?.unmount();
+        div?.parentNode?.removeChild(div);
+        root = undefined;
+        div = undefined;
+      });
+    },
+  };
+  function mount({ getContainer, ...props }: InstanceProps, callback?: (api: NotificationInterface) => void) {
+    const parent = getContainer ? getContainer() : document.body;
+    if (destroyed) return;
+    div = document.createElement('div');
+    parent.appendChild(div);
+    root = createRoot(div);
+    root.render(<Notification {...props} ref={notification => {
+      current = destroyed ? null : notification;
+      if (current && notification) {
+        pending.splice(0).forEach(operation => operation(notification));
+        callback?.(instance);
+      }
+    }} />);
+  }
+  return { instance, mount };
+}
 
-  render(<Notification {...props} ref={ref} />, div);
+export function newNotificationInstance(properties: InstanceProps, callback: (api: NotificationInterface) => void) {
+  prepareNotificationInstance().mount(properties, callback);
 }
 
 export interface NotificationProps {

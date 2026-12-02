@@ -1,53 +1,19 @@
-import { cloneElement, Component, ReactElement } from 'react';
-import { findDOMNode } from 'react-dom';
+import { cloneElement, ReactElement, Ref, useImperativeHandle, useRef } from 'react';
+import useMergedRef, { elementRef } from '../_util/useMergedRef';
+
+type InputHandle = Pick<HTMLElement, 'focus' | 'blur'>;
 
 export interface InputElementProps {
   children: ReactElement<any>;
+  ref?: Ref<InputHandle>;
 }
 
-export default class InputElement extends Component<InputElementProps, any> {
-  private ele: HTMLInputElement;
-
-  focus = () => {
-    const { ele } = this;
-    if (typeof ele.focus === 'function') {
-      ele.focus();
-    } else {
-      (findDOMNode(ele) as HTMLInputElement).focus();
-    }
-  };
-
-  blur = () => {
-    const { ele } = this;
-    if (typeof ele.blur === 'function') {
-      ele.blur();
-    } else {
-      (findDOMNode(ele) as HTMLInputElement).blur();
-    }
-  };
-
-  saveRef = (ele: HTMLInputElement) => {
-    this.ele = ele;
-    const {
-      children: { ref },
-    } = this.props as any;
-    if (typeof ref === 'function') {
-      ref(ele);
-    }
-  };
-
-  render() {
-    const {
-      props,
-      props: { children },
-    } = this;
-    return cloneElement(
-      children,
-      {
-        ...props,
-        ref: this.saveRef,
-      },
-      null,
-    );
-  }
+export default function InputElement({ children, ref, ...props }: InputElementProps) {
+  const input = useRef<InputHandle>(null);
+  const childRef = useMergedRef(input, elementRef<InputHandle>(children));
+  useImperativeHandle(ref, () => ({
+    focus: () => input.current?.focus?.(),
+    blur: () => input.current?.blur?.(),
+  }), []);
+  return cloneElement(children, { ...props, ref: childRef }, null);
 }

@@ -9,7 +9,9 @@ const CustomTag = React.forwardRef(({ children, ...props }, ref) => (
   <section {...props} ref={ref}><div>{children}</div></section>
 ));
 
-it.each(['section', CustomTag])('keeps the chosen iframe host across updates (%p)', Tag => {
+const PropsTag = props => <section {...props} />;
+
+it.each(['section', CustomTag, PropsTag, React.memo(PropsTag)])('keeps the chosen iframe host across updates (%p)', Tag => {
   const descriptor = Object.getOwnPropertyDescriptor(window, 'File');
   Object.defineProperty(window, 'File', { configurable: true, value: undefined });
   try {

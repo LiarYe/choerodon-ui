@@ -122,7 +122,6 @@
     "components/list/__tests__/loading.test.js",
     "components/locale-provider/__tests__/index.test.js",
     "components/menu/__tests__/index.test.js",
-    "components/message/__tests__/index.test.js",
     "components/modal/__tests__/Modal.test.js",
     "components/popconfirm/__tests__/index.test.js",
     "components/popover/__tests__/index.test.js",

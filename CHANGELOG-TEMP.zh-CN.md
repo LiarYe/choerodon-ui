@@ -1,3 +1,11 @@
+## 2026-12-02
+
+- 在 React 19 下，ResizeObserver 直接测量宿主节点，保留首次测量、尺寸变化通知及禁用或卸载时断开监听的行为，不新增 DOM 包装。Trigger 首次打开弹层后，点击触发器或弹层内部保持打开，点击外部才关闭。
+- 调整 Typography、AutoComplete、Pro 字段和 Menu 的 ref 处理：保留原有聚焦能力和公开实例，替换或卸载时执行回调 ref 的清理函数并清空对象 ref。`Menu.Item` 的 ref 仍指向组件实例，虚拟行的 `attribute.ref` 与测量回调收到同一个 `li`。
+- 基础 `Modal.confirm` 为每个弹窗创建独立的 React root。打开后立即调用 `destroy()` 不触发取消回调；已显示的弹窗在退出动画结束后卸载，修复关闭时闪现和退场期间重复点击触发回调的问题。
+- Notification 和 Message 销毁后可立即重新打开，旧实例的延迟回调不会覆盖新实例；修复单条通知关闭时缺少退场动画的问题，保留 Message 返回的关闭函数及其 `.then` 和 `.promise` 接口。
+- 在独立 React 19 工程中新增上述场景的回归用例和交互示例，并将 C0d、C0e、C1、C2 归入迁移计划的已完成工作。
+
 ## 2026-12-01
 
 - 根工程从 React 16.14.0 切换到 React 和 React DOM 19.3.1，两者的 peer 依赖范围调整为 `^19.3.1`。同步升级根 `react-is` 至 19.3.1、React 和 React DOM 类型至 19.3.0；依赖旧 Enzyme 渲染器的测试保留在 React 16 环境中。

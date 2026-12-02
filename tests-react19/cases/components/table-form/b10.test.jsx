@@ -65,7 +65,10 @@ test('measures the same tr it observes and releases replaced and unmounted rows'
 
 const ForwardRow = React.forwardRef(({ children }, ref) => <tr ref={ref}>{children}</tr>);
 const MemoRow = React.memo(ForwardRow);
-test.each([ForwardRow, MemoRow, createBodyRow(MemoRow)])('observes the forwarded tr and preserves the public row ref', Row => {
+const PropsRow = ({ children, ref }) => <tr ref={ref}>{children}</tr>;
+const MemoPropsRow = React.memo(PropsRow);
+const directRows = modern ? [ForwardRow, MemoRow, PropsRow, MemoPropsRow] : [ForwardRow, MemoRow];
+test.each([...directRows, createBodyRow(MemoRow), ...(modern ? [createBodyRow(PropsRow)] : [])])('observes the forwarded tr and preserves the public row ref', Row => {
   const store = create({ expandedRowKeys: [], expandedRowsHeight: {}, fixedColumnsBodyRowsHeight: {}, selectedRowKeys: [] });
   const cleanup = jest.fn();
   const ref = jest.fn(() => (modern ? cleanup : undefined));
@@ -76,7 +79,7 @@ test.each([ForwardRow, MemoRow, createBodyRow(MemoRow)])('observes the forwarded
   const observer = ResizeObserver.mock.results.slice(-1)[0].value;
   expect(observer.observe).toHaveBeenCalledWith(tr);
   const publicValue = ref.mock.calls[0][0];
-  if (Row === ForwardRow || Row === MemoRow) expect(publicValue).toBe(tr);
+  if (directRows.includes(Row)) expect(publicValue).toBe(tr);
   else expect(publicValue).toBeInstanceOf(Row);
   page.unmount();
   expect(observer.disconnect).toHaveBeenCalledTimes(1);

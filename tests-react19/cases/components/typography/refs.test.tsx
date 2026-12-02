@@ -1,11 +1,24 @@
 import { createRef } from 'react';
+import { fireEvent, waitFor } from '@testing-library/react';
 import { render } from '../../../shared/render';
 import Typography from '../../../../components-pro/typography/Typography';
 import Base from '../../../../components-pro/typography/Base';
+import Trigger from '../../../../components/trigger/Trigger';
 
-// Isolate the native ellipsis measurement from resize and tooltip plumbing.
-jest.mock('choerodon-ui/lib/_util/resizeObserver', () => ({ children }: any) => children);
-jest.mock('../../../../components-pro/tooltip', () => ({ children }: any) => children);
+test('copy tooltip opens against the focusable copy control itself', async () => {
+  const mountPopup = jest.spyOn(Trigger.prototype, 'getPopupContainer');
+  try {
+    const { container, getByRole } = render(<Base component="div" copyable>text</Base>);
+    const button = getByRole('button');
+    expect(button.parentElement).toBe(container.firstElementChild);
+    button.focus();
+    expect(document.activeElement).toBe(button);
+    fireEvent.mouseEnter(button);
+    await waitFor(() => expect(mountPopup).toHaveBeenCalledWith(button));
+  } finally {
+    mountPopup.mockRestore();
+  }
+});
 
 test('cleans up the previous pair before attaching replacement refs', () => {
   const events: string[] = [];

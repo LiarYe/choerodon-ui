@@ -1,5 +1,4 @@
 import React, { Children, cloneElement, PureComponent, ReactElement, ReactNode, Ref } from 'react';
-import * as ReactDOM from 'react-dom';
 import acceptsHostRef from '../_util/acceptsHostRef';
 import useMergedRef, { elementRef } from '../_util/useMergedRef';
 
@@ -7,49 +6,28 @@ export { elementRef };
 
 type Host = Element | Text;
 export type RegisterHost = (read: () => Host | null, mounted: boolean) => void;
-
-// Look up opaque children lazily: they can replace their DOM without updating Trigger.
-class LegacyHost extends PureComponent<{ children?: ReactNode; register: RegisterHost; readExplicit?: () => Host | null }> {
-  read = () => {
-    const { readExplicit } = this.props;
-    const explicit = readExplicit?.();
-    if (explicit) return explicit;
-    const { findDOMNode } = ReactDOM as { findDOMNode?: (instance: LegacyHost) => Host | null };
-    return findDOMNode ? findDOMNode(this) : null;
-  };
-
-  componentDidMount() {
-    const { register } = this.props;
-    register(this.read, true);
-  }
-
-  componentWillUnmount() {
-    const { register } = this.props;
-    register(this.read, false);
-  }
-
-  render() {
-    const { children } = this.props;
-    return children;
-  }
-}
+type HostRef = Element | { getHostNode(): Element | null };
 
 export function HostChild({ child, register }: { child: ReactNode; register: RegisterHost }) {
-  const node = React.useRef<Element | null>(null);
-  const read = React.useCallback(() => node.current, []);
-  const acceptsRef = React.isValidElement<{ ref?: Ref<Element> }>(child) && acceptsHostRef(child.type);
-  const legacyForward = acceptsRef && typeof child.type !== 'string' && typeof ReactDOM.findDOMNode === 'function';
-  const save = React.useCallback((value: Element | null) => {
-    node.current = value && value.nodeType === 1 ? value : null;
-    if (!legacyForward) register(read, !!node.current);
-  }, [register, read, legacyForward]);
-  const original = acceptsRef ? elementRef(child) : null;
-  const ref = useMergedRef(save, original);
-  if (acceptsRef && typeof original !== 'string') {
-    const cloned = cloneElement(child, { ref });
-    return legacyForward ? <LegacyHost register={register} readExplicit={read}>{cloned}</LegacyHost> : cloned;
-  }
-  return <LegacyHost register={register}>{child}</LegacyHost>;
+  const instance = React.useRef<HostRef | null>(null);
+  // The same public instance can render a different host after an update.
+  const read = React.useCallback(() => {
+    const value = instance.current;
+    if (!value || typeof value !== 'object') return null;
+    if ('getHostNode' in value && typeof value.getHostNode === 'function') {
+      const node = value.getHostNode();
+      return node?.nodeType === 1 ? node : null;
+    }
+    return 'nodeType' in value && value.nodeType === 1 ? value : null;
+  }, []);
+  const save = React.useCallback((value: HostRef | null) => {
+    instance.current = value;
+    register(read, !!value);
+  }, [register, read]);
+  const supported = React.isValidElement<{ ref?: Ref<HostRef> }>(child) && acceptsHostRef(child.type, true);
+  const ref = useMergedRef(save, supported ? elementRef(child) : null);
+  // Opaque children remain unwrapped; they must expose their host for positioning.
+  return supported ? cloneElement(child, { ref }) : <>{child}</>;
 }
 
 export type hook = (eventName: string, child: ReactElement<any>, e) => void;

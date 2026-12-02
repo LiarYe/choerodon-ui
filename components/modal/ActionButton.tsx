@@ -12,6 +12,7 @@ export interface CommonButtonProps {
 }
 
 export interface ActionButtonProps {
+  isClosing: () => boolean;
   okProps: CommonButtonProps;
   cancelProps?: CommonButtonProps;
   autoFocus?: boolean;
@@ -44,6 +45,8 @@ export default class ActionButton extends Component<ActionButtonProps, ActionBut
   }
 
   onClick = (props: CommonButtonProps) => {
+    const { isClosing } = this.props;
+    if (isClosing()) return;
     const { actionFn, closeModal } = props;
     if (actionFn) {
       let ret;

@@ -1,110 +1,77 @@
-import React from 'react';
-import { mount } from 'enzyme';
+import React, { act, useLayoutEffect } from 'react';
+import { createRoot } from 'react-dom/client';
 import message from '..';
 
+const notices = () => document.querySelectorAll('.c7n-message-notice');
+const finishAnimations = () => act(async () => { jest.runAllTimers(); });
+
 describe('message', () => {
-  beforeEach(() => {
-    jest.useFakeTimers();
-  });
+  beforeEach(() => jest.useFakeTimers());
 
-  afterEach(() => {
-    message.destroy();
+  afterEach(async () => {
+    await act(async () => { message.destroy(); });
     jest.useRealTimers();
   });
 
-  it('should be able to config top', () => {
-    message.config({
-      top: 100,
+  it('mounts at the configured top in the configured container', async () => {
+    const parent = document.createElement('div');
+    message.config({ top: 100, getContainer: () => parent });
+    try {
+      await act(async () => { message.info('whatever', 0, undefined, 'top'); });
+      expect(parent.querySelector('.c7n-message').style.top).toBe('100px');
+    } finally {
+      message.config({ top: 24, getContainer: () => document.body });
+    }
+  });
+
+  it('hides individual messages after leave', async () => {
+    let hide1;
+    let hide2;
+    await act(async () => {
+      hide1 = message.info('one', 0);
+      hide2 = message.info('two', 0);
     });
-    message.info('whatever', undefined, undefined, 'top');
-    expect(document.querySelectorAll('.c7n-message')[0].style.top).toBe('100px');
+    await finishAnimations();
+    expect(notices()).toHaveLength(2);
+    await act(async () => { hide1(); });
+    expect(notices()).toHaveLength(2);
+    await finishAnimations();
+    expect(notices()).toHaveLength(1);
+    expect(notices()[0].textContent).toBe('two');
+    await act(async () => { hide2(); });
+    await finishAnimations();
+    expect(notices()).toHaveLength(0);
   });
 
-  it('should be able to config getContainer', () => {
-    message.config({
-      getContainer: () => {
-        const div = document.createElement('div');
-        div.className = 'custom-container';
-        document.body.appendChild(div);
-        return div;
-      },
-    });
-    message.info('whatever');
-    expect(document.querySelectorAll('.custom-container').length).toBe(1);
+  it('uses the default duration when onClose is the second argument', async () => {
+    const onClose = jest.fn();
+    await act(async () => { message.info('whatever', onClose); });
+    await act(async () => { jest.advanceTimersByTime(2999); });
+    expect(onClose).not.toHaveBeenCalled();
+    await act(async () => { jest.advanceTimersByTime(1); });
+    expect(onClose).toHaveBeenCalledTimes(1);
   });
 
-  it('should be able to hide manually', () => {
-    const hide1 = message.info('whatever', 0);
-    const hide2 = message.info('whatever', 0);
-    expect(document.querySelectorAll('.c7n-message-notice').length).toBe(2);
-    hide1();
-    jest.runAllTimers();
-    expect(document.querySelectorAll('.c7n-message-notice').length).toBe(1);
-    hide2();
-    jest.runAllTimers();
-    expect(document.querySelectorAll('.c7n-message-notice').length).toBe(0);
-  });
-
-  it('should be able to destroy globally', () => {
-    message.info('whatever', 0);
-    message.info('whatever', 0);
-    expect(document.querySelectorAll('.c7n-message').length).toBe(1);
-    expect(document.querySelectorAll('.c7n-message-notice').length).toBe(2);
-    message.destroy();
-    expect(document.querySelectorAll('.c7n-message').length).toBe(0);
-    expect(document.querySelectorAll('.c7n-message-notice').length).toBe(0);
-  });
-
-  it('should not need to use duration argument when using the onClose arguments', () => {
-    message.info('whatever', () => {});
-  });
-
-  it('should have the default duration when using the onClose arguments', (done) => {
-    jest.useRealTimers();
-    const defaultDuration = 3;
-    const now = Date.now();
-    message.info('whatever', () => {
-      // calculate the approximately duration value
-      const aboutDuration = parseInt((Date.now() - now) / 1000, 10);
-      expect(aboutDuration).toBe(defaultDuration);
-      done();
-    });
-  });
-
-  it('should hide message correctly', () => {
+  it('supports hiding and destroying messages opened from a mounting component', async () => {
+    const owner = createRoot(document.createElement('div'));
     let hide;
-    class Test extends React.Component {
-      componentDidMount() {
-        hide = message.loading('Action in progress..', 0);
-      }
-
-      render() {
-        return <div>test</div>;
-      }
+    function Test() {
+      useLayoutEffect(() => {
+        hide = message.loading('one', 0);
+        message.loading('two', 0);
+      }, []);
+      return null;
     }
-    mount(<Test />);
-    expect(document.querySelectorAll('.c7n-message-notice').length).toBe(1);
-    hide();
-    jest.runAllTimers();
-    expect(document.querySelectorAll('.c7n-message-notice').length).toBe(0);
-  });
-
-  it('should destroy messages correctly', () => {
-    // eslint-disable-next-line
-    class Test extends React.Component {
-      componentDidMount() {
-        message.loading('Action in progress1..', 0);
-        message.loading('Action in progress2..', 0);
-        setTimeout(() => message.destroy(), 1000);
-      }
-
-      render() {
-        return <div>test</div>;
-      }
+    try {
+      await act(async () => { owner.render(<Test />); });
+      expect(notices()).toHaveLength(2);
+      await act(async () => { hide(); });
+      await finishAnimations();
+      expect(notices()).toHaveLength(1);
+      await act(async () => { message.destroy(); });
+      expect(document.querySelector('.c7n-message')).toBeNull();
+    } finally {
+      await act(async () => { owner.unmount(); });
     }
-    mount(<Test />);
-    expect(document.querySelectorAll('.c7n-message-notice').length).toBe(2);
-    jest.runAllTimers();
-    expect(document.querySelectorAll('.c7n-message-notice').length).toBe(0);
   });
 });
