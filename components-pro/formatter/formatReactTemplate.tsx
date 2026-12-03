@@ -1,4 +1,4 @@
-import React, { isValidElement, ReactNode } from 'react';
+import { isValidElement, ReactNode } from 'react';
 import isString from 'lodash/isString';
 import flatMap from 'lodash/flatMap';
 import { runInAction } from 'mobx';

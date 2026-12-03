@@ -1,4 +1,3 @@
-import React from 'react';
 import classNames from 'classnames';
 import ModalManager from '../modal-manager';
 import { getContainer, open } from '../modal-container/ModalContainer';

@@ -3,12 +3,12 @@ import { action, IReactionDisposer, observable, reaction, runInAction, makeObser
 import { observer } from 'mobx-react';
 import classNames from 'classnames';
 import raf from 'raf';
-import ResizeObserver from 'resize-observer-polyfill';
 import noop from 'lodash/noop';
 import KeyCode from 'choerodon-ui/lib/_util/KeyCode';
 import { pxToRem } from 'choerodon-ui/lib/_util/UnitConvertor';
 import Row, { RowProps } from 'choerodon-ui/lib/row';
 import Col from 'choerodon-ui/lib/col';
+import ResizeObserverImpl from '../_util/ResizeObserver';
 import { ColumnProps } from './Column';
 import { ElementProps } from '../core/ViewComponent';
 import { FormField, FormFieldProps } from '../field/FormField';
@@ -316,7 +316,7 @@ export default class TableEditor extends Component<TableEditorProps> {
     }
     this.unobserveCell();
     if (!this.resizeObserver) {
-      this.resizeObserver = new ResizeObserver(this.handleCellResize);
+      this.resizeObserver = new ResizeObserverImpl(this.handleCellResize);
     }
     this.resizeObserver.observe(node);
     this.observedCell = node;

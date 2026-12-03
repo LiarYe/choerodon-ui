@@ -1,4 +1,4 @@
-import React, { Key, ReactElement, ReactNode } from 'react';
+import { Key, ReactElement, ReactNode } from 'react';
 import { observer } from 'mobx-react';
 import Menu, { Item } from 'choerodon-ui/lib/rc-components/menu';
 import Record from '../data-set/Record';

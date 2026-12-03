@@ -1,4 +1,4 @@
-import React, { CSSProperties, ReactNode } from 'react';
+import { CSSProperties, ReactNode } from 'react';
 import isFunction from 'lodash/isFunction';
 import { NotificationManager } from 'choerodon-ui/shared';
 import { ConfigProps as ConfigOptions, NotificationInterface, NotificationPlacement, withNotificationInstance } from 'choerodon-ui/shared/notification-manager';

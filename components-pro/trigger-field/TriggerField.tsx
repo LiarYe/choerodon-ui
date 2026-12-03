@@ -1,4 +1,4 @@
-import React, { CSSProperties, ReactNode } from 'react';
+import { CSSProperties, ReactNode } from 'react';
 import noop from 'lodash/noop';
 import { action, observable, runInAction, makeObservable } from 'mobx';
 import Trigger from 'choerodon-ui/lib/trigger/Trigger';
@@ -75,7 +75,7 @@ export interface TriggerFieldProps<P extends TriggerFieldPopupContentProps = Tri
   viewMode?: TriggerViewMode;
 }
 
-export default abstract class TriggerField<T extends TriggerFieldProps = TriggerFieldProps> extends TextField<T> {
+export default abstract class TriggerField<T extends TriggerFieldProps<P> = TriggerFieldProps, P extends TriggerFieldPopupContentProps = TriggerFieldPopupContentProps> extends TextField<T> {
   static displayName = 'TriggerField';
 
   static defaultProps = {
@@ -206,7 +206,7 @@ export default abstract class TriggerField<T extends TriggerFieldProps = Trigger
 
   @autobind
   renderPopupContent() {
-    const { popupContent } = this.reactiveProps;
+    const { popupContent }: TriggerFieldProps = this.reactiveProps;
     if (popupContent === undefined) {
       return this.getPopupContent();
     }
@@ -267,7 +267,7 @@ export default abstract class TriggerField<T extends TriggerFieldProps = Trigger
         getContextConfig={this.getContextConfig}
         onPopupSaveRef={this.handlePopupSaveRef}
       >
-        {this.getEditor}
+        {(wrap, renderedValue) => <>{this.getEditor(wrap, renderedValue)}</>}
       </Trigger>
     );
   }
@@ -322,7 +322,7 @@ export default abstract class TriggerField<T extends TriggerFieldProps = Trigger
   }
 
   expand() {
-    const popupTask = getIf<TriggerField, TaskRunner>(this, 'popupTask', () => new TaskRunner());
+    const popupTask = getIf<TriggerField<T, P>, TaskRunner>(this, 'popupTask', () => new TaskRunner());
     popupTask.cancel();
     if (!this.readOnly && !this.popup) {
       popupTask.delay(this.reactiveProps.triggerShowDelay as number, () => {
@@ -332,7 +332,7 @@ export default abstract class TriggerField<T extends TriggerFieldProps = Trigger
   }
 
   collapse() {
-    const popupTask = getIf<TriggerField, TaskRunner>(this, 'popupTask', () => new TaskRunner());
+    const popupTask = getIf<TriggerField<T, P>, TaskRunner>(this, 'popupTask', () => new TaskRunner());
     popupTask.cancel();
     if (!this.readOnly && this.popup) {
       const { element } = this;
@@ -347,5 +347,13 @@ export default abstract class TriggerField<T extends TriggerFieldProps = Trigger
         this.setPopup(false);
       });
     }
+  }
+}
+
+export abstract class TypedTriggerField<P extends TriggerFieldPopupContentProps, T extends TriggerFieldProps<P>> extends TriggerField<T, P> {
+  abstract getPopupProps(): P;
+
+  protected getBasePopupProps(): TriggerFieldPopupContentProps {
+    return super.getPopupProps();
   }
 }

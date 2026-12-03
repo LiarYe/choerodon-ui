@@ -1,4 +1,4 @@
-import React, { Component, ReactElement } from 'react';
+import { Component, ReactElement } from 'react';
 import Trigger from 'choerodon-ui/lib/trigger';
 import DropdownMenu from './DropdownMenu';
 import { OptionProps } from './Option';

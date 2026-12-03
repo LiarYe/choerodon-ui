@@ -7,6 +7,7 @@ import { RenderFunction } from '../tooltip';
 import ConfigContext, { ConfigContextValue } from '../config-provider/ConfigContext';
 
 export interface DropDownProps {
+  children?: React.ReactNode;
   trigger?: 'click' | 'hover' | 'contextMenu' | ('click' | 'hover' | 'contextMenu')[];
   overlay: ReactNode | RenderFunction;
   onVisibleChange?: (visible?: boolean) => void;
@@ -39,6 +40,12 @@ export default class Dropdown extends Component<DropDownProps, any> {
   };
 
   declare context: ConfigContextValue;
+
+  private dropdown: { getTriggerNode(): Element | Text | null } | null;
+
+  getTriggerNode() {
+    return this.dropdown?.getTriggerNode() || null;
+  }
 
   getTransitionName() {
     const { placement = '', transitionName } = this.props;
@@ -100,6 +107,7 @@ export default class Dropdown extends Component<DropDownProps, any> {
       <RcDropdown
         alignPoint={alignPoint}
         {...this.props}
+        ref={node => { this.dropdown = node; }}
         prefixCls={prefixCls}
         transitionName={this.getTransitionName()}
         trigger={triggerActions}

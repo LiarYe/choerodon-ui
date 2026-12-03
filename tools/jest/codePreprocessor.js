@@ -58,6 +58,7 @@ module.exports = {
       .update(options.instrument ? 'instrument' : '')
       .update('\0', 'utf8')
       .update(fs.readFileSync(__filename))
+      .update(fs.readFileSync(require.resolve('../getBabelCommonConfig')))
       .update('\0', 'utf8')
       .update(libDir)
       .update('\0', 'utf8')

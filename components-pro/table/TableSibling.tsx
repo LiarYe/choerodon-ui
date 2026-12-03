@@ -1,10 +1,11 @@
-import React, { FunctionComponent, useCallback, useContext } from 'react';
+import { FunctionComponent, useCallback, useContext } from 'react';
 import { action } from 'mobx';
 import ReactResizeObserver from 'choerodon-ui/lib/_util/resizeObserver';
 import { TableBoxSizing } from './enum';
 import TableContext from './TableContext';
 
 export interface TableSiblingProps {
+  children?: React.ReactNode;
   prefixCls?: string;
   position: 'before' | 'after';
   boxSizing?: TableBoxSizing;

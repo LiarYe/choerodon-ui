@@ -1,4 +1,4 @@
-﻿import React, { Children, cloneElement, Component, CSSProperties, ReactElement, ReactNode } from 'react';
+﻿import { Children, cloneElement, Component, CSSProperties, ReactElement, ReactNode } from 'react';
 import classNames from 'classnames';
 import TimelineItem from './TimelineItem';
 import Spin from '../spin';

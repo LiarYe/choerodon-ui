@@ -1,9 +1,10 @@
-import React, { Children, cloneElement, isValidElement, PureComponent, ReactElement, ReactNode } from 'react';
+import { Children, cloneElement, isValidElement, PureComponent, ReactElement, ReactNode } from 'react';
 import Animate from '../animate';
 import createChains from '../_util/createChains';
 import MouseDown, { Size } from './MouseDown';
 
 export interface RippleChildProps {
+  children?: React.ReactNode;
   prefixCls?: string;
 }
 

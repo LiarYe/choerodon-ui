@@ -1,4 +1,4 @@
-import React, { CSSProperties, ReactNode } from 'react';
+import { CSSProperties, ReactNode } from 'react';
 import moment, { Moment } from 'moment';
 import classNames from 'classnames';
 import throttle from 'lodash/throttle';

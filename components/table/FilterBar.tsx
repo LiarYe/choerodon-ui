@@ -1,4 +1,3 @@
-import React from 'react';
 import FilterSelect from './FilterSelect';
 import ColumnFilter from './ColumnFilter';
 import { ColumnProps, TableStateFilters } from './interface';

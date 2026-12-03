@@ -525,7 +525,7 @@ export default class Lov extends Select<LovProps> {
       );
     };
     const { idField } = options.props;
-    const selectedKeys = options.reduce<Key[]>((keys, record) => (
+    const selectedKeys = options.reduce<string[]>((keys, record) => (
       this.isSelected(record) ? keys.concat(String(idField ? record.get(idField) : record.key)) : keys
     ), []);
     if (!options.treeData.length) {

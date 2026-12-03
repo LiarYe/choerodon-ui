@@ -1,4 +1,4 @@
-import React, { FunctionComponent, memo, ReactNode, useContext, useMemo } from 'react';
+import { FunctionComponent, memo, ReactNode, useContext, useMemo } from 'react';
 import { getContext, Symbols } from 'choerodon-ui/shared';
 import ConfigContext, { ConfigContextValue } from 'choerodon-ui/lib/config-provider/ConfigContext';
 import { getConfig, getCustomizable, getPrefixCls, getProPrefixCls } from 'choerodon-ui/lib/configure/utils';

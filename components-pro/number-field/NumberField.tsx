@@ -1,4 +1,4 @@
-import React, { isValidElement, ReactNode } from 'react';
+import { isValidElement, ReactNode } from 'react';
 import { action, runInAction, makeObservable } from 'mobx';
 import isArrayLike from 'choerodon-ui/dataset/mobx-helper/isArrayLike';
 import { observer } from 'mobx-react';

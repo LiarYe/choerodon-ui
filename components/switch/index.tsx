@@ -1,4 +1,4 @@
-﻿import React, { Component, ReactNode } from 'react';
+﻿import { Component, ReactNode } from 'react';
 import classNames from 'classnames';
 import omit from 'lodash/omit';
 import RcSwitch from '../rc-components/switch';

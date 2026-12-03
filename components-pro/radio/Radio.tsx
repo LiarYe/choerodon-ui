@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { action, toJS, makeObservable } from 'mobx';
 import { observer } from 'mobx-react';
 import noop from 'lodash/noop';
@@ -14,6 +14,7 @@ import isOverflow from '../overflow-tip/util';
 import { show } from '../tooltip/singleton';
 
 export interface RadioProps extends FormFieldProps {
+  children?: ReactNode;
   /**
    * <受控>是否选中
    */

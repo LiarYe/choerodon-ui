@@ -1,4 +1,4 @@
-import React, { cloneElement, Component, CSSProperties, ReactElement, ReactNode } from 'react';
+import { cloneElement, Component, CSSProperties, ReactElement, ReactNode } from 'react';
 import { observer } from 'mobx-react';
 import { action, makeObservable, observable } from 'mobx';
 import isFunction from 'lodash/isFunction';

@@ -1,14 +1,14 @@
 import React from 'react';
 import omit from 'lodash/omit';
-import ResizeObserver from 'resize-observer-polyfill';
+import ResizeObserverImpl from '../_util/ResizeObserver';
 
-class LengthInfo extends React.Component<{ className: string; onWidthChange: (width?: number) => void }> {
+class LengthInfo extends React.Component<{ children?: React.ReactNode; className: string; onWidthChange: (width?: number) => void }> {
   element: HTMLDivElement | null = null;
 
   resizeObserver?: ResizeObserver;
 
   componentDidMount() {
-    this.resizeObserver = new ResizeObserver(this.measureWidth);
+    this.resizeObserver = new ResizeObserverImpl(this.measureWidth);
     if (this.element) {
       this.resizeObserver.observe(this.element);
     }

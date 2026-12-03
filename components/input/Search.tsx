@@ -1,4 +1,4 @@
-﻿import React, { cloneElement, Component, KeyboardEvent, MouseEvent, ReactElement, ReactNode } from 'react';
+﻿import { cloneElement, Component, KeyboardEvent, MouseEvent, ReactElement, ReactNode } from 'react';
 import classNames from 'classnames';
 import Input, { InputProps } from './Input';
 import Button, { ButtonProps } from '../button';

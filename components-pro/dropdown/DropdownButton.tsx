@@ -36,7 +36,7 @@ const DropdownButton: DropdownButtonInterface = function DropdownButton(props) {
     suffixCls: customizeSuffixCls,
     prefixCls: customizePrefixCls,
     className,
-    placement,
+    placement = Placements.bottomRight,
     popupClassName,
     block,
     style,
@@ -135,8 +135,5 @@ DropdownButton.__PRO_DROPDOWN_BUTTON = true;
 
 DropdownButton.displayName = 'DropdownButton';
 
-DropdownButton.defaultProps = {
-  placement: Placements.bottomRight,
-};
 
 export default DropdownButton;

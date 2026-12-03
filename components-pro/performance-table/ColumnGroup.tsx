@@ -20,6 +20,7 @@ export interface ColumnGroupProps {
 }
 
 export interface IColumnGroup extends ForwardRefExoticComponent<PropsWithoutRef<ColumnGroupProps> & RefAttributes<HTMLDivElement>> {
+  defaultProps?: Partial<ColumnGroupProps>;
   __PRO_TABLE_COLUMN_GROUP?: boolean;
 }
 
@@ -28,7 +29,7 @@ const ColumnGroup: IColumnGroup = React.forwardRef<HTMLDivElement, ColumnGroupPr
     header,
     className,
     children,
-    classPrefix,
+    classPrefix = ColumnGroup.defaultProps?.classPrefix,
     headerHeight = 80,
     verticalAlign,
     wordWrap,
@@ -116,7 +117,7 @@ const ColumnGroup: IColumnGroup = React.forwardRef<HTMLDivElement, ColumnGroupPr
         </div>
       </div>
 
-      {React.Children.map(children, (node: React.ReactElement) => {
+      {React.Children.map(children, (node: React.ReactElement<React.HTMLAttributes<HTMLElement>>) => {
         const nodeStyles = { ...node.props.style, top: styles.height, left: styles.left };
         return React.cloneElement(node, {
           className: addPrefix('cell'),

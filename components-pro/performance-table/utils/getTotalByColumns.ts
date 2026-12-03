@@ -44,14 +44,14 @@ function getColumnWidthInfo(
 }
 
 function getTotalByColumns(
-  columns: React.ReactNodeArray | React.ReactElement<ColumnProps>,
+  columns: ReadonlyArray<React.ReactNode> | React.ReactElement<ColumnProps>,
   state: ColumnWidthState,
   customizedColumns?: CustomizedColumns,
 ): TotalColumnWidthInfo {
   let totalFlexGrow = 0;
   let totalWidth = 0;
   
-  const count = (items: React.ReactNodeArray) => {
+  const count = (items: ReadonlyArray<React.ReactNode>) => {
     Array.from(items).forEach((column, index: number) => {
       if (React.isValidElement<ColumnProps>(column)) {
         const { flexGrow, width } = getColumnWidthInfo(column, state, index, customizedColumns);
@@ -65,7 +65,7 @@ function getTotalByColumns(
 
   if (Array.isArray(columns)) {
     count(columns);
-  } else if (isPlainObject(columns)) {
+  } else if (isPlainObject(columns) && 'props' in columns) {
     const { flexGrow = 0, width = 0 } = columns.props;
 
     totalFlexGrow = flexGrow;

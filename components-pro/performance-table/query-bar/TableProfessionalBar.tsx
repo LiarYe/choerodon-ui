@@ -1,4 +1,4 @@
-import React, { cloneElement, Component, ReactElement, ReactNode } from 'react';
+import { ContextType, cloneElement, Component, ReactElement, ReactNode } from 'react';
 import { observer } from 'mobx-react';
 import { action, observable, runInAction, makeObservable } from 'mobx';
 import isFunction from 'lodash/isFunction';
@@ -39,6 +39,8 @@ export default class TableProfessionalBar extends Component<TableProfessionalBar
       openMore: action,
     });
   }
+
+  declare context: ContextType<typeof TableContext>;
 
   static get contextType(): typeof TableContext {
     return TableContext;

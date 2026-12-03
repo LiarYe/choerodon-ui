@@ -1,5 +1,5 @@
 /* tslint:disable */
-import React, { Component } from 'react';
+import { Component } from 'react';
 import Form, { FormComponentProps, FormCreateOption } from '../Form';
 
 // test Form.create on component without own props

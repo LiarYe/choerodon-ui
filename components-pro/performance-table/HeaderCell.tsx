@@ -133,11 +133,11 @@ class HeaderCell extends React.PureComponent<HeaderCellProps, HeaderCelltate> {
       return null;
     }
 
-    let defaultColumnWidth = columnWidth;
+    let defaultColumnWidth: number | undefined = columnWidth;
 
     // 处理组合列第一列拖拽柄定位问题
     if (groupCount && groupCount > 1) {
-      defaultColumnWidth = children ? (children as React.ReactElement).props.children[0].props.width : undefined;
+      defaultColumnWidth = children ? (children as React.ReactElement<{ children: React.ReactElement<{ width: number }>[] }>).props.children[0].props.width : undefined;
     }
 
     return (
@@ -150,9 +150,9 @@ class HeaderCell extends React.PureComponent<HeaderCellProps, HeaderCelltate> {
         minWidth={minWidth}
         style={{ top: style ? style.top : 0 }}
         onColumnResizeMove={this.handleColumnResizeMove}
-        onColumnResizeStart={() => this.handleColumnResizeStart(defaultColumnWidth)}
+        onColumnResizeStart={() => this.handleColumnResizeStart(defaultColumnWidth!)}
         onColumnResizeEnd={this.handleColumnResizeEnd}
-        onMouseEnterHandler={() => this.handleShowMouseArea(defaultColumnWidth)}
+        onMouseEnterHandler={() => this.handleShowMouseArea(defaultColumnWidth!)}
         onMouseLeaveHandler={onMouseLeaveHandler}
       />
     );

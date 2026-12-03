@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useCallback } from 'react';
+import { FunctionComponent, useCallback } from 'react';
 import { observer } from 'mobx-react-lite';
 import { stopPropagation } from 'choerodon-ui/lib/_util/EventManager';
 import TableStore, { SELECTION_KEY } from './TableStore';

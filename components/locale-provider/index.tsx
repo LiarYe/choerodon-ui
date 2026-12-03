@@ -1,4 +1,4 @@
-import React, { Component, ReactNode } from 'react';
+import { Component, ReactNode } from 'react';
 import moment from 'moment';
 import { getContext, Symbols } from 'choerodon-ui/shared';
 import { LocaleReceiverContext } from './LocaleReceiver';

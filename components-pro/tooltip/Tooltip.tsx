@@ -114,6 +114,8 @@ export default class Tooltip extends Component<TooltipProps, any> {
     return ConfigContext;
   }
 
+  readonly triggerRef = React.createRef<Trigger>();
+
   static displayName = 'Tooltip';
 
   static defaultProps = {
@@ -340,7 +342,7 @@ export default class Tooltip extends Component<TooltipProps, any> {
       }
     }
     // 修复特殊情况为0，以及 undefined 出现的报错情况
-    const child = Children.count(children) ? Children.map(children, node => (
+    const child = typeof children === 'function' ? children : Children.count(children) ? Children.map(children, node => (
       !isNil(node) && (isValidElement(node) ? getDisabledCompatableChildren(node) : <span key={`text-${node}`}>{node}</span>)
     )) : null;
     const hasHiddenProp = 'hidden' in this.props;
@@ -353,6 +355,7 @@ export default class Tooltip extends Component<TooltipProps, any> {
     // }
     return !isNil(child) || (getRootDomNode && hasHiddenProp) ? (
       <Trigger
+        ref={this.triggerRef}
         prefixCls={prefixCls}
         action={trigger}
         builtinPlacements={this.placements}

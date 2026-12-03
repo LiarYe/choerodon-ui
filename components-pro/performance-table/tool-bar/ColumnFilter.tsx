@@ -7,7 +7,8 @@ import { Action } from 'choerodon-ui/lib/trigger/enum';
 import Dropdown from '../../dropdown/Dropdown';
 import TableContext from '../TableContext';
 import { Placements } from '../../dropdown/enum';
-import Column, { ColumnProps } from '../Column';
+import Column, { ColumnProps, getJSXColumnProp } from '../Column';
+import ColumnGroup from '../ColumnGroup';
 import { stopEvent, stopPropagation } from '../../_util/EventManager';
 import autobind from '../../_util/autobind';
 
@@ -24,6 +25,8 @@ export interface ColumnFilterProps {
 @observer
 export default class ColumnFilter extends Component<ColumnFilterProps> {
   static displayName = 'ColumnFilter';
+
+  declare context: React.ContextType<typeof TableContext>;
 
   static get contextType(): typeof TableContext {
     return TableContext;
@@ -88,26 +91,23 @@ export default class ColumnFilter extends Component<ColumnFilterProps> {
     );
   }
 
-  handleMenuSelect({
-    item: {
-      props: { value },
-    },
-  }) {
-    const { tableStore: { node } } = this.context;
-    value.hidden = false;
+  setColumnHidden(value: ColumnProps, hidden: boolean) {
+    const { tableStore: { node, originalColumns, jsxColumnHidden } } = this.context;
+    if (originalColumns && originalColumns.length) {
+      value.hidden = hidden;
+    } else {
+      jsxColumnHidden.set(value, hidden);
+    }
     node._cacheCells = null;
     node.forceUpdate();
   }
 
-  handleMenuUnSelect({
-    item: {
-      props: { value },
-    },
-  }) {
-    const { tableStore: { node } } = this.context;
-    value.hidden = true;
-    node._cacheCells = null;
-    node.forceUpdate();
+  handleMenuSelect({ item: { props: { value } } }) {
+    this.setColumnHidden(value, false);
+  }
+
+  handleMenuUnSelect({ item: { props: { value } } }) {
+    this.setColumnHidden(value, true);
   }
 
   @autobind
@@ -129,12 +129,17 @@ export default class ColumnFilter extends Component<ColumnFilterProps> {
           menuColumns.push([column, header, keys]);
         }
       });
-    } else if (originalChildren && originalChildren.length) {
-      // todo children hidden
-      originalChildren.forEach((column: React.ReactElement<ColumnProps>) => {
-        if (React.isValidElement(column)) {
+    } else if (originalChildren) {
+      const { tableStore } = this.context;
+      const visit = (column: React.ReactNode) => {
+        if (React.isValidElement<ColumnProps>(column)) {
+          if ((column.type as typeof ColumnGroup).__PRO_TABLE_COLUMN_GROUP) {
+            React.Children.forEach(column.props.children as ReactNode, visit);
+            return;
+          }
           const columnChildren: any = column.props.children;
-          const { hideable, hidden } = column.props;
+          const hideable = getJSXColumnProp(column, 'hideable');
+          const hidden = tableStore.jsxColumnHidden.get(column.props) ?? getJSXColumnProp(column, 'hidden');
           if (hideable && columnChildren[0]) {
             const key: Key = columnChildren[1].props.dataKey;
             if (!hidden) {
@@ -143,7 +148,8 @@ export default class ColumnFilter extends Component<ColumnFilterProps> {
             menuColumns.push([column.props, columnChildren[0].props.children, key]);
           }
         }
-      });
+      };
+      React.Children.forEach(originalChildren, visit);
     }
 
     return (

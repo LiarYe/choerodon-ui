@@ -237,6 +237,12 @@ ${pkg.name} v${pkg.version}
         commonjs: 'react-dom',
         amd: 'react-dom',
       },
+      'react-dom/client': {
+        root: 'ReactDOM',
+        commonjs2: 'react-dom/client',
+        commonjs: 'react-dom/client',
+        amd: 'react-dom/client',
+      },
       mobx: {
         root: 'mobx',
         commonjs2: 'mobx',

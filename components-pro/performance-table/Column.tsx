@@ -1,4 +1,5 @@
-import React, { ReactNode } from 'react';
+import React, { ReactElement, ReactNode } from 'react';
+import defaults from 'lodash/defaults';
 
 export type ColumnCustomizable = boolean | 'left' | 'right';
 
@@ -77,5 +78,18 @@ export const ColumnPropTypeKeys = [
 ];
 
 Column.__PFM_TABLE_COLUMN = true;
+
+export function getJSXColumnProp<K extends keyof ColumnProps>(column: ReactElement<ColumnProps>, key: K): ColumnProps[K] {
+  const { props, type } = column;
+  const value = props[key];
+  return value === undefined && (type as typeof Column).__PFM_TABLE_COLUMN
+    ? ((type as typeof Column).defaultProps as Partial<ColumnProps>)?.[key]
+    : value;
+}
+
+export function fillJSXColumnDefaults(column: ReactElement<ColumnProps>, props: ColumnProps): ColumnProps {
+  const type = column.type as typeof Column;
+  return type.__PFM_TABLE_COLUMN ? defaults(props, type.defaultProps) : props;
+}
 
 export default Column;

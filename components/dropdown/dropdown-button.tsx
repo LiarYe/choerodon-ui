@@ -1,4 +1,4 @@
-import React, { FunctionComponent, memo, MouseEventHandler, useContext } from 'react';
+import { FunctionComponent, memo, MouseEventHandler, useContext } from 'react';
 import classNames from 'classnames';
 import Button, { ButtonProps } from '../button';
 import { ButtonGroupProps } from '../button/ButtonGroup';
@@ -30,7 +30,7 @@ const DropdownButton: FunctionComponent<DropdownButtonProps> = function Dropdown
     align,
     visible,
     onVisibleChange,
-    placement,
+    placement = 'bottomRight',
     getPopupContainer,
     buttonProps,
     buttonGroupPrefixCls,
@@ -71,8 +71,5 @@ const DropdownButton: FunctionComponent<DropdownButtonProps> = function Dropdown
 
 DropdownButton.displayName = 'DropdownButton';
 
-DropdownButton.defaultProps = {
-  placement: 'bottomRight',
-};
 
 export default memo(DropdownButton);

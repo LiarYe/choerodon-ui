@@ -1,5 +1,5 @@
-import React, { Component, ReactNode } from 'react';
-import { findDOMNode } from 'react-dom';
+import { Component, ReactNode, Ref } from 'react';
+import { mergeRefs } from '../_util/useMergedRef';
 import Button from '../button';
 import { ButtonType, ButtonProps } from '../button/Button';
 
@@ -8,7 +8,7 @@ export interface CommonButtonProps {
   actionFn?: (...args: any[]) => any | PromiseLike<any>;
   closeModal: Function;
   text?: ReactNode;
-  buttonProps?: ButtonProps;
+  buttonProps?: ButtonProps & { ref?: Ref<Button> };
 }
 
 export interface ActionButtonProps {
@@ -23,6 +23,10 @@ export interface ActionButtonState {
 }
 
 export default class ActionButton extends Component<ActionButtonProps, ActionButtonState> {
+  private firstButton: Button | null;
+
+  private saveFirstButton = (node: Button | null) => { this.firstButton = node; };
+
   timeoutId: number;
 
   constructor(props: ActionButtonProps) {
@@ -35,8 +39,7 @@ export default class ActionButton extends Component<ActionButtonProps, ActionBut
   componentDidMount() {
     const { autoFocus } = this.props;
     if (autoFocus) {
-      const $this = findDOMNode(this) as HTMLInputElement;
-      this.timeoutId = window.setTimeout(() => $this.focus());
+      this.timeoutId = window.setTimeout(() => this.firstButton?.element?.focus());
     }
   }
 
@@ -82,6 +85,7 @@ export default class ActionButton extends Component<ActionButtonProps, ActionBut
     const cancelButton = cancelProps && (
       <Button
         {...cancelProps.buttonProps}
+        ref={mergeRefs(this.saveFirstButton, cancelProps.buttonProps?.ref)}
         type={cancelProps.type}
         disabled={loading}
         onClick={() => {
@@ -96,6 +100,7 @@ export default class ActionButton extends Component<ActionButtonProps, ActionBut
         {cancelButton}
         <Button
           {...okProps.buttonProps}
+          ref={cancelProps ? okProps.buttonProps?.ref : mergeRefs(this.saveFirstButton, okProps.buttonProps?.ref)}
           loading={loading}
           type={okProps.type}
           onClick={() => {

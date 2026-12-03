@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { observer } from 'mobx-react';
 import defer from 'lodash/defer';
 import KeyCode from 'choerodon-ui/lib/_util/KeyCode';

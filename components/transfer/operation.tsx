@@ -1,4 +1,4 @@
-import React, { MouseEventHandler, FunctionComponent, ReactNode, CSSProperties } from 'react';
+import { MouseEventHandler, FunctionComponent, ReactNode, CSSProperties } from 'react';
 import noop from 'lodash/noop';
 import classNames from 'classnames';
 import Button, { ButtonProps } from '../button';

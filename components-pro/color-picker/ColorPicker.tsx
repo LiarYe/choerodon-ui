@@ -1497,8 +1497,9 @@ export default class ColorPicker extends TriggerField<ColorPickerProps> {
     }
   }
 
-  handleFooterInput(e: React.ChangeEvent<HTMLInputElement>) {
-    const { target, target: { name } }: { target: any } = e;
+  handleFooterInput(e: React.FormEvent<HTMLInputElement>) {
+    const { currentTarget: target } = e;
+    const { name } = target;
     let { value } = target;
 
     const rgba = this.RGBA;
@@ -1545,7 +1546,7 @@ export default class ColorPicker extends TriggerField<ColorPickerProps> {
           }
         }
         valueToNumber = Math.max(0, valueToNumber);
-        if (name !== 'a' && value > 255) {
+        if (name !== 'a' && Number(value) > 255) {
           valueToNumber = 255;
         }
         rgba[name] = valueToNumber;

@@ -1,5 +1,4 @@
 ﻿import React, { Component, CSSProperties } from 'react';
-import { findDOMNode } from 'react-dom';
 import classNames from 'classnames';
 import shallowequal from 'shallowequal';
 import omit from 'lodash/omit';
@@ -40,6 +39,7 @@ function getDefaultTarget() {
 
 // Affix
 export interface AffixProps {
+  children?: React.ReactNode;
   /**
    * 距离窗口顶部达到指定偏移量后触发
    */
@@ -144,7 +144,7 @@ export default class Affix extends Component<AffixProps, AffixState> {
     // Backwards support
     offsetTop = typeof offsetTop === 'undefined' ? offset : offsetTop;
     const scrollTop = getScroll(targetNode, true);
-    const affixNode = findDOMNode(this) as HTMLElement;
+    const affixNode = this.placeholderNode;
     const elemOffset = getOffset(affixNode, targetNode);
     const elemSize = {
       width: this.fixedNode.offsetWidth,

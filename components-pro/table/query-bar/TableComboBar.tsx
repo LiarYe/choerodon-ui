@@ -1220,7 +1220,7 @@ export default class TableComboBar extends Component<TableComboBarProps> {
                         overlay={
                           <div
                             role="none"
-                            ref={node => (this.refDropdown = node)}
+                            ref={node => { this.refDropdown = node; }}
                             onClick={e => {
                               e.stopPropagation();
                             }}

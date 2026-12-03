@@ -1,3 +1,4 @@
+import defaults from 'lodash/defaults';
 import React, { isValidElement, CSSProperties, FunctionComponent, ReactElement, ReactNode, useCallback, useContext, cloneElement, useMemo, JSXElementConstructor, useEffect, MouseEventHandler, useState, useRef } from 'react';
 import classnames from 'classnames';
 import { observer } from 'mobx-react-lite';
@@ -46,7 +47,12 @@ export interface CardContentProps {
   buttonsLimit?: number;
 }
 
-const CardContent: FunctionComponent<CardContentProps> = function CardContent(props) {
+const defaultProps = {
+  animated: true,
+};
+
+const CardContent: FunctionComponent<CardContentProps> = function CardContent(inputProps) {
+  const props = defaults({}, inputProps, defaultProps);
   const { tableBtns, buttonsLimit, buttons, cardProps = {}, queryBarProps } = props;
   const { styleIsolation, onChange, displayFields, renderButtons = noop, autoQuery, getConfig, getProPrefixCls, prefixCls = '', customizedDS, dataSet, queryFields, command, renderCommand } = useContext(BoardContext);
   const viewProps = customizedDS!.current!.get(ViewField.viewProps);
@@ -185,7 +191,7 @@ const CardContent: FunctionComponent<CardContentProps> = function CardContent(pr
  * buttons 大于 buttonsLimits 放入下拉
  * @param buttonsLimits
  */
-  const getMoreButton = (buttonsLimits: number): ReactElement => {
+  const getMoreButton = (buttonsLimits: number): ReactElement<DropDownProps> => {
     const tableButtonProps = getConfig('tableButtonProps');
     const children: ReactElement<ButtonProps | DropDownProps>[] = [];
     if (tableBtns && tableBtns.length && buttonsLimits) {
@@ -362,7 +368,7 @@ const CardContent: FunctionComponent<CardContentProps> = function CardContent(pr
         }
       });
       if (buttonsLimit && buttons.length > buttonsLimit) {
-        const moreButton: ReactElement = getMoreButton(buttonsLimit);
+        const moreButton = getMoreButton(buttonsLimit);
         children.push(moreButton);
       }
     }
@@ -596,9 +602,7 @@ const CardContent: FunctionComponent<CardContentProps> = function CardContent(pr
   );
 };
 
-CardContent.defaultProps = {
-  animated: true,
-};
+
 
 CardContent.displayName = 'CardContent';
 

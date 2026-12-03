@@ -26,6 +26,11 @@ const eslintrc = {
   plugins: ['markdown', 'react', 'babel', 'jest', '@typescript-eslint'],
   overrides: [
     {
+      files: ['{components,components-pro,components-dataset,components-shared}/**/*.{js,jsx,ts,tsx}'],
+      excludedFiles: ['**/__tests__/**', '**/demo/**'],
+      extends: ['plugin:react/jsx-runtime'],
+    },
+    {
       files: ['*.ts', '*.tsx'],
       rules: {
         '@typescript-eslint/no-unused-vars': ['error', { args: 'none' }],

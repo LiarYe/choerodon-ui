@@ -2,6 +2,7 @@ import React, { Component, CSSProperties } from 'react';
 import classNames from 'classnames';
 
 export interface ILazyRenderBoxPropTypes {
+  children?: React.ReactNode;
   className?: string;
   hidden?: boolean;
   hiddenClassName?: string;

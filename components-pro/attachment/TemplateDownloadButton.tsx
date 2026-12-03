@@ -1,4 +1,4 @@
-import React, { CSSProperties, FunctionComponent, useContext, useEffect, useMemo, useState } from 'react';
+import { CSSProperties, FunctionComponent, useContext, useEffect, useMemo, useState } from 'react';
 import ConfigContext from 'choerodon-ui/lib/config-provider/ConfigContext';
 import { AttachmentValue, TemplateUrlType } from 'choerodon-ui/dataset/configure';
 import isString from 'lodash/isString';

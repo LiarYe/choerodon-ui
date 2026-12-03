@@ -1,4 +1,4 @@
-import React, { ClassicComponentClass, Component } from 'react';
+import { ClassicComponentClass, Component } from 'react';
 import Select, { OptionProps } from '../select';
 import { Size } from '../_util/enum';
 

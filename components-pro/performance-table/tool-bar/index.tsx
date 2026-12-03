@@ -88,7 +88,7 @@ const ToolBar: React.FC<ToolBarProps> = ({
     return (
       <div className={`${toolbarPrefixCls}-buttons`}>
         {buttons.map((btn, index) => {
-          if (!React.isValidElement(btn)) {
+          if (!React.isValidElement<object>(btn)) {
             // eslint-disable-next-line react/no-array-index-key
             return <React.Fragment key={index}>{btn}</React.Fragment>;
           }

@@ -1,4 +1,4 @@
-import React, { Children, ReactElement, cloneElement } from 'react';
+import { Children, ReactElement, cloneElement } from 'react';
 import { observer } from 'mobx-react';
 import { observable, action, runInAction, toJS, makeObservable } from 'mobx';
 import Tag from 'choerodon-ui/lib/tag';
@@ -210,7 +210,7 @@ export default class Screening extends DataSetComponent<ScreeningProps> {
     return (
       <div className={`${this.prefixCls}`}>
         {this.renderTag(mergeValue)}
-        {Children.map(filteredChildren, (child: ReactElement, _index) => {
+        {Children.map(filteredChildren, (child: ReactElement<ScreeningItemProps>, _index) => {
           const name = child.props.name;
           if (this.mergeValue && name && isNil(this.mergeValue[name])) {
             const screenProps = {

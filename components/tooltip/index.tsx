@@ -1,4 +1,4 @@
-﻿import React, { cloneElement, Component, CSSProperties, isValidElement, ReactElement, ReactNode } from 'react';
+﻿import { cloneElement, Component, CSSProperties, isValidElement, ReactElement, ReactNode } from 'react';
 import classNames from 'classnames';
 import getPlacements, { AdjustOverflow, PlacementsConfig } from './placements';
 import RcTooltip from '../rc-components/tooltip';
@@ -84,7 +84,7 @@ export default class Tooltip extends Component<TooltipProps, any> {
     autoAdjustOverflow: true,
   };
 
-  private tooltip: RcTooltip | null;
+  private tooltip: { getPopupDomNode(): HTMLElement | null } | null;
 
   declare context: ConfigContextValue;
 
@@ -225,7 +225,7 @@ export default class Tooltip extends Component<TooltipProps, any> {
     domNode.style.transformOrigin = `${transformOrigin.left} ${transformOrigin.top}`;
   };
 
-  saveTooltip = (node: RcTooltip | null) => {
+  saveTooltip = (node: { getPopupDomNode(): HTMLElement | null } | null) => {
     this.tooltip = node;
   };
 

@@ -1,4 +1,4 @@
-import React, { createContext, FunctionComponent, ReactNode, useCallback, useMemo, useRef } from 'react';
+import { createContext, FunctionComponent, ReactNode, useCallback, useMemo, useRef } from 'react';
 import { PictureRef } from './Picture';
 import modalPreview from '../modal/preview';
 import { ModalProps } from '../modal/interface';

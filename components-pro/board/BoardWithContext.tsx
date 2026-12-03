@@ -51,7 +51,7 @@ import { ButtonProps } from '../button/Button';
 import CardContent from './CardContent';
 import { ColumnLock, ColumnProps, TableQueryBarHookCustomProps } from '../table/interface';
 import isFragment from '../_util/isFragment';
-import Column from '../table/Column';
+import Column, { getJSXColumnProps } from '../table/Column';
 
 export const GROUPFIELD = '__GROUPFIELD__';
 
@@ -102,9 +102,7 @@ export function normalizeColumns(
           Children.forEach(children, normalizeColumn);
         }
       } else if ((type as typeof Column).__PRO_TABLE_COLUMN) {
-        const column: any = {
-          ...props,
-        };
+        const column: any = getJSXColumnProps(props, type as typeof Column);
         if (key) {
           column.key = key;
         } else if (isNil(getColumnKey(column))) {

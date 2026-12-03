@@ -1,4 +1,4 @@
-import React, { Component, ReactElement } from 'react';
+import { Component, ReactElement } from 'react';
 import Dialog from './Dialog';
 import IDialogPropTypes from './IDialogPropTypes';
 import Portal from '../util/Portal';

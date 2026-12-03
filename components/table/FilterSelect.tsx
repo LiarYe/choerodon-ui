@@ -1,5 +1,4 @@
-import React, { Component, Key, MouseEventHandler, ReactElement } from 'react';
-import { findDOMNode } from 'react-dom';
+import { Component, Key, MouseEventHandler, ReactElement } from 'react';
 import Icon from '../icon';
 import { ColumnProps, TableStateFilters } from './interface';
 import Select, { LabeledValue, OptionProps } from '../select';
@@ -58,6 +57,8 @@ function removeDoubleOr(filters: LabeledValue[]): LabeledValue[] {
 }
 
 export default class FilterSelect<T> extends Component<FilterSelectProps<T>, FilterSelectState<T>> {
+  private rootNode: HTMLDivElement | null;
+
   static get contextType(): typeof ConfigContext {
     return ConfigContext;
   }
@@ -116,7 +117,7 @@ export default class FilterSelect<T> extends Component<FilterSelectProps<T>, Fil
     const prefixCls = this.getPrefixCls();
     const multiple = this.isMultiple();
     return (
-      <div className={prefixCls}>
+      <div className={prefixCls} ref={node => { this.rootNode = node; }}>
         <div className={`${prefixCls}-icon`}>
           <Icon type="filter_list" />
         </div>
@@ -184,7 +185,7 @@ export default class FilterSelect<T> extends Component<FilterSelectProps<T>, Fil
 
   saveColumnRef = (key: Key, node: any) => {
     if (node) {
-      this.columnRefs[key] = node;
+      this.columnRefs[String(key)] = node;
     }
   };
 
@@ -200,7 +201,7 @@ export default class FilterSelect<T> extends Component<FilterSelectProps<T>, Fil
         const key = getColumnKey(selectColumn);
         if (key) {
           const { filters: columFilters } = selectColumn;
-          columnFilters[key] = filterText;
+          columnFilters[String(key)] = filterText;
           const found = columFilters && columFilters.find(filter => filter.text === filterText[0]);
           const filterValue = found ? String(found.value) : filterText[0];
           this.fireColumnFilterChange(key, [filterValue]);
@@ -276,7 +277,7 @@ export default class FilterSelect<T> extends Component<FilterSelectProps<T>, Fil
             const { columnFilters } = this.state;
             const columnKey = getColumnKey(selectColumn);
             if (columnKey) {
-              const filters = columnFilters[columnKey];
+              const filters = columnFilters[String(columnKey)];
               if (!filters || !filters.length) {
                 this.rcSelect.setState({
                   inputValue: this.getColumnTitle(selectColumn),
@@ -394,7 +395,7 @@ export default class FilterSelect<T> extends Component<FilterSelectProps<T>, Fil
     }
   }
 
-  fireColumnFilterChange(columnKey: string | number, value: any[]) {
+  fireColumnFilterChange(columnKey: Key, value: any[]) {
     const col = this.findColumn(columnKey);
     const { onFilter } = this.props;
     if (col && onFilter) {
@@ -423,16 +424,16 @@ export default class FilterSelect<T> extends Component<FilterSelectProps<T>, Fil
             value = columnFiltersValues[index + 1];
           }
           const columnKey = Object.keys(value)[0];
-          const columnFilters = changedColumnFilters[columnKey].slice();
+          const columnFilters = changedColumnFilters[String(columnKey)].slice();
           const column = this.findColumn(columnKey);
           if (column) {
             const { filters } = column;
-            value[columnKey].split(VALUE_SPLIT).forEach((text: string) => {
+            value[String(columnKey)].split(VALUE_SPLIT).forEach((text: string) => {
               const found = filters && filters.find(filter => filter.text === text);
               const filterIndex = columnFilters.indexOf(found ? found.value : text);
               if (filterIndex !== -1) {
                 columnFilters.splice(filterIndex, 1);
-                changedColumnFilters[columnKey] = columnFilters;
+                changedColumnFilters[String(columnKey)] = columnFilters;
                 if (changedColumnKeys.indexOf(columnKey) === -1) {
                   changedColumnKeys.push(columnKey);
                 }
@@ -534,7 +535,7 @@ export default class FilterSelect<T> extends Component<FilterSelectProps<T>, Fil
             const value = String(filter.value);
             let text: any = filter.text;
             if (filterMultiple && columnKey) {
-              let _checked = columnFilters[columnKey];
+              let _checked = columnFilters[String(columnKey)];
               if (_checked && !checked.length) {
                 state.checked = _checked.slice();
               } else {
@@ -575,7 +576,7 @@ export default class FilterSelect<T> extends Component<FilterSelectProps<T>, Fil
         const key = getColumnKey(column, i);
         if (keys.indexOf(key as string) === -1 || column.filterMultiple) {
           opts.push(
-            <Option key={`column-${key}`} value={key}>
+            <Option key={`column-${key}`} value={typeof key === 'bigint' ? String(key) : key}>
               <span>{column.filterTitle || column.title}</span>
             </Option>,
           );
@@ -598,9 +599,12 @@ export default class FilterSelect<T> extends Component<FilterSelectProps<T>, Fil
     return (props.columns || []).filter(column => column.filters instanceof Array);
   }
 
-  findColumn(myKey: string | number) {
+  findColumn(myKey: Key) {
     const { columns } = this.state;
-    return columns.find(c => getColumnKey(c) === myKey);
+    return columns.find(c => {
+      const key = getColumnKey(c);
+      return key === myKey || (typeof key === 'bigint' && String(key) === myKey);
+    });
   }
 
   toValueString = (item: any) => {
@@ -614,7 +618,7 @@ export default class FilterSelect<T> extends Component<FilterSelectProps<T>, Fil
 
   getRootDomNode = (): HTMLElement => {
     const { getPrefixCls } = this.context;
-    return (findDOMNode(this) as HTMLElement).querySelector(
+    return this.rootNode?.querySelector(
       `.${getPrefixCls('select')}-search__field`,
     ) as HTMLElement;
   };
@@ -622,7 +626,7 @@ export default class FilterSelect<T> extends Component<FilterSelectProps<T>, Fil
   getColumnTitle(column: ColumnProps<T>) {
     const columnKey = getColumnKey(column);
     if (columnKey) {
-      return `${this.columnRefs[columnKey].textContent}${PAIR_SPLIT}`;
+      return `${this.columnRefs[String(columnKey)].textContent}${PAIR_SPLIT}`;
     }
     return '';
   }

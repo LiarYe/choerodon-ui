@@ -45,10 +45,10 @@ const compiler = webpack({
   module: { rules: [
     { test: /\.tsx?$/, exclude: /node_modules/, loader: require.resolve('ts-loader'), options: {
       configFile: source('tsconfig.json'), transpileOnly: true,
-      compilerOptions: { target: 'ES2019', jsx: 'react-jsx', useDefineForClassFields: false },
+      compilerOptions: { target: 'ES2019', useDefineForClassFields: false },
     } },
     { test: /\.jsx?$/, exclude: /node_modules/, loader: require.resolve('babel-loader'), options: {
-      babelrc: false, configFile: false, presets: [require.resolve('@babel/preset-react')],
+      babelrc: false, configFile: false, presets: [[require.resolve('@babel/preset-react'), { runtime: 'automatic' }]],
     } },
     { test: /\.(less|css)$/, use: [MiniCssExtractPlugin.loader, require.resolve('css-loader')] },
     { test: /\.less$/, loader: require.resolve('less-loader'), options: {

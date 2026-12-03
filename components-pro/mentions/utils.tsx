@@ -148,8 +148,8 @@ export interface Option {
 export function toArray(
   children: React.ReactNode,
   option: Option = {},
-): React.ReactElement[] {
-  let ret: React.ReactElement[] = [];
+): React.ReactElement<OptionProps>[] {
+  let ret: React.ReactElement<OptionProps>[] = [];
 
   React.Children.forEach(children, (child: any) => {
     if ((child === undefined || child === null) && !option.keepEmpty) {
@@ -158,7 +158,7 @@ export function toArray(
 
     if (Array.isArray(child)) {
       ret = ret.concat(toArray(child));
-    } else if (isFragment(child) && child.props) {
+    } else if (isFragment(child) && React.isValidElement<{ children?: React.ReactNode }>(child)) {
       ret = ret.concat(toArray(child.props.children, option));
     } else {
       ret.push(child);

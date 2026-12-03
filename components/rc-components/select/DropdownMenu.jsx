@@ -1,5 +1,4 @@
 import React, { cloneElement, Component } from 'react';
-import { findDOMNode } from 'react-dom';
 import scrollIntoView from 'dom-scroll-into-view';
 import raf from 'raf';
 import toArray from '../util/Children/toArray';
@@ -18,6 +17,7 @@ export default class DropdownMenu extends Component {
     super(props);
     this.lastInputValue = props.inputValue;
     this.saveMenuRef = saveRef(this, 'menuRef');
+    this.saveFirstActiveItem = saveRef(this, 'firstActiveItem');
   }
 
   componentDidMount() {
@@ -44,11 +44,12 @@ export default class DropdownMenu extends Component {
 
   scrollActiveItemToView = () => {
     // scroll into view
-    const itemComponent = findDOMNode(this.firstActiveItem);
+    const itemComponent = this.firstActiveItem;
 
     if (itemComponent) {
       raf(() => {
-        if (itemComponent) {
+        const menu = this.menuRef?.getLayoutRoot();
+        if (menu && menu.contains(itemComponent)) {
           const { props } = this;
           const scrollIntoViewOpts = {
             onlyScrollIfNeeded: true,
@@ -61,7 +62,7 @@ export default class DropdownMenu extends Component {
           }
           scrollIntoView(
             itemComponent,
-            findDOMNode(this.menuRef),
+            menu,
             scrollIntoViewOpts,
           );
         }
@@ -113,9 +114,7 @@ export default class DropdownMenu extends Component {
           ) {
             foundFirst = true;
             return cloneElement(item, {
-              ref: ref => {
-                this.firstActiveItem = ref;
-              },
+              attribute: { ...item.props.attribute, ref: this.saveFirstActiveItem },
             });
           }
           return item;

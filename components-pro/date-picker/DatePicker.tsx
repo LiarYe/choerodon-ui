@@ -1,4 +1,4 @@
-import React, { createElement, CSSProperties, KeyboardEventHandler, ReactNode } from 'react';
+import { createElement, CSSProperties, KeyboardEventHandler, ReactNode } from 'react';
 import moment, { isMoment, Moment, MomentInput, MomentParsingFlags } from 'moment';
 import classNames from 'classnames';
 import raf from 'raf';

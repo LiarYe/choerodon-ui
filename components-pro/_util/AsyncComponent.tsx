@@ -1,4 +1,4 @@
-import React, { Component, ComponentType } from 'react';
+import { Component, ComponentType } from 'react';
 import Spin from '../spin';
 import exception from './exception';
 

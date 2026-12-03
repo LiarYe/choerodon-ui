@@ -1,4 +1,4 @@
-import React, { cloneElement, CSSProperties, ReactElement, ReactNode } from 'react';
+import { cloneElement, CSSProperties, ReactElement, ReactNode } from 'react';
 import omit from 'lodash/omit';
 import isPlainObject from 'lodash/isPlainObject';
 import isNil from 'lodash/isNil';

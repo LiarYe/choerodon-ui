@@ -1,4 +1,4 @@
-﻿import React, {
+﻿import {
   ChangeEvent,
   Component,
   CSSProperties,
@@ -7,7 +7,6 @@
   ReactNode,
   TextareaHTMLAttributes,
 } from 'react';
-import { findDOMNode } from 'react-dom';
 import omit from 'lodash/omit';
 import classNames from 'classnames';
 import ResizeObserver from 'resize-observer-polyfill';
@@ -272,7 +271,7 @@ export default class TextArea extends Component<TextAreaProps & HTMLTextareaProp
         {(options) => {
           if (options && !this.resizeObserver && this.textAreaRef) {
             this.resizeObserver = new ResizeObserver(options.syncRowHeight);
-            const dom = findDOMNode(this.textAreaRef);
+            const dom = this.textAreaRef;
             // eslint-disable-next-line no-unused-expressions
             dom && this.resizeObserver.observe(dom as Element);
           }

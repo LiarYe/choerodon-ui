@@ -1,4 +1,4 @@
-﻿import React, { Children, ClassicComponentClass, cloneElement, Component, FormEventHandler, isValidElement, ReactElement } from 'react';
+﻿import { Children, ClassicComponentClass, cloneElement, Component, FormEventHandler, isValidElement, ReactElement } from 'react';
 import classNames from 'classnames';
 import Select, { AbstractSelectProps, OptGroupProps, OptionProps, SelectValue } from '../select';
 import Input, { InputProps } from '../input';
@@ -33,7 +33,7 @@ export interface AutoCompleteProps extends AbstractSelectProps {
   optionLabelProp?: string;
   onChange?: (value: SelectValue) => void;
   onSelect?: (value: SelectValue, option: Record<string, any>) => any;
-  children?: ValidInputElement | ReactElement<OptionProps> | ReactElement<OptionProps>[];
+  children?: ValidInputElement | ReactElement<OptionProps> | Iterable<ReactElement<OptionProps>>;
   inputProps?: InputProps;
 }
 
@@ -113,9 +113,10 @@ export default class AutoComplete extends Component<AutoCompleteProps, {}> {
     });
 
     let options;
-    const childArray = Children.toArray(children);
-    if (childArray.length && isSelectOptionOrSelectOptGroup(childArray[0])) {
-      options = children;
+    const optionChildren = isValidElement(children) ? children
+      : children && typeof children === 'object' && Symbol.iterator in children ? Array.from(children) : undefined;
+    if (isSelectOptionOrSelectOptGroup(Children.toArray(optionChildren)[0])) {
+      options = optionChildren;
     } else {
       options = dataSource
         ? dataSource.map(item => {

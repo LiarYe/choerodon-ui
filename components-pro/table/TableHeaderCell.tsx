@@ -706,8 +706,8 @@ const TableHeaderCell: FunctionComponent<TableHeaderCellProps> = function TableH
     labelClassNames.push(`${prefixCls}-cell-inner-required-header`);
   }
   const labelClassNamesStr = labelClassNames.length > 0 ? labelClassNames.join(' ') : undefined;
-  const headerNode = !isSearchCell ? (isValidElement(header) ? (
-    cloneElement<any>(header, {
+  const headerNode = !isSearchCell ? (isValidElement<{ className?: string }>(header) ? (
+    cloneElement(header, {
       key: 'text',
       className: classNames(header.props && header.props.className, labelClassNamesStr),
     })

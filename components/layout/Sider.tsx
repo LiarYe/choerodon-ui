@@ -1,4 +1,4 @@
-﻿import React, { HTMLAttributes, PureComponent, ReactNode } from 'react';
+﻿import { HTMLAttributes, PureComponent, ReactNode } from 'react';
 import classNames from 'classnames';
 import omit from 'lodash/omit';
 import isNumber from 'lodash/isNumber';

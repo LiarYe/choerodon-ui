@@ -1,5 +1,4 @@
-import React, { Children, cloneElement, FunctionComponent, useCallback, useRef } from 'react';
-import { findDOMNode } from 'react-dom';
+import { Children, cloneElement, FunctionComponent, useCallback, useRef } from 'react';
 import noop from 'lodash/noop';
 import Tooltip, { TooltipProps } from '../tooltip/Tooltip';
 import utilIsOverflow from './util';
@@ -23,7 +22,9 @@ const OverflowTip: FunctionComponent<OverflowTipProps> = (props) => {
   const defaultGetOverflowContainer = useCallback(() => {
     const { current } = ref;
     if (current) {
-      return findDOMNode(current) as HTMLElement;
+      const node = current.triggerRef.current?.getRootDomNode();
+      const view = node?.ownerDocument?.defaultView;
+      return view && node instanceof view.HTMLElement ? node : undefined;
     }
   }, [ref]);
   const { children, strict, getOverflowContainer = defaultGetOverflowContainer, onHiddenBeforeChange = noop, title = renderTitle, ...rest } = props;

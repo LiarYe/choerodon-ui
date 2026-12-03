@@ -1,11 +1,13 @@
 import React, { useCallback, useEffect, useRef } from 'react';
 import classNames from 'classnames';
+import defaults from 'lodash/defaults';
 import { DataSetEvents } from 'choerodon-ui/dataset/data-set/enum';
 import ConfigProvider from 'choerodon-ui/lib/config-provider';
 import PanelContent from './PanelContent';
 import Animate from '../../animate';
 
-const CollapsePanel = function CollapsePanel(props) {
+const CollapsePanel = function CollapsePanel(incomingProps) {
+  const props = defaults({}, incomingProps, CollapsePanel.defaultProps);
   const {
     className,
     id,

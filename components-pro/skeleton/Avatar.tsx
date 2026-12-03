@@ -1,4 +1,3 @@
-import React from 'react';
 import C7nAvatar,{AvatarProps as C7nAvatarProps} from 'choerodon-ui/lib/skeleton/Avatar';
 import { observer } from 'mobx-react';
 import DataSetComponent,{ DataSetComponentProps } from '../data-set/DataSetComponent';

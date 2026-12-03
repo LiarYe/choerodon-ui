@@ -1,4 +1,4 @@
-import React, { CSSProperties, FunctionComponent, memo, ReactNode, useContext } from 'react';
+import { CSSProperties, FunctionComponent, memo, ReactNode, useContext } from 'react';
 import classNames from 'classnames';
 import { Size } from '../_util/enum';
 import ConfigContext from '../config-provider/ConfigContext';

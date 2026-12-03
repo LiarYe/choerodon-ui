@@ -1,4 +1,4 @@
-import React, { useCallback, useContext, useLayoutEffect } from 'react';
+import { useCallback, useContext, useLayoutEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import classNames from 'classnames';
 import Icon from '../icon';

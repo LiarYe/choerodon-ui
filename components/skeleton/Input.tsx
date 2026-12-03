@@ -8,7 +8,11 @@ export interface SkeletonInputProps extends Omit<SkeletonElementProps, 'size' | 
   size?: 'large' | 'small' | 'default';
 }
 
-const SkeletonInput: React.FunctionComponent<SkeletonInputProps> = function SkeletonInput(props) {
+const SkeletonInput: React.FunctionComponent<SkeletonInputProps> = function SkeletonInput({
+  size = 'default',
+  ...otherProps
+}) {
+  const props = { ...otherProps, size };
   const { prefixCls: customizePrefixCls, className, active } = props;
   const { getPrefixCls } = React.useContext(ConfigContext);
   const prefixCls = getPrefixCls('skeleton', customizePrefixCls);
@@ -24,8 +28,5 @@ const SkeletonInput: React.FunctionComponent<SkeletonInputProps> = function Skel
 
 SkeletonInput.displayName = 'SkeletonInput';
 
-SkeletonInput.defaultProps = {
-  size: 'default',
-};
 
 export default React.memo(SkeletonInput);

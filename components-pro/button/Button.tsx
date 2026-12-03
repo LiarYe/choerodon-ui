@@ -90,7 +90,7 @@ const rxTwoCNChar = /^[\u4e00-\u9fa5]{2}$/;
 const isTwoCNChar = rxTwoCNChar.test.bind(rxTwoCNChar);
 
 // Insert one space between two chinese characters automatically.
-function insertSpace(child: React.ReactChild, needInserted: boolean) {
+function insertSpace(child: React.ReactNode, needInserted: boolean) {
   // Check the child if is undefined or null.
   if (child == null) {
     return;
@@ -98,8 +98,7 @@ function insertSpace(child: React.ReactChild, needInserted: boolean) {
   const SPACE = needInserted ? ' ' : '';
   // strictNullChecks oops.
   if (
-    typeof child !== 'string' &&
-    typeof child !== 'number' &&
+    React.isValidElement<{ children: string }>(child) &&
     isString(child.type) &&
     isTwoCNChar(child.props.children)
   ) {
@@ -135,7 +134,7 @@ function spaceChildren(children: React.ReactNode, needInserted: boolean) {
 
   // Pass to React.Children.map to auto fill key
   return React.Children.map(childList, child =>
-    insertSpace(child as React.ReactChild, needInserted),
+    insertSpace(child, needInserted),
   );
 }
 

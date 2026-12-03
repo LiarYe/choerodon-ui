@@ -1,4 +1,4 @@
-import React, { ChangeEvent, Component, FormEvent, MouseEventHandler } from 'react';
+import { ChangeEvent, Component, FormEvent, MouseEventHandler } from 'react';
 import Icon from '../icon';
 import Input, { InputProps } from '../input';
 

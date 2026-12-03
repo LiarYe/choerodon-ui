@@ -1,4 +1,4 @@
-import React, { FunctionComponent, memo, useCallback } from 'react';
+import { FunctionComponent, memo, useCallback } from 'react';
 import { FuncType } from '../../button/enum';
 import { Size } from '../../core/enum';
 import Button from '../../button/Button';

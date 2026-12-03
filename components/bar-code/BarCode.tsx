@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useCallback, useEffect, useRef } from 'react';
+import { FunctionComponent, useCallback, useEffect, useRef } from 'react';
 import defaultTo from 'lodash/defaultTo';
 import JsBarCode from 'jsbarcode';
 import { QRBarCodeProps } from './index';

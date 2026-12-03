@@ -1,4 +1,4 @@
-import React, { useCallback, useContext } from 'react';
+import { useCallback, useContext } from 'react';
 import { DraggableProvided, DraggableRubric, DraggableStateSnapshot } from 'choerodon-ui/lib/drag-drop-context';
 import isFunction from 'lodash/isFunction';
 import ColumnGroups from './ColumnGroups';

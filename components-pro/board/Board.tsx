@@ -1,4 +1,5 @@
-import React, {
+import defaults from 'lodash/defaults';
+import {
   FunctionComponent,
   ReactElement,
   useCallback,
@@ -96,7 +97,19 @@ export const DEFAULTVIEW = {
   },
 }
 
-const Board: FunctionComponent<BoardProps> = function Board(props) {
+const defaultProps = {
+  onChange: noop,
+  viewMode: ViewMode.table,
+  queryFields: {},
+  autoQuery: false,
+  viewVisible: true,
+  commandsLimit: 1,
+  defaultViewMode: ViewMode.table,
+  defaultViewProps: {},
+};
+
+const Board: FunctionComponent<BoardProps> = function Board(inputProps) {
+  const props = defaults({}, inputProps, defaultProps);
   const { getConfig, getCustomizable } = useContext(ConfigContext);
   const { defaultViewMode, defaultViewProps, tableProps, viewVisible, dataSet, customizedCode, customizable = customizedCode ? getCustomizable('Board') : undefined } = props;
   const $customizable = customizedCode ? customizable : false;
@@ -283,16 +296,7 @@ const Board: FunctionComponent<BoardProps> = function Board(props) {
 
 Board.displayName = 'Board';
 
-Board.defaultProps = {
-  onChange: noop,
-  viewMode: ViewMode.table,
-  queryFields: {},
-  autoQuery: false,
-  viewVisible: true,
-  commandsLimit: 1,
-  defaultViewMode: ViewMode.table,
-  defaultViewProps: {},
-};
+
 export type ForwardBoardType = typeof Board
 
 export default Board as ForwardBoardType;

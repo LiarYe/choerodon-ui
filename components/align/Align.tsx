@@ -1,4 +1,4 @@
-import React, { cloneElement, Component, isValidElement, ReactNode } from 'react';
+import { cloneElement, Component, isValidElement, ReactNode } from 'react';
 import noop from 'lodash/noop';
 import { HostChild, RegisterHost } from '../trigger/TriggerChild';
 import alignElement, { alignPoint } from './domAlign';

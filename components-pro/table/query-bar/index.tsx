@@ -711,8 +711,8 @@ export default class TableQueryBar extends Component<TableQueryBarProps> {
         }
       });
       if (moreButtons && moreButtons.length > 0) {
-        const moreButton: ReactElement = this.getMoreButton(moreButtons);
-        children.push(moreButton);
+        const moreButton = this.getMoreButton(moreButtons);
+        children.push(moreButton as ReactElement<DropDownProps>);
       }
     }
     return children;

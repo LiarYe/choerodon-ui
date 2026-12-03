@@ -1,4 +1,4 @@
-import React, {
+import {
   cloneElement,
   CSSProperties,
   FunctionComponent,
@@ -17,6 +17,7 @@ import DropdownButton from './DropdownButton';
 import { Placements } from './enum';
 import builtinPlacements from './placements';
 
+const defaultTrigger = [Action.hover, Action.focus];
 const popupStyle: CSSProperties = { whiteSpace: 'nowrap' };
 
 export interface DropDownProps {
@@ -50,9 +51,9 @@ interface DropdownInterface extends FunctionComponent<DropDownProps> {
 const Dropdown: DropdownInterface = function Dropdown(props) {
   const { getProPrefixCls } = useContext(ConfigContext);
   const {
-    onOverlayClick, hidden: propsHidden, visible: propsVisible, trigger, overlay, children, placement, popupClassName, disabled,
-    getPopupContainer, onHiddenBeforeChange, suffixCls, prefixCls: customizePrefixCls, onHiddenChange, onVisibleChange,
-    defaultHidden, defaultVisible,
+    onOverlayClick, hidden: propsHidden, visible: propsVisible, trigger = defaultTrigger, overlay, children, placement = Placements.bottomLeft, popupClassName, disabled,
+    getPopupContainer, onHiddenBeforeChange, suffixCls = 'dropdown', prefixCls: customizePrefixCls, onHiddenChange, onVisibleChange,
+    defaultVisible, defaultHidden = !defaultVisible,
   } = props;
   const prefixCls = getProPrefixCls(suffixCls!, customizePrefixCls);
   const [hidden, setHidden] = useState<boolean>(() => {
@@ -62,12 +63,9 @@ const Dropdown: DropdownInterface = function Dropdown(props) {
     if ('visible' in props) {
       return !propsVisible!;
     }
-    if ('defaultHidden' in props) {
-      return defaultHidden!;
-    }
-    return !defaultVisible;
+    return defaultHidden;
   });
-  const renderedContentPropsRef = useRef<{ onClick?(e) }>();
+  const renderedContentPropsRef = useRef<{ onClick?(e) } | undefined>(undefined);
   const getContent = useCallback((...popupProps): ReactNode => {
     if (typeof overlay === 'function') {
       return overlay(...popupProps);
@@ -99,7 +97,7 @@ const Dropdown: DropdownInterface = function Dropdown(props) {
   }, [propsHidden, propsVisible, onHiddenChange, onVisibleChange]);
   const renderPopupContent = useCallback((...popupProps) => {
     const content = getContent(...popupProps);
-    if (isValidElement<any>(content)) {
+    if (isValidElement<{ onClick?(e) }>(content)) {
       renderedContentPropsRef.current = content.props;
       return cloneElement<any>(content, {
         onClick: handleClick,
@@ -139,11 +137,5 @@ const Dropdown: DropdownInterface = function Dropdown(props) {
 Dropdown.displayName = 'Dropdown';
 Dropdown.Button = DropdownButton;
 
-Dropdown.defaultProps = {
-  suffixCls: 'dropdown',
-  placement: Placements.bottomLeft,
-  trigger: [Action.hover, Action.focus],
-  defaultHidden: true,
-};
 
 export default Dropdown;

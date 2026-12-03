@@ -10,10 +10,12 @@ const manifest = require('../../package.json');
 const root = path.resolve(__dirname, '../..');
 const directory = path.join(root, 'dist');
 const files = fs.readdirSync(directory);
-const scripts = files.filter(file => file.endsWith('.js'));
-assert.strictEqual(scripts.length, 10);
+const scripts = ['', '-pro', '-with-locales', '-pro-with-locales', '-demo-data-mock']
+  .flatMap(entry => ['', '.min'].map(suffix => `${manifest.name}${entry}${suffix}.js`));
+scripts.forEach(file => assert(files.includes(file), file));
 assert(!files.some(file => /\.variables.*\.js/.test(file)));
-scripts.forEach(file => {
+// Lazy chunks are scripts too, but do not expose a standalone UMD library.
+files.filter(file => file.endsWith('.js')).forEach(file => {
   const source = fs.readFileSync(path.join(directory, file), 'utf8');
   new vm.Script(source, { filename: file });
   assert(source.includes('sourceMappingURL='));
@@ -68,15 +70,25 @@ function installHost(window) {
   global.document = window.document;
   if (needsNavigator) global.navigator = window.navigator;
   window.React = require('react');
-  window.ReactDOM = require('react-dom');
+  window.ReactDOM = { ...require('react-dom'), ...require('react-dom/client') };
   Object.values(sources).forEach(source => window.eval(source));
 }
 
-function closeHost(window) {
+async function closeHost(window) {
+  // Let the React scheduler finish its queued work before removing the DOM.
+  await new Promise(resolve => setImmediate(resolve));
   window.close();
   delete global.window;
   delete global.document;
   if (needsNavigator) delete global.navigator;
+}
+
+function evaluateBundle(window, file) {
+  // Webpack locates lazy chunks relative to the script that loaded the entry.
+  const script = window.document.createElement('script');
+  script.src = `/dist/${file}`;
+  window.document.head.appendChild(script);
+  window.eval(fs.readFileSync(path.join(directory, file), 'utf8'));
 }
 
 function assertProDefaults(window, value, label) {
@@ -109,13 +121,16 @@ function assertProDefaults(window, value, label) {
   }
 }
 
-for (const file of scripts.filter(name => !name.includes('demo-data-mock'))) {
+async function testFormats(file) {
   for (const format of ['global', 'commonjs', 'amd']) {
     const dom = new JSDOM('', { url: 'http://localhost/', runScripts: 'outside-only' });
     const { window } = dom;
     try {
       installHost(window);
-      const modules = { react: window.React, 'react-dom': window.ReactDOM, mobx: window.mobx, moment: window.moment };
+      const modules = {
+        react: window.React, 'react-dom': require('react-dom'), 'react-dom/client': require('react-dom/client'),
+        mobx: window.mobx, moment: window.moment,
+      };
       let value;
       if (format === 'commonjs') {
         window.exports = {};
@@ -133,7 +148,7 @@ for (const file of scripts.filter(name => !name.includes('demo-data-mock'))) {
         };
         window.define.amd = {};
       }
-      window.eval(fs.readFileSync(path.join(directory, file), 'utf8'));
+      evaluateBundle(window, file);
       const pro = file.includes('-pro');
       const locales = file.includes('-with-locales');
       const name = locales ? (pro ? 'choerodon-ui/pro' : 'choerodon-ui') : file.slice(0, -3);
@@ -146,11 +161,11 @@ for (const file of scripts.filter(name => !name.includes('demo-data-mock'))) {
       if (pro) assertProDefaults(window, value, `${file}: ${format}`);
       console.log(`PASS actual dist ${file}: ${format}, components${locales ? ' + locales' : ''}`);
     } finally {
-      closeHost(window);
+      await closeHost(window);
     }
   }
 }
-for (const file of scripts.filter(name => name.includes('-pro'))) {
+async function testLoadOrders(file) {
   for (const order of ['pro-only', 'base-pro', 'pro-base']) {
     const dom = new JSDOM('', { url: 'http://localhost/', runScripts: 'outside-only' });
     const { window } = dom;
@@ -158,13 +173,22 @@ for (const file of scripts.filter(name => name.includes('-pro'))) {
       installHost(window);
       const base = file.replace('-pro', '');
       const sequence = order === 'pro-only' ? [file] : order === 'base-pro' ? [base, file] : [file, base];
-      sequence.forEach(name => window.eval(fs.readFileSync(path.join(directory, name), 'utf8')));
+      sequence.forEach(name => evaluateBundle(window, name));
       const name = file.includes('-with-locales') ? 'choerodon-ui/pro' : file.slice(0, -3);
       assertProDefaults(window, window[name], `${file}: ${order}`);
       console.log(`PASS actual dist ${file}: ${order}, default UI config + Table mount`);
     } finally {
-      closeHost(window);
+      await closeHost(window);
     }
   }
 }
-console.log('PASS actual dist JavaScript syntax, source maps, CSS-only themes, styles and publication sideEffects');
+async function main() {
+  for (const file of scripts.filter(name => !name.includes('demo-data-mock'))) await testFormats(file);
+  for (const file of scripts.filter(name => name.includes('-pro'))) await testLoadOrders(file);
+  console.log('PASS actual dist JavaScript syntax, source maps, CSS-only themes, styles and publication sideEffects');
+}
+
+main().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

@@ -1,7 +1,7 @@
-import React, { CSSProperties, FunctionComponent, ReactNode } from 'react';
+import { CSSProperties, FunctionComponent, ReactNode } from 'react';
 import classNames from 'classnames';
 import DataSet from 'choerodon-ui/dataset';
-import RcCollapse from '../rc-components/collapse';
+import { Panel as RcPanel } from '../rc-components/collapse';
 
 export type CollapsibleType = 'header' | 'icon' | 'disabled';
 
@@ -23,14 +23,14 @@ export interface CollapsePanelProps {
 }
 
 const CollapsePanel: FunctionComponent<CollapsePanelProps> = function CollapsePanel(props: CollapsePanelProps) {
-  const { prefixCls, className = '', showArrow = true } = props;
+  const { prefixCls, className = '', showArrow = RcPanel.defaultProps.showArrow } = props;
   const collapsePanelClassName = classNames(
     {
       [`${prefixCls}-no-arrow`]: !showArrow,
     },
     className,
   );
-  return <RcCollapse.Panel {...props} className={collapsePanelClassName} />;
+  return <RcPanel {...props} showArrow={showArrow} className={collapsePanelClassName} />;
 };
 
 CollapsePanel.displayName = 'CollapsePanel';

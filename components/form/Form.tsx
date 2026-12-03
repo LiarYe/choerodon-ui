@@ -1,4 +1,4 @@
-﻿import React, { Component, ComponentClass, CSSProperties, FormEvent, FormEventHandler, ReactNode, SFC } from 'react';
+﻿import React, { Component, ComponentClass, CSSProperties, FormEvent, FormEventHandler, ReactNode, FunctionComponent } from 'react';
 import classNames from 'classnames';
 import omit from 'lodash/omit';
 import warning from '../_util/warning';
@@ -135,7 +135,7 @@ export interface RcBaseFormProps {
 }
 
 export interface ComponentDecorator {
-  <P extends FormComponentProps>(component: ComponentClass<P> | SFC<P>): ComponentClass<RcBaseFormProps & Omit<P, keyof FormComponentProps>>;
+  <P extends FormComponentProps>(component: ComponentClass<P> | FunctionComponent<P>): ComponentClass<RcBaseFormProps & Omit<P, keyof FormComponentProps>>;
 }
 
 export function create<TOwnProps>(

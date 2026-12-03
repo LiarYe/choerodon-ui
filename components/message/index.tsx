@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import noop from 'lodash/noop';
 import isString from 'lodash/isString';
 import { MessageManager } from 'choerodon-ui/shared';

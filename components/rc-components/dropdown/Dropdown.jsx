@@ -118,6 +118,10 @@ export default class Dropdown extends Component {
     }
   };
 
+  getTriggerNode() {
+    return this.trigger?.getRootDomNode();
+  }
+
   saveTrigger = node => {
     this.trigger = node;
   };

@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { action, flow, makeObservable, toJS } from 'mobx';
 import isPromise from 'is-promise';
 import isString from 'lodash/isString';

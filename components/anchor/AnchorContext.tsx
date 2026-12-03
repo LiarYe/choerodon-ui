@@ -1,4 +1,4 @@
-import React, { FunctionComponent, memo, ReactNode, useMemo } from 'react';
+import { FunctionComponent, memo, ReactNode, useMemo } from 'react';
 import { getContext, Symbols } from 'choerodon-ui/shared';
 import { getPrefixCls } from '../configure/utils';
 import { C7NAnchor } from './Anchor';

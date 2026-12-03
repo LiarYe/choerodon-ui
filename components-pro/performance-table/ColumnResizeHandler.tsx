@@ -51,6 +51,8 @@ const propTypeKeys = [
 ];
 
 class ColumnResizeHandler extends React.Component<ColumnResizeHandlerProps> {
+  declare context: React.ContextType<typeof TableContext>;
+
   static get contextType(): typeof TableContext {
     return TableContext;
   }
@@ -67,7 +69,7 @@ class ColumnResizeHandler extends React.Component<ColumnResizeHandlerProps> {
 
   isKeyDown: boolean;
 
-  handleRef: React.RefObject<HTMLDivElement>;
+  handleRef: React.RefObject<HTMLDivElement | null>;
 
   mounted: boolean = false;
 

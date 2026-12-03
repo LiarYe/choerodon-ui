@@ -1,4 +1,4 @@
-import React, { FunctionComponent, memo, useContext, useState } from 'react';
+import { FunctionComponent, memo, useContext, useState } from 'react';
 import Popover from 'choerodon-ui/lib/popover';
 import { FuncType } from '../../button/enum';
 import { Size } from '../../core/enum';

@@ -1,3 +1,11 @@
+## 2026-12-03
+
+- 将 TSX 和库内 JSX 切换到 React 19 的自动 JSX 转换，同步调整 Jest 和 webpack 配置。ES 与 CommonJS 产物均使用 `react/jsx-runtime`，基础库和 Pro 的发布包不内置第二份 React 或 React DOM。
+- 完成根工程的 React 19 类型适配，保留业务组件继承 `FormField`、`TriggerField<MyProps>` 的写法及 `Select` 实例的 `instanceof TriggerField` 判断。类型兼容提示：自定义 Select 重写 `renderInputPrompt` 时应返回 React 节点或 `null`；基础 `List.Item.renderCheckBox.element` 应返回 React 节点，而非原生 DOM。
+- 修复 Pro Table、Board 和 PerformanceTable 通过 JSX 声明列时默认属性失效的问题，保留显式传入的 `false` 和 `0`。修复 PerformanceTable 隐藏或恢复分组列时修改只读 props、隐藏组内末列后表头合并报错的问题。
+- 恢复 Timeline 节点的默认蓝色、Tabs 的默认计数配置、Collapse 面板箭头和 Steps 图标前缀；修复 Menu 将分隔线选为首个活动项、Pro Dropdown 的 `defaultVisible` 不生效，以及 AutoComplete 使用 `Set` 选项或打开菜单时异常的问题。
+- 新增 React 19 的 Checkbox 交互示例及 Table、CodeArea、二维码和 Picture 组合示例。验证实际 npm 包的 ES、CommonJS 和 UMD 入口，并在独立 TypeScript 项目中验证上述组件的公开声明。
+
 ## 2026-12-02
 
 - Pro Modal 在无 Provider 时为同时打开的弹窗复用一个 React root，有 Provider 时仍使用指定的 portal。修复首次打开后立即关闭非顶层或无遮罩弹窗时漏调 `afterClose`、数字 key 关闭失效，以及旧关闭计时器误关同 key 重开弹窗的问题。

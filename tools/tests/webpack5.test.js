@@ -24,6 +24,7 @@ const webpack = require('webpack');
 const postcss = require('postcss');
 const { SourceMapConsumer } = require('source-map');
 const less = require('less');
+const { JSDOM } = require('jsdom');
 const originalRender = less.render;
 const lessImplementation = require('../lessImplementation');
 const transformLess = require('../transformLess');
@@ -210,14 +211,50 @@ function testLessSourceMap(directory, name, theme) {
   if (consumer.destroy) consumer.destroy();
 }
 
+function testReactModules(stats) {
+  const { modules } = stats.toJson({
+    all: false, modules: true, nestedModules: true, cachedModules: true,
+    modulesSpace: Infinity, nestedModulesSpace: Infinity, orphanModules: true,
+  });
+  const resources = [];
+  function visit(module) {
+    if (module.nameForCondition) resources.push(module.nameForCondition.replace(/\\/g, '/'));
+    (module.modules || []).forEach(visit);
+    (module.children || []).forEach(visit);
+  }
+  modules.forEach(visit);
+  const reactResources = resources.filter(file => /\/node_modules\/(react|react-dom)\//.test(file));
+  assert(reactResources.some(file => file.endsWith('/react/jsx-runtime.js')), 'Missing automatic JSX runtime');
+  for (const file of reactResources) {
+    assert(/\/react\/(?:jsx-runtime|cjs\/react-jsx-runtime\.[\w.]+)\.js$/.test(file), `Bundled private React/DOM core: ${file}`);
+  }
+}
+
 function testUmd(source, libraryName) {
-  const modules = { react: {}, 'react-dom': {}, mobx: {}, moment: {} };
-  const verify = value => {
+  const modules = {
+    react: require('react'), 'react-dom': require('react-dom'), 'react-dom/client': require('react-dom/client'),
+    mobx: {}, moment: {},
+  };
+  assert.strictEqual(modules.react.version.split('.')[0], '19');
+  const verify = (value, client, reactDom = modules['react-dom']) => {
+    assert.strictEqual(value.contract.client, client);
+    const element = value.render('host JSX');
+    assert(modules.react.isValidElement(element));
+    assert.strictEqual(element.type, 'span');
+    assert.strictEqual(element.props.children, 'host JSX');
     assert.strictEqual(value.answer, 42);
     assert.strictEqual(value.helpers.__assign({}, { answer: 42 }).answer, 42);
     assert.strictEqual(value.commonjs({}), 'object');
     assert.strictEqual(value.contract.react, modules.react);
-    assert.strictEqual(value.contract.reactDom, modules['react-dom']);
+    assert.strictEqual(value.contract.reactDom, reactDom);
+    const container = global.window.document.createElement('div');
+    const hostRoot = value.contract.client.createRoot(container);
+    try {
+      reactDom.flushSync(() => hostRoot.render(element));
+      assert.strictEqual(container.innerHTML, '<span>host JSX</span>');
+    } finally {
+      hostRoot.unmount();
+    }
     assert.strictEqual(value.contract.mobx, modules.mobx);
     assert.strictEqual(value.contract.moment, modules.moment);
     assert.strictEqual(value.contract.fs, value.contract.empty);
@@ -227,17 +264,22 @@ function testUmd(source, libraryName) {
   const exports = {};
   const commonjs = { exports, module: { exports }, require: name => modules[name] };
   vm.runInNewContext(source, commonjs);
-  verify(commonjs.module.exports);
+  verify(commonjs.module.exports, modules['react-dom/client']);
+  const commonjsExports = {};
+  vm.runInNewContext(source, { exports: commonjsExports, require: commonjs.require });
+  verify(commonjsExports[libraryName], modules['react-dom/client']);
   let amd;
   const define = (dependencies, factory) => {
     amd = factory(...dependencies.map(name => modules[name]));
   };
   define.amd = {};
   vm.runInNewContext(source, { define });
-  verify(amd);
-  const browser = { React: modules.react, ReactDOM: modules['react-dom'], mobx: modules.mobx, moment: modules.moment };
+  verify(amd, modules['react-dom/client']);
+  // Script hosts expose the DOM and client APIs on the existing ReactDOM global.
+  const ReactDOM = { ...modules['react-dom'], ...modules['react-dom/client'] };
+  const browser = { React: modules.react, ReactDOM, mobx: modules.mobx, moment: modules.moment };
   vm.runInNewContext(source, browser);
-  verify(browser[libraryName]);
+  verify(browser[libraryName], ReactDOM, ReactDOM);
 }
 
 async function main() {
@@ -252,17 +294,30 @@ async function main() {
   assert.strictEqual(configs.length, 4);
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'c7n-webpack5-contract-'));
   try {
+    const [production] = loadConfig('PRODUCTION');
+    production.entry = Object.fromEntries([packageName, `${packageName}-pro`].map(name => {
+      const key = `${name}.min`;
+      return [key, production.entry[key]];
+    }));
+    production.output.path = path.join(directory, 'real-dist');
+    // Minification and source maps do not affect which modules enter the graph.
+    production.optimization.minimize = false;
+    production.devtool = false;
+    testReactModules(await compile(production));
+    console.log('PASS real production base and Pro entry module graph');
     fs.writeFileSync(path.join(directory, 'entry.js'), [
       "require('./style.less');",
+      "export { render } from './view.jsx';",
       "export const answer = require('./value.ts').answer;",
       "export { default as helpers } from 'tslib';",
       "export const commonjs = require('./commonjs.js');",
       'export const contract = {',
       "react: require('react'), reactDom: require('react-dom'),",
-      "mobx: require('mobx'), moment: require('moment'),",
+      "client: require('react-dom/client'), mobx: require('mobx'), moment: require('moment'),",
       "fs: typeof require('fs'), empty: 'object',",
       "small: require('./small.svg?v=1.2.3'), large: require('./large.svg') };",
     ].join('\n'));
+    fs.writeFileSync(path.join(directory, 'view.jsx'), 'export const render = text => <span>{text}</span>;');
     fs.writeFileSync(path.join(directory, 'value.ts'), 'export const answer: number = (() => 42)();');
     fs.writeFileSync(path.join(directory, 'commonjs.js'), 'module.exports = function(value) { return typeof value; };');
     fs.writeFileSync(path.join(directory, 'style.less'), '@import "bridge.less";');
@@ -303,7 +358,7 @@ async function main() {
     for (const [index, config] of configs.entries()) {
       webpack.validate(config);
       assert(config.target === 'browserslist' || [].concat(config.target).includes('web'));
-      assert.deepStrictEqual(Object.keys(config.externals).sort(), ['mobx', 'moment', 'react', 'react-dom']);
+      assert.deepStrictEqual(Object.keys(config.externals).sort(), ['mobx', 'moment', 'react', 'react-dom', 'react-dom/client']);
       assert.strictEqual(config.devtool, 'source-map');
       const theme = index >= 2;
       const lessRule = config.module.rules.find(rule => rule.test.test('.less'));
@@ -341,9 +396,10 @@ async function main() {
         }
       });
       config.optimization.minimizer.forEach(plugin => { plugin.options.parallel = false; });
-      await compile(config);
+      const stats = await compile(config);
+      if (!theme) testReactModules(stats);
       const files = fs.readdirSync(config.output.path);
-      entries.forEach(name => {
+      for (const name of entries) {
         assert(files.includes(`${name}.css`));
         assert(files.includes(`${name}.css.map`));
         testLessSourceMap(config.output.path, name, theme);
@@ -357,9 +413,23 @@ async function main() {
           const libraryName = name.includes('-with-locales')
             ? (name.includes('-pro-') ? `${packageName}/pro` : packageName)
             : name;
-          testUmd(source, libraryName);
+          const dom = new JSDOM();
+          global.window = dom.window;
+          global.document = dom.window.document;
+          const needsNavigator = !global.navigator;
+          if (needsNavigator) global.navigator = dom.window.navigator;
+          try {
+            testUmd(source, libraryName);
+          } finally {
+            // React's scheduler can still read window after a synchronous unmount.
+            await new Promise(resolve => setImmediate(resolve));
+            dom.window.close();
+            delete global.window;
+            delete global.document;
+            if (needsNavigator) delete global.navigator;
+          }
         }
-      });
+      }
       assert(files.some(file => /^large\.[a-f\d]{8}\.svg$/.test(file)));
       console.log(`PASS config ${index}: ${config.mode}, ${theme ? 'CSS-only theme' : 'UMD/CommonJS/AMD/global + externals + JavaScript syntax'}, assets + source maps`);
     }

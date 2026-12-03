@@ -1,3 +1,4 @@
+import defaults from 'lodash/defaults';
 import React, { isValidElement, CSSProperties, FunctionComponent, ReactElement, ReactNode, useCallback, useContext, useEffect, useState, cloneElement, useMemo, JSXElementConstructor, MouseEventHandler, useRef } from 'react';
 import classnames from 'classnames';
 import { observer } from 'mobx-react-lite';
@@ -47,7 +48,12 @@ export interface KanbanContentProps {
   tableBtns: ReactElement<ButtonProps, string | JSXElementConstructor<any>>[] | Buttons[];
 }
 
-const KanbanContent: FunctionComponent<KanbanContentProps> = function KanbanContent(props) {
+const defaultProps = {
+  animated: true,
+};
+
+const KanbanContent: FunctionComponent<KanbanContentProps> = function KanbanContent(inputProps) {
+  const props = defaults({}, inputProps, defaultProps);
   const { dataSet, buttons, kanbanProps = {} as KanbanProps, tableBtns, buttonsLimit, queryBarProps } = props;
   const { onChange, getConfig, getProPrefixCls, prefixCls = '', customizedDS, queryFields, autoQuery, renderButtons = noop } = useContext(BoardContext);
   const [loaded, setLoaded] = useState<boolean>(false);
@@ -189,7 +195,7 @@ const KanbanContent: FunctionComponent<KanbanContentProps> = function KanbanCont
 * buttons 大于 buttonsLimits 放入下拉
 * @param buttonsLimits
 */
-  const getMoreButton = (buttonsLimits: number): ReactElement => {
+  const getMoreButton = (buttonsLimits: number): ReactElement<DropDownProps> => {
     const tableButtonProps = getConfig('tableButtonProps');
     const children: ReactElement<ButtonProps | DropDownProps>[] = [];
     if (tableBtns && tableBtns.length && buttonsLimits) {
@@ -366,7 +372,7 @@ const KanbanContent: FunctionComponent<KanbanContentProps> = function KanbanCont
         }
       });
       if (buttonsLimit && buttons.length > buttonsLimit) {
-        const moreButton: ReactElement = getMoreButton(buttonsLimit);
+        const moreButton = getMoreButton(buttonsLimit);
         children.push(moreButton);
       }
     }
@@ -505,9 +511,7 @@ const KanbanContent: FunctionComponent<KanbanContentProps> = function KanbanCont
   );
 };
 
-KanbanContent.defaultProps = {
-  animated: true,
-};
+
 
 KanbanContent.displayName = 'KanbanContent';
 

@@ -1,4 +1,4 @@
-import React, { CSSProperties, FunctionComponent, memo, ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { CSSProperties, FunctionComponent, memo, ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { action } from 'mobx';
 import classnames from 'classnames';
 import DataSet from 'choerodon-ui/dataset';
@@ -32,7 +32,13 @@ export interface TabPaneProps {
   hidden?: boolean;
 }
 
-const TabPane: FunctionComponent<TabPaneProps> = function TabPane(props) {
+const TabPane: FunctionComponent<TabPaneProps> = function TabPane({
+  overflowCount = 99,
+  showCount = true,
+  hidden = false,
+  ...otherProps
+}) {
+  const props = { ...otherProps, overflowCount, showCount, hidden };
   const {
     className,
     destroyInactiveTabPane,
@@ -190,10 +196,5 @@ TabPane.displayName = 'TabPane';
 
 const MemoTabPane: typeof TabPane = memo(TabPane, (props, nextProps) => !nextProps.forceRender && !props.active && !nextProps.active && props.dataSet === nextProps.dataSet && props.disabled === nextProps.disabled && props.eventKey === nextProps.eventKey);
 
-MemoTabPane.defaultProps = {
-  overflowCount: 99,
-  showCount: true,
-  hidden: false,
-};
 
 export default MemoTabPane;

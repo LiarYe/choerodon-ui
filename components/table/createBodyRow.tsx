@@ -1,4 +1,4 @@
-import React, { Component, ComponentClass, ReactNode, ReactHTML } from 'react';
+import React, { Component, ComponentClass, ReactNode } from 'react';
 import classnames from 'classnames';
 import omit from 'lodash/omit';
 import acceptsHostRef from '../_util/acceptsHostRef';
@@ -19,7 +19,7 @@ interface BodyRowState {
 
 export type BodyRowClass = ComponentClass;
 
-export default function createTableRow(Cmp: keyof ReactHTML | React.ComponentType<any> = 'tr') {
+export default function createTableRow(Cmp: Extract<keyof HTMLElementTagNameMap, keyof React.JSX.IntrinsicElements> | React.ComponentType<any> = 'tr') {
   const acceptsNodeRef = acceptsHostRef(Cmp);
   class BodyRow extends Component<BodyRowProps, BodyRowState> {
     private store: Store;

@@ -12,6 +12,7 @@ export interface Route {
 }
 
 export interface BreadcrumbProps {
+  children?: React.ReactNode;
   prefixCls?: string;
   routes?: Route[];
   params?: any;

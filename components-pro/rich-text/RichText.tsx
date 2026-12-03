@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { observer } from 'mobx-react';
 import { action, observable, toJS, makeObservable } from 'mobx';
 import type Quill from 'quill';

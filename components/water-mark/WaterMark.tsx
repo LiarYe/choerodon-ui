@@ -64,22 +64,22 @@ const getPixelRatio = (context: any) => {
 
 const WaterMark: React.FC<WaterMarkProps> = memo((props) => {
   const {
-    enable,
-    removeable,
+    enable = true,
+    removeable = false,
     children,
     className,
     markClassName,
-    zIndex,
-    gapX,
-    gapY,
-    width,
-    height,
-    rotate,
+    zIndex = 9,
+    gapX = 212,
+    gapY = 222,
+    width = 120,
+    height = 64,
+    rotate = -22,
     image,
     content,
     offsetLeft,
     offsetTop,
-    markStyle,
+    markStyle = {},
     prefixCls: customizePrefixCls,
     getContainer,
   } = props;
@@ -91,7 +91,7 @@ const WaterMark: React.FC<WaterMarkProps> = memo((props) => {
   const waterMakrCls = classNames(prefixCls, markClassName);
   const [base64Url, setBase64Url] = useState<string>('');
   const wrapperRef = useRef<HTMLDivElement>(null);
-  const waterMarkRef = useRef<HTMLDivElement>();
+  const waterMarkRef = useRef<HTMLDivElement>(undefined);
   const mutation: any = useRef<MutationObserver>(null);
 
   useEffect(() => {
@@ -281,23 +281,5 @@ const WaterMark: React.FC<WaterMarkProps> = memo((props) => {
 
 WaterMark.displayName = 'WaterMark';
 
-WaterMark.defaultProps = {
-  enable: true,
-  removeable: false,
-  zIndex: 9,
-  gapX: 212,
-  gapY: 222,
-  width: 120,
-  height: 64,
-  rotate: -22,
-  markStyle: {
-    fontStyle: 'normal',
-    fontWeight: 'normal',
-    color: 'rgba(0,0,0,.15)',
-    fontSize: 16,
-    fontFamily: 'sans-serif',
-    opacity: 0.8,
-  },
-};
 
 export default WaterMark;

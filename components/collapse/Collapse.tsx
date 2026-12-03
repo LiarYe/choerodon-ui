@@ -127,7 +127,7 @@ export default class Collapse extends Component<CollapseProps, any> {
     const { getPrefixCls, getConfig } = this.context;
     const prefixCls = getPrefixCls('collapse', customizePrefixCls);
     const expandIconPositionCof = expandIconPosition || getConfig('collapseExpandIconPosition');
-    const expandIconCof: ReactNode = expandIcon || getConfig('collapseExpandIcon');
+    const expandIconCof = expandIcon || getConfig('collapseExpandIcon');
     const triggerCof = trigger || getConfig('collapseTrigger');
 
     const collapseClassName = classNames(

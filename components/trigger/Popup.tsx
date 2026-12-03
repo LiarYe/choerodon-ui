@@ -17,6 +17,7 @@ import PopupInner from './PopupInner';
 const childrenProps = { hidden: 'hidden' };
 
 export interface PopupProps extends ViewComponentProps {
+  children?: React.ReactNode;
   align: object;
   onAlign?: (source: Node, align: object, target: HTMLElement, translate: { x: number; y: number }) => void;
   getRootDomNode?: () => Element | Text | null;

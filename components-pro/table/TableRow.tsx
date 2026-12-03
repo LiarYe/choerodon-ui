@@ -1,4 +1,4 @@
-import React, {
+import {
   cloneElement,
   CSSProperties,
   FunctionComponent,
@@ -109,7 +109,7 @@ const TableRow: FunctionComponent<TableRowProps> = function TableRow(props) {
   const { duplicateKeyConfig } = tableStore;
   const disabled = isDisabledRow(record, tableStore);
   const rowRef = useRef<HTMLTableRowElement | null>(null);
-  const childrenRenderedRef = useRef<boolean | undefined>();
+  const childrenRenderedRef = useRef<boolean | undefined>(undefined);
   const needSaveRowHeight = isStickySupport() ? !isFixedRowHeight || propVirtual || needIntersection : (!lock && (!isFixedRowHeight || iteratorSome(dataSet.fields.values(), field => field.get('multiLine', record))));
   const rowExternalProps: any = useComputed(() => ({
     ...(typeof rowRenderer === 'function' ? rowRenderer(record, index) : {}), // deprecated

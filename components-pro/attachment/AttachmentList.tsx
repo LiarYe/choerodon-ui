@@ -1,4 +1,4 @@
-import React, { Fragment, FunctionComponent, ReactNode, useCallback, useEffect, useRef } from 'react';
+import { Fragment, FunctionComponent, ReactNode, useCallback, useEffect, useRef } from 'react';
 import { observer } from 'mobx-react-lite';
 import classNames from 'classnames';
 import { DragDropContext, Draggable, DraggableProvided, Droppable, DroppableProvided, DropResult } from 'choerodon-ui/lib/drag-drop-context';
@@ -99,7 +99,7 @@ const AttachmentList: FunctionComponent<AttachmentListProps> = function Attachme
   const oldValues = useRef<{
     attachmentUUID?: string;
     record?: Record;
-  } | undefined>();
+  } | undefined>(undefined);
   const handleDragEnd = useCallback((result: DropResult) => {
     const { destination, source } = result;
     if (destination && attachments) {

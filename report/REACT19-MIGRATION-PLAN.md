@@ -1,6 +1,6 @@
 # React 19 升级计划
 
-**下一步：C5a，切换实际生成 JS 的 JSX 编译配置。** 在 `react-19-feature` 分支执行；`master` 继续维护 React 16。本文的“切根”指把仓库根工程的 React 和 ReactDOM 一次性升级到 19，不发布 React 18 过渡版，也不新增长期双版本兼容层。
+**下一步：C7a，在浏览器中验收 Pro Table 的真实业务交互。** 在 `react-19-feature` 分支执行；`master` 继续维护 React 16。本文的“切根”指把仓库根工程的 React 和 ReactDOM 一次性升级到 19，不发布 React 18 过渡版，也不新增长期双版本兼容层。
 
 - 每次只领取一个编号。完成即将该项移入「已完成的工作」对应小节，保留计划描述、技术要求和完成条件，待办区不留副本。修改文件、实际命令、结果和未覆盖项只在交付回复中说明，计划不留执行过程。遇到阻塞，停在该项，不用跳过测试、模拟第三方包装器或放宽 peer 约束代替修复。
 - 领取待办后先定位已有用例，按该项指定的 React 版本与入口单跑。已有断言满足完成条件就不改源码；缺断言先补测试，只有行为不符才修实现。交付时给出可复跑命令、实际执行的断言和未覆盖范围；零用例、只完成编译或只看到页面均不算通过。
@@ -118,13 +118,15 @@ A、B、P 小节的 **16 / 19** 分别指根 React 16.14.0 和独立 React 19.3.
 | C3b｜Pro Tooltip | 修改 `components-pro/tooltip/singleton.tsx` 的旧 render callback、首次创建和延迟任务；重跑 CodeArea 真实编辑器用例。 | 首次 show 即 hide、连续 show、无 DOM 调用均不悬挂；CodeArea 与 Tooltip 组合时挂载、输入、失焦提交、快捷键和卸载正常。 |
 | C4｜文本提取 | 保持 `getReactNodeText` 的 Promise 接口，等提交后再读 DOM 并卸载。 | await 字符串、0（保持 `''`）、非零数、复合节点和无 DOM 场景；用 Tabs 或 TableStore 验一个真实调用，无节点残留。 |
 
-## 三、C：在根 React 19 上逐项改造和验收
+### C｜JSX 编译、React 19 类型与正式产物验收
 
 | 编号 | 执行内容 | 完成条件 |
 |---|---|---|
-| C5a｜切换 JSX 编译配置 | 在 gulp 实际生成 JS 的 TSX 链启用 `react-jsx`，为 Babel 处理的 vendored JSX 启用 automatic runtime，对齐 Jest 转换和 webpack externals。 | 确认上述配置作用于各自的构建或测试入口；全量构建及产物验收留到 C6 之后的 C5b。 |
-| C6｜类型 | 使用根 19 类型，按 `React.JSX`、`useRef` 初值、ref 返回值、unknown props 分批修复。P1 直接输入仅余 TS6133：`transfer/list`、`picture/Picture`、`table/TableVirtual{Row,Cell,HeaderCell}` 各 1 处（`react-jsx` 下默认 React 导入未使用）；其余 466 条来自传递依赖，不涉及 observer API。Picture 发布声明若引用 `csstype`，将其列为正式依赖。站点 TS 4.9.5 单独处理。 | 每批运行 `npm run tsc -- --noEmit`，在 C5a 的新配置下达到全库零错，不用 `any` 或 SWC 转译代替类型检查。独立消费者的声明验收使用 C5b 的正式产物。 |
-| C5b｜验收正式产物 | C6 通过后，从干净输出目录构建 ES/CJS，不忽略 TS 错误。从 TSX 和 vendored JSX 各选一个样例，检查两种格式的输出。 | 构建成功，两个样例在 ES/CJS 中均引用 `react/jsx-runtime`；更新并运行 `node tools/tests/webpack5.test.js`，确认未打入私有 React；独立消费者能编译 Table、CodeArea、QRCode、Picture 的公开类型。通过后进入 C7。 |
+| C5a｜切换 JSX 编译配置 | 在 gulp 实际生成 JS 的 TSX 链启用 `react-jsx`，为 Babel 处理的 vendored JSX 启用 automatic runtime，对齐 Jest 转换和 webpack externals。 | 各构建和测试入口使用对应的 JSX 配置。 |
+| C6｜类型 | 使用根 React 19 类型，修复 `React.JSX`、`useRef` 初值、ref 返回值和 unknown props 等类型问题。Picture 发布声明若引用 `csstype`，将其列为正式依赖；站点 TS 4.9.5 单独处理。 | 在 C5a 配置下，根 `npm run tsc -- --noEmit` 全库零错，不用 `any` 或 SWC 转译代替类型检查。 |
+| C5b｜验收正式产物 | 从干净输出目录构建 ES/CJS，不忽略 TS 错误；从 TSX 和 vendored JSX 各选一个样例检查两种格式的输出。 | 两个样例在 ES/CJS 中均引用 `react/jsx-runtime`；`node tools/tests/webpack5.test.js` 确认未打入私有 React；独立消费者能用正式产物编译 Table、CodeArea、QRCode、Picture 的公开类型。 |
+
+## 三、C：在根 React 19 上逐项改造和验收
 
 ### C7｜根 19 真实业务交互（每次领取一个子项）
 

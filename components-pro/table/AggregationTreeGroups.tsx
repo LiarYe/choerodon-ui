@@ -1,4 +1,4 @@
-import React, { FunctionComponent, ReactElement, useContext } from 'react';
+import { FunctionComponent, ReactElement, useContext } from 'react';
 import { AggregationTreeProps } from './AggregationTree';
 import TableContext from './TableContext';
 

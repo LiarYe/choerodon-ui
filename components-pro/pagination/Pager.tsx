@@ -1,4 +1,4 @@
-import React, { PureComponent, ReactNode } from 'react';
+import { PureComponent, ReactNode } from 'react';
 import Button from '../button/Button';
 import { ButtonColor, FuncType } from '../button/enum';
 import { PagerType } from './Pagination';

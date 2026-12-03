@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { Moment } from 'moment';
 import classNames from 'classnames';
 import autobind from '../_util/autobind';

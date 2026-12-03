@@ -1,4 +1,4 @@
-﻿import React, { Component, ComponentClass, FocusEventHandler } from 'react';
+﻿import { Component, ComponentClass, FocusEventHandler } from 'react';
 import classNames from 'classnames';
 import LocaleReceiver from '../locale-provider/LocaleReceiver';
 import { generateShowHourMinuteSecond } from '../time-picker';

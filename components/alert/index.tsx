@@ -1,5 +1,4 @@
 ﻿import React, { CSSProperties, MouseEventHandler, PureComponent, ReactNode } from 'react';
-import { findDOMNode } from 'react-dom';
 import classNames from 'classnames';
 import Icon from '../icon';
 import Animate from '../animate';
@@ -34,6 +33,8 @@ export interface AlertProps {
 }
 
 export default class Alert extends PureComponent<AlertProps, any> {
+  private rootNode: HTMLDivElement | null;
+
   static displayName = 'Alert';
 
   static get contextType(): typeof ConfigContext {
@@ -49,7 +50,8 @@ export default class Alert extends PureComponent<AlertProps, any> {
 
   handleClose = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-    const dom = findDOMNode(this) as HTMLElement;
+    const dom = this.rootNode;
+    if (!dom) return;
     dom.style.height = `${dom.offsetHeight}px`;
     // Magic code
     // 重复一次后才能正确设置 height
@@ -171,7 +173,7 @@ export default class Alert extends PureComponent<AlertProps, any> {
         transitionName={`${prefixCls}-slide-up`}
         onEnd={this.animationEnd}
       >
-        <div hidden={!closing} className={alertCls} style={style} {...dataOrAriaProps} lang="en">
+        <div hidden={!closing} ref={node => { this.rootNode = node; }} className={alertCls} style={style} {...dataOrAriaProps} lang="en">
           {showIcon ? <Icon className={`${prefixCls}-icon`} type={iconType} /> : null}
           <div className={`${prefixCls}-content`}>
             <span className={`${prefixCls}-message`}>{message}</span>

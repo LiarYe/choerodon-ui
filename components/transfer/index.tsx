@@ -1,4 +1,4 @@
-﻿import React, { ChangeEvent, Component, CSSProperties, ReactNode, SyntheticEvent } from 'react';
+﻿import { ChangeEvent, Component, CSSProperties, ReactNode, SyntheticEvent } from 'react';
 import classNames from 'classnames';
 import noop from 'lodash/noop';
 import scrollIntoView from 'scroll-into-view-if-needed';

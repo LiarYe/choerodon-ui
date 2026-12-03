@@ -1,10 +1,10 @@
-﻿import React, { Component, ReactNode } from 'react';
+﻿import { Component, ReactNode } from 'react';
 import Tooltip, { AbstractTooltipProps, RenderFunction } from '../tooltip';
 import warning from '../_util/warning';
 import ConfigContext, { ConfigContextValue } from '../config-provider/ConfigContext';
 
 export interface PopoverProps extends AbstractTooltipProps {
-  title?: ReactNode;
+  title?: ReactNode | RenderFunction;
   content?: ReactNode | RenderFunction;
 }
 

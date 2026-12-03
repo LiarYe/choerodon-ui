@@ -1,4 +1,4 @@
-﻿import React, { MouseEventHandler, PureComponent } from 'react';
+﻿import { MouseEventHandler, PureComponent } from 'react';
 import Tooltip from '../tooltip';
 import { Item } from '../rc-components/menu';
 import MenuContext, { MenuContextValue } from './MenuContext';

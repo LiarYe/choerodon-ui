@@ -609,18 +609,14 @@ class InternalTreeNode extends React.Component<InternalTreeNodeProps, TreeNodeSt
   }
 }
 
-const ContextTreeNode: React.FC<TreeNodeProps> = props => (
+const ContextTreeNode: React.FC<TreeNodeProps> = ({ title = defaultTitle, ...props }) => (
   <TreeContext.Consumer>
-    {context => <InternalTreeNode {...props} context={context} />}
+    {context => <InternalTreeNode {...props} title={title} context={context} />}
   </TreeContext.Consumer>
 );
 
 ContextTreeNode.displayName = 'TreeNode';
 
-ContextTreeNode.defaultProps = {
-  // eslint-disable-next-line react/default-props-match-prop-types
-  title: defaultTitle,
-};
 
 (ContextTreeNode as any).isTreeNode = 1;
 

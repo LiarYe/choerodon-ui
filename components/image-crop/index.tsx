@@ -203,22 +203,22 @@ const imageToCanvas = (image) => {
 const ImgCrop = forwardRef(function ImgCrop(props: ImgCropProps, ref) {
   const {
     aspect: aspectProp = 1,
-    shape,
-    grid,
-    zoom,
-    rotate,
+    shape = ShapeCroper.rect,
+    grid = false,
+    zoom = true,
+    rotate = false,
     rotateStep = 90,
     beforeCrop,
     modalTitle,
-    modalWidth,
+    modalWidth = 600,
     modalOk,
     modalCancel,
-    modalVisible,
+    modalVisible = true,
     children,
     onCancel: onModalCancel,
     onOk: onModalOk,
     src: imageSrc,
-    serverCrop,
+    serverCrop = false,
     modalProps,
     cropContent,
     onCropComplete,
@@ -254,12 +254,12 @@ const ImgCrop = forwardRef(function ImgCrop(props: ImgCropProps, ref) {
     return Number(aspectProp) || 1;
   }, [aspectWidth, aspectHeight, aspectProp]);
 
-  const beforeUploadRef = React.useRef<(file: UploadFile, FileList: UploadFile[]) => boolean | PromiseLike<any | Blob>>(); // 返回上传组件的上传之前的钩子函数
-  const fileRef = React.useRef<UploadFile>(); // 记录文件的参数
-  const resolveRef = useRef<(value?: any | PromiseLike<any>) => void>(); // 返回文件上传的成功数据的方法
-  const rejectRef = useRef<(reason?: any) => void>(); // 返回失败数据的方法
+  const beforeUploadRef = React.useRef<(file: UploadFile, FileList: UploadFile[]) => boolean | PromiseLike<any | Blob>>(undefined); // 返回上传组件的上传之前的钩子函数
+  const fileRef = React.useRef<UploadFile>(undefined); // 记录文件的参数
+  const resolveRef = useRef<(value?: any | PromiseLike<any>) => void>(undefined); // 返回文件上传的成功数据的方法
+  const rejectRef = useRef<(reason?: any) => void>(undefined); // 返回失败数据的方法
 
-  const cropPixelsRef = React.useRef<Area>();
+  const cropPixelsRef = React.useRef<Area>(undefined);
 
   const imageCropCanvas = (naturalModalImg): HTMLCanvasElement | undefined => {
     const { naturalWidth, naturalHeight } = naturalModalImg;
@@ -585,15 +585,6 @@ const ImgCrop = forwardRef(function ImgCrop(props: ImgCropProps, ref) {
 
 ImgCrop.displayName = 'ImgCrop';
 
-ImgCrop.defaultProps = {
-  shape: ShapeCroper.rect,
-  grid: false,
-  zoom: true,
-  rotate: false,
-  modalWidth: 600,
-  modalVisible: true,
-  serverCrop: false,
-};
 
 ImgCrop.AvatarUploader = AvatarUploader;
 

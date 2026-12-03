@@ -264,7 +264,7 @@ export function calcSelectedKeys(selectedKeys: Key[] | undefined, props: TreePro
   return selectedKeys;
 }
 
-const internalProcessProps = (props: DataNode): Partial<TreeNodeProps> => props;
+const internalProcessProps = (props: Omit<DataNode, 'children'>): Partial<TreeNodeProps> => props;
 
 export function convertDataToTree(
   treeData?: DataNode[],

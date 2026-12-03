@@ -20,12 +20,12 @@ function defaultFormatter(value: countdownValueType) {
 }
 
 const Countdown: React.FC<CountdownProps> = (props) => {
-  const { value, format, onFinish, formatter = defaultFormatter } = props;
+  const { value, format = 'HH:mm:ss', onFinish, formatter = defaultFormatter } = props;
   // 强制渲染界面
   const [, forceUpdate] = useReducer(x => x + 1, 0);
   const timeStamp = getTime(value);
-  const countdownRef = useRef<() => void>();
-  const idRef = useRef<NodeJS.Timeout | null>();
+  const countdownRef = useRef<() => void>(undefined);
+  const idRef = useRef<NodeJS.Timeout | null>(undefined);
 
   // 触发渲染界面，如果达到目标位置不执行
   countdownRef.current = () => {
@@ -71,8 +71,5 @@ const Countdown: React.FC<CountdownProps> = (props) => {
   );
 }
 
-Countdown.defaultProps = {
-  format: 'HH:mm:ss',
-};
 
 export default Countdown;

@@ -1,4 +1,4 @@
-import React, { Children, CSSProperties, FunctionComponent, memo, ReactElement, ReactNode, useContext } from 'react';
+import { Children, CSSProperties, FunctionComponent, memo, ReactElement, ReactNode, useContext } from 'react';
 import classNames from 'classnames';
 import { Col } from '../grid';
 import { ColumnType, ListGridType } from './index';
@@ -13,7 +13,7 @@ export interface ListItemProps {
   extra?: ReactNode;
   actions?: Array<ReactNode>;
   grid?: ListGridType;
-  renderCheckBox?: { element:() => HTMLElement, isChecked: boolean };
+  renderCheckBox?: { element:() => ReactNode, isChecked: boolean };
 }
 
 export interface ListItemMetaProps {

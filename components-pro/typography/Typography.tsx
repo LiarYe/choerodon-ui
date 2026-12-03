@@ -23,7 +23,7 @@ export interface ITypographyProps extends ForwardRefExoticComponent<PropsWithout
 const Typography: ITypographyProps = React.forwardRef<HTMLElement, TypographyProps>((props, ref) => {
   const {
     prefixCls: customizePrefixCls,
-    component,
+    component = 'article',
     className,
     'aria-label': ariaLabel,
     setContentRef,
@@ -54,8 +54,5 @@ Typography.__PRO_TYPOGRAPHY = true;
 
 Typography.displayName = 'Typography';
 
-Typography.defaultProps = {
-  component: 'article',
-};
 
 export default Typography;

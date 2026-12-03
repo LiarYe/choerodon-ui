@@ -12,7 +12,7 @@ export function toGroups(children: ReactNode): ReactElement<TabGroupProps>[] {
   const c: ReactElement<TabGroupProps>[] = [];
   Children.forEach<ReactNode>(children, child => {
     if (child) {
-      if (isFragment(child)) {
+      if (isFragment(child) && isValidElement<{ children?: ReactNode }>(child)) {
         c.push(...toGroups(child.props.children));
       } else if (isTabGroup(child)) {
         c.push(child);
@@ -26,7 +26,7 @@ export function toArray(children: ReactNode): ReactElement<TabPaneProps>[] {
   const c: ReactElement<TabPaneProps>[] = [];
   Children.forEach(children, child => {
     if (child) {
-      if (isFragment(child)) {
+      if (isFragment(child) && isValidElement<{ children?: ReactNode }>(child)) {
         c.push(...toArray(child.props.children));
       } else if (isValidElement<TabPaneProps>(child)) {
         c.push(child);
@@ -257,6 +257,10 @@ export function normalizePanes(children: ReactNode, customized?: TabsCustomized 
       }
     }
   };
+  const getPane = (child: ReactElement<TabPaneProps>, key: string, sort: number) => {
+    const { showCount = true, overflowCount = 99, hidden = false } = child.props;
+    return { type: child.type, sort, ...child.props, showCount, overflowCount, hidden, ...getCustomizedPane(key) };
+  };
   if (groups.length) {
     let index = 0;
     groups.forEach((group, i) => {
@@ -266,7 +270,7 @@ export function normalizePanes(children: ReactNode, customized?: TabsCustomized 
           if (!child.props.hidden) {
             const panelKey = generateKey(child.key, index);
             index += 1;
-            groupPanelList.push([panelKey, { type: child.type, sort: j, ...child.props, ...getCustomizedPane(panelKey) }]);
+            groupPanelList.push([panelKey, getPane(child, panelKey, j)]);
           }
         });
         groupPanelList.sort(sorter);
@@ -282,7 +286,7 @@ export function normalizePanes(children: ReactNode, customized?: TabsCustomized 
     toArray(children).forEach((child, index) => {
       if (!child.props.hidden) {
         const key = generateKey(child.key, index);
-        panelList.push([key, { type: child.type, sort: index, ...child.props, ...getCustomizedPane(key) }]);
+        panelList.push([key, getPane(child, key, index)]);
       }
     });
     panelList.sort(sorter);

@@ -47,8 +47,8 @@ const Notice: FunctionComponent<NoticeProps & { ref?: React.Ref<HTMLDivElement> 
     closable,
     children,
     closeIcon = <Icon className={`${prefixCls}-close-icon`} type="close" />,
-    style,
-    duration,
+    style = { right: '50%' },
+    duration = 1.5,
     onClose = noop,
     foldable,
     offset = 0,
@@ -128,11 +128,5 @@ Notice.displayName = 'Notice';
 
 const MemoNotice: typeof Notice = memo(Notice);
 
-MemoNotice.defaultProps = {
-  duration: 1.5,
-  style: {
-    right: '50%',
-  },
-};
 
 export default MemoNotice;

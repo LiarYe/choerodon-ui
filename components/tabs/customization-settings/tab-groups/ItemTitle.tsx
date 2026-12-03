@@ -1,4 +1,4 @@
-import React, { FunctionComponent, isValidElement, useCallback } from 'react';
+import { FunctionComponent, isValidElement, useCallback } from 'react';
 import { toJS } from 'mobx';
 import { observer } from 'mobx-react-lite';
 import ObserverTextField from 'choerodon-ui/pro/lib/text-field/TextField';

@@ -1,4 +1,4 @@
-import React, { DetailedHTMLProps, forwardRef, ForwardRefExoticComponent, HTMLAttributes, PropsWithoutRef, RefAttributes, useCallback } from 'react';
+import { DetailedHTMLProps, forwardRef, ForwardRefExoticComponent, HTMLAttributes, PropsWithoutRef, RefAttributes, useCallback } from 'react';
 import noop from 'lodash/noop';
 
 export interface TabBarInnerProps extends DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement> {

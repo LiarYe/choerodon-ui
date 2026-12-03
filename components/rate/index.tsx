@@ -1,4 +1,4 @@
-﻿import React, { Component, CSSProperties, ReactNode } from 'react';
+﻿import { Component, CSSProperties, ReactNode } from 'react';
 import Icon from '../icon';
 import RcRate from '../rc-components/rate';
 import ConfigContext, { ConfigContextValue } from '../config-provider/ConfigContext';

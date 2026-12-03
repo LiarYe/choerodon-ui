@@ -1,4 +1,4 @@
-import React, { createElement, CSSProperties, FunctionComponent, ReactElement, useContext, useLayoutEffect, useState } from 'react';
+import { createElement, CSSProperties, FunctionComponent, ReactElement, useContext, useLayoutEffect, useState } from 'react';
 import classnames from 'classnames';
 import { getActiveIndex, getMarginStyle, getTransformByIndex, getTransformPropValue } from './utils';
 import { TabPaneProps } from './TabPane';
@@ -12,7 +12,7 @@ export interface TabContentProps {
 }
 
 const TabContent: FunctionComponent<TabContentProps> = function TabContent(props) {
-  const { destroyInactiveTabPane, animated, animatedWithMargin, style } = props;
+  const { destroyInactiveTabPane, animated = true, animatedWithMargin, style } = props;
   const { prefixCls, totalPanelsMap, activeKey, tabBarPosition } = useContext(TabsContext);
   const [mergedStyle, setMergedStyle] = useState(() => animated ? ({
     ...style,
@@ -68,9 +68,6 @@ const TabContent: FunctionComponent<TabContentProps> = function TabContent(props
   );
 };
 
-TabContent.defaultProps = {
-  animated: true,
-};
 
 TabContent.displayName = 'TabContent';
 

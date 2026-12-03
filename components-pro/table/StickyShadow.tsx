@@ -1,4 +1,4 @@
-import React, { CSSProperties, FunctionComponent, ReactNode, useContext } from 'react';
+import { CSSProperties, FunctionComponent, ReactNode, useContext } from 'react';
 import { observer } from 'mobx-react-lite';
 import classNames from 'classnames';
 import { pxToRem } from 'choerodon-ui/lib/_util/UnitConvertor';

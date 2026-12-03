@@ -1,4 +1,4 @@
-import React, { Component, DragEvent, ReactNode } from 'react';
+import { Component, DragEvent, ReactNode } from 'react';
 import classNames from 'classnames';
 import uniqBy from 'lodash/uniqBy';
 import isUndefined from 'lodash/isUndefined';

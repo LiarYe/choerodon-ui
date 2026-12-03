@@ -1,5 +1,4 @@
-import React, { Component, ComponentType, Key, ReactChildren, ReactNode, SyntheticEvent } from 'react';
-import { findDOMNode } from 'react-dom';
+import { Component, ComponentType, Key, ReactNode, SyntheticEvent } from 'react';
 import classNames from 'classnames';
 import omit from 'lodash/omit';
 import defaultTo from 'lodash/defaultTo';
@@ -210,7 +209,7 @@ export default class Table<T> extends Component<TableProps<T>, TableState<T>> {
       '`columnsPageRange` and `columnsPageSize` are removed, please use fixed columns instead',
     );
 
-    this.columns = props.columns || normalizeColumns(props.children as ReactChildren);
+    this.columns = props.columns || normalizeColumns(props.children as React.ReactNode);
 
     this.createComponents(props.components);
     const customColumns = this.getCustomColumns() || [];
@@ -290,7 +289,7 @@ export default class Table<T> extends Component<TableProps<T>, TableState<T>> {
   }
 
   componentWillReceiveProps(nextProps: TableProps<T>) {
-    this.columns = nextProps.columns || normalizeColumns(nextProps.children as ReactChildren);
+    this.columns = nextProps.columns || normalizeColumns(nextProps.children as React.ReactNode);
     if ('pagination' in nextProps || 'pagination' in this.props) {
       this.setState(previousState => {
         const newPagination = {
@@ -409,7 +408,7 @@ export default class Table<T> extends Component<TableProps<T>, TableState<T>> {
       filtersChanged = true;
     } else {
       Object.keys(filters).forEach(columnKey => {
-        if (filters[columnKey] !== stateFilters[columnKey]) {
+        if (filters[String(columnKey)] !== stateFilters[String(columnKey)]) {
           filtersChanged = true;
         }
       });
@@ -544,7 +543,7 @@ export default class Table<T> extends Component<TableProps<T>, TableState<T>> {
     });
     Object.keys(filters).forEach(columnKey => {
       if (currentColumnKeys.indexOf(columnKey) < 0) {
-        delete filters[columnKey];
+        delete filters[String(columnKey)];
       }
     });
 
@@ -568,7 +567,7 @@ export default class Table<T> extends Component<TableProps<T>, TableState<T>> {
     this.getFilteredValueColumns().forEach((col: ColumnProps<T>) => {
       const columnKey = this.getColumnKey(col);
       if (columnKey) {
-        delete filtersToSetState[columnKey];
+        delete filtersToSetState[String(columnKey)];
       }
     });
     if (Object.keys(filtersToSetState).length > 0) {
@@ -841,7 +840,7 @@ export default class Table<T> extends Component<TableProps<T>, TableState<T>> {
   };
 
   getPopupContainer = () => {
-    return findDOMNode(this) as HTMLElement;
+    return this.wrapper;
   };
 
   renderRowSelection(columns: ColumnProps<T>[], locale: TableLocale) {
@@ -1291,7 +1290,7 @@ export default class Table<T> extends Component<TableProps<T>, TableState<T>> {
           if (!col) {
             return;
           }
-          const values = filters[columnKey] || [];
+          const values = filters[String(columnKey)] || [];
           if (values.length === 0) {
             return;
           }
@@ -1333,7 +1332,7 @@ export default class Table<T> extends Component<TableProps<T>, TableState<T>> {
       return true;
     }
     const { onFilter, filters } = col;
-    return !onFilter || onFilter(filter[columnKey], record, filters);
+    return !onFilter || onFilter(filter[String(columnKey)], record, filters);
   }
 
   createComponents(components: TableComponents = {}, prevComponents?: TableComponents) {

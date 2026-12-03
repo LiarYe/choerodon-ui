@@ -7,7 +7,7 @@ import { ElementProps } from '../core/ViewComponent';
 import Record from '../data-set/Record';
 
 export interface Info {
-  key: string | number | undefined;
+  key: Key | undefined;
   value: any | Record;
 }
 

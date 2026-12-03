@@ -1,4 +1,4 @@
-import { ReactNode, CSSProperties, SFC } from 'react';
+import { ReactNode, CSSProperties, FunctionComponent } from 'react';
 
 export interface OptionProps {
   value?: string;
@@ -9,6 +9,6 @@ export interface OptionProps {
   style?: CSSProperties;
 }
 
-const Option: SFC<OptionProps> = () => null;
+const Option: FunctionComponent<OptionProps> = () => null;
 
 export default Option;

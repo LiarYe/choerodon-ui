@@ -21,7 +21,6 @@ import isNil from 'lodash/isNil';
 import noop from 'lodash/noop';
 import defaultTo from 'lodash/defaultTo';
 import debounce from 'lodash/debounce';
-import ResizeObserver from 'resize-observer-polyfill';
 import classNames from 'classnames';
 import { action, observable, runInAction, toJS, makeObservable, override as mobxOverride } from 'mobx';
 import isArrayLike from 'choerodon-ui/dataset/mobx-helper/isArrayLike';
@@ -32,6 +31,7 @@ import { ProgressType } from 'choerodon-ui/lib/progress/enum';
 import Notification from 'choerodon-ui/lib/notification';
 import KeyCode from 'choerodon-ui/lib/_util/KeyCode';
 import { pxToRem, toPx } from 'choerodon-ui/lib/_util/UnitConvertor';
+import ResizeObserverImpl from '../_util/ResizeObserver';
 import { Tooltip as TextTooltip, WaitType, FieldFocusMode, Size } from '../core/enum';
 import { FormField, FormFieldProps } from '../field/FormField';
 import autobind from '../_util/autobind';
@@ -382,7 +382,7 @@ export class TextField<T extends TextFieldProps> extends FormField<T> {
   }
 
   @autobind
-  getInputLengthExceedWarning(type?: 'input' | 'paste') {
+  getInputLengthExceedWarning(type?: 'input' | 'paste'): boolean | import('choerodon-ui/lib/configure').InputLengthExceedWarningHook | undefined {
     const inputLengthExceedWarning = this.getContextConfig('inputLengthExceedWarning');
     if (type === 'paste') {
       const textFieldPasteMaxLengthWarning = this.getContextConfig('textFieldPasteMaxLengthWarning');
@@ -515,7 +515,7 @@ export class TextField<T extends TextFieldProps> extends FormField<T> {
       }
     }
     if (elements.size && !this.responsiveResizeObserver) {
-      this.responsiveResizeObserver = new ResizeObserver(this.measureResponsiveTags);
+      this.responsiveResizeObserver = new ResizeObserverImpl(this.measureResponsiveTags);
     }
     this.responsiveObservedElements.forEach(element => {
       if (!elements.has(element)) {
@@ -590,7 +590,7 @@ export class TextField<T extends TextFieldProps> extends FormField<T> {
 
   saveSuffixRef(node) {
     const { suffix = this.getDefaultSuffix() } = this.reactiveProps;
-    if (suffix && isValidElement<any>(suffix) &&
+    if (suffix && isValidElement<{ style?: CSSProperties }>(suffix) &&
       (!suffix.props || !suffix.props.style || !suffix.props.style.width || !toPx(suffix.props.style.width))) {
       this.suffixRef = node;
     }
@@ -1669,7 +1669,7 @@ export class TextField<T extends TextFieldProps> extends FormField<T> {
       },
     } = this;
     let divStyle = {};
-    if (isValidElement<any>(children)) {
+    if (isValidElement<{ style?: CSSProperties; onClick?: React.MouseEventHandler }>(children)) {
       this.suffixWidth = toPx('0.21rem');
       if (children.props && children.props.style && children.props.style.width) {
         divStyle = {
@@ -1767,7 +1767,7 @@ export class TextField<T extends TextFieldProps> extends FormField<T> {
   wrapperPrefix(children: ReactNode): ReactNode {
     const { prefixCls } = this;
     let divStyle = {};
-    if (isValidElement<any>(children)) {
+    if (isValidElement<{ style?: CSSProperties; onClick?: React.MouseEventHandler }>(children)) {
       this.prefixWidth = toPx('0.24rem')!;
       if (children.props && children.props.style) {
         divStyle = {

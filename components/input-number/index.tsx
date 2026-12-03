@@ -1,4 +1,4 @@
-﻿import React, { Component, CSSProperties, FormEventHandler, ReactElement } from 'react';
+﻿import { Component, CSSProperties, FormEventHandler, ReactElement } from 'react';
 import classNames from 'classnames';
 import omit from 'lodash/omit';
 import BigNumber from 'bignumber.js';

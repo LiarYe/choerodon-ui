@@ -1,4 +1,4 @@
-﻿import React, { Component, ReactElement } from 'react';
+﻿import { Component, ReactElement } from 'react';
 import { observer } from 'mobx-react';
 import { action, observable, makeObservable } from 'mobx';
 import { BigNumber } from 'bignumber.js';

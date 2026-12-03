@@ -1,4 +1,4 @@
-import React, { FunctionComponent, memo, MouseEventHandler, ReactNode, useCallback, useContext, useState } from 'react';
+import { FunctionComponent, memo, MouseEventHandler, ReactNode, useCallback, useContext, useState } from 'react';
 import classNames from 'classnames';
 import DropDown, { DropDownProps } from '../dropdown';
 import { Placements } from '../dropdown/enum';

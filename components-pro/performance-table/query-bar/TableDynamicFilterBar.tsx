@@ -1090,7 +1090,7 @@ export default class TableDynamicFilterBar extends Component<TableDynamicFilterB
       return (
         <div key="query_bar" className={`${proPrefixCls}-dynamic-filter-bar`}>
           {this.getFilterMenu()}
-          <div className={`${proPrefixCls}--dynamic-filter-single-wrapper`} ref={(node) => this.refSingleWrapper = node}>
+          <div className={`${proPrefixCls}--dynamic-filter-single-wrapper`} ref={(node) => { this.refSingleWrapper = node; }}>
             <div className={`${proPrefixCls}-filter-wrapper`}>
               {this.queryFields.slice(0, fieldsLimit).map(element => {
                 const { name, hidden, showHelp, disabled, help } = element.props;
@@ -1164,7 +1164,7 @@ export default class TableDynamicFilterBar extends Component<TableDynamicFilterB
                         {
                           [`${proPrefixCls}-filter-item-has-value`]: hasValue,
                         })}
-                      ref={(node) => this.refFilterItems.set(name, node)}
+                      ref={(node) => { this.refFilterItems.set(name, node); }}
                     >
                       {this.createFields(element, name)}
                     </span>
@@ -1254,7 +1254,7 @@ export default class TableDynamicFilterBar extends Component<TableDynamicFilterB
                           {
                             [`${proPrefixCls}-filter-item-has-value`]: hasValue,
                           })}
-                        ref={(node) => this.refFilterItems.set(name, node)}
+                        ref={(node) => { this.refFilterItems.set(name, node); }}
                       >
                         {this.createFields(element, name)}
                       </span>
@@ -1269,7 +1269,7 @@ export default class TableDynamicFilterBar extends Component<TableDynamicFilterB
                   overlay={(
                     <div
                       role="none"
-                      ref={(node) => this.refDropdown = node}
+                      ref={(node) => { this.refDropdown = node; }}
                       onClick={(e) => {
                         e.stopPropagation();
                       }}

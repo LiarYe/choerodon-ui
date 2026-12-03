@@ -1,5 +1,6 @@
 import { CSSProperties, FunctionComponent, Key, ReactElement, ReactNode } from 'react';
 import { get } from 'mobx';
+import defaults from 'lodash/defaults';
 import DataSet, { Group } from '../data-set/DataSet';
 import { SortOrder } from '../data-set/interface';
 import Record from '../data-set/Record';
@@ -250,6 +251,7 @@ export interface ColumnPropsInner extends ColumnPropsBase {
 }
 
 export interface IColumn extends FunctionComponent<ColumnPropsInner> {
+  defaultProps?: Partial<ColumnPropsInner>;
   __PRO_TABLE_COLUMN?: boolean;
 }
 
@@ -269,6 +271,11 @@ const Column: IColumn = function Column() {
 Column.__PRO_TABLE_COLUMN = true;
 Column.defaultProps = ColumnDefaultProps;
 export default Column;
+
+export function getJSXColumnProps(props: ColumnPropsInner, type: IColumn): ColumnPropsInner {
+  // The automatic JSX runtime leaves function component defaults to the consumer.
+  return defaults({ ...props }, type.defaultProps);
+}
 
 export function minColumnWidth(col: ColumnProps, store: TableStore): number {
   const hidden = get(col, 'hidden');

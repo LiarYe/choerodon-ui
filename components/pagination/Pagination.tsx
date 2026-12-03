@@ -1,4 +1,4 @@
-﻿import React, { Component, CSSProperties, ReactElement, ReactNode } from 'react';
+﻿import { Component, CSSProperties, ReactElement, ReactNode } from 'react';
 import classNames from 'classnames';
 import { Size } from '../_util/enum';
 import LocaleReceiver from '../locale-provider/LocaleReceiver';

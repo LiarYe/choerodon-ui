@@ -1,4 +1,4 @@
-﻿import React, { Component, CSSProperties, MouseEvent, ReactInstance, ReactNode } from 'react';
+﻿import { Component, CSSProperties, MouseEvent, ReactInstance, ReactNode } from 'react';
 import { ModalManager } from 'choerodon-ui/shared';
 import Button from '../button';
 import { ButtonFuncType, ButtonProps, ButtonType } from '../button/Button';

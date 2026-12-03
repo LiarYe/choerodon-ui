@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useContext, useMemo } from 'react';
+import { FunctionComponent, useContext, useMemo } from 'react';
 import { observer } from 'mobx-react-lite';
 import { get } from 'mobx';
 import isEqual from 'lodash/isEqual';

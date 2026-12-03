@@ -1,4 +1,4 @@
-import React, { Children, CSSProperties, isValidElement, Key, ReactNode } from 'react';
+import { Children, CSSProperties, isValidElement, Key, ReactNode } from 'react';
 import { action, computed, get, IReactionDisposer, observable, ObservableMap, reaction, runInAction, set, makeObservable } from 'mobx';
 import classNames from 'classnames';
 import { DragUpdate } from 'choerodon-ui/lib/drag-drop-context';
@@ -25,7 +25,7 @@ import pick from 'lodash/pick';
 import noop from 'lodash/noop';
 import { isMoment } from 'moment';
 import { CHILDREN_PAGE_INFO, QUERY_CANCELABLE, TABLE_SHOW_REMOVED_ROW } from 'choerodon-ui/dataset/data-set/DataSet';
-import Column, { ColumnDefaultProps, ColumnProps, defaultAggregationRenderer } from './Column';
+import Column, { ColumnDefaultProps, ColumnProps, defaultAggregationRenderer, getJSXColumnProps } from './Column';
 import CustomizationSettings from './customization-settings/CustomizationSettings';
 import isFragment from '../_util/isFragment';
 import observableColumn from '../_util/observableColumn';
@@ -677,9 +677,7 @@ function normalizeColumns(
           Children.forEach(children, normalizeColumn);
         }
       } else if ((type as typeof Column).__PRO_TABLE_COLUMN) {
-        const column: any = {
-          ...props,
-        };
+        const column: any = getJSXColumnProps(props, type as typeof Column);
         if (key) {
           column.key = key;
         } else if (isNil(getColumnKey(column))) {
@@ -870,7 +868,7 @@ function getHeaderGroupedColumns(tableStore: TableStore, groups: Group[], tableG
             const colKey = `${key}-${__originalKey}`;
             const newCol = { ...col, key: colKey, __originalKey };
             if (customizedColumns) {
-              Object.assign(newCol, customizedColumns[__originalKey], customizedColumns[colKey]);
+              Object.assign(newCol, customizedColumns[String(__originalKey)], customizedColumns[colKey]);
             }
             newCol.lock = false;
             return newCol;

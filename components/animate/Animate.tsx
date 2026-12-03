@@ -133,7 +133,7 @@ export default class Animate extends PureComponent<AnimateProps> {
     nextChildren.forEach(child => {
       const key = child && child.key;
       if (key) {
-        if (child && currentlyAnimatingKeys[key]) {
+        if (child && currentlyAnimatingKeys[String(key)]) {
           return;
         }
         const hasPrev = child && findChildInChildrenByKey(currentChildren, key);
@@ -156,7 +156,7 @@ export default class Animate extends PureComponent<AnimateProps> {
     currentChildren.forEach(child => {
       const key = child && child.key;
       if (key) {
-        if (child && currentlyAnimatingKeys[key]) {
+        if (child && currentlyAnimatingKeys[String(key)]) {
           return;
         }
         const hasNext = child && findChildInChildrenByKey(nextChildren, key);
@@ -195,8 +195,8 @@ export default class Animate extends PureComponent<AnimateProps> {
   }
 
   stop(key) {
-    delete this.currentlyAnimatingKeys[key];
-    const component = this.childrenRefs[key];
+    delete this.currentlyAnimatingKeys[String(key)];
+    const component = this.childrenRefs[String(key)];
     if (component) {
       component.stop();
     }
@@ -268,17 +268,17 @@ export default class Animate extends PureComponent<AnimateProps> {
   }
 
   performEnter = (key: Key) => {
-    const childRef = this.childrenRefs[key];
+    const childRef = this.childrenRefs[String(key)];
     if (childRef) {
-      this.currentlyAnimatingKeys[key] = true;
+      this.currentlyAnimatingKeys[String(key)] = true;
       childRef.componentWillEnter(this.handleDoneAdding.bind(this, key, 'enter'));
     }
   };
 
   performAppear = (key: Key) => {
-    const childRef = this.childrenRefs[key];
+    const childRef = this.childrenRefs[String(key)];
     if (childRef) {
-      this.currentlyAnimatingKeys[key] = true;
+      this.currentlyAnimatingKeys[String(key)] = true;
       childRef.componentWillAppear(this.handleDoneAdding.bind(this, key, 'appear'));
     }
   };
@@ -286,7 +286,7 @@ export default class Animate extends PureComponent<AnimateProps> {
   handleDoneAdding = (key: Key, type, childRef) => {
     const { props } = this;
     const { exclusive, onAppear = noop, onEnd = noop, onEnter = noop } = props;
-    delete this.currentlyAnimatingKeys[key];
+    delete this.currentlyAnimatingKeys[String(key)];
     if (exclusive && props !== this.nextProps) {
       return;
     }
@@ -304,9 +304,9 @@ export default class Animate extends PureComponent<AnimateProps> {
   };
 
   performLeave = (key: Key) => {
-    const childRef = this.childrenRefs[key];
+    const childRef = this.childrenRefs[String(key)];
     if (childRef) {
-      this.currentlyAnimatingKeys[key] = true;
+      this.currentlyAnimatingKeys[String(key)] = true;
       childRef.componentWillLeave(this.handleDoneLeaving.bind(this, key));
     }
   };
@@ -317,7 +317,7 @@ export default class Animate extends PureComponent<AnimateProps> {
       state: { children },
     } = this;
     const { exclusive, onEnd = noop, onLeave = noop, hiddenProp } = props;
-    delete this.currentlyAnimatingKeys[key];
+    delete this.currentlyAnimatingKeys[String(key)];
     if (exclusive && props !== this.nextProps) {
       return;
     }

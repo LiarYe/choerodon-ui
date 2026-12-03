@@ -71,7 +71,7 @@ function contains(root, n) {
   return false;
 }
 
-export type RenderFunction = (props?: { trigger?: ReactNode }) => React.ReactNode;
+export type RenderFunction = (props?: { trigger?: ReactNode | ChildrenFunction }) => React.ReactNode;
 
 export type ChildrenFunction = (caller: (node: ReactNode) => ReactNode, childrenProps?: any) => ReactElement;
 

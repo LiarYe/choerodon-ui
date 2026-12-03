@@ -102,6 +102,8 @@ function RowZIndex({ tableStore, rowIndex }) {
 }
 
 class Cell extends React.PureComponent<CellProps> {
+  declare context: React.ContextType<typeof TableContext>;
+
   static get contextType(): typeof TableContext {
     return TableContext;
   }
@@ -226,7 +228,7 @@ class Cell extends React.PureComponent<CellProps> {
       {
         [this.addPrefix('expanded')]: expanded && this.isTreeCol(),
         [this.addPrefix('first')]: firstColumn,
-        [this.addPrefix('last')]: lastColumn && ((left || 0) + (width || 0) >= tableWidth),
+        [this.addPrefix('last')]: lastColumn && ((left || 0) + (width || 0) >= tableWidth!),
         [this.addPrefix('lastRow')]: rest.isLastRow,
       },
     );
@@ -282,7 +284,7 @@ class Cell extends React.PureComponent<CellProps> {
       const beforeStr = cell.substr(0, index);
       const afterStr = cell.substr(index + searchText.length);
       if (index > -1) {
-        highlightRowIndexs.push(rowIndex);
+        highlightRowIndexs.push(rowIndex!);
       }
       cell = index > -1 ? (
         <span>

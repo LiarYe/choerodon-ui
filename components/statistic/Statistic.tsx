@@ -24,7 +24,12 @@ interface CompoundedComponent
   Countdown: typeof Countdown;
 }
 
-const Statistic = forwardRef(function Statistic(props: StatisticProps, _ref) {
+const Statistic = forwardRef(function Statistic({
+  decimalSeparator = '.',
+  groupSeparator = ',',
+  ...otherProps
+}: StatisticProps, _ref) {
+  const props = { ...otherProps, decimalSeparator, groupSeparator };
   const {
     prefixCls: customizePrefixCls,
     className,
@@ -56,10 +61,6 @@ const Statistic = forwardRef(function Statistic(props: StatisticProps, _ref) {
 
 Statistic.displayName = 'Statistic';
 
-Statistic.defaultProps = {
-  decimalSeparator: '.',
-  groupSeparator: ',',
-};
 
 Statistic.Countdown = Countdown;
 

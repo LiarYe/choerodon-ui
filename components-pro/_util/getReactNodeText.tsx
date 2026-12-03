@@ -1,4 +1,4 @@
-import React, { isValidElement, ReactNode, useLayoutEffect } from 'react';
+import { isValidElement, ReactNode, useLayoutEffect } from 'react';
 import { createRoot, Root } from 'react-dom/client';
 import isString from 'lodash/isString';
 import isNumber from 'lodash/isNumber';

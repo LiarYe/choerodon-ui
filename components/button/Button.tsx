@@ -1,4 +1,4 @@
-﻿import React, {
+﻿import {
   AnchorHTMLAttributes,
   ButtonHTMLAttributes,
   Children,
@@ -8,7 +8,6 @@
   ReactElement,
   ReactNode,
 } from 'react';
-import { findDOMNode } from 'react-dom';
 import classNames from 'classnames';
 import omit from 'lodash/omit';
 import noop from 'lodash/noop';
@@ -30,7 +29,7 @@ const rxTwoCNChar = /^[\u4e00-\u9fa5]{2}$/;
 const isTwoCNChar = rxTwoCNChar.test.bind(rxTwoCNChar);
 
 // Insert one space between two chinese characters automatically.
-function insertSpace(child: React.ReactChild, needInserted: boolean) {
+function insertSpace(child: ReactElement<{ children?: ReactNode }> | string | number, needInserted: boolean) {
   // Check the child if is undefined or null.
   if (isNil(child)) {
     return;
@@ -38,7 +37,7 @@ function insertSpace(child: React.ReactChild, needInserted: boolean) {
   const SPACE = needInserted ? ' ' : '';
   // strictNullChecks oops.
   if (typeof child !== 'string' && typeof child !== 'number' &&
-    isString(child.type) && isTwoCNChar(child.props.children)) {
+    isString(child.type) && isString(child.props.children) && isTwoCNChar(child.props.children)) {
     return cloneElement(child, {},
       child.props.children.split('').join(SPACE));
   }
@@ -165,9 +164,9 @@ export default class Button extends PureComponent<ButtonProps, any> {
 
   fixTwoCNChar() {
     const { twoCNChar } = this.props;
-    if (twoCNChar) {
+    if (twoCNChar && this.element) {
       // Fix for HOC usage like <FormatMessage />
-      const node = (findDOMNode(this) as HTMLElement);
+      const node = this.element;
       const buttonText = node.textContent || node.innerText;
       const { hasTwoCNChar } = this.state;
       if (this.isNeedInserted() && isTwoCNChar(buttonText)) {

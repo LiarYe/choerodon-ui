@@ -1,4 +1,4 @@
-import React, { FormEventHandler, FunctionComponent, ReactNode } from 'react';
+import { FormEventHandler, FunctionComponent, ReactNode } from 'react';
 import noop from 'lodash/noop';
 import classNames from 'classnames';
 import Button from '../button';

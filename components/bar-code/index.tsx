@@ -1,4 +1,4 @@
-import React, { FunctionComponent } from 'react';
+import { FunctionComponent } from 'react';
 import { BaseOptions as JsBarCodeBaseOption } from 'jsbarcode';
 import QRCode from './QRCode';
 import BarCode from './BarCode';

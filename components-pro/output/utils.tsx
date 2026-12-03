@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useContext } from 'react';
+import { FunctionComponent, useContext } from 'react';
 import isNil from 'lodash/isNil';
 import ConfigContext from 'choerodon-ui/lib/config-provider/ConfigContext';
 import { RenderProps } from '../field/FormField';

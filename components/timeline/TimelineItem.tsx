@@ -1,8 +1,9 @@
-import React, { CSSProperties, FunctionComponent, ReactNode, useContext } from 'react';
+import { CSSProperties, FunctionComponent, ReactNode, useContext } from 'react';
 import classNames from 'classnames';
 import ConfigContext from '../config-provider/ConfigContext';
 
 export interface TimeLineItemProps {
+  children?: React.ReactNode;
   prefixCls?: string;
   className?: string;
   color?: string;
@@ -15,9 +16,9 @@ const TimelineItem: FunctionComponent<TimeLineItemProps> = function TimelineItem
   const {
     prefixCls: customizePrefixCls,
     className,
-    color = '',
+    color = 'blue',
     children,
-    pending,
+    pending = false,
     dot,
     ...restProps
   } = props;
@@ -56,9 +57,5 @@ const TimelineItem: FunctionComponent<TimeLineItemProps> = function TimelineItem
 
 TimelineItem.displayName = 'TimelineItem';
 
-TimelineItem.defaultProps = {
-  color: 'blue',
-  pending: false,
-};
 
 export default TimelineItem;

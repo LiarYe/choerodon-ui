@@ -11,7 +11,9 @@ it('loads a lazy Picture only after entering view and releases the observer afte
   const image = document.createElement('img');
   const preload = jest.spyOn(window, 'Image').mockImplementation(() => image);
   try {
-    render(<Picture lazy src="/lazy.png" />);
+    const ref = React.createRef();
+    render(<Picture ref={ref} lazy src="/lazy.png" />);
+    expect(ref.current.getImage()).toBeNull();
     const observer = observers[observers.length - 1];
     const target = container.firstChild;
     expect(observer.observe).toHaveBeenCalledWith(target);
@@ -20,7 +22,9 @@ it('loads a lazy Picture only after entering view and releases the observer afte
     observer.notify(target, true);
     expect(image.getAttribute('src')).toBe('/lazy.png');
     act(() => { image.dispatchEvent(new Event('load')); });
-    expect(container.querySelector('img').getAttribute('src')).toBe('/lazy.png');
+    const displayed = container.querySelector('img');
+    expect(displayed.getAttribute('src')).toBe('/lazy.png');
+    expect(ref.current.getImage()).toBe(displayed);
     expect(observer.unobserve).toHaveBeenCalledWith(target);
   } finally {
     cleanup();

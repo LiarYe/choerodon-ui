@@ -1,4 +1,4 @@
-﻿import React, { Component, MouseEventHandler, ReactNode } from 'react';
+﻿import { Component, MouseEventHandler, ReactNode } from 'react';
 import Tooltip, { AbstractTooltipProps, RenderFunction } from '../tooltip';
 import Icon from '../icon';
 import Button, { ButtonProps } from '../button';

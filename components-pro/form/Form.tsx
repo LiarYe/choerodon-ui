@@ -1,4 +1,4 @@
-import React, {
+import {
   Children,
   cloneElement,
   createElement,
@@ -80,6 +80,7 @@ export type SeparateSpacing = { width: number; height: number }
 export type SpacingTypeMap = { width: SpacingType; height: SpacingType }
 
 export interface FormProps extends DataSetComponentProps {
+  children?: ReactNode;
   /**
    * 表单提交请求地址
    */
@@ -846,7 +847,11 @@ export default class Form extends DataSetComponent<FormProps, FormContextValue> 
     }
 
     for (let index = 0, len = childrenArray.length; index < len;) {
-      const { props, key, type, ref } = childrenArray[index];
+      const element = childrenArray[index];
+      const { props, key, type } = element;
+      // React 19 stores ref in props; older React versions store it on the element.
+      const refDescriptor = Object.getOwnPropertyDescriptor(element, 'ref');
+      const ref = refDescriptor && 'value' in refDescriptor ? element.ref : props.ref;
 
       const TagName = isFunction(type) ? (type as any).displayName : type;
       const label = getProperty(props, 'label', dataSet, record);
@@ -909,7 +914,8 @@ export default class Form extends DataSetComponent<FormProps, FormContextValue> 
       };
       const isOutput = (type as any).__PRO_OUTPUT || intlFieldOutput;
       const outputMix = !isAllOutputCom && isOutput ? 'mix' : '';
-      const isLabelShowHelp = (fieldElementProps.showHelp || showHelp) === ShowHelp.label;
+      const fieldShowHelp = type === ItemGroup && fieldElementProps.showHelp === undefined ? ShowHelp.label : fieldElementProps.showHelp;
+      const isLabelShowHelp = (fieldShowHelp || showHelp) === ShowHelp.label;
       const labelClassName = classNames(`${prefixCls}-label`, `${prefixCls}-label-${labelAlign}`, fieldClassName, {
         [`${prefixCls}-required`]: required && !isOutput,
         [`${prefixCls}-readonly`]: readOnly,

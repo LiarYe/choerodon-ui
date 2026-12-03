@@ -1,5 +1,5 @@
 // @ts-nocheck
-import React, { Children, cloneElement, Component, ReactElement, ReactNode, ReactText } from 'react';
+import { Children, cloneElement, Component, ReactElement, ReactNode, ReactText } from 'react';
 import classNames from 'classnames';
 import { action, observable, runInAction, makeObservable } from 'mobx';
 import { observer } from 'mobx-react';

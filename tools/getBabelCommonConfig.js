@@ -25,7 +25,7 @@ module.exports = function(modules = 'commonjs') {
   ];
   return {
     presets: [
-      [resolve('@babel/preset-react'), { runtime: 'classic' }],
+      [resolve('@babel/preset-react'), { runtime: 'automatic' }],
       [
         resolve('@babel/preset-env'),
         {

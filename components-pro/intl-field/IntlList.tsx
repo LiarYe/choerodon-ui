@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+import { Component } from 'react';
 import { observer } from 'mobx-react';
 import { Config, ConfigKeys, DefaultConfig } from 'choerodon-ui/lib/configure';
 import ObserverTextField from '../text-field/TextField';

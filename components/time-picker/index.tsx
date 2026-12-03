@@ -1,4 +1,4 @@
-﻿import React, { Component, CSSProperties, ReactElement } from 'react';
+﻿import { Component, CSSProperties, ReactElement } from 'react';
 import { Moment, isMoment } from 'moment';
 import classNames from 'classnames';
 import LocaleReceiver from '../locale-provider/LocaleReceiver';

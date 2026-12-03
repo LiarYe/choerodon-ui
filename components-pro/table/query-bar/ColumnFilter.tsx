@@ -1,4 +1,4 @@
-import React, { Component, Key, ReactElement, ReactNode } from 'react';
+import { ContextType, Component, Key, ReactElement, ReactNode } from 'react';
 import { action, observable, makeObservable } from 'mobx';
 import { observer } from 'mobx-react';
 import Menu, { Item } from 'choerodon-ui/lib/rc-components/menu/index';
@@ -27,6 +27,8 @@ export interface ColumnFilterProps {
 @observer
 export default class ColumnFilter extends Component<ColumnFilterProps> {
   static displayName = 'ColumnFilter';
+
+  declare context: ContextType<typeof TableContext>;
 
   static get contextType(): typeof TableContext {
     return TableContext;

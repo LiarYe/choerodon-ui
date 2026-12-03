@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+import { Component } from 'react';
 import Checkbox from '../checkbox';
 import Radio from '../radio';
 import { SelectionBoxProps, SelectionBoxState } from './interface';

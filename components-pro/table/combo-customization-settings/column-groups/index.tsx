@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useCallback, useContext } from 'react';
+import { FunctionComponent, useCallback, useContext } from 'react';
 import { action } from 'mobx';
 import { observer } from 'mobx-react-lite';
 import { DragDropContext, DraggableProvided, DropResult } from 'choerodon-ui/lib/drag-drop-context';

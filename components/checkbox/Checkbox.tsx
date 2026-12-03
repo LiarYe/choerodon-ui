@@ -1,4 +1,4 @@
-﻿import React, { Component, CSSProperties, KeyboardEventHandler, MouseEventHandler, ReactNode } from 'react';
+﻿import { Component, CSSProperties, KeyboardEventHandler, MouseEventHandler, ReactNode } from 'react';
 import classNames from 'classnames';
 import shallowEqual from 'shallowequal';
 import CheckboxGroup, { CheckboxGroupContext } from './Group';

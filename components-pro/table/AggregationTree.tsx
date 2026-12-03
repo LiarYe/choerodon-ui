@@ -1,4 +1,4 @@
-import React, { CSSProperties, FunctionComponent, ReactElement, ReactNode, useCallback, useContext, useMemo } from 'react';
+import { CSSProperties, FunctionComponent, ReactElement, ReactNode, useCallback, useContext, useMemo } from 'react';
 import { observer } from 'mobx-react-lite';
 import defaultTo from 'lodash/defaultTo';
 import omit from 'lodash/omit';
@@ -110,7 +110,7 @@ const AggregationTree: FunctionComponent<AggregationTreeProps> = function Aggreg
         virtual={false}
         focusable={false}
         selectable={false}
-        defaultExpandedKeys={aggregationDefaultExpandedKeys}
+        defaultExpandedKeys={aggregationDefaultExpandedKeys as (string | number)[] | undefined}
         defaultExpandAll={aggregationDefaultExpandAll}
       >
         {

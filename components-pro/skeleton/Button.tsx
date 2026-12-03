@@ -1,4 +1,3 @@
-import * as React from 'react';
 import { observer } from 'mobx-react';
 import C7nSkeletonButton,{SkeletonButtonProps as C7nSkeletonBUttonProps} from 'choerodon-ui/lib/skeleton/Button';
 import DataSetComponent,{DataSetComponentProps} from '../data-set/DataSetComponent';

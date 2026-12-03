@@ -1,4 +1,4 @@
-import React, { FunctionComponent, memo, useCallback, useEffect, useRef, useState } from 'react';
+import { FunctionComponent, memo, useCallback, useEffect, useRef, useState } from 'react';
 import classNames from 'classnames';
 import isString from 'lodash/isString';
 import scrollTo from 'choerodon-ui/lib/_util/scrollTo';

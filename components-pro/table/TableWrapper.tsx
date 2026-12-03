@@ -15,6 +15,7 @@ import ColumnGroups from './ColumnGroups';
 import { ColumnProps } from './Column';
 
 export interface TableWrapperProps extends ElementProps {
+  children?: React.ReactNode;
   lock?: ColumnLock;
   hasBody?: boolean;
   hasHeader?: boolean;

@@ -1,4 +1,4 @@
-import React, { FunctionComponent, ReactNode, useCallback, useContext, useMemo, useRef } from 'react';
+import { FunctionComponent, ReactNode, useCallback, useContext, useMemo, useRef } from 'react';
 import { observer } from 'mobx-react-lite';
 import Alert from 'choerodon-ui/lib/alert';
 import { getConfig } from 'choerodon-ui/lib/configure/utils';
@@ -58,9 +58,9 @@ const ClipboardBar: FunctionComponent<ClipboardBarProps> = function ClipboardBar
         const columnKey = item.column.key;
         const columnDom = tableStore.node.element.querySelector(`th[class*="-table-cell"][data-index="${columnKey}"]`);
         if (columnDom) {
-          templateHeader[columnKey] = (columnDom as HTMLTableCellElement).innerText;
-          templateType[columnKey] = null;
-          templateIsMutiple[columnKey] = false;
+          templateHeader[String(columnKey)] = (columnDom as HTMLTableCellElement).innerText;
+          templateType[String(columnKey)] = null;
+          templateIsMutiple[String(columnKey)] = false;
         }
       }
     }

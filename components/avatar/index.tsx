@@ -1,5 +1,4 @@
-﻿import React, { Component, CSSProperties, ReactElement } from 'react';
-import { findDOMNode } from 'react-dom';
+﻿import { Component, CSSProperties, ReactElement } from 'react';
 import classNames from 'classnames';
 import isNumber from 'lodash/isNumber';
 import Icon from '../icon';
@@ -36,6 +35,8 @@ export interface AvatarState {
 }
 
 export default class Avatar extends Component<AvatarProps, AvatarState> {
+  private rootNode: HTMLSpanElement | null;
+
   static displayName = 'Avatar';
 
   static get contextType(): typeof AvatarContext {
@@ -81,7 +82,8 @@ export default class Avatar extends Component<AvatarProps, AvatarState> {
     const childrenNode = this.avatarChildren;
     if (childrenNode) {
       const childrenWidth = childrenNode.offsetWidth;
-      const avatarNode = findDOMNode(this) as HTMLElement;
+      const avatarNode = this.rootNode;
+      if (!avatarNode) return;
       const avatarWidth = avatarNode.offsetWidth;
       // add 4px gap for each side to get better performance
       if (avatarWidth - 8 < childrenWidth) {
@@ -166,7 +168,7 @@ export default class Avatar extends Component<AvatarProps, AvatarState> {
         children = (
           <span
             className={`${prefixCls}-string`}
-            ref={span => (this.avatarChildren = span)}
+            ref={span => { this.avatarChildren = span; }}
             style={{ ...sizeChildrenStyle, ...childrenStyle }}
           >
             {children}
@@ -174,14 +176,14 @@ export default class Avatar extends Component<AvatarProps, AvatarState> {
         );
       } else {
         children = (
-          <span className={`${prefixCls}-string`} ref={span => (this.avatarChildren = span)}>
+          <span className={`${prefixCls}-string`} ref={span => { this.avatarChildren = span; }}>
             {children}
           </span>
         );
       }
     }
     return (
-      <span {...others} style={{ ...sizeStyle, ...others.style }} className={classString}>
+      <span {...others} ref={node => { this.rootNode = node; }} style={{ ...sizeStyle, ...others.style }} className={classString}>
         {children}
       </span>
     );

@@ -1,6 +1,5 @@
 import C7nSkeleton, { SkeletonProps as C7nSkeletonProps } from 'choerodon-ui/lib/skeleton';
 import { observer } from 'mobx-react';
-import React from 'react';
 import omit from 'lodash/omit';
 import { DataSetStatus } from '../data-set/enum';
 import DataSetComponent, { DataSetComponentProps } from '../data-set/DataSetComponent';

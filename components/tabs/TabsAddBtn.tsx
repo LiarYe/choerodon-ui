@@ -1,4 +1,4 @@
-import React, { FunctionComponent, memo, MouseEvent, MouseEventHandler, useCallback, useContext } from 'react';
+import { FunctionComponent, memo, MouseEvent, MouseEventHandler, useCallback, useContext } from 'react';
 import classnames from 'classnames';
 import { TabsProps } from './Tabs';
 import Icon from '../icon';

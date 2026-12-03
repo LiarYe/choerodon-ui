@@ -98,6 +98,7 @@ export interface OptionProps {
 }
 
 export interface OptGroupProps {
+  children?: React.ReactNode;
   label?: ReactNode;
 }
 

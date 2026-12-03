@@ -1,4 +1,4 @@
-import React, { FunctionComponent, Key, memo, useCallback, useContext } from 'react';
+import { FunctionComponent, Key, memo, useCallback, useContext } from 'react';
 import { action } from 'mobx';
 import { ClickParam } from 'choerodon-ui/lib/menu';
 import Record from '../data-set/Record';

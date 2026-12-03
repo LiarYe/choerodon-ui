@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+import { Component } from 'react';
 import { Size } from '../_util/enum';
 
 import { ColumnFilterMenuLocale, ColumnFilterMenuProps, ColumnFilterMenuState, ColumnProps, CustomColumn } from './interface';

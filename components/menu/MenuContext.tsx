@@ -1,4 +1,4 @@
-import React, { FunctionComponent, memo, ReactNode, useMemo } from 'react';
+import { FunctionComponent, memo, ReactNode, useMemo } from 'react';
 import { getContext, Symbols } from 'choerodon-ui/shared';
 
 export interface MenuContextValue {

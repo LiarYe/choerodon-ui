@@ -1,4 +1,4 @@
-﻿import React, { Component, MouseEventHandler } from 'react';
+﻿import { Component, MouseEventHandler } from 'react';
 import { Moment, isMoment } from 'moment';
 import classNames from 'classnames';
 import Icon from '../icon';

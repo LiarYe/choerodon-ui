@@ -1,4 +1,4 @@
-import React, { FunctionComponent, memo, useCallback } from 'react';
+import { FunctionComponent, memo, useCallback } from 'react';
 import classNames from 'classnames';
 import Icon from '../icon';
 

@@ -1,6 +1,5 @@
 import React, { CSSProperties, MouseEventHandler, ReactElement, ReactNode } from 'react';
 import classNames from 'classnames';
-import ResizeObserver from 'resize-observer-polyfill';
 import raf from 'raf';
 import { observer } from 'mobx-react';
 import moment, { isMoment } from 'moment';
@@ -38,6 +37,7 @@ import measureScrollbar from 'choerodon-ui/lib/_util/measureScrollbar';
 import KeyCode from 'choerodon-ui/lib/_util/KeyCode';
 import ReactResizeObserver from 'choerodon-ui/lib/_util/resizeObserver';
 import { DuplicateKeyConfig } from 'choerodon-ui/lib/configure/interface';
+import ResizeObserverImpl from '../_util/ResizeObserver';
 import Column, { ColumnProps } from './Column';
 import TableRow, { TableRowProps } from './TableRow';
 import TableHeaderCell from './TableHeaderCell';
@@ -121,6 +121,8 @@ import ClipboardBar from './ClipboardBar';
 import { $l } from '../locale-context';
 import { getDateFormatByField } from '../field/utils';
 import TableSummaryBar from './TableSummaryBar';
+
+const PaginationWithChildren: React.ComponentType<React.PropsWithChildren<React.ComponentProps<typeof Pagination>>> = Pagination;
 
 export type TableGroup = {
   name: string;
@@ -1943,7 +1945,7 @@ export default class Table extends DataSetComponent<TableProps> {
             if (!skipInlinePush) {
               const columnRenderer = columns[colIndex + j].column.renderer;
               if (columnRenderer) {
-                columnRenderer({ record, text, value: text, name: fieldName, dataSet: this.dataSet });
+                columnRenderer({ record, text: text as ReactNode, value: text, name: fieldName, dataSet: this.dataSet });
               }
               batchRecord.push({ record, name: fieldName, value: text });
             }
@@ -2361,12 +2363,12 @@ export default class Table extends DataSetComponent<TableProps> {
       if (wrapper) {
         const { parentNode } = wrapper;
         if (parentNode) {
-          const resizeObserver = new ResizeObserver(this.handleParentResize);
+          const resizeObserver = new ResizeObserverImpl(this.handleParentResize);
           resizeObserver.observe(parentNode);
           this.resizeObserver = resizeObserver;
           this.syncParentSize(parentNode.offsetHeight, parentNode);
         }
-        const wrapperResizeObserver = new ResizeObserver(this.handleWrapperResize);
+        const wrapperResizeObserver = new ResizeObserverImpl(this.handleWrapperResize);
         wrapperResizeObserver.observe(wrapper);
         this.wrapperResizeObserver = wrapperResizeObserver;
       }
@@ -2987,14 +2989,14 @@ export default class Table extends DataSetComponent<TableProps> {
       if (paginationPosition === TablePaginationPosition.both || paginationPosition === position) {
         const paginationProps = omit(pagination, 'position');
         return (
-          <Pagination
+          <PaginationWithChildren
             key={`pagination-${position}`}
             {...paginationProps}
             className={classNames(`${prefixCls}-pagination`, paginationProps.className, { [`${prefixCls}-pagination-with-selection-tips`]: showSelectionTips || showCachedTips })}
             dataSet={dataSet}
           >
             {selectionMode !== SelectionMode.none && dataSet.selection === DataSetSelection.multiple && <SelectionTips />}
-          </Pagination>
+          </PaginationWithChildren>
         );
       }
     }

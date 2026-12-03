@@ -1,4 +1,4 @@
-import { Children, Context, isValidElement, Key, ReactChildren } from 'react';
+import { Children, Context, isValidElement, Key } from 'react';
 import RcTableRowContext from '../rc-components/table/TableRowContext';
 import { ColumnProps } from './interface';
 
@@ -60,7 +60,7 @@ export function flatFilter<T>(
   );
 }
 
-export function normalizeColumns(elements: ReactChildren) {
+export function normalizeColumns(elements: React.ReactNode) {
   const columns: any[] = [];
   Children.forEach(elements, element => {
     if (!isValidElement(element)) {
@@ -96,7 +96,7 @@ export function findColumnByFilterValue<T>(
   return columns.find(col => {
     const key = getColumnKey(col);
     if (key) {
-      let value = (record as any)[key];
+      let value = (record as any)[String(key)];
       if (value && typeof value !== 'object') {
         value = value.toString();
         if (value.toLowerCase().indexOf(inputValue.toLowerCase()) !== -1) {

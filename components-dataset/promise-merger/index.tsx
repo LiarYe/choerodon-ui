@@ -23,7 +23,7 @@ export default class PromiseMerger<K, ARGS, V> {
 
   promiseMap = new Map<string | symbol, Map<string | symbol, Request<K, V>>>();
 
-  waitIDs = new Map<string | symbol, ReturnType<typeof setTimeout>>();
+  waitIDs: Map<string | symbol, ReturnType<typeof setTimeout>> = new Map();
 
   disposed = false;
 

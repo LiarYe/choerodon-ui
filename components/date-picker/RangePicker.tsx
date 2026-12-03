@@ -1,5 +1,5 @@
 ﻿/* tslint:disable jsx-no-multiline-js */
-import React, { Component, MouseEventHandler } from 'react';
+import { Component, MouseEventHandler } from 'react';
 import moment, { Moment, isMoment } from 'moment';
 import classNames from 'classnames';
 import Button from '../button';

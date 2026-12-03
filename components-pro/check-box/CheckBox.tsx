@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { runInAction } from 'mobx';
 import { observer } from 'mobx-react';
 import isNil from 'lodash/isNil';

@@ -1,4 +1,4 @@
-import React, { FunctionComponent, ReactNode, useCallback, useState } from 'react';
+import { FunctionComponent, ReactNode, useCallback, useState } from 'react';
 import classNames from 'classnames';
 import { Size } from 'choerodon-ui/lib/_util/enum';
 import { $l } from '../locale-context';

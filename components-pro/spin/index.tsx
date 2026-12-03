@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { observer } from 'mobx-react';
 import { global } from 'choerodon-ui/shared';
 import C7NSpin, { SpinProps as C7NSpinProps } from 'choerodon-ui/lib/spin';

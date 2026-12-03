@@ -1,5 +1,4 @@
 ﻿import React, { isValidElement, cloneElement, Children, Component, CSSProperties, ReactElement, ReactNode } from 'react';
-import { findDOMNode } from 'react-dom';
 import flatMap from 'lodash/flatMap';
 import classNames from 'classnames';
 import Col, { ColProps } from '../grid/col';
@@ -16,6 +15,7 @@ function intersperse(arr: Array<any>, inter: any) {
 }
 
 export interface FormItemProps {
+  children?: React.ReactNode;
   prefixCls?: string;
   rowPrefixCls?: string;
   colPrefixCls?: string;
@@ -223,7 +223,7 @@ export default class FormItem extends Component<FormItemProps, any> {
     }
 
     return (
-      <div className={classes}>
+      <div className={classes} ref={node => { this.controls = node; }}>
         <span className={`${prefixCls}-item-children`}>{c1}</span>
         {c2}
         {c3}
@@ -274,6 +274,8 @@ export default class FormItem extends Component<FormItemProps, any> {
 
   // Resolve duplicated ids bug between different forms
 
+  private controls: HTMLDivElement | null;
+
   onLabelClick = (e: any) => {
     const { label, id: propId } = this.props;
     const id = propId || this.getId();
@@ -287,7 +289,7 @@ export default class FormItem extends Component<FormItemProps, any> {
       if (typeof label === 'string') {
         e.preventDefault();
       }
-      const control = (findDOMNode(this) as HTMLElement).querySelector(
+      const control = this.controls?.querySelector(
         `[id="${id}"]`,
       ) as HTMLElement;
       if (control && control.focus) {

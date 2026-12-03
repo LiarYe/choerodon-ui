@@ -63,6 +63,7 @@ export type UploadViewMode = 'list' | 'popup';
 export type ShowReUploadIconType = 'icon' | 'text';
 
 export interface UploadProps {
+  children?: React.ReactNode;
   type?: UploadType;
   name?: string;
   defaultFileList?: Array<UploadFile>;

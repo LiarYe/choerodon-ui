@@ -1,4 +1,4 @@
-import React, { FunctionComponent, ReactNode } from 'react';
+import { FunctionComponent, ReactNode } from 'react';
 import omit from 'lodash/omit';
 import Attachment, { AttachmentProps } from './Attachment';
 

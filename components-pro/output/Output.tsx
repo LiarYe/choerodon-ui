@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { observer } from 'mobx-react';
 import isArrayLike from 'choerodon-ui/dataset/mobx-helper/isArrayLike';
 import isPlainObject from 'lodash/isPlainObject';

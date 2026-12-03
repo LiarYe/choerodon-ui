@@ -1,4 +1,4 @@
-import React, { CSSProperties, FunctionComponent, memo, ReactNode, useContext, useMemo, useRef } from 'react';
+import { CSSProperties, FunctionComponent, memo, ReactNode, useContext, useMemo, useRef } from 'react';
 import classNames from 'classnames';
 import defaultTo from 'lodash/defaultTo';
 import ScrollNumber from './ScrollNumber';

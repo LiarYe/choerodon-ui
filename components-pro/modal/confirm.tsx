@@ -1,4 +1,4 @@
-import React, { cloneElement, isValidElement, ReactNode } from 'react';
+import { cloneElement, isValidElement, ReactNode } from 'react';
 import noop from 'lodash/noop';
 import ModalManager from '../modal-manager';
 import { ModalProps } from './Modal';

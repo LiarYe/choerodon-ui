@@ -1,4 +1,4 @@
-import React, { ChangeEvent, Component, CSSProperties, isValidElement, ReactNode } from 'react';
+import { ChangeEvent, Component, CSSProperties, isValidElement, ReactNode } from 'react';
 import classNames from 'classnames';
 import noop from 'lodash/noop';
 import Checkbox from '../checkbox';

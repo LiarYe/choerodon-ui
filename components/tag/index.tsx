@@ -1,5 +1,4 @@
 ﻿import React, { Component, CSSProperties, HTMLAttributes } from 'react';
-import { findDOMNode } from 'react-dom';
 import classNames from 'classnames';
 import omit from 'lodash/omit';
 import isNil from 'lodash/isNil';
@@ -34,6 +33,8 @@ export interface TagState {
 }
 
 export default class Tag extends Component<TagProps, TagState> {
+  private rootNode: HTMLDivElement | null;
+
   static get contextType(): typeof ConfigContext {
     return ConfigContext;
   }
@@ -92,7 +93,8 @@ export default class Tag extends Component<TagProps, TagState> {
     if (closing || closed) {
       return;
     }
-    const dom = findDOMNode(this) as HTMLElement;
+    const dom = this.rootNode;
+    if (!dom) return;
     dom.style.width = `${dom.getBoundingClientRect().width}px`;
     // It's Magic Code, don't know why
     dom.style.width = `${dom.getBoundingClientRect().width}px`;
@@ -164,7 +166,7 @@ export default class Tag extends Component<TagProps, TagState> {
       tagStyle.backgroundColor = color;
     }
     const tag = closed ? null : (
-      <div hidden={closing} {...divProps} className={classString} style={tagStyle}>
+      <div hidden={closing} ref={node => { this.rootNode = node; }} {...divProps} className={classString} style={tagStyle}>
         {children}
         {closeIcon}
       </div>

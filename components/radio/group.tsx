@@ -1,4 +1,4 @@
-﻿import React, { Children, Component, ReactNode } from 'react';
+﻿import { Children, Component, ReactNode } from 'react';
 import classNames from 'classnames';
 import shallowEqual from 'shallowequal';
 import Radio from './radio';

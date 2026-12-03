@@ -1,4 +1,4 @@
-import React, { FunctionComponent, ReactElement, useCallback, useContext } from 'react';
+import { FunctionComponent, ReactElement, useCallback, useContext } from 'react';
 import { action } from 'mobx';
 import { observer } from 'mobx-react-lite';
 import sortBy from 'lodash/sortBy';

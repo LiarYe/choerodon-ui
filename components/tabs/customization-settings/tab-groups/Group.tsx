@@ -1,4 +1,4 @@
-import React, { FunctionComponent, ReactElement, ReactNode, useContext } from 'react';
+import { FunctionComponent, ReactElement, ReactNode, useContext } from 'react';
 import { observer } from 'mobx-react-lite';
 import sortBy from 'lodash/sortBy';
 import Record from 'choerodon-ui/pro/lib/data-set/Record';

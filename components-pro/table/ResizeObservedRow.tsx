@@ -1,4 +1,4 @@
-import React, { FunctionComponent, Key, memo, ReactNode, useCallback } from 'react';
+import { FunctionComponent, Key, memo, ReactNode, useCallback } from 'react';
 import ReactResizeObserver from 'choerodon-ui/lib/_util/resizeObserver';
 
 export interface ResizeObservedRowProps {

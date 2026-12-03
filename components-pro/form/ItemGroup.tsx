@@ -1,4 +1,4 @@
-import React, { Children, CSSProperties, FunctionComponent, isValidElement, ReactNode, useContext } from 'react';
+import { Children, CSSProperties, FunctionComponent, isValidElement, ReactNode, useContext } from 'react';
 import classNames from 'classnames';
 import isNil from 'lodash/isNil';
 import isFunction from 'lodash/isFunction';
@@ -30,7 +30,7 @@ export interface ItemGroupProps {
   groupItemStyle?: CSSProperties[];
 }
 
-const ItemGroup: FunctionComponent<ItemGroupProps> = props => {
+const ItemGroup: FunctionComponent<ItemGroupProps> & { defaultProps?: Partial<ItemGroupProps> } = props => {
   const {
     className,
     children,
@@ -46,7 +46,7 @@ const ItemGroup: FunctionComponent<ItemGroupProps> = props => {
 
   let childIndex = -1;
   const mapChildren = (child: ReactNode): ReactNode => {
-    if (!isValidElement(child)) {
+    if (!isValidElement<{ children?: ReactNode; suffixCls: string; style?: CSSProperties & { originalWidth?: CSSProperties['width'] } }>(child)) {
       return undefined;
     }
     if (isFragment(child) && child.props) {

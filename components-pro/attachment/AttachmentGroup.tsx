@@ -1,4 +1,4 @@
-import React, { Children, cloneElement, FunctionComponent, isValidElement, ReactElement, ReactNode, useContext, useMemo, useRef } from 'react';
+import { Children, cloneElement, FunctionComponent, isValidElement, ReactElement, ReactNode, useContext, useMemo, useRef } from 'react';
 import { action, observable, ObservableMap } from 'mobx';
 import { observer } from 'mobx-react-lite';
 import Trigger from 'choerodon-ui/lib/trigger';
@@ -13,7 +13,7 @@ import Attachment, { AttachmentProps } from './Attachment';
 import { iteratorReduce } from '../_util/iteratorUtils';
 
 export interface AttachmentGroupProps extends ButtonProps {
-  viewMode: 'list' | 'popup';
+  viewMode?: 'list' | 'popup';
   label?: ReactNode;
   colSpan?: number;
   rowSpan?: number;
@@ -29,7 +29,7 @@ function getRefCallback(callback, index) {
 
 function normalizeAttachments(children: ReactNode, getRef?: GetRef, index = { count: 0 }): ReactNode {
   return Children.map(children, (child) => {
-    if (isFragment(child)) {
+    if (isFragment(child) && isValidElement<{ children?: ReactNode }>(child)) {
       return normalizeAttachments(child.props.children, getRef, index);
     }
     if (isValidElement<AttachmentProps>(child) && (child.type as any).__PRO_ATTACHMENT) {
@@ -46,7 +46,7 @@ function normalizeAttachments(children: ReactNode, getRef?: GetRef, index = { co
 }
 
 const AttachmentGroup: FunctionComponent<AttachmentGroupProps> = function AttachmentGroup(props) {
-  const { viewMode, children, hidden, text, count, ...buttonProps } = props;
+  const { viewMode = 'popup', children, hidden, text, count, ...buttonProps } = props;
   const hasCount = count !== undefined;
   const { getProPrefixCls, getConfig } = useContext(ConfigContext);
   const listRef = useRef<ObservableMap<number, Attachment>>(observable.map());
@@ -111,9 +111,6 @@ const AttachmentGroup: FunctionComponent<AttachmentGroupProps> = function Attach
   return renderGroup();
 };
 
-AttachmentGroup.defaultProps = {
-  viewMode: 'popup',
-};
 
 AttachmentGroup.displayName = 'AttachmentGroup';
 

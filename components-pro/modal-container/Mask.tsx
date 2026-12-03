@@ -1,4 +1,3 @@
-import React from 'react';
 import ViewComponent, { ViewComponentProps } from '../core/ViewComponent';
 
 export default class Mask extends ViewComponent<ViewComponentProps> {

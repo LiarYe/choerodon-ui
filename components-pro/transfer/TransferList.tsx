@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { observer } from 'mobx-react';
 import classNames from 'classnames';
 import scrollIntoView from 'scroll-into-view-if-needed';
@@ -12,6 +12,12 @@ import autobind from '../_util/autobind';
 import { stopPropagation } from '../_util/EventManager';
 import ViewComponent from '../core/ViewComponent';
 import CustomArea from './CustomArea';
+
+type TransferRenderer = (props: Pick<TransferListProps, 'direction' | 'targetOption' | 'setTargetOption'> & { onItemSelect: TransferListProps['onSelectAll'] }) => ReactNode;
+
+function isTransferRenderer(child: unknown): child is TransferRenderer {
+  return typeof child === 'function';
+}
 
 export interface TransferListProps extends SelectProps {
   header?: ReactNode;
@@ -224,10 +230,11 @@ export default class TransferList extends Select<TransferListProps> {
       [`${prefixCls}-body-with-search`]: searchable,
     });
     // 自定义渲染
-    if (typeof children === 'function') {
+    const customChildren: unknown = children;
+    if (isTransferRenderer(customChildren)) {
       return (
         <CustomArea targetOption={targetOption}>{
-          children({ direction, targetOption, setTargetOption, onItemSelect: onSelectAll })}
+          customChildren({ direction, targetOption, setTargetOption, onItemSelect: onSelectAll })}
         </CustomArea>
       );
     }

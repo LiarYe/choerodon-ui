@@ -1,4 +1,4 @@
-import React, { FunctionComponent, isValidElement, useCallback, useContext } from 'react';
+import { FunctionComponent, isValidElement, useCallback, useContext } from 'react';
 import { observer } from 'mobx-react-lite';
 import { DraggableProvided } from 'choerodon-ui/lib/drag-drop-context';
 import ObserverTextField from '../../../text-field/TextField';

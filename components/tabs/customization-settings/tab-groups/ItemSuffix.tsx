@@ -1,4 +1,4 @@
-import React, { FunctionComponent, ReactElement, useCallback, useContext } from 'react';
+import { FunctionComponent, ReactElement, useCallback, useContext } from 'react';
 import { observer } from 'mobx-react-lite';
 import Button from 'choerodon-ui/pro/lib/button/Button';
 import { FuncType } from 'choerodon-ui/pro/lib/button/enum';

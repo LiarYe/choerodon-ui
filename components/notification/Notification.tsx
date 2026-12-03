@@ -1,4 +1,4 @@
-import React, { CSSProperties, Key, PureComponent, ReactNode } from 'react';
+import { CSSProperties, Key, PureComponent, ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import classNames from 'classnames';
 import { NotificationManager } from 'choerodon-ui/shared';

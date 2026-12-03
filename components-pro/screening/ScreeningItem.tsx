@@ -1,4 +1,4 @@
-import React, { isValidElement, Key, ReactElement, ReactNode } from 'react';
+import { isValidElement, Key, ReactElement, ReactNode } from 'react';
 import { observer } from 'mobx-react';
 import Icon from 'choerodon-ui/lib/icon';
 import warning from 'choerodon-ui/lib/_util/warning';

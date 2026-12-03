@@ -152,7 +152,7 @@ export default class Card extends Component<CardProps, CardState> {
   isContainGrid() {
     const { children } = this.props;
     return Children.toArray(children).some(
-      (element: JSX.Element) => element && element.type && element.type === Grid,
+      (element: React.JSX.Element) => element && element.type && element.type === Grid,
     );
   }
 

@@ -1,4 +1,4 @@
-import React, { CSSProperties, FocusEventHandler, MouseEventHandler, useContext } from 'react';
+import { CSSProperties, FocusEventHandler, MouseEventHandler, useContext } from 'react';
 import classNames from 'classnames';
 import createFromIconfontCN from './IconFont';
 import ConfigContext from '../config-provider/ConfigContext';

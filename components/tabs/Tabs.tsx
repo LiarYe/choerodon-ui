@@ -75,7 +75,21 @@ export interface TabsProps {
 
 export type GroupPanelMap = { group: TabGroupProps; panelsMap: Map<string, TabPaneProps & { type: string | JSXElementConstructor<any> }>; lastActiveKey?: string }
 
-const Tabs: FunctionComponent<TabsProps> = function Tabs(props) {
+const Tabs: FunctionComponent<TabsProps> = function Tabs({
+  restoreDefault = true,
+  tabCountHideable = true,
+  tabTitleEditable = true,
+  tabDraggable = true,
+  hideAdd = false,
+  showMore = false,
+  destroyInactiveTabPane = false,
+  onChange = noop,
+  keyboard = true,
+  tabPosition = TabsPosition.top,
+  type = TabsType.line,
+  ...otherProps
+}) {
+  const props = { ...otherProps, restoreDefault, tabCountHideable, tabTitleEditable, tabDraggable, hideAdd, showMore, destroyInactiveTabPane, onChange, keyboard, tabPosition, type };
   const { getConfig, getCustomizable } = useContext(ConfigContext);
   const {
     customizedCode, customizable = customizedCode ? getCustomizable('Tabs') : undefined,
@@ -114,19 +128,6 @@ const Tabs: FunctionComponent<TabsProps> = function Tabs(props) {
 
 Tabs.displayName = 'Tabs';
 
-Tabs.defaultProps = {
-  restoreDefault: true,
-  tabCountHideable: true,
-  tabTitleEditable: true,
-  tabDraggable: true,
-  hideAdd: false,
-  showMore: false,
-  destroyInactiveTabPane: false,
-  onChange: noop,
-  keyboard: true,
-  tabPosition: TabsPosition.top,
-  type: TabsType.line,
-};
 export type ForwardTabsType = typeof Tabs & { TabPane: typeof TabPane; TabGroup: typeof TabGroup }
 (Tabs as ForwardTabsType).TabPane = TabPane;
 (Tabs as ForwardTabsType).TabGroup = TabGroup;

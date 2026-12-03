@@ -68,7 +68,7 @@ const TableCell: FunctionComponent<TableCellProps> = function TableCell(props) {
     groupPath, rowIndex, virtualHeight, intersectionRef, isFixedRowHeight, isRenderCell, showDuplicateHelp,
   } = props;
   const mousePosition = React.useRef<{ x: number; y: number } | null>(null);
-  const renderedTextObserver = useRef<MutationObserver>();
+  const renderedTextObserver = useRef<MutationObserver | undefined>(undefined);
 
   const dragDisabled = isFunction(isDragDisabled) ? isDragDisabled(record) : isDragDisabled;
   const { column, key } = columnGroup;

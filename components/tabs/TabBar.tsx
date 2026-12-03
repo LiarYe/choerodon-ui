@@ -77,7 +77,7 @@ interface MenuKeyValue {
   tab: string;
 }
 
-const TabBarInnerWrapper: ForwardRefExoticComponent<PropsWithoutRef<TabBarInnerProps> & RefAttributes<HTMLDivElement> & { originalRef: RefObject<HTMLDivElement> }> =
+const TabBarInnerWrapper: ForwardRefExoticComponent<PropsWithoutRef<TabBarInnerProps> & RefAttributes<HTMLDivElement> & { originalRef: RefObject<HTMLDivElement | null> }> =
 // @ts-ignore
 forwardRef(function TabBarInnerWrapper(props, ref: any) {
   // 兼容 @dnd-kit/core 的 ref, ref 为 function
@@ -97,14 +97,14 @@ forwardRef(function TabBarInnerWrapper(props, ref: any) {
 
 const TabBar: FunctionComponent<TabBarProps> = function TabBar(props) {
   const {
-    scrollAnimated,
+    scrollAnimated = true,
     className,
     style,
     inkBarStyle,
     extraContent,
     startExtraContent,
     tabBarGutter,
-    inkBarAnimated,
+    inkBarAnimated = true,
     type,
     showMore,
     hideAdd,
@@ -889,9 +889,5 @@ const TabBar: FunctionComponent<TabBarProps> = function TabBar(props) {
 
 TabBar.displayName = 'TabBar';
 
-TabBar.defaultProps = {
-  inkBarAnimated: true,
-  scrollAnimated: true,
-};
 
 export default TabBar;

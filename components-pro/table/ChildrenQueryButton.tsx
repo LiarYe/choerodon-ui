@@ -1,4 +1,4 @@
-import React, { FunctionComponent, memo, useCallback, useContext, useEffect, useState } from 'react';
+import { FunctionComponent, memo, useCallback, useContext, useEffect, useState } from 'react';
 import { CHILDREN_PAGE_INFO } from 'choerodon-ui/dataset/data-set/DataSet';
 import { ElementProps } from '../core/ViewComponent';
 import Button from '../button';

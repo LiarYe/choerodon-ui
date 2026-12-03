@@ -1,4 +1,4 @@
-import React, {
+import {
   cloneElement,
   CSSProperties,
   FunctionComponent,
@@ -83,6 +83,7 @@ import Tooltip from '../tooltip';
 let inTab = false;
 
 export interface TableCellInnerProps {
+  children?: React.ReactNode;
   column: ColumnProps;
   record: Record;
   style?: CSSProperties;
@@ -103,7 +104,7 @@ const TableCellInner: FunctionComponent<TableCellInnerProps> = function TableCel
   const { column, record, children, style, disabled, inAggregation, prefixCls, colSpan, headerGroup, rowGroup,
     columnGroup, isDragging, tableCellFinalStyle, rowIndex, showDuplicateHelp } = props;
   const multipleValidateMessageLengthRef = useRef<number>(0);
-  const tooltipShownRef = useRef<boolean | undefined>();
+  const tooltipShownRef = useRef<boolean | undefined>(undefined);
   const configContext = useContext(ConfigContext);
   const { getTooltip, getTooltipTheme, getTooltipPlacement } = configContext;
   const {
@@ -722,7 +723,7 @@ const TableCellInner: FunctionComponent<TableCellInnerProps> = function TableCel
           ...mergedTooltipProps,
           title: (
             <ConfigContext.Provider value={configContext}>
-              {mergedTooltipProps.title}
+              {mergedTooltipProps.title as ReactNode}
             </ConfigContext.Provider>
           ),
         }, duration);

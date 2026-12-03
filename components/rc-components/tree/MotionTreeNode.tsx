@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import classNames from 'classnames';
+import omit from 'lodash/omit';
 import CSSMotion from 'rc-motion';
 import TreeNode, { TreeNodeProps } from './TreeNode';
 import { FlattenNode } from './interface';
@@ -17,7 +18,7 @@ export interface MotionTreeNodeProps extends Omit<TreeNodeProps, 'domRef'> {
   treeNodeRequiredProps: TreeNodeRequiredProps;
 }
 
-const MotionTreeNode: React.RefForwardingComponent<HTMLDivElement, MotionTreeNodeProps> = (
+const MotionTreeNode: React.ForwardRefRenderFunction<HTMLDivElement, MotionTreeNodeProps> = (
   {
     className,
     style,
@@ -90,17 +91,16 @@ const MotionTreeNode: React.RefForwardingComponent<HTMLDivElement, MotionTreeNod
           >
             {motionNodes.map((treeNode: FlattenNode) => {
               const {
-                data: { key, ...restProps },
+                data: { key },
                 isStart,
                 isEnd,
               } = treeNode;
-              delete restProps.children;
 
               const treeNodeProps = getTreeNodeProps(key!, treeNodeRequiredProps);
 
               return (
                 <TreeNode
-                  {...restProps}
+                  {...omit(treeNode.data, ['key', 'children'])}
                   {...treeNodeProps}
                   active={active}
                   data={treeNode.data}

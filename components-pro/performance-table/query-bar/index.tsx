@@ -1,4 +1,4 @@
-import React, { cloneElement, Component, isValidElement, ReactElement, ReactNode } from 'react';
+import { ContextType, cloneElement, Component, isValidElement, ReactElement, ReactNode } from 'react';
 import { observer } from 'mobx-react';
 import isObject from 'lodash/isObject';
 import { TableQueryBarHookProps, TableQueryBarProps, TableQueryBarType } from '../Table';
@@ -16,6 +16,8 @@ export type TableQueryBarHook = (props: TableQueryBarHookCustomProps & TableQuer
 export default class PerformanceTableQueryBar extends Component<TableQueryBarProps> {
   static displayName = 'PerformanceTableQueryBar';
 
+  declare context: ContextType<typeof TableContext>;
+
   static get contextType(): typeof TableContext {
     return TableContext;
   }
@@ -26,11 +28,8 @@ export default class PerformanceTableQueryBar extends Component<TableQueryBarPro
 
   @autobind
   handleQueryReset() {
-    const {
-      tableStore: {
-        dataSet: { queryDataSet },
-      },
-    } = this.context;
+    const { tableStore: { dataSet } } = this.context;
+    const { queryDataSet } = dataSet!;
     if (queryDataSet) {
       const { current } = queryDataSet;
       if (current) {
@@ -42,11 +41,10 @@ export default class PerformanceTableQueryBar extends Component<TableQueryBarPro
 
   @autobind
   async handleQuery() {
-    const {
-      tableStore,
-      tableStore: { dataSet, dataSet: { queryDataSet } },
-    } = this.context;
-    if (tableStore.queryBar === TableQueryBarType.filterBar) {
+    const { tableStore } = this.context;
+    const dataSet = tableStore.dataSet!;
+    const { queryDataSet } = dataSet;
+    if ((tableStore.queryBar as TableQueryBarProps | TableQueryBarType | undefined) === TableQueryBarType.filterBar) {
       if (await dataSet.modifiedCheck(undefined, dataSet, 'query') && queryDataSet && queryDataSet.current && await queryDataSet.current.validate()) {
         return dataSet.query();
       }
@@ -56,8 +54,9 @@ export default class PerformanceTableQueryBar extends Component<TableQueryBarPro
   }
 
   getQueryFields(): ReactElement<any>[] {
-    const { tableStore: { dataSet, queryBar: { queryFields = {}, type } } } = this.context;
-    const { queryDataSet } = dataSet;
+    const { tableStore: { dataSet, queryBar } } = this.context;
+    const { queryFields = {}, type } = queryBar as TableQueryBarProps;
+    const { queryDataSet } = dataSet!;
     const result: ReactElement<any>[] = [];
     if (queryDataSet) {
       const { fields, current, props: { fields: propFields = [] } } = queryDataSet;
@@ -67,7 +66,7 @@ export default class PerformanceTableQueryBar extends Component<TableQueryBarPro
           const element: ReactNode = queryFields![name];
           let filterBarProps = {};
           if (type === TableQueryBarType.filterBar) {
-            const placeholder = isValidElement(element) && element.props.placeholder ? element.props.placeholder : getPlaceholderByField(field, current);
+            const placeholder = isValidElement<{ placeholder?: string }>(element) && element.props.placeholder ? element.props.placeholder : getPlaceholderByField(field, current);
             filterBarProps = {
               placeholder,
               border: false,
@@ -120,11 +119,12 @@ export default class PerformanceTableQueryBar extends Component<TableQueryBarPro
 
   render() {
     const { tableStore: { queryBar, dataSet } } = this.context;
-    if (dataSet) {
+    if (queryBar && dataSet) {
       const queryFields = this.getQueryFields();
       const { queryDataSet } = dataSet;
       const props: TableQueryBarHookProps = {
         ...queryBar,
+        dataSet,
         queryFields,
         queryDataSet,
       };

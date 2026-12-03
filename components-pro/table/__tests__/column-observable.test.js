@@ -7,6 +7,26 @@ import PerformanceColumn from '../../performance-table/Column';
 import ConfigContext from '../../../components/config-provider/ConfigContext';
 import DataSet from '../../data-set';
 
+import { normalizeGroupColumns } from '../TableStore';
+import { normalizeColumns as normalizeBoardColumns } from '../../board/BoardWithContext';
+
+it.each(['table', 'board'])('%s resolves nested JSX defaults without modifying source props', kind => {
+  const renderer = jest.fn();
+  const leaf = <Column key="leaf" resizable={false} aggregationLimit={0} showHelp={null} renderer={renderer} />;
+  const group = <Column hideable={undefined}>{leaf}</Column>;
+  const store = { dataSet: new DataSet(), groups: [], headerTableGroups: [] };
+  const [, [parent]] = kind === 'table'
+    ? normalizeGroupColumns(store, undefined, <>{group}</>)
+    : normalizeBoardColumns(<>{group}</>);
+  expect(parent).toMatchObject(Column.defaultProps);
+  expect(parent.children[0]).toMatchObject({ ...Column.defaultProps, resizable: false, aggregationLimit: 0, showHelp: null });
+  expect(parent.children[0].renderer).toBe(renderer);
+  expect(group.props.hideable).toBeUndefined();
+  expect(leaf.props.hidden).toBeUndefined();
+  const [, [objectColumn]] = normalizeGroupColumns(store, [{ resizable: undefined }]);
+  expect(objectColumn.resizable).toBeUndefined();
+});
+
 describe.each(['table', 'performance-table'])('%s observable columns', (kind) => {
   const createStore = columns => {
     const Component = kind === 'table' ? Table : PerformanceTable;

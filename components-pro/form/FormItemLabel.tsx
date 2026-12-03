@@ -1,4 +1,4 @@
-import React, { CSSProperties, FunctionComponent, memo, ReactNode, useCallback, useContext, useEffect, useRef } from 'react';
+import { CSSProperties, FunctionComponent, memo, ReactNode, useCallback, useContext, useEffect, useRef } from 'react';
 import ConfigContext from 'choerodon-ui/lib/config-provider/ConfigContext';
 import isArrayLike from 'choerodon-ui/dataset/mobx-helper/isArrayLike';
 import { Tooltip as LabelTooltip } from '../core/enum';

@@ -1,4 +1,4 @@
-﻿import React, { Component, CSSProperties, ReactNode } from 'react';
+﻿import { Component, CSSProperties, ReactNode } from 'react';
 import classNames from 'classnames';
 import Icon from '../icon';
 import { Circle } from '../rc-components/progress';

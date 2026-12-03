@@ -1,4 +1,5 @@
-import React, { Key, ReactNode } from 'react';
+import { ReactNode } from 'react';
+import { Key } from 'choerodon-ui/lib/rc-components/tree/interface';
 import classNames from 'classnames';
 import { action, observable, runInAction, makeObservable } from 'mobx';
 import isArrayLike from 'choerodon-ui/dataset/mobx-helper/isArrayLike';

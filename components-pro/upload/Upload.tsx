@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import { action, observable, runInAction, makeObservable } from 'mobx';
 import { observer } from 'mobx-react';
 import uniqBy from 'lodash/uniqBy';

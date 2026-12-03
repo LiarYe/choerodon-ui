@@ -1,4 +1,3 @@
-import React from 'react';
 import { action, computed, get, observable, runInAction, set, makeObservable } from 'mobx';
 import isString from 'lodash/isString';
 import isNumber from 'lodash/isNumber';
@@ -154,6 +153,8 @@ export default class TableStore {
 
   originalChildren: any[];
 
+  readonly jsxColumnHidden = observable.map<ColumnProps, boolean>(undefined, { deep: false });
+
   // checkboxPropsCache: CheckboxPropsCache = {};
 
   selectionDirty?: boolean;
@@ -304,6 +305,7 @@ export default class TableStore {
   }
 
   updateProps(props, node) {
+    if (this.props && this.props.children !== props.children) this.jsxColumnHidden.clear();
     this.node = node;
     this.syncProps(props, node.context);
     this.originalColumns = props.columns && mergeDefaultProps(props.columns, this.customizable ? this.customized.columns : undefined);
@@ -529,6 +531,7 @@ export default class TableStore {
     runInAction(() => {
       this.node = node;
       this.props = node.props;
+      this.originalChildren = node.props.children as any[];
       this.rowZIndex = [];
       this.customizedActiveKey = ['columns'];
       this.tempCustomized = { columns: {} };

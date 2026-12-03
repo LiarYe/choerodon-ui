@@ -1,5 +1,5 @@
 export default class TaskRunner {
-  id?: NodeJS.Timeout;
+  id?: ReturnType<typeof setTimeout>;
 
   fn: Function;
 

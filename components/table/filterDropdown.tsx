@@ -1,5 +1,4 @@
-import React, { cloneElement, Component, ReactElement, SyntheticEvent } from 'react';
-import { findDOMNode } from 'react-dom';
+import { cloneElement, Component, ReactElement, SyntheticEvent } from 'react';
 import closest from 'dom-closest';
 import classNames from 'classnames';
 import shallowequal from 'shallowequal';
@@ -33,6 +32,8 @@ export default class FilterMenu<T> extends Component<FilterMenuProps<T>, FilterM
     };
   }
 
+  private dropdown: Dropdown | null;
+
   componentDidMount() {
     const { column } = this.props;
     this.setNeverShown(column);
@@ -58,7 +59,7 @@ export default class FilterMenu<T> extends Component<FilterMenuProps<T>, FilterM
   }
 
   setNeverShown = (column: ColumnProps<T>) => {
-    const rootNode = findDOMNode(this);
+    const rootNode = this.dropdown?.getTriggerNode();
     const { prefixCls } = this.props;
     const filterBelongToScrollBody = !!closest(rootNode, `${prefixCls}-scroll`);
     if (filterBelongToScrollBody) {
@@ -251,6 +252,7 @@ export default class FilterMenu<T> extends Component<FilterMenuProps<T>, FilterM
     return (
       <Dropdown
         {...dropdownProps}
+        ref={node => { this.dropdown = node; }}
         trigger={['click']}
         overlay={menus}
         visible={this.neverShown ? false : visible}

@@ -1,4 +1,4 @@
-import React, { CSSProperties, isValidElement, Key, ReactElement, ReactNode } from 'react';
+import { CSSProperties, isValidElement, Key, ReactElement, ReactNode } from 'react';
 import debounce from 'lodash/debounce';
 import isString from 'lodash/isString';
 import isEqual from 'lodash/isEqual';
@@ -21,7 +21,7 @@ import { pxToRem } from 'choerodon-ui/lib/_util/UnitConvertor';
 import { Size } from 'choerodon-ui/lib/_util/enum';
 import { DuplicateKeyConfig } from 'choerodon-ui/lib/configure/interface';
 import { Tooltip as OptionTooltip } from '../core/enum';
-import TriggerField, { TriggerFieldPopupContentProps, TriggerFieldProps } from '../trigger-field/TriggerField';
+import { TypedTriggerField, TriggerFieldPopupContentProps, TriggerFieldProps } from '../trigger-field/TriggerField';
 import autobind from '../_util/autobind';
 import { ValidationMessages } from '../validator/Validator';
 import Option, { OptionProps } from '../option/Option';
@@ -51,7 +51,19 @@ import { Action } from '../trigger/enum';
 import OverflowTip from '../overflow-tip';
 import Tooltip, { TooltipProps } from '../tooltip/Tooltip';
 
-function updateActiveKey(menu: Menu, activeKey: string) {
+interface MenuState { activeKey: { [menuId: string]: string } }
+interface MenuOption { props: { eventKey: string; value: Record } }
+interface SelectMenu {
+  tree?: boolean;
+  getStore(): { getState(): MenuState; setState(state: MenuState): void };
+  getEventKey(): string;
+  scrollToKey?(key: string): void;
+  onKeyDown?(event: React.KeyboardEvent): boolean;
+  getFlatInstanceArray(): MenuOption[];
+  step(direction: number): MenuOption | undefined;
+}
+
+function updateActiveKey(menu: SelectMenu, activeKey: string) {
   const store = menu.getStore();
   const menuId = menu.getEventKey();
   const state = store.getState();
@@ -326,7 +338,7 @@ export interface SelectProps extends TriggerFieldProps<SelectPopupContentProps> 
   duplicateKey?: DuplicateKeyConfig;
 }
 
-export class Select<T extends SelectProps = SelectProps> extends TriggerField<T> {
+export class Select<T extends SelectProps = SelectProps> extends TypedTriggerField<SelectPopupContentProps, T> {
   constructor(props, context) {
     super(props, context);
     if (!Object.prototype.hasOwnProperty.call(this, 'comboOptions')) this.comboOptions = undefined;
@@ -354,7 +366,7 @@ export class Select<T extends SelectProps = SelectProps> extends TriggerField<T>
   static displayName = 'Select';
 
   static defaultProps = {
-    ...TriggerField.defaultProps,
+    ...TypedTriggerField.defaultProps,
     suffixCls: 'select',
     combo: false,
     checkValueOnOptionsChange: true,
@@ -372,7 +384,7 @@ export class Select<T extends SelectProps = SelectProps> extends TriggerField<T>
 
   comboOptions?: DataSet;
 
-  menu?: Menu | null;
+  menu?: SelectMenu | null;
 
   $searchText?: string | string[] | undefined;
 
@@ -1174,7 +1186,7 @@ export class Select<T extends SelectProps = SelectProps> extends TriggerField<T>
   getPopupProps(): SelectPopupContentProps {
     const { options, textField, field, record, valueField } = this;
     return {
-      ...super.getPopupProps(),
+      ...super.getBasePopupProps(),
       dataSet: options,
       textField,
       valueField,
@@ -1315,7 +1327,7 @@ export class Select<T extends SelectProps = SelectProps> extends TriggerField<T>
     }
   }
 
-  renderInputPrompt(): ReactNode | void {
+  renderInputPrompt(): ReactNode {
     const { showInputPrompt  } = this;
     if (isNil(showInputPrompt) || showInputPrompt === false) return;
     return (
@@ -1342,11 +1354,13 @@ export class Select<T extends SelectProps = SelectProps> extends TriggerField<T>
     };
     if (isFunction(addNewOptionPrompt)) {
       const renderResult = addNewOptionPrompt(renderProps);
-      let renderResultNode: ReactNode = renderResult;
+      let renderResultNode: ReactNode;
       if (renderResult && (renderResult as AddNewOptionPromptResultProps).path) {
         if (!addNewOptionPromptRender) return null;
         renderResultNode = addNewOptionPromptRender({ ...renderProps, ...(renderResult as AddNewOptionPromptResultProps) });
-      } else if (!isValidElement(renderResult)) {
+      } else if (isValidElement(renderResult)) {
+        renderResultNode = renderResult;
+      } else {
         return null;
       }
       return (
@@ -1378,7 +1392,7 @@ export class Select<T extends SelectProps = SelectProps> extends TriggerField<T>
     );
     return [
       this.searchable && this.isSearchFieldInPopup() && this.renderSearchField(),
-      this.renderSelectAll(),
+      this.renderSelectAll() ?? undefined,
       menu,
       this.renderInputPrompt(),
       (!this.loading && this.filteredOptions.length ? this.renderAddNewOptionPrompt('prompt', 'Select') : undefined),
@@ -1501,7 +1515,7 @@ export class Select<T extends SelectProps = SelectProps> extends TriggerField<T>
     return !!(findRecord && this.getOptionDisabled(findRecord));
   }
 
-  handleKeyDownFirstLast(e, menu: Menu, direction: number) {
+  handleKeyDownFirstLast(e, menu: SelectMenu, direction: number) {
     stopEvent(e);
     // TreeSelect event conflict
     if (!menu.tree) {
@@ -1518,7 +1532,7 @@ export class Select<T extends SelectProps = SelectProps> extends TriggerField<T>
     }
   }
 
-  handleKeyDownPrevNext(e, menu: Menu, direction: number) {
+  handleKeyDownPrevNext(e, menu: SelectMenu, direction: number) {
     if (!this.multiple && !this.editable && !menu.tree) {
       const activeItem = menu.step(direction);
       if (activeItem) {

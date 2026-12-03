@@ -3,6 +3,8 @@ import * as ReactDOM from 'react-dom';
 import scrollIntoView from 'dom-scroll-into-view';
 import Menu, { Item, SubMenu } from 'choerodon-ui/lib/rc-components/menu';
 import DOMWrap from 'choerodon-ui/lib/rc-components/menu/DOMWrap';
+import { getActiveKey, SubPopupMenu } from 'choerodon-ui/lib/rc-components/menu/SubPopupMenu';
+import PublicMenu from 'choerodon-ui/lib/menu';
 
 jest.mock('dom-scroll-into-view', () => jest.fn());
 
@@ -14,6 +16,20 @@ it('keeps horizontal indicator and placeholder keys distinct from mapped busines
   const rows = wrap.renderChildren(children);
   expect(new Set(rows.map(row => row.key)).size).toBe(rows.length);
   expect(rows.filter(row => row.type === Item).map(row => row.props.eventKey)).toEqual(keys);
+});
+
+it('skips a divider when resolving active keys unless disabled is explicitly false', () => {
+  const divider = <PublicMenu.Divider key="divider" />;
+  const enabledDivider = <PublicMenu.Divider key="divider" disabled={false} />;
+  const item = <PublicMenu.Item key="item">Item</PublicMenu.Item>;
+  const props = { children: [divider, item], defaultActiveFirst: true };
+  expect(getActiveKey(props)).toBe('item');
+  expect(getActiveKey(props, 'divider')).toBe('item');
+  expect(getActiveKey({ ...props, children: [enabledDivider, item] })).toBe('divider');
+
+  const popup = new SubPopupMenu({ ...props, store: { getState: () => ({}), setState: jest.fn() } });
+  expect(popup.renderCommonMenuItem(divider, 0).props.manualRef).toBeUndefined();
+  expect(popup.renderCommonMenuItem(enabledDivider, 0).props.manualRef).toEqual(expect.any(Function));
 });
 
 // Only the renderer differs; run the same DOM interactions on both React versions.

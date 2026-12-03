@@ -1,4 +1,4 @@
-import React, { CSSProperties, FunctionComponent, useContext, useEffect, useRef, useState } from 'react';
+import { CSSProperties, FunctionComponent, useContext, useEffect, useRef, useState } from 'react';
 import classNames from 'classnames';
 import noop from 'lodash/noop';
 import ConfigContext from '../config-provider/ConfigContext';
@@ -21,7 +21,7 @@ const Grid: FunctionComponent<CardGridProps> = function Grid(props) {
       setSize('xs');
     }
   }, [])
-  const { prefixCls: customizePrefixCls, className, selected, onSelectChange = noop, cornerPlacement, ...others } = props;
+  const { prefixCls: customizePrefixCls, className, selected, onSelectChange = noop, cornerPlacement = 'bottomRight', ...others } = props;
   const { getPrefixCls } = useContext(ConfigContext);
   const prefixCls = getPrefixCls('card', customizePrefixCls);
   const selectedPrefixCls = `${prefixCls}-grid-selected`;
@@ -32,8 +32,5 @@ const Grid: FunctionComponent<CardGridProps> = function Grid(props) {
 };
 
 Grid.displayName = 'CardGrid';
-Grid.defaultProps = {
-  cornerPlacement: 'bottomRight',
-}
 
 export default Grid;

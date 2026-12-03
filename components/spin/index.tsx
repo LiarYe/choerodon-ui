@@ -1,4 +1,4 @@
-﻿import React, { cloneElement, Component, CSSProperties, isValidElement, ReactElement, ReactNode } from 'react';
+﻿import { cloneElement, Component, CSSProperties, isValidElement, ReactElement, ReactNode } from 'react';
 import classNames from 'classnames';
 import omit from 'lodash/omit';
 import debounce from 'lodash/debounce';

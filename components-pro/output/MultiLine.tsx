@@ -1,4 +1,4 @@
-import React, { FunctionComponent, memo, ReactNode, useCallback, useContext, useEffect, useRef } from 'react';
+import { FunctionComponent, memo, ReactNode, useCallback, useContext, useEffect, useRef } from 'react';
 import classNames from 'classnames';
 import ConfigContext from 'choerodon-ui/lib/config-provider/ConfigContext';
 import { hide, show } from '../tooltip/singleton';

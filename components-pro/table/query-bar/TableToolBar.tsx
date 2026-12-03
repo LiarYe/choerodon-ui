@@ -1,4 +1,4 @@
-import React, { cloneElement, Component, ReactElement, ReactNode } from 'react';
+import { cloneElement, Component, ReactElement, ReactNode } from 'react';
 import { observer } from 'mobx-react';
 import noop from 'lodash/noop';
 import { pxToRem } from 'choerodon-ui/lib/_util/UnitConvertor';

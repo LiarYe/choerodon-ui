@@ -1,6 +1,6 @@
-import { Children, cloneElement, isValidElement, PureComponent } from 'react';
+import { Children, cloneElement, isValidElement, PureComponent, ReactNode } from 'react';
 
-export default class FormVirtualGroup extends PureComponent {
+export default class FormVirtualGroup extends PureComponent<{ children?: ReactNode }> {
 
   static displayName = 'FormVirtualGroup';
 

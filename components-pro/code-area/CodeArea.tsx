@@ -1,11 +1,10 @@
-import React, { ComponentClass, ReactNode } from 'react';
+import { ComponentClass, ReactNode } from 'react';
 import type { Editor } from 'codemirror';
 import classes from 'component-classes';
 import classNames from 'classnames';
 import { action, autorun, IReactionDisposer, observable, runInAction, makeObservable } from 'mobx';
 import { observer } from 'mobx-react';
 import type { IControlledCodeMirror as CodeMirrorProps } from 'react-codemirror2';
-import ResizeObserver from 'resize-observer-polyfill';
 import shallowEqual from 'shallowequal';
 import { DebouncedFunc, DebounceSettings } from 'lodash';
 import defaultTo from 'lodash/defaultTo';
@@ -16,6 +15,7 @@ import isNil from 'lodash/isNil';
 import { Options } from 'prettier';
 import KeyCode from 'choerodon-ui/lib/_util/KeyCode';
 import Icon from 'choerodon-ui/lib/icon';
+import ResizeObserverImpl from '../_util/ResizeObserver';
 import { WaitType } from '../core/enum';
 import { ValueChangeAction } from '../text-field/enum';
 import { FormField, FormFieldProps } from '../field/FormField';
@@ -177,7 +177,7 @@ export default class CodeArea extends FormField<CodeAreaProps> {
   handleMountRefresh() {
     const { wrapper, reactiveContext: context, element } = this;
     if (wrapper) {
-      this.resizeObserver = new ResizeObserver((entries: ResizeObserverEntry[]) => {
+      this.resizeObserver = new ResizeObserverImpl((entries: ResizeObserverEntry[]) => {
         entries.forEach(entry => {
           if (this.beforeWrapperSize && (this.beforeWrapperSize.width === 0 || this.beforeWrapperSize.height === 0)) {
             this.firstTimeoutId = window.setTimeout(() => {

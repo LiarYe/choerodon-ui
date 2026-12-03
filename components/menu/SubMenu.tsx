@@ -1,4 +1,4 @@
-﻿import React, { MouseEventHandler, PureComponent } from 'react';
+﻿import { MouseEventHandler, PureComponent } from 'react';
 import classNames from 'classnames';
 import { SubMenu as RcSubMenu } from '../rc-components/menu';
 import MenuContext, { MenuContextValue } from './MenuContext';

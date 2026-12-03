@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+import { Component } from 'react';
 import classNames from 'classnames';
 import shallowEqual from 'shallowequal';
 import RadioGroup from './group';
@@ -21,6 +21,8 @@ export default class Radio extends Component<RadioProps, {}> {
   static get contextType(): typeof RadioContext {
     return RadioContext;
   }
+
+  declare context: RadioGroupContext;
 
   private rcCheckbox: any;
 

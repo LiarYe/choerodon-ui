@@ -809,7 +809,7 @@ export default class TableDynamicFilterBar extends Component<TableDynamicFilterB
   /**
    * 高级搜索字段集
    */
-  get advancedSearchFieldProps() {
+  get advancedSearchFieldProps(): FieldProps[] {
     const { queryDataSet, dataSet, advancedSearchFields } = this.props;
     if (advancedSearchFields && advancedSearchFields.length) {
       const omitPropsArr = ['dynamicProps', 'computedProps', 'order', 'pattern', 'maxLength', 'minLength', 'max', 'min', 'validator', 'required', 'readOnly', 'disabled', 'defaultValue', 'cascadeMap', 'ignore'];
@@ -1387,7 +1387,7 @@ export default class TableDynamicFilterBar extends Component<TableDynamicFilterB
       case 'mousedown': {
         const container = this.refAdvancedFilterContainer?.getPopupDomNode();
         const keepVisible = target === container
-          || container.contains(target as Node)
+          || container?.contains(target as Node)
           || this.isPopupChildren(target as HTMLElement);
         if (!keepVisible) {
           this.handleFilterCancel();
@@ -1952,7 +1952,7 @@ export default class TableDynamicFilterBar extends Component<TableDynamicFilterB
       return (
         <div key="query_bar" className={filterBarCls}>
           {this.getFilterMenu()}
-          <div className={`${prefixCls}-dynamic-filter-single-wrapper`} ref={(node) => this.refSingleWrapper = node}>
+          <div className={`${prefixCls}-dynamic-filter-single-wrapper`} ref={(node) => { this.refSingleWrapper = node; }}>
             <div className={`${prefixCls}-filter-wrapper`}>
               {this.queryFields.slice(0, fieldsLimit).map(element => {
                 const { name, hidden, showHelp, disabled, help, placeholder, label: elLabel } = element.props;
@@ -2026,7 +2026,7 @@ export default class TableDynamicFilterBar extends Component<TableDynamicFilterB
                         {
                           [`${prefixCls}-filter-item-has-value`]: hasValue,
                         })}
-                      ref={(node) => this.refFilterItems.set(name, node)}
+                      ref={(node) => { this.refFilterItems.set(name, node); }}
                     >
                       {this.createFields(element, name)}
                     </span>
@@ -2114,7 +2114,7 @@ export default class TableDynamicFilterBar extends Component<TableDynamicFilterB
                           {
                             [`${prefixCls}-filter-item-has-value`]: hasValue,
                           })}
-                        ref={(node) => this.refFilterItems.set(name, node)}
+                        ref={(node) => { this.refFilterItems.set(name, node); }}
                       >
                         {this.createFields(element, name)}
                       </span>
@@ -2130,7 +2130,7 @@ export default class TableDynamicFilterBar extends Component<TableDynamicFilterB
                   overlay={(
                     <div
                       role="none"
-                      ref={(node) => this.refDropdown = node}
+                      ref={(node) => { this.refDropdown = node; }}
                       onClick={(e) => {
                         e.stopPropagation();
                       }}

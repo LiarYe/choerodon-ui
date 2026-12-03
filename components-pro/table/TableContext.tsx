@@ -1,4 +1,4 @@
-import React, { FunctionComponent, ReactNode } from 'react';
+import { FunctionComponent, ReactNode } from 'react';
 import { observer } from 'mobx-react-lite';
 import { getContext, Symbols } from 'choerodon-ui/shared';
 import TableStore from './TableStore';
@@ -9,6 +9,7 @@ import { SelectionMode } from './enum';
 import { SpinProps } from '../spin';
 
 export interface TableContextProviderProps {
+  children?: React.ReactNode;
   code?: string;
   prefixCls?: string;
   pristine?: boolean;

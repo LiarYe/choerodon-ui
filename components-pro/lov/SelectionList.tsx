@@ -1,4 +1,4 @@
-import React, { Component, ReactNode } from 'react';
+import { Component, ReactNode } from 'react';
 import defaultTo from 'lodash/defaultTo';
 import isEmpty from 'lodash/isEmpty';
 import isUndefined from 'lodash/isUndefined';

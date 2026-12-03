@@ -1,4 +1,4 @@
-import React, { FunctionComponent, ReactElement, useCallback, useContext, useEffect } from 'react';
+import { FunctionComponent, ReactElement, useCallback, useContext, useEffect } from 'react';
 import { observer } from 'mobx-react-lite';
 import { action } from 'mobx';
 import { Size } from '../core/enum';

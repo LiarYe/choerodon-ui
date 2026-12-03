@@ -1,4 +1,4 @@
-import React, { CSSProperties, MouseEventHandler, ReactElement, ReactNode, useContext } from 'react';
+import { CSSProperties, MouseEventHandler, ReactElement, ReactNode, useContext } from 'react';
 import RcSteps, { Step, StepGroup } from '../rc-components/steps';
 import { Size } from '../_util/enum';
 import ConfigContext from '../config-provider/ConfigContext';
@@ -37,10 +37,11 @@ export type StepsComponent = typeof Steps & {
 }
 
 const Steps = function Steps(props) {
-  const { prefixCls: customizePrefixCls } = props;
+  const { defaultProps } = Steps;
+  const { prefixCls: customizePrefixCls, iconPrefix = defaultProps.iconPrefix, current = defaultProps.current } = props;
   const { getPrefixCls } = useContext(ConfigContext);
   const prefixCls = getPrefixCls('steps', customizePrefixCls);
-  return <RcSteps {...props} prefixCls={prefixCls} />;
+  return <RcSteps {...props} prefixCls={prefixCls} iconPrefix={iconPrefix} current={current} />;
 };
 
 Steps.displayName = 'Steps';

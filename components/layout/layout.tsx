@@ -1,4 +1,4 @@
-﻿import React, { ComponentClass, FunctionComponent, HTMLAttributes, PureComponent } from 'react';
+﻿import { ComponentClass, FunctionComponent, HTMLAttributes, PureComponent } from 'react';
 import classNames from 'classnames';
 import { SiderProps } from './Sider';
 import ConfigContext, { ConfigContextValue } from '../config-provider/ConfigContext';

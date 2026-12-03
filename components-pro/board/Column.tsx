@@ -1,4 +1,4 @@
-import React, { FunctionComponent, CSSProperties } from 'react';
+import { FunctionComponent, CSSProperties } from 'react';
 import { List } from 'react-virtualized';
 import { observer } from 'mobx-react-lite';
 import {

@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 import moment, { Moment } from 'moment';
 import noop from 'lodash/noop';
 import classNames from 'classnames';

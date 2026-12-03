@@ -15,7 +15,7 @@ import isNil from 'lodash/isNil';
 import uniq from 'lodash/uniq';
 import BScroll from '@better-scroll/core';
 import bindElementResize, { unbind as unbindElementResize } from 'element-resize-event';
-import ResizeObserver from 'resize-observer-polyfill';
+import ResizeObserverImpl from '../_util/ResizeObserver';
 import { getTranslateDOMPositionXY } from 'dom-lib/lib/transition/translateDOMPositionXY';
 import { addStyle, getHeight, getOffset, getWidth, on, scrollLeft, scrollTop, WheelHandler } from 'dom-lib';
 import {
@@ -77,7 +77,7 @@ import isMobile from '../_util/isMobile';
 import { transformZoomData } from '../_util/DocumentUtils';
 import { RowDataType, SortType, StandardProps } from './common';
 import ColumnGroup from './ColumnGroup';
-import Column, { ColumnProps } from './Column';
+import Column, { ColumnProps, fillJSXColumnDefaults, getJSXColumnProp } from './Column';
 import Cell from './Cell';
 import HeaderCell, { HeaderCellProps } from './HeaderCell';
 import Spin from '../spin';
@@ -557,7 +557,7 @@ export default class PerformanceTable extends React.Component<TableProps, TableS
   wheelWrapperRef: React.RefObject<any>;
 
   tableRows: { [key: string]: [HTMLElement, any] } = {};
-  wrapResizeObserver = new ResizeObserver(() => this.calculateRowMaxHeight());
+  wrapResizeObserver = new ResizeObserverImpl(() => this.calculateRowMaxHeight());
   observedWraps = new Set<Element>();
   mounted = false;
   disableEventsTimeoutId = null;
@@ -638,7 +638,7 @@ export default class PerformanceTable extends React.Component<TableProps, TableS
       : defaultExpandedRowKeys || [];
 
     let shouldFixedColumn = Array.from(children as Iterable<any>).some(
-      (child: any) => child && child.props && child.props.fixed,
+      (child: any) => child && child.props && getJSXColumnProp(child, 'fixed'),
     );
 
     if (columns && columns.length) {
@@ -904,7 +904,7 @@ export default class PerformanceTable extends React.Component<TableProps, TableS
 
       if (nextChildren) {
         shouldFixedColumn = Array.from(nextChildren as Iterable<any>).some(
-          (child: any) => child && child.props && child.props.fixed,
+          (child: any) => child && child.props && getJSXColumnProp(child, 'fixed'),
         );
       }
       const { originalColumns } = this.tableStore;
@@ -1189,10 +1189,12 @@ export default class PerformanceTable extends React.Component<TableProps, TableS
     });
   }
 
-  getFlattenColumn(column: React.ReactElement, cellProps: ColumnCellProps, array: Array<React.ReactElement>) {
-    const { header, children: childColumns, align, fixed, verticalAlign } = column.props;
-    for (let index = 0; index < childColumns.length; index += 1) {
-      const childColumn = childColumns[index];
+  getFlattenColumn(column: React.ReactElement, cellProps: ColumnCellProps, array: Array<React.ReactElement>, groups: Map<React.ReactElement, React.ReactElement>) {
+    if (column.props.hidden) return array;
+    const { children: childColumns, align, fixed, verticalAlign } = column.props;
+    const columns = Array.isArray(childColumns) ? childColumns : [childColumns];
+    for (let index = 0; index < columns.length; index += 1) {
+      const childColumn = columns[index];
       if (childColumn) {
         const { verticalAlign: childVerticalAlign, align: childAlign } = childColumn.props;
         const parentProps = {
@@ -1206,15 +1208,14 @@ export default class PerformanceTable extends React.Component<TableProps, TableS
           ...childColumn.props,
           ...parentProps,
         };
-        if (index === 0) {
-          groupCellProps.groupCount = childColumns.length;
-          groupCellProps.groupHeader = header;
-        }
         if (childColumn.type && (childColumn.type as typeof ColumnGroup).__PRO_TABLE_COLUMN_GROUP) {
-          const res = this.getFlattenColumn(childColumn, { ...parentProps, parent: column }, array);
-          array.concat(res);
+          this.getFlattenColumn(childColumn, { ...parentProps, parent: column }, array, groups);
         } else {
-          array.push(React.cloneElement(childColumn, groupCellProps));
+          if (groupCellProps.fixed === undefined) groupCellProps.fixed = childColumn.props.fixed;
+          groupCellProps.hidden = this.tableStore.jsxColumnHidden.get(childColumn.props) ?? childColumn.props.hidden;
+          const leaf = React.cloneElement(childColumn, fillJSXColumnDefaults(childColumn, groupCellProps));
+          groups.set(leaf, column);
+          array.push(leaf);
         }
       }
     }
@@ -1226,7 +1227,7 @@ export default class PerformanceTable extends React.Component<TableProps, TableS
    * - 处理 children 中存在 <Column> 数组的情况
    * - 过滤 children 中的空项
    */
-  getTableColumns(): React.ReactNodeArray {
+  getTableColumns(): React.ReactElement<ColumnProps>[] {
     const { originalColumns, originalChildren } = this.tableStore;
     let children = originalChildren;
     if (originalColumns && originalColumns.length) {
@@ -1234,25 +1235,20 @@ export default class PerformanceTable extends React.Component<TableProps, TableS
     }
 
     if (!Array.isArray(children) && !isArrayLike(children)) {
-      return children as React.ReactNodeArray;
+      children = React.isValidElement(children) ? [children] : [];
     }
 
+    const groups = new Map<React.ReactElement, React.ReactElement>();
     // Fix that the `ColumnGroup` array cannot be rendered in the Table
     const flattenColumns = flatten(children).map((column: React.ReactElement) => {
       if (column) {
         const columnChildren: any = column.props.children;
-        let cellProps: ColumnProps = {
-          dataIndex: columnChildren.length > 1
-            ?
-            columnChildren[1].props.dataKey
-            :
-            columnChildren[0].props.dataKey,
-        };
-        cellProps.hidden = column.props.hidden;
         if (column.type && (column.type as typeof ColumnGroup).__PRO_TABLE_COLUMN_GROUP) {
-          return this.getFlattenColumn(column, cellProps, []);
+          return this.getFlattenColumn(column, {}, [], groups);
         }
-        return React.cloneElement(column, cellProps);
+        const dataIndex = (columnChildren[1] || columnChildren[0]).props.dataKey;
+        const hidden = this.tableStore.jsxColumnHidden.get(column.props) ?? column.props.hidden;
+        return React.cloneElement(column, fillJSXColumnDefaults(column, { ...column.props, dataIndex, hidden }));
       }
       return column;
     });
@@ -1265,6 +1261,20 @@ export default class PerformanceTable extends React.Component<TableProps, TableS
      * 提供给后面bodyCell使用
      */
     const { fixedLeftCells, fixedRightCells, scrollCells } = this.calculateFixedAndScrollColumn(flatColumns);
+    // A header span cannot cross a hidden leaf or a fixed/scroll partition.
+    if (groups.size) {
+      [fixedLeftCells, scrollCells, fixedRightCells].forEach(cells => {
+        for (let start = 0; start < cells.length;) {
+          const group = groups.get(cells[start]);
+          let end = start + 1;
+          if (group) {
+            while (end < cells.length && groups.get(cells[end]) === group) end++;
+            cells[start] = React.cloneElement(cells[start], { groupHeader: group.props.header, groupCount: end - start });
+          }
+          start = end;
+        }
+      });
+    }
     // 重新计算列的时候需清除在虚拟滚动时候的渲染列缓存
     this._cacheRenderCols = [];
     return [...fixedLeftCells, ...scrollCells, ...fixedRightCells];

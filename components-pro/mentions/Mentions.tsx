@@ -1,4 +1,4 @@
-import React, { ReactNode, FocusEvent, KeyboardEvent } from 'react';
+import { ReactNode, FocusEvent, KeyboardEvent } from 'react';
 import { action, observable, runInAction, makeObservable } from 'mobx';
 import isNil from 'lodash/isNil';
 import Spin from 'choerodon-ui/lib/spin';
@@ -33,6 +33,7 @@ export interface MentionsEntity {
 export type Placement = 'top' | 'bottom';
 
 export interface MentionsProps extends TextAreaProps {
+  children?: ReactNode;
   notFoundContent?: ReactNode;
   split?: string;
   transitionName?: string;

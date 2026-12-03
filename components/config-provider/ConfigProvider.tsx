@@ -1,4 +1,4 @@
-import React, { FunctionComponent, memo, ReactNode, useCallback, useContext, useMemo, useState } from 'react';
+import { FunctionComponent, memo, ReactNode, useCallback, useContext, useMemo, useState } from 'react';
 import { observableConfigMap } from 'choerodon-ui/dataset/mobx-helper/observableConfig';
 import isBoolean from 'lodash/isBoolean';
 import shallowEqual from 'shallowequal';

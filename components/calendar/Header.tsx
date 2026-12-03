@@ -1,4 +1,4 @@
-﻿import React, { Component, ReactElement } from 'react';
+﻿import { Component, ReactElement } from 'react';
 import { Moment } from 'moment';
 import { Size } from '../_util/enum';
 import Select, { SelectProps } from '../select';

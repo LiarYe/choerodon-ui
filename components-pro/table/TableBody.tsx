@@ -1,4 +1,4 @@
-import React, { CSSProperties, FunctionComponent, useContext } from 'react';
+import { CSSProperties, FunctionComponent, useContext } from 'react';
 import { observer } from 'mobx-react-lite';
 import { pxToRem } from 'choerodon-ui/lib/_util/UnitConvertor';
 import measureScrollbar from 'choerodon-ui/lib/_util/measureScrollbar';
@@ -6,6 +6,7 @@ import TableContext from './TableContext';
 import { ColumnLock } from './enum';
 
 export interface TableBodyProps {
+  children?: React.ReactNode;
   lock?: ColumnLock | boolean;
   getRef?: (node: HTMLDivElement | null) => void;
   onScroll?: (e) => void;

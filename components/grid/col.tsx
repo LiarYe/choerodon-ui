@@ -1,4 +1,4 @@
-import React, { FunctionComponent, HTMLAttributes, memo, useContext } from 'react';
+import { FunctionComponent, HTMLAttributes, memo, useContext } from 'react';
 import classNames from 'classnames';
 import ConfigContext from '../config-provider/ConfigContext';
 

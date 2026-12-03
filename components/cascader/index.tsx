@@ -56,6 +56,7 @@ export {
 export type CascaderLocale = any;
 
 export interface CascaderProps {
+  children?: React.ReactNode;
   /** 可选项数据源 */
   options: CascaderOptionType[];
   /** 默认的选中项 */

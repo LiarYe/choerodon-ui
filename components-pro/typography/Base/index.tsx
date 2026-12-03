@@ -103,7 +103,7 @@ const Base: IBase = forwardRef<HTMLDivElement, BaseBlockProps>((props, ref) => {
     children,
     ellipsis,
     copyable,
-    component,
+    component = 'div',
     title,
     suffixCls,
     ...restProps
@@ -133,7 +133,7 @@ const Base: IBase = forwardRef<HTMLDivElement, BaseBlockProps>((props, ref) => {
   // ========================== Copyable ==========================
   const [enableCopy, copyConfig] = useMergedConfig<CopyConfig>(copyable);
   const [copied, setCopied] = useState(false);
-  const copyIdRef = useRef<NodeJS.Timeout>();
+  const copyIdRef = useRef<NodeJS.Timeout | undefined>(undefined);
 
   const cleanCopyId = () => {
     clearTimeout(copyIdRef.current!);
@@ -409,9 +409,6 @@ Base.displayName = 'Base';
 
 Base._PRO_TYPOGRAPHY_BASE = true;
 
-Base.defaultProps = {
-  component: 'div',
-};
 
 export default Base;
 

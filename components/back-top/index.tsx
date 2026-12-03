@@ -12,6 +12,7 @@ function getDefaultTarget() {
 }
 
 export interface BackTopProps {
+  children?: React.ReactNode;
   visibilityHeight?: number;
   onClick?: React.MouseEventHandler<HTMLElement>;
   target?: () => HTMLElement | Window;

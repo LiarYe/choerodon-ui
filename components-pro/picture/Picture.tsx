@@ -1,4 +1,4 @@
-import React, {
+import {
   CSSProperties,
   forwardRef,
   ForwardRefExoticComponent,
@@ -18,7 +18,6 @@ import React, {
 } from 'react';
 import classNames from 'classnames';
 import noop from 'lodash/noop';
-import { Property } from 'csstype';
 import { InView } from 'react-intersection-observer';
 import isNumber from 'lodash/isNumber';
 import ConfigContext from 'choerodon-ui/lib/config-provider/ConfigContext';
@@ -45,8 +44,8 @@ export interface PictureProps extends ImgHTMLAttributes<HTMLImageElement> {
   previewUrl?: string;
   downloadUrl?: string | Function;
   previewTarget?: string;
-  objectFit?: Property.ObjectFit;
-  objectPosition?: Property.ObjectPosition;
+  objectFit?: CSSProperties['objectFit'];
+  objectPosition?: CSSProperties['objectPosition'] & (string | 0);
   sources?: SourceHTMLAttributes<HTMLSourceElement>[];
   status?: ImageStatus;
   onClick?: MouseEventHandler<HTMLPictureElement>;

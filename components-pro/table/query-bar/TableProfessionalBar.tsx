@@ -50,6 +50,8 @@ export default class TableProfessionalBar extends Component<TableProfessionalBar
     });
   }
 
+  declare context: React.ContextType<typeof TableContext>;
+
   static get contextType(): typeof TableContext {
     return TableContext;
   }

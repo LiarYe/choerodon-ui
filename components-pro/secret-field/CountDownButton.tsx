@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useContext } from 'react';
+import { FunctionComponent, useContext } from 'react';
 import ConfigContext from 'choerodon-ui/lib/config-provider/ConfigContext';
 import { observer } from 'mobx-react-lite';
 import { $l } from '../locale-context';

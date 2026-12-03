@@ -1,4 +1,4 @@
-import React, { cloneElement, CSSProperties, isValidElement, PureComponent } from 'react';
+import { cloneElement, CSSProperties, isValidElement, PureComponent } from 'react';
 import isEqual from 'lodash/isEqual';
 import omit from 'lodash/omit';
 import cssAnimate, { isCssAnimationSupported } from 'css-animation';
@@ -12,6 +12,7 @@ const transitionMap = {
 };
 
 export interface AnimateChildProps {
+  children?: React.ReactNode;
   getNode?: () => Element | Text | null;
   transitionName?: string | object;
   animation?: { [key: string]: (node: Element | Text, end: () => void) => void };

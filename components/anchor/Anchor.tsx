@@ -1,5 +1,4 @@
 ﻿import React, { Component, CSSProperties, MouseEvent, ReactNode } from 'react';
-import { findDOMNode } from 'react-dom';
 import classNames from 'classnames';
 import addEventListener from '../_util/addEventListener';
 import Affix from '../affix';
@@ -83,6 +82,8 @@ export interface C7NAnchor {
 }
 
 export default class Anchor extends Component<AnchorProps, AnchorState> {
+  private rootNode: HTMLDivElement | null;
+
   static displayName = 'Anchor';
 
   static get contextType(): typeof ConfigContext {
@@ -256,7 +257,7 @@ export default class Anchor extends Component<AnchorProps, AnchorState> {
       return;
     }
     const prefixCls = this.getPrefixCls();
-    const linkNode = (findDOMNode(this as any) as HTMLElement).getElementsByClassName(
+    const linkNode = this.rootNode?.getElementsByClassName(
       `${prefixCls}-link-title-active`,
     )[0] as HTMLElement | undefined;
     if (linkNode && linkNode.offsetParent) {
@@ -299,7 +300,7 @@ export default class Anchor extends Component<AnchorProps, AnchorState> {
     };
 
     const anchorContent = (
-      <div className={wrapperClass} style={wrapperStyle}>
+      <div className={wrapperClass} ref={node => { this.rootNode = node; }} style={wrapperStyle}>
         <div className={anchorClass}>
           <div className={`${prefixCls}-ink`}>
             <span className={inkClass} ref={this.saveInkNode} />

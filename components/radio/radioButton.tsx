@@ -1,4 +1,4 @@
-import React, { forwardRef, ForwardRefExoticComponent, memo, useContext } from 'react';
+import { forwardRef, ForwardRefExoticComponent, memo, useContext } from 'react';
 import { AbstractCheckboxProps } from '../checkbox/Checkbox';
 import Radio from './radio';
 import { RadioChangeEvent } from './interface';

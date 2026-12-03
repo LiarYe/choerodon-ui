@@ -1,4 +1,4 @@
-import React, { createElement, CSSProperties, FunctionComponent, memo, ReactElement, ReactNode, useContext } from 'react';
+import { createElement, CSSProperties, FunctionComponent, memo, ReactElement, ReactNode, useContext } from 'react';
 import classNames from 'classnames';
 import { cloneElement } from '../_util/reactNode';
 import SingleNumber from './SingleNumber';
@@ -8,7 +8,7 @@ export interface ScrollNumberProps {
   prefixCls?: string;
   className?: string;
   count?: string | number | null;
-  children?: ReactElement<HTMLElement>;
+  children?: ReactElement;
   component?: string;
   style?: CSSProperties;
   title?: string | number | null;

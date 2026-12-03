@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useCallback, useContext, useEffect, useMemo, useRef, useState, WheelEvent } from 'react';
+import { FunctionComponent, useCallback, useContext, useEffect, useMemo, useRef, useState, WheelEvent } from 'react';
 import throttle from 'lodash/throttle';
 import isString from 'lodash/isString';
 import ConfigContext from 'choerodon-ui/lib/config-provider/ConfigContext';

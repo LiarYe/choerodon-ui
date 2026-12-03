@@ -1,4 +1,4 @@
-import React, { FunctionComponent, memo } from 'react';
+import { FunctionComponent, memo } from 'react';
 import isString from 'lodash/isString';
 import isFunction from 'lodash/isFunction';
 import Button from '../button/Button';

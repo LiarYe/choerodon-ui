@@ -1,7 +1,8 @@
-import React, { FunctionComponent, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { FunctionComponent, ReactNode, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import classNames from 'classnames';
 
 export interface RenderedTextProps {
+  children?: ReactNode;
   prefixCls?: string | undefined;
   hidden?: boolean | undefined;
   onContentChange?: ((text: string, width: number, rangeTarget?: 0 | 1) => void) | undefined;

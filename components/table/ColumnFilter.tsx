@@ -1,4 +1,4 @@
-﻿import React, { Component } from 'react';
+﻿import { Component } from 'react';
 import Button from '../button/Button';
 import { ColumnProps } from './interface';
 import SelectTrigger from '../rc-components/select/SelectTrigger';

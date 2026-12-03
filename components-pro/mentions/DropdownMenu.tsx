@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+import { Component } from 'react';
 import Menu from 'choerodon-ui/lib/menu';
 import { MentionsContextConsumer, MentionsContextProps } from './MentionsContext';
 import { OptionProps } from './Option';

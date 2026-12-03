@@ -1,4 +1,4 @@
-﻿import React, { Component, ReactElement, ReactNode } from 'react';
+﻿import { Component, ReactElement } from 'react';
 import classNames from 'classnames';
 import omit from 'lodash/omit';
 import { icons } from 'choerodon-ui-font';
@@ -41,7 +41,7 @@ export default class IconSelect extends Component<IconSelectProps, IconSelectSta
 
   icons: any;
 
-  rcSelect: ReactNode | null;
+  rcSelect: Select | null;
 
   constructor(props: IconSelectProps, context: ConfigContextValue) {
     super(props, context);
@@ -129,7 +129,7 @@ export default class IconSelect extends Component<IconSelectProps, IconSelectSta
     this.initIcon(1, 20, value);
   };
 
-  saveRef = (node: ReactNode) => {
+  saveRef = (node: Select | null) => {
     if (node) {
       this.rcSelect = node;
     }

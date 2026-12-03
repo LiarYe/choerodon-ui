@@ -1,4 +1,4 @@
-import React, { Children, cloneElement, HTMLAttributes, PureComponent, ReactElement } from 'react';
+import { Children, cloneElement, HTMLAttributes, PureComponent, ReactElement } from 'react';
 import classNames from 'classnames';
 import omit from 'lodash/omit';
 import Responsive, { BreakpointMap } from '../responsive/Responsive';

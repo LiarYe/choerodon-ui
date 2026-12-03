@@ -1,5 +1,6 @@
 const { relative } = require('path');
 const crypto = require('crypto');
+const fs = require('fs');
 const markTwain = require('mark-twain');
 const JsonML = require('jsonml.js/lib/utils');
 const babel = require('@babel/core');
@@ -126,6 +127,9 @@ module.exports = {
       .update(configString)
       .update('\0', 'utf8')
       .update(instrument ? 'instrument' : '')
+      .update('\0', 'utf8')
+      .update(fs.readFileSync(__filename))
+      .update(fs.readFileSync(require.resolve('../getBabelCommonConfig')))
       .update('\0', 'utf8')
       .update(libDir)
       .update('\0', 'utf8')

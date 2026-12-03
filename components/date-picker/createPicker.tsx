@@ -1,4 +1,4 @@
-﻿import React, { Component, ComponentClass, MouseEvent } from 'react';
+﻿import { Component, ComponentClass, MouseEvent } from 'react';
 import moment, { isMoment, Moment } from 'moment';
 import classNames from 'classnames';
 import omit from 'lodash/omit';

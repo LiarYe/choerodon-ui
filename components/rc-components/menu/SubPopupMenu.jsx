@@ -5,6 +5,11 @@ import { connect } from 'mini-store';
 import KeyCode from '../../_util/KeyCode';
 import { getKeyFromChildrenIndex, loopMenuItem, menuAllProps } from './util';
 import DOMWrap from './DOMWrap';
+import Divider from './Divider';
+
+function isMenuChildDisabled({ type, props: { disabled } }) {
+  return disabled === undefined && type === Divider ? Divider.defaultProps.disabled : disabled;
+}
 
 function allDisabled(arr) {
   if (!arr.length) {
@@ -34,7 +39,7 @@ export function getActiveKey(props, originalActiveKey) {
   if (activeKey) {
     let found;
     loopMenuItem(children, (c, i) => {
-      if (c && !c.props.disabled && activeKey === getKeyFromChildrenIndex(c, eventKey, i)) {
+      if (c && !isMenuChildDisabled(c) && activeKey === getKeyFromChildrenIndex(c, eventKey, i)) {
         found = true;
       }
     });
@@ -45,7 +50,7 @@ export function getActiveKey(props, originalActiveKey) {
   activeKey = null;
   if (props.defaultActiveFirst) {
     loopMenuItem(children, (c, i) => {
-      if (!activeKey && c && !c.props.disabled) {
+      if (!activeKey && c && !isMenuChildDisabled(c)) {
         activeKey = getKeyFromChildrenIndex(c, eventKey, i);
       }
     });
@@ -235,6 +240,7 @@ export class SubPopupMenu extends Component {
     const props = this.props;
     const key = getKeyFromChildrenIndex(child, props.eventKey, i);
     const childProps = child.props;
+    const disabled = isMenuChildDisabled(child);
     const isActive = key === state.activeKey;
     const newChildProps = {
       mode: childProps.mode || props.mode,
@@ -246,9 +252,9 @@ export class SubPopupMenu extends Component {
       parentMenu: props.parentMenu,
       getScrollContainer: this.getScrollContainer,
       // customized ref function, need to be invoked manually in child's componentDidMount
-      manualRef: childProps.disabled ? undefined : saveRef.bind(this),
+      manualRef: disabled ? undefined : saveRef.bind(this),
       eventKey: key,
-      active: !childProps.disabled && isActive,
+      active: !disabled && isActive,
       multiple: props.multiple,
       rippleDisabled: props.rippleDisabled,
       onClick: (e) => {

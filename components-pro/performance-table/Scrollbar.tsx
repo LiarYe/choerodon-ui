@@ -53,6 +53,8 @@ const propTypeKeys = [
 ];
 
 class Scrollbar extends React.PureComponent<ScrollbarProps, State> {
+  declare context: React.ContextType<typeof TableContext>;
+
   static get contextType(): typeof TableContext {
     return TableContext;
   }
@@ -65,8 +67,8 @@ class Scrollbar extends React.PureComponent<ScrollbarProps, State> {
 
   scrollOffset = 0;
   mouseMoveTracker = null;
-  handleRef: React.RefObject<HTMLDivElement>;
-  barRef: React.RefObject<HTMLDivElement>;
+  handleRef: React.RefObject<HTMLDivElement | null>;
+  barRef: React.RefObject<HTMLDivElement | null>;
 
   constructor(props: ScrollbarProps) {
     super(props);

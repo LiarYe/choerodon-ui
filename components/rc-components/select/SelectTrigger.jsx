@@ -1,5 +1,4 @@
 import React, { Component } from 'react';
-import ReactDOM from 'react-dom';
 import classnames from 'classnames';
 import Trigger from '../trigger';
 import DropdownMenu from './DropdownMenu';
@@ -59,7 +58,9 @@ export default class SelectTrigger extends Component {
   }
 
   setDropdownWidth = () => {
-    const width = ReactDOM.findDOMNode(this).offsetWidth;
+    const host = this.triggerRef?.readHost?.();
+    if (!host) return;
+    const width = host.offsetWidth;
     if (width !== this.state.dropdownWidth) {
       this.setState({ dropdownWidth: width });
     }

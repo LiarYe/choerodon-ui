@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useContext, CSSProperties, useMemo, useEffect, useCallback } from 'react';
+import { FunctionComponent, useContext, CSSProperties, useMemo, useEffect, useCallback } from 'react';
 import { List, AutoSizer } from 'react-virtualized';
 import { observer } from 'mobx-react-lite';
 import {
