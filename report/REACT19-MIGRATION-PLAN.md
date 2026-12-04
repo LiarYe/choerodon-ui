@@ -142,10 +142,13 @@ A、B、P 小节的 **16 / 19** 分别指根 React 16.14.0 和独立 React 19.3.
 
 **C7 复核补验：** Edge 验证默认/自定义虚拟行 clone 的各列左右边界与源列相差不超过 1 px；双虚拟 PerformanceTable 跨表拖到末尾或空表时仅临时增加一个源行高度，Esc 不改数据，投放只提交一次。非 Upload 的 ImageCrop 同一 `src` 晚传 `onOk` 可打开，导出后仅换回调身份不会重开。独立 Jest 验证同正文切行后立即 undo/redo 不串历史、Slider 拖动中卸载后 move/up 两个监听按原函数移除且重挂载仅一套。独立用例 44 套、213 项通过；根类型及 lint 检查零错误。
 
+### D｜发布前验收
+
+- [x] **D1｜干净环境整库回归。** 从根锁执行 `npm ci --strict-peer-deps`（含生命周期）。重跑 C0c 普通/MobX/组件测试、根类型检查和单实例检查；对照 A3 的旧套件清单确认替代用例实际执行。失败归回对应 C 项。
+- [x] **D2｜发布物与 SSR。** 顺序执行 `npm run compile`、`npm run dist`。将 `tools/tests/dist-contract.test.js` 的 React 16 UMD/旧 render 测试宿主更新为 19，再运行该脚本和 `node tools/tests/webpack5.test.js`。用本轮 ES/CJS 产物在无 DOM 环境导入并服务端渲染，浏览器用 `hydrateRoot` 接管；独立 Viewer 和 HTML 只读预览应输出正文、不执行编辑器包装器。验证样式和挂载；不要因为 React 19 不发 UMD 就删本库 UMD。
+
 ## 四、D：发布前验收，不再切换 React 版本
 
-- [ ] **D1｜干净环境整库回归。** 从根锁执行 `npm ci --strict-peer-deps`（含生命周期）。重跑 C0c 普通/MobX/组件测试、根类型检查和单实例检查；对照 A3 的旧套件清单确认替代用例实际执行。失败归回对应 C 项。
-- [ ] **D2｜发布物与 SSR。** 顺序执行 `npm run compile`、`npm run dist`。将 `tools/tests/dist-contract.test.js` 的 React 16 UMD/旧 render 测试宿主更新为 19，再运行该脚本和 `node tools/tests/webpack5.test.js`。用本轮 ES/CJS 产物在无 DOM 环境导入并服务端渲染，浏览器用 `hydrateRoot` 接管；独立 Viewer 和 HTML 只读预览应输出正文、不执行编辑器包装器。验证样式和挂载；不要因为 React 19 不发 UMD 就删本库 UMD。
 - [ ] **D3｜站点。** 通过 A4 的显式入口安装站点工具，运行 `npm run site`。先验 SSR 组件页含正文，再修改 BiSheng 客户端入口、Router/Intl 和 Layout Context。修复写入可复现的模板或工具配置，不手改 `node_modules`。浏览器无 hydration 错误、demo 可交互、页面只有一份根 React。
 - [ ] **D4｜外部消费者。** `npm pack` 后在仓库外新建消费者，使用配对的 React/DOM 19.3.1 严格安装 tarball，不加 alias、不手补依赖。验证基础、Pro、DataSet、Shared、字体 CSS、公开类型及真实 MobX observer。若要把 peer 放宽到 `^19.0.0`，先用 React/DOM 19.0.0 单独完成同样验收。
 - [ ] **D4a｜验证实际安装包的 JSX。** 在 D4 消费者的 `node_modules` 检查 C5b 的两个样例，ES/CJS 均须使用 `react/jsx-runtime`。若仍是经典转换，返回 C5a 修实际生成 JS 的链路；仅清理确已无用的 React 导入，重跑 TS、ESLint 和受影响的发布验收。

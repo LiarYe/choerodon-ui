@@ -2,6 +2,7 @@ import React, { createRef, forwardRef, memo } from 'react';
 import { act, fireEvent, render } from '@testing-library/react';
 import Lov from 'choerodon-ui/pro/lib/lov/Lov';
 import Select from 'choerodon-ui/pro/lib/select/index';
+import YearPicker from 'choerodon-ui/pro/lib/year-picker';
 import Button from 'choerodon-ui/pro/lib/button/Button';
 
 // Isolate the unrelated legacy tooltip singleton; the field and popup are real.
@@ -30,6 +31,26 @@ it.each([ForwardHighlight, HighlightHost, memo(HighlightHost)])('aligns Select t
     act(() => field.current.trigger.handleDocumentMouseDown.flush());
     expect(field.current.popup).toBe(node !== document.body);
   });
+});
+
+it('opens YearPicker on click but not while readOnly', () => {
+  const change = jest.fn();
+  const view = readOnly => <YearPicker readOnly={readOnly} onPopupHiddenChange={change} />;
+  jest.useFakeTimers();
+  try {
+    const { container, rerender } = render(view(true));
+    const input = container.querySelector('input');
+    fireEvent.click(input);
+    act(() => jest.runAllTimers());
+    expect(change).not.toHaveBeenCalled();
+    rerender(view(false));
+    fireEvent.click(input);
+    // Observe opening before the visibility monitor checks jsdom's zero-size host.
+    act(() => jest.advanceTimersByTime(150));
+    expect(change.mock.calls).toEqual([[false]]);
+  } finally {
+    jest.useRealTimers();
+  }
 });
 
 it('falls back only to mounted field hosts when a renderer exposes no ref', () => {

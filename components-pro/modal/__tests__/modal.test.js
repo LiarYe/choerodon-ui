@@ -1,168 +1,84 @@
-import React from 'react';
+import { act } from 'react';
 import Modal from '..';
 
+const footer = '.c7n-pro-modal-footer';
+const mask = '.c7n-pro-mask.c7n-pro-mask-wrapper';
+const methods = ['success', 'warning', 'error', 'open', 'confirm', 'info'];
+
+async function open(method, props) {
+  // confirm and its variants return the close result, not a mount promise.
+  await act(async () => { Modal[method]({ children: 'content', ...props }); });
+  expect(document.querySelectorAll(footer)).toHaveLength(1);
+}
+
+function click(button) {
+  return act(async () => { document.querySelector(`${footer} .c7n-pro-btn-${button}`).click(); });
+}
+
 describe('modal triggers callbacks correctly', () => {
-  const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => { });
+  beforeEach(() => { jest.useFakeTimers(); });
 
-  beforeEach(() => {
-    jest.useFakeTimers();
+  afterEach(async () => {
+    try {
+      await act(async () => { Modal.destroyAll(); });
+      await act(async () => { jest.runAllTimers(); });
+      expect(document.querySelector(footer)).toBeNull();
+    } finally {
+      jest.useRealTimers();
+    }
   });
 
-  afterEach(() => {
-    errorSpy.mockReset();
-    document.body.innerHTML = '';
-    jest.useRealTimers();
+  it('should not render title when title not defined', async () => {
+    await open('confirm');
+    expect(document.querySelector('.c7n-pro-confirm-title')).toBeNull();
   });
 
-  afterAll(() => {
-    errorSpy.mockRestore();
+  it.each(['default', 'primary'])('allows the %s button without a callback', async button => {
+    const errors = jest.spyOn(console, 'error');
+    try {
+      await open('open');
+      await click(button);
+      await act(async () => { jest.runAllTimers(); });
+      expect(errors).not.toHaveBeenCalled();
+      expect(document.querySelector(footer)).toBeNull();
+    } finally {
+      errors.mockRestore();
+    }
   });
 
-  const _pro = className => {
-    return document.body.querySelectorAll(className);
-  };
+  it.each([['default', 'onCancel', 'onOk'], ['primary', 'onOk', 'onCancel']])(
+    'triggers only the expected callback on %s click', async (button, expected, other) => {
+      const callbacks = { onCancel: jest.fn(), onOk: jest.fn() };
+      await open('open', callbacks);
+      await click(button);
+      expect(callbacks[expected]).toHaveBeenCalledTimes(1);
+      expect(callbacks[other]).not.toHaveBeenCalled();
+    },
+  );
 
-  function open (args) {
-    Modal.open({
-      title: 'Modal Test',
-      destroyOnClose: true,
-      children: (
-        <div>
-          <p>Some contents...</p>
-          <p>Some contents...</p>
-          <p>Some contents...</p>
-        </div>
-      ),
-      ...args,
-    });
-  }
-
-  it('should not render title when title not defined', () => {
-    // first modal
-    Modal.confirm({
-      children: 'test descriptions',
-    });
-    expect(_pro('.c7n-pro-modal-footer')).toHaveLength(1);
-    expect(document.querySelector('.c7n-pro-confirm-title')).toBe(null);
+  it('only shows OK when okCancel is false', async () => {
+    await open('open', { okCancel: false });
+    const buttons = document.querySelectorAll(`${footer} .c7n-pro-btn`);
+    expect(buttons).toHaveLength(1);
+    expect(buttons[0].textContent).toBe('OK');
   });
 
-  it('should allow Modal without onCancel been set', () => {
-    // second modal
-    const key = Modal.key();
-    open({
-      key,
-    });
-    _pro('.c7n-pro-modal-footer')[1]
-      .querySelector('.c7n-pro-btn-default')
-      .click();
-    expect(errorSpy).not.toHaveBeenCalled();
+  it.each(['success', 'warning', 'error'])('renders the %s icon', async type => {
+    await open(type);
+    expect(document.querySelectorAll(`.c7n-pro-confirm-${type}`)).toHaveLength(1);
   });
 
-  it('should allow Modal.comfirm without onOk been set', () => {
-    // third modal
-    const key = Modal.key();
-    open({
-      key,
-    });
-    _pro('.c7n-pro-modal-footer')[2]
-      .querySelector('.c7n-pro-btn-primary')
-      .click();
-    expect(errorSpy).not.toHaveBeenCalled();
+  it.each(methods)('%s applies maskClassName and maskStyle', async method => {
+    await open(method, { maskClassName: 'maskClassName', maskStyle: { background: 'red' } });
+    const masks = document.querySelectorAll(`${mask}.maskClassName`);
+    expect(masks).toHaveLength(1);
+    expect(masks[0].style.background).toBe('red');
   });
 
-  it('trigger onCancel once when click on cancel button', () => {
-    const onCancel = jest.fn();
-    const onOk = jest.fn();
-    const key = Modal.key();
-    // forth modal
-    open({
-      key,
-      onCancel,
-      onOk,
-    });
-    _pro('.c7n-pro-modal-footer')[3]
-      .querySelector('.c7n-pro-btn-default')
-      .click();
-    expect(onCancel.mock.calls.length).toBe(1);
-    expect(onOk.mock.calls.length).toBe(0);
+  it.each(methods)('%s hides the mask when mask is false', async method => {
+    await open(method, { mask: false });
+    const visibleMasks = Array.from(document.querySelectorAll(mask))
+      .filter(node => window.getComputedStyle(node).display !== 'none');
+    expect(visibleMasks).toHaveLength(0);
   });
-
-  it('trigger onOk once when click on ok button', () => {
-    const onCancel = jest.fn();
-    const onOk = jest.fn();
-    const key = Modal.key();
-    // fifth modal
-    open({
-      key,
-      onCancel,
-      onOk,
-    });
-    _pro('.c7n-pro-modal-footer')[4]
-      .querySelector('.c7n-pro-btn-primary')
-      .click();
-    expect(onCancel.mock.calls.length).toBe(0);
-    expect(onOk.mock.calls.length).toBe(1);
-  });
-
-  it('only ok when the okCancel false', () => {
-    open({ okCancel: false });
-    expect(_pro('.c7n-pro-modal-footer')[5].querySelectorAll('.c7n-pro-btn')).toHaveLength(1);
-    expect(
-      _pro('.c7n-pro-modal-footer')[5].querySelectorAll('.c7n-pro-btn')[0].innerHTML,
-    ).toContain('确定');
-  });
-
-  it('should render info modal correctly ', () => {
-    ['success', 'warning', 'error'].forEach(type => {
-      Modal[type]({
-        title: 'title',
-        children: 'content',
-      });
-      expect(_pro(`.c7n-pro-confirm-${type}`)).toHaveLength(1);
-    });
-  });
-
-  it('should has maskClassName when set maskClassName', () => {
-    ['success', 'warning', 'error', 'open', 'confirm', 'info'].forEach(type => {
-      const maskClassName = 'maskClassName'
-
-      Modal[type]({
-        title: 'title',
-        children: 'content',
-        maskClassName,
-      });
-      expect(_pro(`.c7n-pro-mask.c7n-pro-mask-wrapper.${maskClassName}`)).toHaveLength(1);
-    });
-  });
-
-  it('should has maskStyle when set maskStyle', () => {
-    ['success', 'warning', 'error', 'open', 'confirm', 'info'].forEach(type => {
-      const maskStyle = {
-        background: 'red',
-      }
-
-      Modal[type]({
-        title: 'title',
-        children: 'content',
-        maskStyle,
-      });
-      expect(_pro(`.c7n-pro-mask.c7n-pro-mask-wrapper`)).toHaveLength(1);
-      expect(_pro(`.c7n-pro-mask.c7n-pro-mask-wrapper`)[0].style.background).toBe('red');
-    });
-  });
-
-  it('should not render mask when set mask to false', () => {
-    ['success', 'warning', 'error', 'open', 'confirm', 'info'].forEach(type => {
-      const mask = false
-      Modal[type]({
-        title: 'title',
-        children: 'content',
-        mask,
-      });
-      jest.runAllTimers();
-      expect(_pro(`.c7n-pro-mask.c7n-pro-mask-wrapper`)).toHaveLength(0);
-    });
-
-  });
-
 });

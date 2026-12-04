@@ -1,14 +1,17 @@
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
-import { observable, runInAction } from 'mobx';
+import { observable, onBecomeUnobserved, runInAction } from 'mobx';
 import { observer } from 'mobx-react';
+import { observer as liteObserver } from 'mobx-react-lite';
 import useComputed from '../components-pro/use-computed';
 
-it('updates observer DOM text, replaces computed closures and disposes on unmount', () => {
+it.each([['mobx-react', observer], ['mobx-react-lite', liteObserver]])('%s updates computed DOM text, replaces closures and releases the subscription on unmount', (_, observe) => {
   expect(React.version).toMatch(/^19\./);
   const value = observable.box(2);
   let renders = 0;
-  const Label = observer(({ multiplier }) => {
+  const released = jest.fn();
+  const dispose = onBecomeUnobserved(value, released);
+  const Label = observe(({ multiplier }) => {
     renders += 1;
     return <span>{useComputed(() => value.get() * multiplier, [multiplier])}</span>;
   });
@@ -21,9 +24,12 @@ it('updates observer DOM text, replaces computed closures and disposes on unmoun
     expect(container.textContent).toBe('12');
     act(() => root.render(<Label multiplier={5} />));
     expect(container.textContent).toBe('20');
+    released.mockClear();
   } finally {
     act(() => root.unmount());
+    dispose();
   }
+  expect(released).toHaveBeenCalledTimes(1);
   const count = renders;
   act(() => runInAction(() => value.set(6)));
   expect(renders).toBe(count);

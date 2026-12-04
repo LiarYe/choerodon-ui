@@ -1,5 +1,11 @@
 ## 2026-12-04
 
+- 修复 Pro Modal 打开时因展开的属性中包含 `key` 而触发 React 19 警告的问题，保留弹窗标识及确定、取消回调行为。
+- 补充 Select、Cascader 异步选项和 MobX 订阅清理的回归测试，验证切换记录、组件卸载或新请求取代旧请求后，过期结果不会写入选项。公开导出测试按名称比较，不再将导出顺序变化误报为接口变更。
+- 在干净环境验证 React 19 下的 CommonJS、ES 和 UMD 发布产物。新增富文本只读预览的浏览器回归：CommonJS 和 ES 产物均可在服务端输出正文，浏览器通过 `hydrateRoot` 复用原节点，图片预览可正常开关，全程不执行编辑器包装器。
+
+## 2026-12-04
+
 - 修复 Pro Table 虚拟单元格的外部 ref 与测量回调不能同时生效、拖拽副本列边界与原行错位，以及树节点移回根层时误挂到无业务 ID 记录下的问题。
 - 修复 PerformanceTable 虚拟行拖出可视区后副本消失、跨表拖到末尾时缺少占位空间的问题；拖入空表或取消拖动不会留下占位。Board 的未分组列不再与业务分组值 `_empty` 冲突。
 - 在 React 19 下，Calendar、Dropdown、Cascader、TimePicker、Rate、Steps 等组件改用实际 DOM 节点处理定位、测量和滚动；Select 和 TreeSelect 卸载时不再调用旧 React DOM 接口。

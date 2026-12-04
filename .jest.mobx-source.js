@@ -2,6 +2,7 @@ const base = require('./.jest.components');
 
 module.exports = {
   ...base,
+  testPathIgnorePatterns: base.testPathIgnorePatterns.filter(pattern => pattern !== '<rootDir>/tests/mobx-source-alias\\.test\\.js$'),
   moduleNameMapper: {
     ...base.moduleNameMapper,
     '^choerodon-ui$': '<rootDir>/components/index.tsx',

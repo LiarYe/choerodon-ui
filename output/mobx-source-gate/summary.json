@@ -1,0 +1,57 @@
+[
+  {
+    "name": "aliases",
+    "passed": true,
+    "exitCode": 0,
+    "complete": true,
+    "suites": 1,
+    "tests": 16,
+    "passedTests": 16,
+    "failedTests": 0,
+    "skippedTests": 0
+  },
+  {
+    "name": "dataset",
+    "passed": true,
+    "exitCode": 0,
+    "complete": true,
+    "suites": 20,
+    "tests": 479,
+    "passedTests": 479,
+    "failedTests": 0,
+    "skippedTests": 0
+  },
+  {
+    "name": "components",
+    "passed": false,
+    "exitCode": 1,
+    "complete": true,
+    "suites": 7,
+    "tests": 58,
+    "passedTests": 58,
+    "failedTests": 0,
+    "skippedTests": 0
+  },
+  {
+    "name": "table-first-instance",
+    "passed": true,
+    "exitCode": 0,
+    "complete": true,
+    "suites": 1,
+    "tests": 27,
+    "passedTests": 1,
+    "failedTests": 0,
+    "skippedTests": 26
+  },
+  {
+    "name": "performance-table-first-instance",
+    "passed": true,
+    "exitCode": 0,
+    "complete": true,
+    "suites": 1,
+    "tests": 5,
+    "passedTests": 1,
+    "failedTests": 0,
+    "skippedTests": 4
+  }
+]

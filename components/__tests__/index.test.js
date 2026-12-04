@@ -8,7 +8,7 @@ describe('choerodon-ui', () => {
     process.env.NODE_ENV = OLD_NODE_ENV;
   });
   it('exports modules correctly', () => {
-    expect(Object.keys(choerodon)).toMatchSnapshot();
+    expect(Object.keys(choerodon).sort()).toMatchSnapshot();
   });
 
   it('should hint when import all components', () => {

@@ -9,7 +9,8 @@ const transformIgnorePatterns = [
 ];
 module.exports = {
   verbose: true,
-  roots: ['components', 'components-pro', 'components-dataset', 'components-shared', 'tests', 'tools'].map(dir => `<rootDir>/${dir}`),
+  // tools/tests contains standalone Node contracts, not Jest suites.
+  roots: ['components', 'components-pro', 'components-dataset', 'components-shared', 'tests'].map(dir => `<rootDir>/${dir}`),
   testURL: 'http://localhost',
   setupFiles: ['./tests/setup.js'],
   moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'json', 'md'],
@@ -25,7 +26,8 @@ module.exports = {
     '^choerodon-ui/dataset$': '<rootDir>/components-dataset/index.ts',
     '^choerodon-ui/dataset/(.*)$': '<rootDir>/components-dataset/$1',
   },
-  testPathIgnorePatterns: ['/node_modules/', 'dekko', 'node', ...legacy.files.map(file => `<rootDir>/${file.replace(/\./g, '\\.')}$`)],
+  // The source-alias contract runs with .jest.mobx-source.js, not the default resolver.
+  testPathIgnorePatterns: ['<rootDir>/tests/mobx-source-alias\\.test\\.js$', '/node_modules/', 'dekko', 'node', ...legacy.files.map(file => `<rootDir>/${file.replace(/\./g, '\\.')}$`)],
   transform: {
     '\\.tsx?$': './tools/jest/codePreprocessor',
     '\\.jsx?$': './tools/jest/codePreprocessor',

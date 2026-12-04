@@ -69,13 +69,13 @@ describe('ColorPicker layout styles', () => {
     return styles(element, ['padding', 'padding-left', 'padding-right']);
   }
 
-  it('fixes the panel at 312px and reserves 94px for Hex', () => {
+  it('fills the 312px popup with the custom panel and reserves 94px for Hex', () => {
     expect(declarations(`${prefix}-popup`)).toMatchObject({ width: '3.12rem', 'min-width': '3.12rem', 'flex-shrink': '0' });
-    expect(declarations(`${prefix}-custom-panel`)).toMatchObject({ width: '3.12rem', 'min-width': '3.12rem', flex: 'none' });
+    expect(declarations(`${prefix}-custom-panel`)).toMatchObject({ width: '100%', 'min-width': '100%', flex: 'none' });
     const panel = document.createElement('div');
     panel.className = 'c7n-pro-color-picker-popup-view-gradient';
     panel.innerHTML = '<div class="c7n-pro-color-picker-custom-panel"></div>';
-    expect(styles(panel.firstElementChild, ['width', 'min-width', 'left', 'display'])).toEqual({ width: '3.12rem', 'min-width': '3.12rem', left: 'calc(3.12rem + 4px)', display: 'none' });
+    expect(styles(panel.firstElementChild, ['width', 'min-width', 'left', 'display'])).toEqual({ width: '100%', 'min-width': '100%', left: 'calc(3.12rem + 0.04rem)', display: 'none' });
     expect(declarations(`${prefix}-popup-view-gradient ${prefix}-custom-panel`)).not.toHaveProperty('width');
     expect(declarations(`${prefix}-popup-footer-input > ${prefix}-popup-footer-input-color:first-of-type`)).toMatchObject({ width: '0.94rem', flex: 'none' });
     expect(declarations(`${prefix}-popup-footer-input-rgba`)).toMatchObject({ 'min-width': '1.78rem' });
@@ -84,11 +84,11 @@ describe('ColorPicker layout styles', () => {
 
   it('fits the stop columns and footer widths inside the panel', () => {
     const toPixels = value => parseFloat(value) * 100;
-    const paddingWidth = value => Object.values(horizontalPadding(value)).reduce((total, side) => total + toPixels(side), 0);
-    const panelWidth = toPixels(declarations(`${prefix}-custom-panel`).width);
-    const editorPadding = paddingWidth(declarations(`${prefix}-gradient-editor`).padding);
+    const horizontalWidth = value => Object.values(horizontalPadding(value)).reduce((total, side) => total + toPixels(side), 0);
+    const panelWidth = toPixels(declarations(`${prefix}-popup`).width);
+    const editorPadding = horizontalWidth(declarations(`${prefix}-gradient-editor`).padding);
     const row = declarations(`${prefix}-stop-row`);
-    const rowPadding = paddingWidth(row.padding);
+    const rowPadding = horizontalWidth(row.padding) + horizontalWidth(row.margin);
     const columns = row['grid-template-columns'].match(/[\d.]+rem/g).map(toPixels);
     const rowWidth = columns.reduce((total, width) => total + width, 0) + toPixels(row.gap) * 2 + rowPadding;
     expect(rowWidth).toBeLessThanOrEqual(panelWidth - editorPadding);
@@ -101,15 +101,19 @@ describe('ColorPicker layout styles', () => {
     expect(declarations(`${prefix}-stop-track`)).toMatchObject({ height: '0.08rem', 'border-radius': '0.05rem' });
     expect(declarations(`${prefix}-stop`)).toMatchObject({ width: '0.14rem', height: '0.14rem', 'border-radius': '50%' });
     expect(declarations(`${prefix}-gradient-preview`)).toEqual({});
-    expect(declarations(`${prefix}-stop-list-header`)).toMatchObject({ display: 'flex', 'justify-content': 'space-between' });
+    const row = declarations(`${prefix}-stop-row`);
+    expect(declarations(`${prefix}-stop-list-header`)).toMatchObject({
+      display: 'grid',
+      'grid-template-columns': row['grid-template-columns'],
+      gap: row.gap,
+    });
   });
 
   it('protects numeric widths and gives alpha and stop inputs 8px padding', () => {
     expect(declarations(`${prefix}-preset-opacity`)).toMatchObject({ padding: '0.08rem 0.16rem' });
     expect(declarations(`${prefix}-preset-opacity input`)).toMatchObject({ width: '0.64rem', flex: 'none', padding: '0.02rem 0.08rem' });
     expect(declarations(`${prefix}-preset-opacity input[type='number']`)).toMatchObject({ appearance: 'textfield' });
-    expect(declarations(`${prefix}-stop-row`)).toMatchObject({ 'grid-template-columns': '0.54rem minmax(1.56rem, 1fr) 0.28rem' });
-    expect(declarations(`${prefix}-stop-row`)).not.toHaveProperty('padding');
+    expect(declarations(`${prefix}-stop-row`)).toMatchObject({ 'grid-template-columns': '0.64rem minmax(1.56rem, 1fr) 0.28rem' });
     expect(declarations(`${prefix}-stop-row input[type='number']`)).toEqual({ appearance: 'textfield' });
     expect(declarations(`${prefix}-stop-row ${prefix}-stop-alpha`)).toMatchObject({ width: '0.52rem', flex: 'none' });
     expect(declarations(`${prefix}-stop-row input`)).toMatchObject({ padding: '0.02rem 0.08rem' });
@@ -122,7 +126,7 @@ describe('ColorPicker layout styles', () => {
     container.innerHTML = `
       <div class="c7n-pro-color-picker-stop-row">
         <div class="c7n-pro-color-picker-stop-position"><input type="number" /><span>%</span></div>
-        <div class="c7n-pro-color-picker-stop-color-alpha"><input class="c7n-pro-color-picker-stop-color" />
+        <div class="c7n-pro-color-picker-stop-color-alpha"><span class="c7n-pro-color-picker-stop-color-preview"></span><input class="c7n-pro-color-picker-stop-color" />
         <input class="c7n-pro-color-picker-stop-alpha" type="text" inputmode="decimal" /></div><button></button>
       </div>
       <div class="c7n-pro-color-picker-preset-opacity"><span></span><div></div><input type="number" /></div>
@@ -133,7 +137,10 @@ describe('ColorPicker layout styles', () => {
         </div>
       </div>`;
     container.querySelectorAll(`${prefix}-stop-row input, ${prefix}-preset-opacity input`).forEach(input => {
-      expect(padding(input)).toEqual({ left: '0.08rem', right: input.parentElement.classList.contains('c7n-pro-color-picker-stop-position') ? '0.24rem' : '0.08rem' });
+      expect(padding(input)).toEqual({
+        left: input.matches(`${prefix}-stop-color`) ? '0.28rem' : '0.08rem',
+        right: input.matches(`${prefix}-stop-position input`) ? '0.24rem' : '0.08rem',
+      });
     });
     container.querySelectorAll(`${prefix}-popup-footer-input-rgba input`).forEach(input => {
       expect(padding(input)).toEqual({ left: '0.04rem', right: '0.04rem' });
@@ -155,7 +162,8 @@ describe('ColorPicker layout styles', () => {
       });
       expect(shared).toHaveLength(1);
     });
-    expect(declarations(`${prefix}-stop-row-active ${prefix}-stop-position input`)).toMatchObject({ 'border-color': '#3f51b5' });
+    expect(declarations(`${prefix}-stop-row-active`)).toHaveProperty('background-color');
+    expect(declarations(`${prefix}-stop-row-active input:not(:focus)`)).toMatchObject({ 'border-color': '#e0e0e0' });
     expect(declarations(`${prefix}-stop-active`)).toMatchObject({ 'z-index': '1', 'box-shadow': '0 0 0 2px #3f51b5' });
     expect(declarations(`${prefix}-stop:focus-visible`)).toMatchObject({ outline: '2px solid #3f51b5', 'outline-offset': '2px' });
     expect(declarations(`${prefix}-stop-row button:hover:not(:disabled):not([aria-disabled='true'])`)).toMatchObject({ color: '#3f51b5' });

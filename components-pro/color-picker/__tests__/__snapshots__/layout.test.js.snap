@@ -34,8 +34,9 @@ Object {
     "align-items": "center",
     "display": "grid",
     "gap": "0.08rem",
-    "grid-template-columns": "0.54rem minmax(1.56rem, 1fr) 0.28rem",
-    "margin": "0.06rem 0",
+    "grid-template-columns": "0.64rem minmax(1.56rem, 1fr) 0.28rem",
+    "margin": "0 -0.16rem",
+    "padding": "0.06rem 0.16rem",
   },
   "track": Object {
     "background-color": "#fff",

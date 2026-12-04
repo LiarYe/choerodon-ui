@@ -516,7 +516,6 @@ export class ModalContainerClass extends Component<ModalContainerProps> implemen
       const {
         drawerTransitionName = context.getConfig('drawerTransitionName'),
         drawer,
-        key,
         transitionAppear = true,
         mask,
         maskClosable = context.getConfig('modalMaskClosable'),
@@ -584,6 +583,7 @@ export class ModalContainerClass extends Component<ModalContainerProps> implemen
           };
         }
       }
+      const { key, ...modalProps } = props;
       const wrapperClassName = classNames(props.drawer ? `${prefixCls}-drawer` : `${prefixCls}-pristine`, {
         [`${prefixCls}-embedded`]: isEmbeddedContainer,
       });
@@ -599,9 +599,10 @@ export class ModalContainerClass extends Component<ModalContainerProps> implemen
           onEnd={this.handleAnimationEnd}
         >
           <Modal
+            key={key}
             eventKey={key}
             mousePosition={ModalManager.mousePosition}
-            {...props}
+            {...modalProps}
             style={style}
             active={index === activeModalIndex || (isTop && !mask && index > activeModalIndex)}
             onTop={mask || drawer ? undefined : this.handleModalTopChange}

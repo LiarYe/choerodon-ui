@@ -40,6 +40,7 @@ components/**/*.jsx
 components/**/*.d.ts
 components/style/core/fonts
 components-pro/**/*.js
+!components-pro/select/test-utils/selected-data-cases.js
 components-pro/**/*.jsx
 components-dataset/**/*.jsx
 components-dataset/**/*.js
