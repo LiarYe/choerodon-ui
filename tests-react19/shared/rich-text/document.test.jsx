@@ -18,7 +18,7 @@ const click = name => act(() => { fireEvent.click(ui.getByText(name, { selector:
 const saved = () => { click('保存全文'); return JSON.parse(ui.getByLabelText('已保存的操作').textContent); };
 
 function mount(element) {
-  act(() => { if (legacy) ReactDOM.render(element, host); else root.render(element); });
+  act(() => { if (legacy) ReactDOM.render(element, host); else root.render(<React.StrictMode>{element}</React.StrictMode>); });
 }
 
 beforeEach(() => {
@@ -204,6 +204,11 @@ test('undo and redo work within one record but never undo initial contents or re
   const initial = first.getContents().ops;
   act(() => { first.history.undo(); });
   expect(first.getContents().ops).toEqual(initial);
+  // Leave an undoable deletion behind when the later edit moves to the redo stack.
+  act(() => { first.insertText(0, '旧', 'user'); });
+  first.history.cutoff();
+  act(() => { first.deleteText(0, 1, 'user'); });
+  first.history.cutoff();
   act(() => { first.insertText(0, '改', 'user'); });
   const edited = first.getContents().ops;
   expect(data.current.get('content')).toEqual(edited);
@@ -212,11 +217,56 @@ test('undo and redo work within one record but never undo initial contents or re
   act(() => { first.history.redo(); });
   expect(data.current.get('content')).toEqual(edited);
   act(() => { first.history.undo(); });
-  act(() => { data.current = data.get(1); });
+  const previous = data.current;
+  const next = data.get(1);
+  expect(first.history.stack.undo.length).toBeGreaterThan(0);
+  expect(previous.get('content')).toEqual(initial);
+  expect(next.get('content')).toEqual(initial);
+  act(() => { data.current = next; });
   const second = editor();
-  act(() => { second.history.redo(); second.history.undo(); });
+  act(() => { second.history.undo(); });
+  expect(previous.get('content')).toEqual(initial);
+  expect(next.get('content')).toEqual(initial);
+  expect(second.getContents().ops).toEqual(initial);
+  act(() => { second.history.redo(); });
   expect(second.getContents().ops).toEqual(initial);
   expect(data.current.dirty).toBe(false);
+  act(() => { second.insertText(0, '新', 'user'); });
+  expect(data.current.get('content')).not.toEqual(initial);
+  act(() => { second.history.undo(); });
+  expect(data.current.get('content')).toEqual(initial);
+});
+
+test('editor ref follows the active registered module and clears on unmount', () => {
+  const saveRef = jest.fn();
+  mount(<BaseEditor saveRef={saveRef} modules={{ instanceMarker: { label: 'ref 编辑器' } }} />);
+  const refs = () => saveRef.mock.calls.map(([ref]) => ref);
+  expect(refs().slice(-1)[0].getEditor()).toBe(editor('ref 编辑器'));
+  mount(null);
+  expect(refs().map(Boolean)).toEqual(legacy ? [true, false] : [true, false, true, false]);
+});
+
+test('only the live editor retains one capture listener per image event', () => {
+  mount(null);
+  const add = jest.spyOn(EventTarget.prototype, 'addEventListener');
+  const remove = jest.spyOn(EventTarget.prototype, 'removeEventListener');
+  const registrations = (spy, type) => spy.mock.calls.flatMap(([event, fn, capture], i) =>
+    event === type && capture === true && spy.mock.instances[i].classList?.contains('ql-editor')
+      ? [[spy.mock.instances[i], fn]] : []);
+  try {
+    mount(<BaseEditor modules={{ imageDropAndPaste: true, instanceMarker: { label: '监听编辑器' } }} />);
+    const live = editor('监听编辑器').root;
+    for (const type of ['paste', 'drop']) {
+      const removed = registrations(remove, type);
+      const active = registrations(add, type).filter(([el, fn]) => !removed.some(([node, cb]) => node === el && cb === fn));
+      expect(active.map(([el]) => el)).toEqual([live]);
+    }
+    mount(null);
+    for (const type of ['paste', 'drop']) expect(registrations(remove, type)).toEqual(registrations(add, type));
+  } finally {
+    add.mockRestore();
+    remove.mockRestore();
+  }
 });
 
 test('switching fields on the same record starts a new document even with identical ops', () => {

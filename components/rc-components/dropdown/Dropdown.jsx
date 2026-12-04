@@ -1,5 +1,4 @@
 import React, { cloneElement, Component } from 'react';
-import ReactDOM from 'react-dom';
 import Trigger from '../trigger';
 import placements from './placements';
 import { pxToRem } from '../../_util/UnitConvertor';
@@ -108,7 +107,7 @@ export default class Dropdown extends Component {
   afterVisibleChange = (visible) => {
     if (visible && this.getMinOverlayWidthMatchTrigger()) {
       const overlayNode = this.getPopupDomNode();
-      const rootNode = ReactDOM.findDOMNode(this);
+      const rootNode = this.getTriggerNode();
       if (rootNode && overlayNode && rootNode.offsetWidth > overlayNode.offsetWidth) {
         overlayNode.style.minWidth = pxToRem(rootNode.offsetWidth, true);
         if (this.trigger && this.trigger._component && this.trigger._component.alignInstance) {

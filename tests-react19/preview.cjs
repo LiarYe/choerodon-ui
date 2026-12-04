@@ -14,7 +14,10 @@ if (process.argv.includes('--react16') || process.argv.includes('--b7') || !vers
   throw new Error(`Root React is ${version}. For React 16 comparisons, run the preview from a React 16 baseline checkout.`);
 }
 const defaultEntry = './preview/main.tsx';
-const entry = process.argv.includes('--b10-resize-upload') ? './preview/b10-resize-upload.jsx' : defaultEntry;
+const c7fEntry = process.argv.includes('--c7f') ? './preview/c7f.jsx' : defaultEntry;
+const calendarEntry = process.argv.includes('--c7f-calendar') ? './preview/c7f-calendar.jsx' : c7fEntry;
+const refsEntry = process.argv.includes('--c7a-refs') ? './preview/c7a-refs.jsx' : calendarEntry;
+const entry = process.argv.includes('--b10-resize-upload') ? './preview/b10-resize-upload.jsx' : refsEntry;
 const tableFormEntry = process.argv.includes('--b10-table-form') ? './preview/b10-table-form.jsx' : entry;
 const demo = process.argv.includes('--p1-transfer') ? './preview/p1-transfer.jsx' : tableFormEntry;
 const compiler = webpack({

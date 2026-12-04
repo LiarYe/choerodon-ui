@@ -94,6 +94,21 @@ import DataSet from '../data-set';
 import { TransportProps } from '../data-set/Transport';
 import { FormProps } from '../form/Form';
 
+// Virtual droppables don't receive a DOM placeholder. Measure the active row
+// (possibly a portal clone) within its DnD context, not a target-table record.
+function VirtualDropSpace({ id, contextId, headerHeight }: { id: string; contextId: string; headerHeight: number }) {
+  const [rowHeight, setRowHeight] = React.useState(0);
+  React.useLayoutEffect(() => {
+    const row = document.querySelector(`[data-rfd-draggable-context-id="${CSS.escape(contextId)}"][data-rfd-draggable-id="${CSS.escape(id)}"]`);
+    if (row) {
+      const { marginTop, marginBottom } = getComputedStyle(row);
+      setRowHeight(row.getBoundingClientRect().height + parseFloat(marginTop) + parseFloat(marginBottom));
+    }
+  }, [id, contextId]);
+  // Grow the native scroll frame tracked by DnD, not the translated rows.
+  return <div aria-hidden style={{ height: headerHeight + rowHeight, pointerEvents: 'none' }} />;
+}
+
 export interface TableLocale {
   emptyMessage?: string;
   loading?: string;
@@ -310,7 +325,7 @@ export interface TableProps extends StandardProps {
   rowDraggable?: boolean;
   onDragStart?: (initial: DragStart, provided: ResponderProvided) => void;
   onDragEnd?: (result: DropResult, provided: ResponderProvided, data: object) => void;
-  onDragEndBefore?: (result: DropResult, provided: ResponderProvided) => boolean;
+  onDragEndBefore?: (result: DropResult, provided: ResponderProvided) => boolean | DropResult | Promise<boolean | DropResult>;
   /**
    * 是否自定义 DragDropContenxt，配合 rowDraggable 属性一起使用。开启后，使用 choerodon-ui 导出的 DragDropContext 可以实现表格与表格之间的拖拽
    */
@@ -3595,20 +3610,23 @@ export default class PerformanceTable extends React.Component<TableProps, TableS
       const { width } = this.state;
       const renderDroppable = (provided: DroppableProvided, snapshot: DroppableStateSnapshot) => (
         <div
-          style={customDragDropContenxt ? { width } : undefined}
+          style={virtualized ? { width, height, overflow: 'auto' } : customDragDropContenxt ? { width } : undefined}
           ref={provided.innerRef}
           {...provided.droppableProps}
         >
           <LiftedRowContext.Provider value={this.getLiftedRow(snapshot.draggingFromThisWith)}>
             {body}
           </LiftedRowContext.Provider>
-          {provided.placeholder}
+          {virtualized && snapshot.isUsingPlaceholder && !snapshot.draggingFromThisWith && snapshot.draggingOverWith && (
+            <VirtualDropSpace id={snapshot.draggingOverWith} contextId={provided.droppableProps['data-rfd-droppable-context-id']} headerHeight={headerHeight} />
+          )}
+          {!virtualized && provided.placeholder}
         </div>
       );
-      if (customDragDropContenxt) {
-        return (
-          <Droppable
-            droppableId={this.tableStore.node.props.id || 'table'}
+      if (customDragDropContenxt || virtualized) {
+        const droppable = (
+          <Droppable mode={virtualized ? 'virtual' : 'standard'}
+            droppableId={(customDragDropContenxt && this.props.id) || 'table'}
             key="table"
             renderClone={(provided: DraggableProvided, snapshot: DraggableStateSnapshot, rubric: DraggableRubric) => {
               const { draggableId, source: { index } } = rubric;
@@ -3623,6 +3641,7 @@ export default class PerformanceTable extends React.Component<TableProps, TableS
                   {...provided.draggableProps}
                   {...provided.dragHandleProps}
                   ref={provided.innerRef}
+                  className={this.addPrefix('drag-clone')}
                   style={{...provided.draggableProps.style, width, overflow: 'hidden'}}
                 >
                   {draggingRow}
@@ -3632,6 +3651,9 @@ export default class PerformanceTable extends React.Component<TableProps, TableS
           >
             {renderDroppable}
           </Droppable>
+        );
+        return customDragDropContenxt ? droppable : (
+          <DragDropContext onDragStart={this.handleDragStart} onDragEnd={this.handleDragEnd}>{droppable}</DragDropContext>
         );
       }
       return (

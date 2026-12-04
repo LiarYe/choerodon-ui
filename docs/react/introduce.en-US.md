@@ -51,8 +51,11 @@ We provide `choerodon-ui.js` `choerodon-ui.css` and `choerodon-ui.min.js` `choer
 ## Usage
 
 ```jsx
+import React from 'react';
+import { createRoot } from 'react-dom/client';
 import { DatePicker } from 'choerodon-ui';
-ReactDOM.render(<DatePicker />, mountNode);
+
+createRoot(mountNode).render(<DatePicker />);
 ```
 
 And import stylesheets manually:

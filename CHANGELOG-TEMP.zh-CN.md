@@ -1,3 +1,12 @@
+## 2026-12-04
+
+- 修复 Pro Table 虚拟单元格的外部 ref 与测量回调不能同时生效、拖拽副本列边界与原行错位，以及树节点移回根层时误挂到无业务 ID 记录下的问题。
+- 修复 PerformanceTable 虚拟行拖出可视区后副本消失、跨表拖到末尾时缺少占位空间的问题；拖入空表或取消拖动不会留下占位。Board 的未分组列不再与业务分组值 `_empty` 冲突。
+- 在 React 19 下，Calendar、Dropdown、Cascader、TimePicker、Rate、Steps 等组件改用实际 DOM 节点处理定位、测量和滚动；Select 和 TreeSelect 卸载时不再调用旧 React DOM 接口。
+- 修复 Slider 在拖动中卸载后仍保留文档监听、InputNumber 触屏长按松手后额外步进的问题。ImageCrop 非上传模式下，同一图片稍后传入 `onOk` 即可打开裁剪窗，导出后父组件重新渲染不会再次开窗。
+- 修复基础 List 的公开类型引用 React 19 已移除的 `ReactText`，行键仍为 `string | number`。修复 `Form.Item` 包裹 `ItemGroup` 时默认标签帮助图标缺失的问题，保留普通字段的 `showHelp` 覆盖顺序。
+- 补充 React 19 回归用例和浏览器示例，覆盖虚拟表格拖拽、Transfer 懒加载后的选中状态，以及富文本切换记录后的撤销历史和异步粘图隔离。中英文 README 和入门文档的挂载示例改用 `createRoot`。
+
 ## 2026-12-03
 
 - 将 TSX 和库内 JSX 切换到 React 19 的自动 JSX 转换，同步调整 Jest 和 webpack 配置。ES 与 CommonJS 产物均使用 `react/jsx-runtime`，基础库和 Pro 的发布包不内置第二份 React 或 React DOM。

@@ -55,6 +55,11 @@ export default function EditorDemo({ initialContent = history, title = 'P4/P5 �
     <RichText toolbar="none" dataSet={other} name="content" options={secondary} />
     <button type="button" onClick={() => { field.current.focus(); setEditorOps(JSON.stringify(field.current.element.getContents().ops)); }}>聚焦并读取编辑器</button>
     <pre aria-label="编辑器全文">{editorOps}</pre>
+    <button type="button" onClick={() => {
+      const content = [...history, { insert: '\n' }];
+      data.loadData([{ content }, { content }]);
+    }}>载入两条同文记录</button>
+    <button type="button" onClick={() => { data.current = data.get(data.current === data.get(0) ? 1 : 0); }}>切换记录</button>
     <button type="button" onClick={save}>保存全文</button>
     <button type="button" disabled={saved === undefined} onClick={reload}>重载全文</button>
     <button type="button" onClick={() => data.current.set('content', [{ insert: '外部赋值' }])}>外部赋值</button>

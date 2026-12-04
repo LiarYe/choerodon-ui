@@ -173,6 +173,12 @@ const Item: IItem = observer((props: ItemProps): ReactElement<any> | null => {
       className: classNames(props.className, className, prefixCls),
       ...fieldProps,
     };
+    if (fieldElementProps.showHelp === undefined) {
+      const { defaultProps } = child.type as { defaultProps?: Partial<FormFieldProps> };
+      if (defaultProps?.showHelp !== undefined) {
+        fieldElementProps.showHelp = defaultProps.showHelp;
+      }
+    }
     const intlFieldOutput = (child.type as any).displayName === 'IntlField' && (fieldProps as any).displayOutput;
     if ([LabelLayout.none, LabelLayout.float, LabelLayout.placeholder].includes(labelLayout)) {
       return (

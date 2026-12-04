@@ -52,7 +52,8 @@ function Preview({ hash }: { hash: string }) {
 
 const root = createRoot(document.getElementById('root')!);
 function render() {
-  root.render(<Preview hash={window.location.hash} />);
+  const preview = <Preview hash={window.location.hash} />;
+  root.render(window.location.hash === '#/p4-p5' ? <React.StrictMode>{preview}</React.StrictMode> : preview);
 }
 window.addEventListener('hashchange', render);
 render();

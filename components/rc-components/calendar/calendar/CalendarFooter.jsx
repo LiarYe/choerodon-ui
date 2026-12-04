@@ -1,5 +1,4 @@
 import React from 'react';
-import ReactDOM from 'react-dom';
 import createReactClass from 'create-react-class';
 import toFragment from '../../util/Children/mapSelf';
 import cx from 'classnames';
@@ -12,8 +11,12 @@ const CalendarFooter = createReactClass({
     this.props.onSelect(value);
   },
 
+  saveRoot(root) {
+    this.rootInstance = root;
+  },
+
   getRootDOMNode() {
-    return ReactDOM.findDOMNode(this);
+    return this.rootInstance;
   },
 
   render() {
@@ -46,7 +49,7 @@ const CalendarFooter = createReactClass({
         [`${prefixCls}-footer-show-ok`]: okBtn,
       });
       footerEl = (
-        <div className={cls}>
+        <div ref={this.saveRoot} className={cls}>
           {extraFooter}
           {footerBtn}
         </div>);

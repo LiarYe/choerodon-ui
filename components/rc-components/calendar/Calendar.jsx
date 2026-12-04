@@ -1,5 +1,4 @@
 import React, { cloneElement } from 'react';
-import ReactDOM from 'react-dom';
 import createReactClass from 'create-react-class';
 import noop from 'lodash/noop';
 import KeyCode from '../../_util/KeyCode';
@@ -174,7 +173,7 @@ const Calendar = createReactClass({
     props.onPanelChange(value || state.value, mode);
   },
   getRootDOMNode() {
-    return ReactDOM.findDOMNode(this);
+    return this.rootInstance;
   },
   openTimePicker() {
     this.onPanelChange(null, 'time');

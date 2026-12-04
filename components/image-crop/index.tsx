@@ -298,6 +298,9 @@ const ImgCrop = forwardRef(function ImgCrop(props: ImgCropProps, ref) {
   /**
    * Upload
    */
+  const uploadElement: React.ReactElement<UploadProps> = Array.isArray(children) ? children[0] : children;
+  const hasUploadElement = !!(uploadElement && uploadElement.props && uploadElement.type === Upload);
+
   const renderUpload = useCallback(() => {
     const upload: React.ReactElement<UploadProps> = Array.isArray(children) ? children[0] : children;
     if (upload && upload.props && upload.type === Upload) {
@@ -336,20 +339,31 @@ const ImgCrop = forwardRef(function ImgCrop(props: ImgCropProps, ref) {
         },
       };
     }
-    if (imageSrc && (typeof window !== 'undefined')) {
-      const newimage = new Image();
-      newimage.src = imageSrc;
-      newimage.crossOrigin = 'anonymous';
-      newimage.onload = function () {
-        const canvas = imageToCanvas(newimage);
-        if (canvas) {
-          if (isFunction(onModalOk) && canvas) {
-            setSrc(canvas.toDataURL());
-          }
-        }
-      };
-    }
   }, [beforeCrop, children]);
+
+  /**
+   * Load the `src` image into a canvas outside of the render phase.
+   * Doing it while rendering makes every re-render re-open the modal which was
+   * just closed by `closeModal`.
+   */
+  const hasModalOk = isFunction(onModalOk);
+  useEffect(() => {
+    if (!imageSrc || hasUploadElement || !hasModalOk || typeof window === 'undefined') {
+      return undefined;
+    }
+    const newimage = new Image();
+    newimage.crossOrigin = 'anonymous';
+    newimage.onload = function () {
+      const canvas = imageToCanvas(newimage);
+      if (canvas) {
+        setSrc(canvas.toDataURL());
+      }
+    };
+    newimage.src = imageSrc;
+    return () => {
+      newimage.onload = null;
+    };
+  }, [imageSrc, hasUploadElement, hasModalOk]);
 
   /**
    * EasyCrop
@@ -483,7 +497,7 @@ const ImgCrop = forwardRef(function ImgCrop(props: ImgCropProps, ref) {
       }
     }
 
-  }, [hasRotate, onClose, rotateVal]);
+  }, [hasRotate, onClose, onModalOk, rotateVal]);
 
   const RenderCrop = (
     <EasyCrop

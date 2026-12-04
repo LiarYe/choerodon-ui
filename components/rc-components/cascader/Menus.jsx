@@ -1,6 +1,5 @@
 import React, { Component } from 'react';
 import arrayTreeFilter from 'array-tree-filter';
-import { findDOMNode } from 'react-dom';
 import isOverflow from 'choerodon-ui/pro/lib/overflow-tip/util';
 import { hide, show } from 'choerodon-ui/pro/lib/tooltip/singleton';
 import ConfigContext from '../../config-provider/ConfigContext';
@@ -222,9 +221,8 @@ export default class Menus extends Component {
     // scroll into view
     const optionsLength = this.getShowOptions().length;
     for (let i = 0; i < optionsLength; i++) {
-      const itemComponent = this.menuItems[i];
-      if (itemComponent) {
-        const target = findDOMNode(itemComponent);
+      const target = this.menuItems[i];
+      if (target) {
         target.parentNode.scrollTop = target.offsetTop;
       }
     }

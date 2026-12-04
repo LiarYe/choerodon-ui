@@ -579,7 +579,12 @@ export default class InputNumber extends Component {
     this.stop();
     if (e) {
       e.persist();
-      e.preventDefault();
+      // React 19 registers the touch listeners as passive, so preventDefault() on the
+      // synthetic event is ignored and logged as an error. The handler element already
+      // prevents the default action with a native non-passive listener.
+      if (e.type !== 'touchstart') {
+        e.preventDefault();
+      }
     }
     const props = this.props;
     if (props.disabled) {

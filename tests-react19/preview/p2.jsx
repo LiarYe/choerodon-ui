@@ -16,6 +16,16 @@ const makeSet = (names, tree) => new DataSet({
   ...(tree && { idField: 'id', parentField: 'parentId' }),
   fields, data: rows(names),
 });
+function makeTreeSet(nested) {
+  const [a, b] = rows(['A', 'B']);
+  const ds = new DataSet({
+    primaryKey: 'id', paging: false, selection: false, fields,
+    ...(nested ? { childrenField: 'nodes', data: [{ ...a, nodes: [b] }] }
+      : { idField: 'id', parentField: 'parentId', data: [a, { ...b, parentId: a.id }] }),
+  });
+  ds.create({ name: 'C' }, ds.length);
+  return ds;
+}
 const columns = fields.map(({ name, label }) => ({ title: label, key: name, dataIndex: name, width: 92 }));
 const sides = ['source', 'target'];
 
@@ -25,8 +35,9 @@ function TableScenario({ scenario }) {
   const publicPair = scenario === 'public-pair';
   const Context = publicPair ? PublicDragDropContext : DragDropContext;
   const virtual = scenario === 'virtual' || scenario === 'virtual-default';
-  const tree = scenario === 'tree';
-  const [sets] = useState(() => ({ source: makeSet(virtual ? Array.from({ length: 100 }, (_, i) => `行${i}`) : ['A', 'B', 'C'], tree), target: makeSet(['D', 'E']) }));
+  const treeFixture = scenario === 'tree-nested' || scenario === 'tree-new-root';
+  const tree = scenario === 'tree' || treeFixture;
+  const [sets] = useState(() => ({ source: treeFixture ? makeTreeSet(scenario === 'tree-nested') : makeSet(virtual ? Array.from({ length: 100 }, (_, i) => `行${i}`) : ['A', 'B', 'C'], tree), target: makeSet(['D', 'E']) }));
   const [data, setData] = useState(() => ({ source: rows(['A', 'B', 'C']), target: rows(['D', 'E']) }));
   const [message, report] = useState('就绪');
   const endPair = ({ source, destination, reason, draggableId }) => {
@@ -69,15 +80,56 @@ function TableScenario({ scenario }) {
     {publicPair && <Observer>{() => <p>{sides.map((id, i) => (
       <span key={id}>{i ? ' 右表：' : '左表：'}{sets[id].map(r => r.get('name')).join('、') || '空'}</span>
     ))}</p>}</Observer>}
+    {treeFixture && <Observer>{() => <output id="p2-tree-data">{JSON.stringify({
+      roots: sets.source.treeData.map(r => r.get('name')),
+      records: Object.fromEntries(sets.source.map(r => [r.get('name'), {
+        id: r.get('id'), parentId: r.get('parentId'), parent: r.parent?.get('name'),
+        children: (r.children || []).map(child => child.get('name')),
+      }])),
+    })}</output>}</Observer>}
     <output id="p2-result">{message}</output></>;
 }
 
-const scenarios = { pro: 'Pro 单表', 'pro-pair': 'Pro 跨表', 'public-pair': '公开 Context 跨表拖拽', perf: 'Performance 单表', 'perf-pair': 'Performance 跨表', veto: 'Pro 否决', rewrite: 'Pro 改写', virtual: 'Pro 虚拟行自定义 clone', 'virtual-default': 'Pro 虚拟行默认 clone', tree: 'Pro 树合并' };
+const perfColumns = columns.map((column, i) => ({ ...column, resizable: i === 0 }));
+function PerfAcceptance({ virtual, virtualPair }) {
+  const [pair, setPair] = useState(!!virtualPair);
+  const [gate, setGate] = useState(false);
+  const [resolve, setResolve] = useState(null);
+  const [commits, setCommits] = useState(0);
+  const [data, setData] = useState(() => ({ source: rows(virtual ? Array.from({ length: 100 }, (_, i) => `行${i}`) : ['A', 'B', 'C']), target: rows(virtualPair === 'empty' ? [] : virtualPair ? Array.from({ length: 12 }, (_, i) => `目标${i}`) : ['D', 'E']) }));
+  const commit = next => { setData(next); setCommits(n => n + 1); };
+  const decide = allow => { resolve(allow); setResolve(null); };
+  return <>
+    <label><input type="checkbox" checked={pair} onChange={e => setPair(e.target.checked)} />跨表模式</label>
+    <label><input type="checkbox" checked={gate} onChange={e => setGate(e.target.checked)} />异步审批</label>
+    {resolve && <><button type="button" onClick={() => decide(false)}>否决</button><button type="button" onClick={() => decide(true)}>放行</button></>}
+    <PublicDragDropContext onDragEnd={({ source, destination }) => {
+      if (!destination) return;
+      const next = { source: [...data.source], target: [...data.target] };
+      next[destination.droppableId].splice(destination.index, 0, next[source.droppableId].splice(source.index, 1)[0]);
+      commit(next);
+    }}>
+      <div style={{ display: 'flex', gap: 12 }}>
+        {(pair ? sides : ['source']).map(id => (
+          <div key={id} data-side={id} style={{ width: pair ? '48%' : '100%' }}>
+            <PerformanceTable id={id} rowKey="id" rowDraggable virtualized={virtual} shouldUpdateScroll={!virtual} customDragDropContenxt={pair}
+              data={data[id]} columns={perfColumns} height={230}
+              onDragEndBefore={gate ? () => new Promise(done => { setResolve(() => done); }) : undefined}
+              onDragEnd={(_result, _provided, sorted) => commit({ ...data, [id]: sorted })} />
+          </div>
+        ))}
+      </div>
+    </PublicDragDropContext>
+    <output id="perf-state">{JSON.stringify({ commits, source: data.source.map(r => r.id), target: data.target.map(r => r.id) })}</output>
+  </>;
+}
+
+const scenarios = { 'perf-virtual-pair': 'Performance 双虚拟表', 'perf-virtual-empty': 'Performance 空虚拟目标', 'perf-switch': 'Performance 模式切换与审批', 'perf-virtual': 'Performance 虚拟拖放', pro: 'Pro 单表', 'pro-pair': 'Pro 跨表', 'public-pair': '公开 Context 跨表拖拽', perf: 'Performance 单表', 'perf-pair': 'Performance 跨表', veto: 'Pro 否决', rewrite: 'Pro 改写', virtual: 'Pro 虚拟行自定义 clone', 'virtual-default': 'Pro 虚拟行默认 clone', tree: 'Pro 树合并', 'tree-nested': 'Pro 嵌套子节点', 'tree-new-root': 'Pro 无 ID 新根' };
 export default function P2Demo() {
   const params = new URLSearchParams(window.location.search);
   const [scenario, setScenario] = useState(params.get('scenario') || 'lists');
   return <section id="p2"><h2>P2 拖拽</h2>
     <label>表格场景 <select value={scenario} onChange={e => setScenario(e.target.value)}><option value="lists">列表拖拽</option>{Object.entries(scenarios).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select></label>
-    {scenario === 'lists' ? <P2ListDrag /> : <TableScenario key={scenario} scenario={scenario} />}
+    {scenario === 'lists' ? <P2ListDrag /> : (scenario === 'perf-switch' || scenario.startsWith('perf-virtual')) ? <PerfAcceptance key={scenario} virtual={scenario !== 'perf-switch'} virtualPair={scenario.split('-')[2]} /> : <TableScenario key={scenario} scenario={scenario} />}
   </section>;
 }

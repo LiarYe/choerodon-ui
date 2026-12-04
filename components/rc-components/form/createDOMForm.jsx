@@ -1,4 +1,3 @@
-import ReactDOM from 'react-dom';
 import scrollIntoView from 'dom-scroll-into-view';
 import has from 'lodash/has';
 import createBaseForm from './createBaseForm';
@@ -52,8 +51,6 @@ function getScrollableContainer(n) {
 
 function getFieldNode(instance) {
   if (instance.nodeType === 1) return instance;
-  // Keep the original root for legacy composites, including wrapped inputs.
-  if (ReactDOM.findDOMNode && instance.isReactComponent) return ReactDOM.findDOMNode(instance);
   return typeof instance.getRootDomNode === 'function' ? instance.getRootDomNode() : instance.input;
 }
 

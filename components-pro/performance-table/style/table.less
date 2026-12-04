@@ -41,6 +41,11 @@
     }
   }
 
+  // A portal clone must not intercept wheel events meant for the virtual body.
+  &-drag-clone &-row * {
+    pointer-events: none;
+  }
+
   &-hover &-row-header:hover {
     background: @performance-table-header-bg;
   }

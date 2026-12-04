@@ -2675,6 +2675,11 @@ export default class Table extends DataSetComponent<TableProps> {
                 }
               } else {
                 currentRecord.set(parentField, undefined);
+                // Clearing parentField may match a newly created record with no idField value.
+                if (currentRecord.parent) {
+                  this.removeSourceRecord(currentRecord);
+                  currentRecord.parent = undefined;
+                }
                 this.moveTreeRoot(currentRecord, destinationRecord, destination.index > source.index);
               }
               this.clearSortInfo();

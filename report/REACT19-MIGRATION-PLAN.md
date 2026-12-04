@@ -1,6 +1,6 @@
 # React 19 升级计划
 
-**下一步：C7a，在浏览器中验收 Pro Table 的真实业务交互。** 在 `react-19-feature` 分支执行；`master` 继续维护 React 16。本文的“切根”指把仓库根工程的 React 和 ReactDOM 一次性升级到 19，不发布 React 18 过渡版，也不新增长期双版本兼容层。
+**下一步：D1，干净环境整库回归。** 在 `react-19-feature` 分支执行；`master` 继续维护 React 16。本文的“切根”指把仓库根工程的 React 和 ReactDOM 一次性升级到 19，不发布 React 18 过渡版，也不新增长期双版本兼容层。
 
 - 每次只领取一个编号。完成即将该项移入「已完成的工作」对应小节，保留计划描述、技术要求和完成条件，待办区不留副本。修改文件、实际命令、结果和未覆盖项只在交付回复中说明，计划不留执行过程。遇到阻塞，停在该项，不用跳过测试、模拟第三方包装器或放宽 peer 约束代替修复。
 - 领取待办后先定位已有用例，按该项指定的 React 版本与入口单跑。已有断言满足完成条件就不改源码；缺断言先补测试，只有行为不符才修实现。交付时给出可复跑命令、实际执行的断言和未覆盖范围；零用例、只完成编译或只看到页面均不算通过。
@@ -68,7 +68,7 @@ A、B、P 小节的 **16 / 19** 分别指根 React 16.14.0 和独立 React 19.3.
 
 **P4｜富文本入口。** 根 `react-quill` 1.3.5 → `react-quill-new@3.8.3`，其 Quill `~2.0.3` 锁 2.0.3，必需 peer `quill-delta@5.1.0`。编辑器包装器限浏览器加载，Viewer 分离，保留 `options`、toolbar hook、ref 及首次挂载前同步 `RichText.Quill.register(...)`。无 DOM 直接加载旧路径会报 `document is not defined`；[源码预览](../tests-react19/preview-p4-p5.cjs) 不代替产物验收。ES/CJS 服务端 Viewer 输出正文且不执行包装器，浏览器接管后注册模块与 Snow CSS 可用；发布声明无 `react-quill/lib` 或 Parchment 私有路径。异步注册不算兼容。
 
-**P5｜富文本数据。** 已适配 Quill 2 剪贴板及插件接口，DataSet 仍存完整 `ops[]` 或 `null`，不改存 HTML，不要求业务传 Delta 实例。[富文本用例](../tests-react19/cases/components-pro/rich-text/preview.test.jsx) 与[浏览器入口](../tests-react19/preview-p4-p5.cjs) 可复用。含图、带格式及无末尾换行的历史正文，已验从加载、局部编辑、保存到重载和 Viewer 的全文一致性，清空为 `null`；外部赋值、选区、双编辑器工具栏、单次粘图/拖图只插一张、禁用插件及 `scrollingContainer` 等移除选项的替代方式均已验收。丢数据不进 C0b；根 19 StrictMode 重挂载、同正文记录切行后异步图片及撤销历史不串行留 C7e。
+**P5｜富文本数据。** 已适配 Quill 2 剪贴板及插件接口，DataSet 仍存完整 `ops[]` 或 `null`，不改存 HTML，不要求业务传 Delta 实例。[富文本用例](../tests-react19/cases/components-pro/rich-text/preview.test.jsx) 与[浏览器入口](../tests-react19/preview-p4-p5.cjs) 可复用。含图、带格式及无末尾换行的历史正文，已验从加载、局部编辑、保存到重载和 Viewer 的全文一致性，清空为 `null`；外部赋值、选区、双编辑器工具栏、单次粘图/拖图只插一张、禁用插件及 `scrollingContainer` 等移除选项的替代方式均已验收。丢数据不进 C0b；根 19 StrictMode 重挂载及同文记录切行结果见已完成的 C7e。
 
 ### P｜切根前候选包遗留问题已关闭
 
@@ -126,16 +126,21 @@ A、B、P 小节的 **16 / 19** 分别指根 React 16.14.0 和独立 React 19.3.
 | C6｜类型 | 使用根 React 19 类型，修复 `React.JSX`、`useRef` 初值、ref 返回值和 unknown props 等类型问题。Picture 发布声明若引用 `csstype`，将其列为正式依赖；站点 TS 4.9.5 单独处理。 | 在 C5a 配置下，根 `npm run tsc -- --noEmit` 全库零错，不用 `any` 或 SWC 转译代替类型检查。 |
 | C5b｜验收正式产物 | 从干净输出目录构建 ES/CJS，不忽略 TS 错误；从 TSX 和 vendored JSX 各选一个样例检查两种格式的输出。 | 两个样例在 ES/CJS 中均引用 `react/jsx-runtime`；`node tools/tests/webpack5.test.js` 确认未打入私有 React；独立消费者能用正式产物编译 Table、CodeArea、QRCode、Picture 的公开类型。 |
 
-## 三、C：在根 React 19 上逐项改造和验收
+### C7｜根 19 真实业务交互
 
-### C7｜根 19 真实业务交互（每次领取一个子项）
+- [x] **C7a Pro Table：** 浏览器验证单表排序、跨表移动、Esc 取消；回调否决时顺序不变、改写时按返回值排序。虚拟行 clone 使用完整 `TableRow`，拖动前中后单元格对齐、列宽不变。树节点合并或提升到根后检查父子关系和顺序；覆盖原位释放、取消、`childrenField` 嵌套数据和无业务 ID 的新根节点。滚动时外部 ref 和测量 ref 必须指向同一实际单元格。
 
-- [ ] **C7a Pro Table：** 浏览器验证单表排序、跨表移动、Esc 取消；回调否决时顺序不变、改写时按返回值排序。虚拟行 clone 使用完整 `TableRow`，拖动前中后单元格对齐、列宽不变。树节点合并或提升到根后检查父子关系和顺序；覆盖原位释放、取消、`childrenField` 嵌套数据和无业务 ID 的新根节点。滚动时外部 ref 和测量 ref 必须指向同一实际单元格。
-- [ ] **C7b PerformanceTable：** 在整表实际拖动列宽，检查宽度确实变化。测试单表/跨表切换、起拖占位、落行、取消，以及虚拟源行滚出窗口后落行。默认排序随拖拽清理更新、不回跳；异步前置回调放行前不得变更数据。
-- [ ] **C7c Board 与列表：** 用键盘和指针把 Board 虚拟行跨列移动，检查两列数据和工厂回调；无未分组记录时可首次拖入空列再拖回，业务分组值不能占用 `_empty`。分别验 Upload、Tabs、Attachment 拖后顺序，Tabs 保存重载后顺序不变。复用 `tests-react19/preview-p2-table.cjs` 和 `preview-p2-list-drag.cjs`。
-- [ ] **C7d Transfer：** 用真实浏览器验证搜索后清空、移回左栏、滚出再滚回仍保留选中；距视口 501px 为占位、500px 开始挂载。使用根 observer，不恢复候选别名。
-- [ ] **C7e 富文本：** 根 19 `StrictMode` 下验证首次挂载前同步注册模块、ref 挂载与清理，工具栏和图片监听器不重复。用正文相同的两条 DataSet 记录切行，未完成的粘图、拖图和撤销历史均不能串行；新记录仍可撤销。复用 `tests-react19/preview-p3.cjs`、`preview-p4-p5.cjs`。
-- [ ] **C7f 其余兼容路径：** 扫描正式源码（含 vendored rc、Pro）的旧 Context、字符串 ref、`element.ref`、已移除的 ReactDOM API；逐个验证可执行调用，不统计历史文本。对保留版本的 `react-easy-crop`、`rmc-feedback`、`dom-lib`、`create-react-class` 分别验证裁剪导出、长按、尺寸、Calendar/Form；不顺带升级无关包。涉及监听器的路径验证 StrictMode 重挂载不会重复订阅。
+- [x] **C7b PerformanceTable：** 在整表实际拖动列宽，检查宽度确实变化。测试单表/跨表切换、起拖占位、落行、取消，以及虚拟源行滚出窗口后落行。默认排序随拖拽清理更新、不回跳；异步前置回调放行前不得变更数据。独立端口 4387 真实 Edge 的 `preview-p2-table.cjs perf` 通过：表头/正文均由 92 增至 140 px，同实例单→跨→单，虚拟行 0 落在第 23 行；pending 与否决零提交，放行一次。
+
+- [x] **C7c Board 与列表：** 根 React 19.3.1、独立端口 4393 的真实 Edge 上，`preview-p2-list-drag.cjs` 修改前基线及扩展后六个场景均通过。键盘和指针均完成 `todo → done` 及业务 `_empty` → 初始空的未分组列 → `_empty`，逐次核对源列、目标列、工厂 DataSet 与回调标识。Upload、Attachment 排序为 B,A,C；Tabs 键盘和指针排序后保存，刷新仍为 B,A,C。
+
+- [x] **C7d Transfer：** 当前工作区根 React 19.3.1、Edge 158.0.4370.45，使用根 observer，未加候选别名。`node tests-react19/preview-transfer.cjs http://localhost:4394`（默认入口）和 `node tests-react19/preview-p1-transfer.cjs http://localhost:4395`（`--p1-transfer` 独立入口）均通过：搜索清空恢复 120 行；行 1 右移再移回左栏，重新勾选，列表滚动 0 → 1120 → 0 后仍在左栏且选中。独立入口实测列表视口高 166 px，scrollTop 从 613 到 614 时，第 41 行距视口下沿由 501 px 空占位变为 500 px 已挂载，页面未滚动。
+
+- [x] **C7e 富文本：** 根 React 19.3.1、Edge 158.0.4370.45 在独立端口 4396 运行 `preview-p3.cjs` 和 `preview-p4-p5.cjs` 均通过。P4/P5 使用根 StrictMode，首次同步注册的模块可用，两套工具栏独立；对同文记录分别挂起粘图和拖图，切行后完成读取，两行全文不变，旧历史不串、新编辑可撤销。`shared/rich-text/document.test.jsx` 验证 ref 挂载、清理、重挂载，以及每个活动编辑器的粘图/拖图监听器各一份、卸载后均移除。
+
+- [x] **C7f 其余兼容路径：** 扫描正式源码（含 vendored rc、Pro）的旧 Context、字符串 ref、`element.ref`、已移除的 ReactDOM API；逐个验证可执行调用，不统计历史文本。对保留版本的 `react-easy-crop`、`rmc-feedback`、`dom-lib`、`create-react-class` 分别验证裁剪导出、长按、尺寸、Calendar/Form；不顺带升级无关包。涉及监听器的路径验证 StrictMode 重挂载不会重复订阅。`git grep` 覆盖 `components/`、`components-pro/` 已跟踪文件：已移除的 `findDOMNode`、`unmountComponentAtNode`、`unstable_renderSubtreeIntoContainer` 只剩 `table/TableRow.jsx`、`upload/IframeUploader.jsx` 的存在性判断回退和 `util/ContainerRender.jsx`、`util/getContainerRenderMixin.jsx` 两个零引用历史实现；旧 Context 只剩 `tree/contextTypes.ts` 的 `getContext` 现代实现，无 `childContextTypes`/`getChildContext`；无字符串 ref；`element.ref` 只剩 `components-pro/form/Form.tsx` 的 `getOwnPropertyDescriptor` 判断并回落 `props.ref`。改动：Dropdown、TreeSelect、TimePicker、Cascader、Rate、Slider、Steps、DOM Form 改用宿主节点或 `getRootDomNode`；Select、TreeSelect 不再调用已移除的 `unmountComponentAtNode`；ImageCrop 的图片加载移出渲染阶段；InputNumber 在 handler 上以 `{ passive: false }` 原生监听阻止默认动作，修掉 React 19 被动触摸监听引起的重复步进；Slider 卸载时无条件摘除 document 监听。`cases/components/c7f/legacy-api.test.jsx` 11/11 通过；`preview-c7f.cjs` 验 `react-easy-crop` 导出 160×160 且像素正确、`rmc-feedback` 长按单次步进与重挂载不重复订阅；`preview-c7f-calendar.cjs` 验 `dom-lib` 尺寸与 `create-react-class` 的 Calendar/Form，均在根 React 19.3.1、Edge 158.0.4370.45 通过。
+
+**C7 复核补验：** Edge 验证默认/自定义虚拟行 clone 的各列左右边界与源列相差不超过 1 px；双虚拟 PerformanceTable 跨表拖到末尾或空表时仅临时增加一个源行高度，Esc 不改数据，投放只提交一次。非 Upload 的 ImageCrop 同一 `src` 晚传 `onOk` 可打开，导出后仅换回调身份不会重开。独立 Jest 验证同正文切行后立即 undo/redo 不串历史、Slider 拖动中卸载后 move/up 两个监听按原函数移除且重挂载仅一套。独立用例 44 套、213 项通过；根类型及 lint 检查零错误。
 
 ## 四、D：发布前验收，不再切换 React 版本
 

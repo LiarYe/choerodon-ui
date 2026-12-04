@@ -1,6 +1,5 @@
 /* eslint func-names: 1 */
 import React, { Children, cloneElement, Component } from 'react';
-import { unmountComponentAtNode } from 'react-dom';
 import classnames from 'classnames';
 import warning from '../../_util/warning';
 import noop from 'lodash/noop';
@@ -181,7 +180,6 @@ export default class Select extends Component {
     this.clearBlurTime();
     this.clearAdjustTimer();
     if (this.dropdownContainer) {
-      unmountComponentAtNode(this.dropdownContainer);
       document.body.removeChild(this.dropdownContainer);
       this.dropdownContainer = null;
     }

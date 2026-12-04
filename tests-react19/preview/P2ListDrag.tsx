@@ -18,7 +18,7 @@ function BoardExample() {
   const [proof, setProof] = useState('');
   const dataSet = useMemo(() => new DataSet({ paging: false, fields: [
     { name: 'title', label: '卡片' },
-    { name: 'stage', options: new DataSet({ paging: false, data: [{ value: 'todo', meaning: '待办' }, { value: 'done', meaning: '完成' }] }) },
+    { name: 'stage', options: new DataSet({ paging: false, data: [{ value: '_empty', meaning: '业务空值' }, { value: 'todo', meaning: '待办' }, { value: 'done', meaning: '完成' }] }) },
   ] }), []);
   const kanbanProps = useMemo(() => {
     const drops = new Map<string, DataSet>();
@@ -29,12 +29,12 @@ function BoardExample() {
     }
     return {
       isDragDropDisabled: false,
-      allDsProps: { data: [{ stage: 'todo', rows: [{ title: '任务 A' }, { title: '任务 B' }] }, { stage: 'done', rows: [] }] },
+      allDsProps: { data: [{ stage: '_empty', rows: [{ title: '业务卡' }] }, { stage: 'todo', rows: [{ title: '任务 A' }, { title: '任务 B' }] }, { stage: 'done', rows: [] }] },
       columnDsProps: { dataKey: 'rows' },
       droppableProps(args) {
         const ds = column(args);
         const stage = ds.getQueryParameter('stage');
-        drops.set(stage === 'null' ? '_empty' : stage, ds);
+        drops.set(stage, ds);
         return { type: 'TASK' };
       },
       draggableProps(args) {
@@ -46,11 +46,17 @@ function BoardExample() {
         if (original !== dataSet || !(kanbanDS instanceof DataSet) || kanbanDS === original) throw new Error('Board 上下文工厂参数错误');
         return { onDragEnd({ source, destination, draggableId, type }: DropResult) {
           if (!destination) return;
-          const from = drops.get(source.droppableId);
-          const to = drops.get(destination.droppableId);
+          const resolveColumn = (id: string) => {
+            const ds: DataSet = kanbanDS.getState(`${id.toLocaleUpperCase()}_COLUMNDS`);
+            const stage = ds.getQueryParameter('stage');
+            if (drops.get(stage) !== ds || (stage !== 'null' && id !== stage)) throw new Error('Board 列标识与工厂数据不一致');
+            return ds;
+          };
+          const from = resolveColumn(source.droppableId);
+          const to = resolveColumn(destination.droppableId);
           const record = from?.get(source.index);
-          const stageOf = (id: string) => id === '_empty' ? undefined : id;
-          const sourceGroup = kanbanDS.find(r => r.get('stage') === stageOf(source.droppableId));
+          const stageOf = (ds: DataSet) => ds.getQueryParameter('stage') === 'null' ? undefined : ds.getQueryParameter('stage');
+          const sourceGroup = kanbanDS.find(r => r.get('stage') === stageOf(from));
           if (type !== 'TASK' || !from || !to || !drags.has(from) || !record || String(record.id) !== draggableId || !sourceGroup) throw new Error('Board 工厂参数与实际拖拽不一致');
           const sourceRows = sourceGroup.get('rows').slice();
           const [card] = sourceRows.splice(source.index, 1);
@@ -58,7 +64,7 @@ function BoardExample() {
             sourceRows.splice(destination.index, 0, card);
             sourceGroup.set('rows', sourceRows);
           } else {
-            const stage = stageOf(destination.droppableId);
+            const stage = stageOf(to);
             const targetGroup = kanbanDS.find(r => r.get('stage') === stage);
             const targetRows = targetGroup ? targetGroup.get('rows').slice() : [];
             targetRows.splice(destination.index, 0, { ...card, stage });
@@ -66,14 +72,14 @@ function BoardExample() {
             if (targetGroup) targetGroup.set('rows', targetRows);
             else kanbanDS.create({ stage, rows: targetRows });
           }
-          setProof(`${record.get('title')}: ${source.droppableId} → ${destination.droppableId}`);
+          setProof(`${record.get('title')}: ${from.getQueryParameter('stage')} → ${to.getQueryParameter('stage')}`);
         } };
       },
     };
   }, [dataSet]);
   return <section id="p2-board"><h3>Board 跨列</h3>
     <Board dataSet={dataSet} customizedCode="p2-board-drag" customizable autoQuery={false} viewVisible={false}
-      defaultViewMode={ViewMode.kanban} defaultViewProps={{ kanban: { groupField: 'stage', cardWidth: 8, viewHeight: 240 } }}
+      defaultViewMode={ViewMode.kanban} defaultViewProps={{ kanban: { groupField: 'stage', cardWidth: 6, viewHeight: 240 } }}
       tableProps={{ dataSet, columns: [{ name: 'title' }] }} kanbanProps={kanbanProps} />
     <output>{proof}</output>
   </section>;

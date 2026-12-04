@@ -1,5 +1,4 @@
 import React, { Children, Component } from 'react';
-import { unmountComponentAtNode } from 'react-dom';
 import classnames from 'classnames';
 import noop from 'lodash/noop';
 import KeyCode from '../../_util/KeyCode';
@@ -224,7 +223,6 @@ export default class Select extends Component {
   componentWillUnmount() {
     this.clearDelayTimer();
     if (this.dropdownContainer) {
-      unmountComponentAtNode(this.dropdownContainer);
       document.body.removeChild(this.dropdownContainer);
       this.dropdownContainer = null;
     }

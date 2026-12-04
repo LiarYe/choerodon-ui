@@ -20,6 +20,7 @@ import isFunction from 'lodash/isFunction';
 import { IteratorHelper } from 'choerodon-ui/dataset';
 import Group from 'choerodon-ui/dataset/data-set/Group';
 import { pxToRem } from 'choerodon-ui/lib/_util/UnitConvertor';
+import useMergedRef, { mergeRefs } from 'choerodon-ui/lib/_util/useMergedRef';
 import measureScrollbar from 'choerodon-ui/lib/_util/measureScrollbar';
 import { ColumnProps, defaultAggregationRenderer } from './Column';
 import TableContext from './TableContext';
@@ -463,14 +464,12 @@ const TableCell: FunctionComponent<TableCellProps> = function TableCell(props) {
     [`${cellPrefix}-no-transition`]: !tableStore.tableColumnResizeTransition,
   });
   const intersectionProps: DetailedHTMLProps<HTMLAttributes<HTMLTableCellElement>, HTMLTableCellElement> = {};
-  if (intersectionRef) {
-    intersectionProps.ref = intersectionRef;
-    if (virtualHeight !== undefined) {
-      intersectionProps.style = {
-        ...baseStyle,
-        height: virtualHeight,
-      };
-    }
+  const cellRef = useMergedRef<HTMLTableCellElement>(cellExternalProps.ref ?? null, intersectionRef);
+  if (intersectionRef && virtualHeight !== undefined) {
+    intersectionProps.style = {
+      ...baseStyle,
+      height: virtualHeight,
+    };
   }
   if (!record) {
     return (
@@ -480,6 +479,7 @@ const TableCell: FunctionComponent<TableCellProps> = function TableCell(props) {
         data-index={key}
         colSpan={colSpan}
         {...intersectionProps}
+        ref={intersectionRef}
       />
     );
   }
@@ -570,7 +570,7 @@ const TableCell: FunctionComponent<TableCellProps> = function TableCell(props) {
       emptyCellProps.tabIndex = 0;
     }
 
-    return <TCell {...emptyCellProps} {...intersectionProps} style={{ ...baseStyle, ...cellExternalProps.style, ...intersectionProps.style }} />;
+    return <TCell {...emptyCellProps} {...intersectionProps} ref={cellRef} style={{ ...baseStyle, ...cellExternalProps.style, ...intersectionProps.style }} />;
   }
   const cellStyle: CSSProperties = {
     ...baseStyle,
@@ -598,7 +598,7 @@ const TableCell: FunctionComponent<TableCellProps> = function TableCell(props) {
         `.${prefixCls}-thead .${prefixCls}-cell[data-index="${key}"]`,
       );
       if (dom) {
-        draggingStyle.width = dom.clientWidth;
+        draggingStyle.width = dom.getBoundingClientRect().width;
         draggingStyle.whiteSpace = 'nowrap';
       }
     }
@@ -640,15 +640,6 @@ const TableCell: FunctionComponent<TableCellProps> = function TableCell(props) {
       recordCellNode.delete(key);
     }
   } : undefined;
-  const cellRef = (node: HTMLTableCellElement | null) => {
-    if (typeof cellExternalProps.ref === 'function') {
-      cellExternalProps.ref(node);
-    } else if (cellExternalProps.ref && typeof cellExternalProps.ref !== 'string') {
-      (cellExternalProps.ref as React.MutableRefObject<HTMLTableCellElement | null>).current = node;
-    }
-    intersectionRef?.(node);
-    cacheRenderedCellText?.(node);
-  };
 
   return (
     <TCell
@@ -660,7 +651,7 @@ const TableCell: FunctionComponent<TableCellProps> = function TableCell(props) {
       data-row-index={clipboardCopyEnabled ? rowIndex : undefined}
       {...(provided && provided.dragHandleProps)}
       {...intersectionProps}
-      {...(cacheRenderedCellText ? { ref: cellRef } : {})}
+      ref={mergeRefs(cellRef, cacheRenderedCellText)}
       style={tableCellFinalStyle}
       scope={scope}
       onClickCapture={handleClickCapture}

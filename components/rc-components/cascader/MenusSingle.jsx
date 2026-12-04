@@ -1,6 +1,5 @@
 import React, { Component } from 'react';
 import arrayTreeFilter from 'array-tree-filter';
-import { findDOMNode } from 'react-dom';
 import Locale from './locale/en_US';
 import isFunction from 'lodash/isFunction';
 import Icon from '../../icon';
@@ -140,9 +139,8 @@ export default class Menus extends Component {
     // scroll into view
     const optionsLength = this.getShowOptions().length;
     for (let i = 0; i < optionsLength; i++) {
-      const itemComponent = this.menuItems[i];
-      if (itemComponent) {
-        const target = findDOMNode(itemComponent);
+      const target = this.menuItems[i];
+      if (target) {
         target.parentNode.scrollTop = target.offsetTop;
       }
     }

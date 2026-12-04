@@ -26,9 +26,17 @@ npm install choerodon-ui --save
 ## 示例
 
 ```jsx
+import React from 'react';
+import { createRoot } from 'react-dom/client';
 import { DatePicker } from 'choerodon-ui';
 import { Table } from 'choerodon-ui/pro';
-ReactDOM.render(<><DatePicker /><Table /><>, mountNode);
+
+createRoot(mountNode).render(
+  <>
+    <DatePicker />
+    <Table />
+  </>
+);
 ```
 
 引入样式：

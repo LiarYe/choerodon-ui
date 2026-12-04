@@ -148,6 +148,7 @@ const getRowRender = (quotes: any, columnId, prefixCls: string, viewProps, listD
 export interface KanbanColumnProps {
   prefixCls: string,
   columnId: string,
+  groupValue: unknown,
   className?: string,
   kanbanProps: KanbanProps,
   kanbanDS?: DataSet,
@@ -158,14 +159,14 @@ export interface KanbanColumnProps {
 }
 
 const KanbanColumn: FunctionComponent<KanbanColumnProps> = function KanbanColumn(props) {
-  const { columnId, quotes = [], prefixCls, className, header, style, kanbanProps, kanbanDS, groupingBy } = props;
+  const { columnId, groupValue, quotes = [], prefixCls, className, header, style, kanbanProps, kanbanDS, groupingBy } = props;
   const { droppableProps, draggableProps, isDragDropDisabled } = kanbanProps;
   const { displayFields, customizedDS, command, renderCommand, dataSet, commandsLimit } = useContext(BoardContext);
   const viewProps = useMemo(() => customizedDS!.current!.get(ViewField.viewProps) || {}, [customizedDS!.current]);
   const columnDS = useMemo(() => new DataSet({
     ...dataSet!.props,
     queryParameter: {
-      [groupingBy]: columnId === '_empty' ? 'null' : columnId,
+      [groupingBy]: groupValue === undefined ? 'null' : groupValue,
     },
     data: quotes.slice(),
     autoQuery: false,

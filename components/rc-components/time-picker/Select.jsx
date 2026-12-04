@@ -1,5 +1,4 @@
 import React, { Component } from 'react';
-import ReactDom from 'react-dom';
 import classnames from 'classnames';
 
 const scrollTo = (element, to, duration) => {
@@ -68,8 +67,7 @@ class Select extends Component {
 
   scrollToSelected(duration) {
     // move to selected item
-    const select = ReactDom.findDOMNode(this);
-    const list = ReactDom.findDOMNode(this.list);
+    const { list } = this;
     if (!list) {
       return;
     }
@@ -79,7 +77,7 @@ class Select extends Component {
     }
     const topOption = list.children[index];
     const to = topOption.offsetTop;
-    scrollTo(select, to, duration);
+    scrollTo(list.parentNode, to, duration);
   }
 
   handleMouseEnter = (e) => {

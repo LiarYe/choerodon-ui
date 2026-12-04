@@ -1,5 +1,4 @@
 import React, { Component } from 'react';
-import ReactDOM from 'react-dom';
 import classNames from 'classnames';
 import noop from 'lodash/noop';
 import KeyCode from '../../_util/KeyCode';
@@ -134,7 +133,7 @@ export default class Rate extends Component {
   };
 
   getStarDOM(index) {
-    return ReactDOM.findDOMNode(this.stars[index]);
+    return this.stars[index];
   }
 
   getStarValue(index, x) {
@@ -198,7 +197,7 @@ export default class Rate extends Component {
     for (let index = 0; index < count; index++) {
       stars.push(
         <Star
-          ref={this.saveRef(index)}
+          starRef={this.saveRef(index)}
           index={index}
           count={count}
           disabled={disabled}

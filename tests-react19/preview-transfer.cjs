@@ -3,7 +3,49 @@
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright-core');
 
-(async () => {
+async function checkTransfer(page, demo) {
+  const lists = demo.locator('.c7n-transfer-list');
+  const left = lists.first();
+  const right = lists.last();
+  const search = left.getByRole('textbox');
+  const row = (list, n) => list.getByText(`行 ${n}`, { exact: true });
+  const checked = list => list.locator('li').filter({ has: row(page, 1) }).getByRole('checkbox');
+  await search.fill('行 119');
+  await row(left, 119).waitFor();
+  assert.equal(await left.locator('li').count(), 1);
+  await left.locator('a.c7n-transfer-list-search-action').click();
+  await row(left, 1).waitFor();
+  assert.equal(await search.inputValue(), '');
+  assert.equal(await left.locator('.LazyLoad').count(), 120);
+  await row(left, 1).click();
+  assert(await checked(left).isChecked());
+  await demo.getByRole('button', { name: /右移/ }).click();
+  await row(right, 1).waitFor();
+  await row(left, 1).waitFor({ state: 'detached' });
+  await row(right, 1).click();
+  assert(await checked(right).isChecked());
+  await demo.getByRole('button', { name: /左移/ }).click();
+  await row(left, 1).waitFor();
+  await row(right, 1).waitFor({ state: 'detached' });
+  assert.equal(await checked(left).isChecked(), false);
+  await row(left, 1).click();
+  assert(await checked(left).isChecked());
+  const content = left.locator('.c7n-transfer-list-content');
+  await content.hover();
+  await page.mouse.wheel(0, 1120);
+  await row(left, 38).waitFor();
+  const away = await content.evaluate(el => el.scrollTop);
+  assert(away > await content.evaluate(el => el.clientHeight));
+  await page.mouse.wheel(0, -1120);
+  await page.waitForFunction(el => el.scrollTop === 0, await content.elementHandle());
+  assert(await checked(left).isChecked());
+  assert.equal(await right.locator('.LazyLoad').count(), 0);
+  console.log(`${page.url()}: search cleared (120 rows); row 1 right → left, reselected; scrollTop 0 → ${away} → 0, still checked on left`);
+}
+
+module.exports = { checkTransfer };
+
+if (require.main === module) (async () => {
   const browser = await chromium.launch({ channel: 'msedge' });
   try {
     const page = await browser.newPage({ viewport: { width: 1280, height: 960 } });
@@ -18,45 +60,7 @@ const { chromium } = require('playwright-core');
     }
     await nav.getByRole('link', { name: 'Transfer 穿梭框' }).click();
     assert.equal(new URL(page.url()).hash, '#/components/transfer');
-    const demo = page.locator('#transfer-demo');
-    const lists = demo.locator('.c7n-transfer-list');
-    const left = lists.first();
-    const right = lists.last();
-    const search = left.getByRole('textbox');
-    const row = (list, n) => list.getByText(`行 ${n}`, { exact: true });
-    await search.fill('行 119');
-    await row(left, 119).waitFor();
-    assert.equal(await left.locator('li').count(), 1);
-    await left.locator('a.c7n-transfer-list-search-action').click();
-    await row(left, 1).waitFor();
-    assert.equal(await search.inputValue(), '');
-    await row(left, 1).click();
-    const checked = left.locator('li').filter({ has: row(page, 1) }).getByRole('checkbox');
-    assert(await checked.isChecked());
-    const content = left.locator('.c7n-transfer-list-content');
-    await content.hover();
-    await page.mouse.wheel(0, 1120);
-    await row(left, 38).waitFor();
-    assert(await content.evaluate(el => el.scrollTop > el.clientHeight));
-    await page.mouse.wheel(0, -1120);
-    await page.waitForFunction(el => el.scrollTop === 0, await content.elementHandle());
-    assert(await checked.isChecked());
-    await demo.getByRole('button', { name: /右移/ }).click();
-    await row(right, 1).waitFor();
-    await row(left, 1).waitFor({ state: 'detached' });
-    await row(right, 1).click();
-    await demo.getByRole('button', { name: /左移/ }).click();
-    try {
-      await row(left, 1).waitFor();
-    } catch (error) {
-      console.error('After moving left:', await lists.evaluateAll(nodes => nodes.map(el => ({
-        heading: el.querySelector('.c7n-transfer-list-header')?.textContent,
-        firstRow: el.querySelector('li')?.textContent,
-        scrollTop: el.querySelector('.c7n-transfer-list-content')?.scrollTop,
-      }))));
-      throw error;
-    }
-    await row(right, 1).waitFor({ state: 'detached' });
+    await checkTransfer(page, page.locator('#transfer-demo'));
     assert.deepEqual(errors, []);
     console.log(`Edge ${browser.version()}: default preview Transfer interactions passed`);
   } finally { await browser.close(); }

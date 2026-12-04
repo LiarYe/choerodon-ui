@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { Children, cloneElement, Component, ReactElement, ReactNode, ReactText } from 'react';
+import { Children, cloneElement, Component, ReactElement, ReactNode } from 'react';
 import classNames from 'classnames';
 import { action, observable, runInAction, makeObservable } from 'mobx';
 import { observer } from 'mobx-react';
@@ -41,10 +41,12 @@ export interface ListGridType {
   xxl?: ColumnCount;
 }
 
+type RowKey = string | number;
+
 export interface RowSelection {
-  selectedRowKeys?: ReactText[];
-  defaultSelectedRowKeys?: ReactText[];
-  onChange?: (keys: ReactText[]) => void
+  selectedRowKeys?: RowKey[];
+  defaultSelectedRowKeys?: RowKey[];
+  onChange?: (keys: RowKey[]) => void
 }
 
 export interface ListProps {
@@ -119,7 +121,7 @@ export default class List extends Component<ListProps> {
 
   declare context: ConfigContextValue;
 
-  stateCheckedKeys: ReactText[];
+  stateCheckedKeys: RowKey[];
 
   paginationCurrent: number;
 
@@ -138,7 +140,7 @@ export default class List extends Component<ListProps> {
 
   private keys: { [key: string]: string } = {};
 
-  get rowSelectionKeys(): ReactText[] | undefined {
+  get rowSelectionKeys(): RowKey[] | undefined {
     const { rowSelection } = this.props;
     if (rowSelection && typeof rowSelection === 'object') {
       const { selectedRowKeys, defaultSelectedRowKeys} = rowSelection;
@@ -146,7 +148,7 @@ export default class List extends Component<ListProps> {
     }
   }
 
-  get checkedKeys(): ReactText[] {
+  get checkedKeys(): RowKey[] {
     const { dataSet } = this.props;
     if (dataSet) {
       const { checkField, primaryKey } = dataSet.props;
@@ -311,7 +313,7 @@ export default class List extends Component<ListProps> {
     if (rowSelection) {
       if (typeof rowSelection === 'object') {
         const { selectedRowKeys, onChange = noop } = rowSelection;
-        let resultKeys: ReactText[] = []
+        let resultKeys: RowKey[] = []
         if (selectedRowKeys) {
           if (value && !selectedRowKeys.includes(key!)) {
             resultKeys = [...selectedRowKeys, key];

@@ -48,6 +48,7 @@ export default class Star extends Component {
     const secondStyle = checkedColor && unCheckedColor ? { color: isFull ? checkedColor : unCheckedColor } : {};
     return (
       <li
+        ref={this.props.starRef}
         className={this.getClassName()}
         onClick={disabled ? null : onClick}
         onKeyDown={disabled ? null : onKeyDown}

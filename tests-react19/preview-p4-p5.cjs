@@ -26,7 +26,9 @@ const { chromium } = require('playwright-core');
       const hook = page.getByLabel('主工具栏');
       assert(await hook.getAttribute('id'));
       assert.equal(await hook.locator('.ql-italic').count(), 1);
-      assert.equal(await first.evaluate(el => getComputedStyle(el.closest('.ql-snow')).borderTopStyle), 'solid');
+      // The root preview loads Pro styles, which deliberately remove the container border.
+      assert.equal(await hook.evaluate(el => getComputedStyle(el).borderBottomStyle), 'solid');
+      if (format) assert.equal(await first.evaluate(el => getComputedStyle(el.closest('.ql-snow')).borderTopStyle), 'solid');
       await click('聚焦并读取编辑器');
       assert(await first.evaluate(el => el === document.activeElement));
       assert.equal(JSON.parse(await page.getByLabel('编辑器全文').textContent())[0].insert, '历史标题');
@@ -110,6 +112,53 @@ const { chromium } = require('playwright-core');
       assert.equal(await other.locator('strong').textContent(), '独立文档');
       assert.equal(await first.locator('strong').count(), 0);
       assert.equal(await first.locator('em').textContent(), '外部赋值');
+      await click('载入两条同文记录');
+      await click('保存全文');
+      const initial = await readOps('已保存的操作');
+      for (const event of ['paste', 'drop']) {
+        await first.focus();
+        await page.keyboard.insertText('旧编辑');
+        await page.keyboard.press('Control+z');
+        await click('保存全文');
+        assert.deepEqual(await readOps('已保存的操作'), initial);
+        const old = await first.elementHandle();
+        // Hold the native read until after the current record has changed.
+        await page.evaluate(() => {
+          const nativeRead = FileReader.prototype.readAsDataURL;
+          window.pendingReads = [];
+          FileReader.prototype.readAsDataURL = function hold(file) {
+            window.pendingReads.push(() => new Promise(resolve => {
+              this.addEventListener('loadend', resolve, { once: true });
+              nativeRead.call(this, file);
+            }));
+          };
+          window.finishRead = async () => {
+            FileReader.prototype.readAsDataURL = nativeRead;
+            await Promise.all(window.pendingReads.map(run => run()));
+            return window.pendingReads.length;
+          };
+        });
+        await transfer(first, event);
+        await click('切换记录');
+        assert.equal(await old.evaluate(el => el.isConnected), false);
+        assert.equal(await page.evaluate(() => window.finishRead()), 1);
+        await first.focus();
+        await page.keyboard.press('Control+Shift+z');
+        await click('保存全文');
+        assert.deepEqual(await readOps('已保存的操作'), initial);
+        await first.focus();
+        await page.keyboard.insertText('新编辑');
+        await click('保存全文');
+        assert.notDeepEqual(await readOps('已保存的操作'), initial);
+        await first.focus();
+        await page.keyboard.press('Control+z');
+        await click('保存全文');
+        assert.deepEqual(await readOps('已保存的操作'), initial);
+        await click('切换记录');
+        await click('保存全文');
+        assert.deepEqual(await readOps('已保存的操作'), initial);
+        await old.dispose();
+      }
       assert.deepEqual(errors, []);
       process.stdout.write(`PASS: ${await page.getByText(/React 运行版本/).textContent()} 编辑、保存重载、Viewer、粘拖、禁用与双工具栏\n`);
       await page.close();

@@ -49,8 +49,11 @@ $ yarn add choerodon-ui
 ## 示例
 
 ```jsx
+import React from 'react';
+import { createRoot } from 'react-dom/client';
 import { DatePicker } from 'choerodon-ui';
-ReactDOM.render(<DatePicker />, mountNode);
+
+createRoot(mountNode).render(<DatePicker />);
 ```
 
 引入样式：

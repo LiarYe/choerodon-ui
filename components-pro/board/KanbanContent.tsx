@@ -162,19 +162,26 @@ const KanbanContent: FunctionComponent<KanbanContentProps> = function KanbanCont
       const groupFieldName = dsField.get('name');
       const groupValueField = dsField.get('valueField');
       const groupTextField = dsField.get('textField');
+      // Column DS lookup keys are case-insensitive. Keep business IDs unchanged
+      // and move only the ungrouped sentinel when a business value occupies it.
+      const groupIds = new Set(columnData.map(option => String(option[groupValueField]).toLocaleUpperCase()));
+      let emptyId = '_empty';
+      while (groupIds.has(emptyId.toLocaleUpperCase())) emptyId += '_';
       return columnData.map(groupRecord => {
         const groupValue = groupRecord[groupValueField];
         const groupText = groupRecord[groupTextField];
         const kanbanQuote = kanbanDS.find(record => record.get(groupFieldName) === groupValue);
-        kanbanDS.setState(`${groupValue === undefined ? '_empty' : groupValue}_totalCount`, kanbanQuote ? kanbanQuote.get(totalKey) : undefined);
+        const columnId = groupValue === undefined ? emptyId : String(groupValue);
+        kanbanDS.setState(`${columnId}_totalCount`, kanbanQuote ? kanbanQuote.get(totalKey) : undefined);
         return (
           <KanbanColumn
-            key={groupValue === undefined ? '_empty' : groupValue}
+            key={columnId}
             kanbanProps={kanbanProps}
             prefixCls={prefixCls}
             quotes={kanbanQuote ? kanbanQuote.get(dataKey) : []}
             kanbanDS={kanbanDS}
-            columnId={groupValue === undefined ? '_empty' : groupValue}
+            columnId={columnId}
+            groupValue={groupValue}
             header={groupText || '未分组'}
             groupingBy={groupFieldName}
           />

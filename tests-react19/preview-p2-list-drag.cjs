@@ -60,21 +60,23 @@ const scenarios = {
     await board.locator('output').filter({ hasText: '任务 A: todo → done' }).waitFor();
     await checkNames(titles('待办'), ['任务 B']);
     await checkNames(titles('完成'), ['任务 A']);
-    if (pointer) {
-      const list = label => board.locator('.c7n-pro-board-column-container').filter({ hasText: label }).locator('.c7n-pro-board-column-list');
-      assert.equal(await cards('未分组').count(), 0);
-      await pointerMove(page, cards('待办').first(), list('未分组'), true);
-      await board.locator('output').filter({ hasText: '任务 B: todo → _empty' }).waitFor();
-      await checkNames(titles('未分组'), ['任务 B']);
-      assert.equal(await cards('待办').count(), 0);
-      await pointerMove(page, cards('未分组').first(), list('待办'), true);
-      await board.locator('output').filter({ hasText: '任务 B: _empty → todo' }).waitFor();
+    const emptyList = label => board.locator('.c7n-pro-board-column-container').filter({ hasText: label }).locator('.c7n-pro-board-column-list');
+    await emptyList('未分组').waitFor();
+    assert.equal(await cards('未分组').count(), 0);
+    await checkNames(titles('业务空值'), ['业务卡']);
+    for (const [from, to, direction, proof] of [
+      ['业务空值', '未分组', 'ArrowLeft', '_empty → null'],
+      ['未分组', '业务空值', 'ArrowRight', 'null → _empty'],
+    ]) {
+      if (pointer) await pointerMove(page, cards(from).first(), emptyList(to), true);
+      else await move(page, cards(from).first(), direction);
+      await board.locator('output').filter({ hasText: `业务卡: ${proof}` }).waitFor();
+      await checkNames(titles(to), ['业务卡']);
+      assert.equal(await cards(from).count(), 0);
       await checkNames(titles('待办'), ['任务 B']);
-      assert.equal(await cards('未分组').count(), 0);
       await checkNames(titles('完成'), ['任务 A']);
-      return 'A: 待办 → 完成；B: 待办 → 未分组 → 待办';
     }
-    return '[A,B] / [] → [B] / [A]';
+    return 'A: todo → done；业务卡: _empty → 未分组 → _empty';
   },
   async Upload(page) {
     const rows = page.locator('#p2-upload .c7n-upload-list-item');
@@ -99,7 +101,10 @@ const scenarios = {
     await checkNames(settingNames, swapped(names));
     await page.getByRole('button', { name: /保\s*存|save/i }).click();
     await checkNames(labels, swapped(names));
-    return 'saved A,B,C → B,A,C';
+    await page.reload();
+    await page.getByLabel('列表场景').selectOption('Tabs');
+    await checkNames(labels, swapped(names));
+    return '保存并刷新：B,A,C';
   },
   BoardPointer: page => scenarios.Board(page, true),
   TabsPointer: page => scenarios.Tabs(page, true),
@@ -122,7 +127,7 @@ const scenarios = {
       page.setDefaultTimeout(8000);
       try {
         await page.goto(process.argv[2] || 'http://localhost:4191/#/p2', { timeout: 120000 });
-        await page.getByRole('heading', { name: /列表拖拽 · React (16|19)\./ }).waitFor();
+        await page.getByRole('heading', { name: /列表拖拽 · React 19\./ }).waitFor();
         await page.getByLabel('列表场景').selectOption(name.replace(/Pointer$/, ''));
         const result = await scenarios[name](page);
         assert.deepEqual(errors, []);

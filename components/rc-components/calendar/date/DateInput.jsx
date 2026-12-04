@@ -1,5 +1,5 @@
 import React from 'react';
-import ReactDOM from 'react-dom';
+import CommonMixin from '../mixin/CommonMixin';
 import createReactClass from 'create-react-class';
 import moment from 'moment';
 
@@ -83,8 +83,10 @@ const DateInput = createReactClass({
     this.props.onClear(null);
   },
 
+  saveRoot: CommonMixin.saveRoot,
+
   getRootDOMNode() {
-    return ReactDOM.findDOMNode(this);
+    return this.rootInstance;
   },
 
   focus() {
@@ -102,7 +104,7 @@ const DateInput = createReactClass({
     const { invalid, str } = this.state;
     const { locale, prefixCls, placeholder, clearIcon } = props;
     const invalidClass = invalid ? `${prefixCls}-input-invalid` : '';
-    return (<div className={`${prefixCls}-input-wrap`}>
+    return (<div ref={this.saveRoot} className={`${prefixCls}-input-wrap`}>
       <div className={`${prefixCls}-date-input-wrap`}>
         <input
           ref={this.saveDateInput}

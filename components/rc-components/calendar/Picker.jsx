@@ -1,5 +1,4 @@
 import React, { cloneElement } from 'react';
-import ReactDOM from 'react-dom';
 import createReactClass from 'create-react-class';
 import noop from 'lodash/noop';
 import createChainedFunction from '../util/createChainedFunction';
@@ -33,6 +32,7 @@ const Picker = createReactClass({
       open = props.defaultOpen;
     }
     const value = props.value || props.defaultValue;
+    this.saveTrigger = refFn.bind(this, 'trigger');
     this.saveCalendarRef = refFn.bind(this, 'calendarInstance');
     return {
       open,
@@ -148,7 +148,7 @@ const Picker = createReactClass({
 
   focus() {
     if (!this.state.open) {
-      ReactDOM.findDOMNode(this).focus();
+      this.trigger?.getRootDomNode()?.focus();
     }
   },
 
@@ -183,6 +183,7 @@ const Picker = createReactClass({
     const state = this.state;
     const getBuiltInPlacements = this.getBuiltInPlacements();
     return (<Trigger
+      ref={this.saveTrigger}
       popup={this.getCalendarElement()}
       popupAlign={align}
       builtinPlacements={getBuiltInPlacements}

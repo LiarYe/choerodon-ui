@@ -1,6 +1,5 @@
 /* eslint react/no-did-mount-set-state: 0 */
 import React, { Children, cloneElement, Component } from 'react';
-import { findDOMNode } from 'react-dom';
 import classNames from 'classnames';
 import debounce from 'lodash/debounce';
 import noop from 'lodash/noop';
@@ -103,7 +102,7 @@ export default class Steps extends Component {
       return;
     }
     // Just for IE9
-    const domNode = findDOMNode(this);
+    const domNode = this.navRef.parentNode;
     if (domNode.children.length > 0) {
       if (this.calcTimeout) {
         clearTimeout(this.calcTimeout);

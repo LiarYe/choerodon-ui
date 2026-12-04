@@ -44,13 +44,16 @@ async function check(browser, url) {
       const d = side.querySelector('[data-rfd-droppable-id], [data-rbd-droppable-id]')?.getBoundingClientRect();
       return r?.width > 0 && r?.height > 0 && d?.height > 0 && d?.width > 0;
     }), row);
+    const context = await first.evaluate(el => el.dataset.rfdDragHandleContextId ?? el.dataset.rbdDragHandleContextId);
+    const activeAnnouncement = page.locator(`[aria-live="assertive"][id$="-${context}"]`);
     await first.press('Space');
-    await announcement.filter({ hasText: /lifted/i }).waitFor({ state: 'attached' });
+    await activeAnnouncement.filter({ hasText: /lifted/i }).waitFor({ state: 'attached' });
+    return activeAnnouncement;
   }
   async function move(key, cancel = false) {
-    await lift();
+    const activeAnnouncement = await lift();
     await page.keyboard.press(key);
-    await announcement.filter({ hasText: /moved|combined/i }).waitFor({ state: 'attached' });
+    await activeAnnouncement.filter({ hasText: /moved|combined/i }).waitFor({ state: 'attached' });
     await page.keyboard.press(cancel ? 'Escape' : 'Space');
     const active = row.split(', ').flatMap(selector => [
       `${selector}[style*="fixed"]`, `${selector}[style*="z-index: 999;"]`,
@@ -159,6 +162,114 @@ async function check(browser, url) {
     }
     assert.deepEqual(await page.evaluate(() => window.stopP2Sampling()), [], '拖放期间消失的行');
   }
+  async function perfAcceptance() {
+    await choose('perf-switch');
+    const source = table('source');
+    const widths = async () => Promise.all([source.getByRole('columnheader').first(), namedRow('A').locator(nameCell)].map(async cell => (await cell.boundingBox()).width));
+    const before = await widths();
+    const grip = source.locator('[class$="column-resize-spanner"]').first();
+    await grip.scrollIntoViewIfNeeded();
+    const box = await grip.boundingBox();
+    const x = box.x + box.width / 2, y = box.y + box.height / 2;
+    await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.move(x + 48, y, { steps: 8 }); await page.mouse.up();
+    const after = await widths();
+    assert(after.every((w, i) => Math.abs(w - before[i] - 48) <= 1), `列宽 ${before} -> ${after}`);
+    console.log('整表表头/正文宽度', before, after);
+    const state = async () => JSON.parse(await page.locator('#perf-state').textContent());
+    const initial = await state();
+    await page.getByLabel('异步审批').check();
+    for (const decision of ['否决', '放行']) {
+      await move('ArrowDown');
+      const button = page.getByRole('button', { name: decision, exact: true });
+      await button.waitFor();
+      await order('source', initial.source);
+      assert.deepEqual(await state(), initial);
+      await button.click();
+      await button.waitFor({ state: 'detached' });
+      await order('source', decision === '否决' ? initial.source : ['B', 'A', 'C']);
+      assert.deepEqual(await state(), decision === '否决' ? initial : { ...initial, source: ['B', 'A', 'C'], commits: 1 });
+    }
+    await page.getByLabel('异步审批').uncheck();
+    const exchange = page.getByLabel('跨表模式');
+    const root = await source.getByRole('grid').elementHandle();
+    await exchange.check();
+    await page.waitForFunction(() => {
+      const [left, right] = [...document.querySelectorAll('#p2 [data-rfd-droppable-id]')].map(el => el.getBoundingClientRect());
+      return right && left.width > 0 && left.right <= right.left;
+    });
+    await move('ArrowRight', true);
+    await order('source', ['B', 'A', 'C']); await order('target', ['D', 'E']);
+    await move('ArrowRight');
+    await order('source', ['A', 'C']); await order('target', ['B', 'D', 'E']);
+    await exchange.uncheck(); await move('ArrowDown'); await order('source', ['C', 'A']);
+    assert(await root.evaluate(el => el.isConnected), '切换模式不应重挂源表');
+    assert.deepEqual(await state(), { commits: 3, source: ['C', 'A'], target: ['B', 'D', 'E'] });
+    console.log('异步 pending/否决/放行一次，同实例单→跨→单通过');
+
+    await choose('perf-virtual');
+    const original = (await state()).source;
+    const start = await pointerStart('行0');
+    await page.mouse.down(); await page.mouse.move(start.x, start.y + 8);
+    await announcement.filter({ hasText: /lifted/i }).waitFor({ state: 'attached' });
+    await page.mouse.wheel(0, 660);
+    const remote = namedRow('行22');
+    await remote.waitFor();
+    assert.equal(await namedRow('行0').count(), 0, '源行不在表内');
+    assert.equal(await namedRow('行1').count(), 0, '源窗口应已卸载');
+    const clone = page.locator('[class$="drag-clone"]');
+    assert.equal(await clone.locator(nameCell).textContent(), '行0');
+    const dest = await remote.boundingBox();
+    await page.mouse.move(start.x, dest.y + dest.height * 0.8, { steps: 8 });
+    await announcement.filter({ hasText: /position 23\b/i }).waitFor({ state: 'attached' });
+    await page.mouse.up();
+    const expected = original.slice(); expected.splice(22, 0, expected.shift());
+    await page.waitForFunction(() => JSON.parse(document.querySelector('#perf-state').textContent).commits === 1);
+    assert.deepEqual((await state()).source, expected);
+    await namedRow('行0').waitFor();
+    console.log('虚拟行0滚出后落到第23行通过');
+  }
+  async function virtualPairs() {
+    const state = async () => JSON.parse(await page.locator('#perf-state').textContent());
+    for (const empty of [false, true]) {
+      await choose(empty ? 'perf-virtual-empty' : 'perf-virtual-pair');
+      const target = table('target');
+      const drop = target.locator('[data-rfd-droppable-id]');
+      const extent = () => drop.evaluate(el => el.scrollHeight - el.clientHeight);
+      const area = target.getByRole('rowgroup').last();
+      await area.evaluate(el => el.scrollIntoView({ block: 'center' }));
+      const initial = await state();
+      const base = await extent();
+      if (!empty) {
+        await area.hover(); await page.mouse.wheel(0, 1000);
+        await target.getByText('目标11', { exact: true }).waitFor();
+      }
+      for (const cancel of [true, false]) {
+        const start = await pointerStart('行0');
+        const { y, height } = await namedRow('行0').boundingBox();
+        const dest = await area.boundingBox();
+        await page.mouse.move(start.x, y + 2);
+        await page.mouse.down(); await page.mouse.move(start.x + 8, y + 2);
+        await announcement.filter({ hasText: /lifted/i }).waitFor({ state: 'attached' });
+        const x = dest.x + dest.width / 2;
+        await page.mouse.move(x, dest.y + dest.height / 2, { steps: 12 });
+        await announcement.filter({ hasText: /target/i }).waitFor({ state: 'attached' });
+        assert.equal(await extent(), base + height, '虚拟目标应增加一个源行高度');
+        if (!empty) {
+          await page.mouse.wheel(0, height);
+          await page.waitForFunction(() => document.querySelector('[data-rfd-droppable-id="target"]').scrollTop > 0);
+        }
+        const slot = empty ? await area.boundingBox() : await target.locator('[data-rfd-droppable-id]').boundingBox();
+        await page.mouse.move(x, empty ? slot.y + 10 : slot.y + slot.height - 2, { steps: 8 });
+        await announcement.filter({ hasText: new RegExp(`position ${initial.target.length + 1}\\b`, 'i') }).waitFor({ state: 'attached' });
+        if (cancel) await page.keyboard.press('Escape');
+        await page.mouse.up();
+        await announcement.filter({ hasText: cancel ? /cancelled/i : /dropped/i }).waitFor({ state: 'attached' });
+        assert.equal(await extent(), base, '拖动结束须释放临时空间');
+        assert.deepEqual(await state(), cancel ? initial : { commits: 1, source: initial.source.slice(1), target: [...initial.target, initial.source[0]] });
+      }
+      console.log(`双虚拟表：${empty ? '空表' : '滚动末尾'}取消和投放通过，临时滚动空间恢复至 ${await extent()}px`);
+    }
+  }
   async function treeRowDrops() {
     const source = table('source');
     const toggle = source.locator('.c7n-pro-table-expand-icon[tabindex="0"]');
@@ -179,18 +290,25 @@ async function check(browser, url) {
       await order('source', ['A', 'B', 'C']);
     }
     await reset();
-    async function mouseToC(offset, expected) {
+    async function mouseToC(expected) {
       const { x, y } = await pointerStart('A');
       const c = await namedRow('C').boundingBox();
       await page.mouse.down();
       await page.mouse.move(x, y + 8);
       await announcement.filter({ hasText: /lifted/i }).waitFor({ state: 'attached' });
-      await page.mouse.move(x, c.y + c.height * offset, { steps: 12 });
-      await announcement.filter({ hasText: expected }).waitFor({ state: 'attached' });
+      // Stop on the announced combine/insert slot, rather than guessing a pixel inside C.
+      const direction = Math.sign(c.y - y);
+      const slot = announcement.filter({ hasText: expected });
+      for (let dy = 0; dy <= Math.abs(c.y - y) + c.height; dy += 3) {
+        await page.mouse.move(x, y + direction * dy);
+        await page.evaluate(() => new Promise(requestAnimationFrame));
+        if (await slot.count()) break;
+      }
+      await slot.waitFor({ state: 'attached' });
       await page.mouse.up();
       await announcement.filter({ hasText: /dropped/i }).waitFor({ state: 'attached' });
     }
-    await mouseToC(0.2, await combinedWith('C'));
+    await mouseToC(await combinedWith('C'));
     await page.getByText('父节点 C', { exact: true }).waitFor();
     await order('source', ['B', 'C', 'A']);
     const { x, y } = await pointerStart('A');
@@ -203,7 +321,7 @@ async function check(browser, url) {
     await order('source', ['B', 'C']);
     await toggle.click();
     await order('source', ['B', 'C', 'A']);
-    await mouseToC(0.8, /to position 2/i);
+    await mouseToC(/to position 2/i);
     await page.getByText('父节点 undefined', { exact: true }).waitFor();
     await toggle.waitFor({ state: 'detached' });
     await order('source', ['B', 'A', 'C']);
@@ -240,12 +358,42 @@ async function check(browser, url) {
     await toggle.click();
     await order('source', ['A', 'B', 'C']);
     console.log('Pro 树：子行提升至根中间、首尾、反向、取消及子树保留通过');
+    for (const scenario of ['tree-nested', 'tree-new-root']) {
+      await choose(scenario);
+      async function checkTree(child, roots, visible) {
+        const actual = JSON.parse(await page.locator('#p2-tree-data').textContent());
+        assert.deepEqual(actual, { roots, records: {
+          A: { id: 'A', children: child ? ['B'] : [] },
+          B: { id: 'B', children: [], ...(child && { parent: 'A' }),
+            ...(child && scenario === 'tree-new-root' && { parentId: 'A' }) },
+          C: { children: [] },
+        } }, scenario);
+        await order('source', visible);
+      }
+      await toggle.click();
+      const unchanged = () => checkTree(true, ['A', 'C'], ['A', 'B', 'C']);
+      await unchanged();
+      await drag('B', 'ArrowUp', []);
+      await unchanged();
+      const promote = [await combinedWith('A'), /to position 1/i];
+      await drag('B', 'ArrowUp', promote, true);
+      await unchanged();
+      await drag('B', 'ArrowUp', promote);
+      await checkTree(false, ['B', 'A', 'C'], ['B', 'A', 'C']);
+      await toggle.waitFor({ state: 'detached' });
+      await drag('B', 'ArrowDown', [await combinedWith('A')]);
+      await unchanged();
+      await toggle.click();
+      await checkTree(true, ['A', 'C'], ['A', 'C']);
+      console.log(`${scenario}: 原位释放、Esc、提根及合并的数据关系和可见行通过`);
+    }
   }
   async function virtualClones() {
     const cells = el => [...el.querySelectorAll('td')].map(td => {
       const style = getComputedStyle(td);
       const align = style.textAlign === 'start' ? (style.direction === 'rtl' ? 'right' : 'left') : style.textAlign;
-      return { width: td.getBoundingClientRect().width, name: td.dataset.index, text: td.innerText.trim(),
+      const { width, left, right } = td.getBoundingClientRect();
+      return { width, left, right, name: td.dataset.index, text: td.innerText.trim(),
         inner: !!td.querySelector('.c7n-pro-table-cell-inner'), padding: style.padding, align, display: style.display };
     });
     for (const scenario of ['virtual', 'virtual-default']) {
@@ -261,17 +409,26 @@ async function check(browser, url) {
       async function compare(locator, phase) {
         const actual = await locator.evaluate(cells);
         assert.equal(actual.length, before.length);
-        actual.forEach(({ width, ...style }, i) => {
-          const { width: expected, ...sourceStyle } = before[i];
+        actual.forEach(({ width, left, right, ...style }, i) => {
+          const { width: expected, left: l, right: r, ...sourceStyle } = before[i];
+          assert(Math.abs(left - l) <= 1 && Math.abs(right - r) <= 1, `${scenario} ${phase} ${style.name}: [${left}, ${right}] ≠ [${l}, ${r}]`);
           assert(Math.abs(width - expected) <= 1, `${scenario} ${phase} ${style.name}: ${width} ≠ ${expected}`);
           assert.deepEqual(style, sourceStyle);
         });
       }
-      await compare(clone, '拖中');
+      await page.keyboard.press('ArrowDown');
+      await announcement.filter({ hasText: /position 2/i }).waitFor({ state: 'attached' });
+      await compare(clone, '纯纵向拖中');
       await page.keyboard.press('Escape');
       await clone.waitFor({ state: 'detached' });
       await compare(source, '取消后');
-      console.log(`${scenario}: 三列宽度 ${before.map(c => c.width).join('/')}，拖前、拖中、取消后样式一致`);
+      await move('ArrowDown');
+      await page.locator('#p2-result').filter({ hasText: /^DROP 1$/ }).waitFor();
+      await clone.waitFor({ state: 'detached' });
+      const rows = table('source').locator(row);
+      assert.deepEqual(await rows.locator(nameCell).allTextContents().then(names => names.slice(0, 2)), ['行1', '行0']);
+      await compare(source, '成功落到第二行后');
+      console.log(`${scenario}: 行0 落到第二行，三列宽度 ${before.map(c => c.width).join('/')}，拖前、拖中、取消后及成功落行后样式一致`);
     }
   }
   try {
@@ -288,6 +445,12 @@ async function check(browser, url) {
       await page.getByText('右表：A、D、E', { exact: true }).waitFor();
       assert.deepEqual(errors, []);
       if (process.argv[3]) return;
+    }
+    if (process.argv[3] === 'virtual-pair') {
+      await page.goto(new URL('/?scenario=perf-virtual-pair#/p2', url).href);
+      await virtualPairs();
+      assert.deepEqual(errors, []);
+      return;
     }
     if (process.argv[3] === 'clone') {
       await page.goto(new URL('/?scenario=virtual#/p2', url).href);
@@ -322,6 +485,7 @@ async function check(browser, url) {
       await order('source', ['B', 'A', 'C']);
       console.log(`${kind}: 键盘单表、跨表、取消通过`);
     }
+    if (kinds.includes('perf')) { await perfAcceptance(); await virtualPairs(); }
     if (!kinds.includes('pro')) { assert.deepEqual(errors, []); return; }
     await choose('veto');
     await move('ArrowDown');
