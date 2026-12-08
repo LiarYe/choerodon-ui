@@ -1,0 +1,144 @@
+import { Component, useEffect, useRef, useState } from 'react';
+import type { ComponentType, ReactNode } from 'react';
+import { Icon, Tooltip, message } from 'choerodon-ui';
+import 'choerodon-ui/lib/tooltip/style';
+import 'choerodon-ui/lib/message/style';
+import Prism from 'prismjs';
+import 'prismjs/components/prism-jsx';
+import 'prismjs/components/prism-typescript';
+import 'prismjs/components/prism-tsx';
+import 'prismjs/components/prism-less';
+import { demos, loadDemos, loadStyles, siteBase } from '../adapters/document-index';
+
+const standaloneUrl = (id: string, route: string) => `${siteBase}iframe/${id}${route}`;
+
+export type Locale = 'en-US' | 'zh-CN';
+type Localized = string | Partial<Record<Locale, string>>;
+export type DemoData = {
+  id: string; file: string; title: Localized; content: Localized; source: string; style?: string;
+  language?: string; version: string; iframe?: number | string; across: boolean; only: boolean; preview: boolean; cols?: 1 | 2;
+};
+type Compiled = { default: ComponentType; css: string };
+export const demoAnchor = (demo: DemoData) => demo.file.replace('/demo/', '-demo-').replaceAll('/', '-').slice(0, -3);
+export const localized = (value: Localized, locale: Locale) => typeof value === 'string' ? value : value[locale] || value['en-US'] || value['zh-CN'] || '';
+export const getDemo = (file: string): DemoData => demos[file];
+export const visibleDemos = (refs: { file: string }[]) => {
+  const items = refs.map(({ file }) => getDemo(file));
+  return items.some(({ only }) => only) ? items.filter(({ only }) => only) : items.filter(({ preview }) => preview);
+};
+
+class DemoError extends Component<{ children: ReactNode }, { error?: Error }> {
+  state: { error?: Error } = {};
+  static getDerivedStateFromError(error: Error) { return { error }; }
+  render() { return this.state.error ? <pre role="alert">{this.state.error.message}</pre> : this.props.children; }
+}
+
+export function CompiledDemo({ demo, locale }: { demo: DemoData; locale: Locale }) {
+  const [compiled, setCompiled] = useState<Compiled>();
+  const [error, setError] = useState<Error>();
+  useEffect(() => {
+    let active = true;
+    loadDemos[demo.file]().then((module: Compiled) => { if (active) setCompiled(module); }, (err: Error) => { if (active) setError(err); });
+    return () => { active = false; };
+  }, [demo.file, demo.version]);
+  if (error) return <pre role="alert">{error.message}</pre>;
+  if (!compiled) return <span role="status">{locale === 'zh-CN' ? '加载中…' : 'Loading…'}</span>;
+  const { default: Preview, css } = compiled;
+  return <DemoError><style>{css}</style><Preview /></DemoError>;
+}
+
+export function IframeDemo({ demo, route, locale, inner, refresh = 0 }: {
+  demo: DemoData; route: string; locale: Locale; inner?: boolean; refresh?: number;
+}) {
+  const url = `${standaloneUrl(demo.id, route)}?v=${demo.version}.${refresh}${inner ? '&inner=1' : ''}`;
+  return <iframe className="c7n-demo-frame" title={localized(demo.title, locale)} src={url} height={demo.iframe || 200} />;
+}
+
+export function AcrossDemo(props: { demo: DemoData; route: string; locale: Locale }) {
+  const { demo } = props;
+  const [error, setError] = useState<Error>();
+  const [styled, setStyled] = useState(false);
+  useEffect(() => {
+    let active = true;
+    loadStyles[demo.file]().then(() => { if (active) setStyled(true); }, (err: Error) => { if (active) setError(err); });
+    return () => { active = false; };
+  }, [demo.file]);
+  if (error) return <pre role="alert">{error.message}</pre>;
+  return styled ? <IframeDemo {...props} inner /> : null;
+}
+
+export default function DemoCard({ demo, route, locale, ready }: { demo: DemoData; route: string; locale: Locale; ready: boolean }) {
+  const container = useRef<HTMLElement>(null);
+  const [visible, setVisible] = useState(false);
+  const [refresh, setRefresh] = useState(0);
+  const language = demo.language === 'tsx' || demo.language === 'ts' ? 'tsx' : 'jsx';
+  const cn = locale === 'zh-CN';
+  const anchor = demoAnchor(demo);
+  const [expanded, setExpanded] = useState(false);
+  const sourceId = `${anchor}-source`;
+  const openLabel = cn ? '在新窗口打开示例' : 'Open standalone demo';
+  const refreshLabel = cn ? '刷新示例' : 'Refresh demo';
+  const copyLabel = cn ? '复制代码' : 'Copy source';
+  const sourceLabel = expanded ? (cn ? '收起源码' : 'Hide source') : (cn ? '查看源码' : 'View source');
+  useEffect(() => {
+    if (!window.IntersectionObserver) { setVisible(true); return undefined; }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { setVisible(true); observer.disconnect(); }
+    }, { rootMargin: '350px' });
+    if (container.current) observer.observe(container.current);
+    return () => observer.disconnect();
+  }, []);
+  async function copySource() {
+    try {
+      await navigator.clipboard.writeText([demo.source, demo.style].filter(Boolean).join('\n\n'));
+      message.success(cn ? '已复制' : 'Copied');
+    } catch { message.error(cn ? '复制失败' : 'Copy failed'); }
+  }
+  return <section className="code-box c7n-demo-card" id={anchor} ref={container}>
+    <div className="code-box-demo c7n-demo-preview">
+      {ready && visible && (demo.iframe || demo.across
+        ? <IframeDemo demo={demo} route={route} locale={locale} refresh={refresh} />
+        : <CompiledDemo key={`${demo.version}.${refresh}`} demo={demo} locale={locale} />)}
+    </div>
+    <div className="c7n-demo-caption">
+      <h3><a href={`#${anchor}`}>{localized(demo.title, locale)}</a></h3>
+      <div className="markdown" dangerouslySetInnerHTML={{ __html: localized(demo.content, locale) }} />
+      <div className="c7n-demo-actions">
+        <Tooltip title={openLabel}>
+          <a className="c7n-demo-action" aria-label={openLabel}
+            href={standaloneUrl(demo.id, route)} target="single-demo" rel="noopener noreferrer">
+            <Icon type="open_in_new" aria-hidden="true" />
+          </a>
+        </Tooltip>
+        <Tooltip title={refreshLabel}>
+          <button type="button" className="c7n-demo-action" aria-label={refreshLabel} onClick={() => setRefresh((value) => value + 1)}>
+            <Icon type="refresh" aria-hidden="true" />
+          </button>
+        </Tooltip>
+        <Tooltip title={sourceLabel}>
+          <button type="button" className="c7n-demo-action" aria-label={sourceLabel} aria-expanded={expanded}
+            aria-controls={sourceId} onClick={() => setExpanded((value) => !value)}>
+            <img alt="" width="16" height="16" src={expanded
+              ? 'https://gw.alipayobjects.com/zos/rmsportal/OpROPHYqWmrMDBFMZtKF.svg'
+              : 'https://gw.alipayobjects.com/zos/rmsportal/wSAkBuJFbdxsosKKpqyq.svg'} />
+          </button>
+        </Tooltip>
+      </div>
+    </div>
+    <section id={sourceId} className="c7n-demo-source" hidden={!expanded}>
+      <div className="c7n-demo-source-actions">
+        <Tooltip title={copyLabel}>
+          <button type="button" className="c7n-demo-action" aria-label={copyLabel} onClick={copySource}>
+            <Icon type="content_copy-o" aria-hidden="true" />
+          </button>
+        </Tooltip>
+      </div>
+      <pre className={expanded ? `language-${language}` : undefined}>
+        {expanded ? <code dangerouslySetInnerHTML={{ __html: Prism.highlight(demo.source, Prism.languages[language], language) }} /> : <code>{demo.source}</code>}
+      </pre>
+      {expanded && demo.style && <pre className="language-less">
+        <code dangerouslySetInnerHTML={{ __html: Prism.highlight(demo.style, Prism.languages.less, 'less') }} />
+      </pre>}
+    </section>
+  </section>;
+}

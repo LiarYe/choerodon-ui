@@ -1,0 +1,102 @@
+const fs = require('fs');
+const { load } = require('js-yaml');
+const Slugger = require('github-slugger');
+const { localizedRoute, resolveLink } = require('./api-links');
+
+function readMarkdown(file, input = fs.readFileSync(file, 'utf8')) {
+  const source = input.replace(/^\uFEFF/, '');
+  const block = source.match(/^---[ \t]*\r?\n([\s\S]*?)\r?\n(?:---|\.\.\.)[ \t]*(?:\r?\n|$)/);
+  try {
+    return {
+      meta: block ? load(block[1], { json: true }) || {} : {},
+      body: block ? source.slice(block[0].length) : source,
+      startLine: block ? block[0].split('\n').length : 1,
+    };
+  } catch (err) {
+    throw new Error(`${file}: ${err.message}`);
+  }
+}
+
+async function compilePages(input, base) {
+  const [{ unified }, { default: parse }, { default: gfm }, { default: rehype }, { raw }, { default: stringify }, { toString }, { visit }] = await Promise.all([
+    import('unified'), import('remark-parse'), import('remark-gfm'), import('remark-rehype'), import('hast-util-raw'),
+    import('rehype-stringify'), import('hast-util-to-string'), import('unist-util-visit'),
+  ]);
+  const parser = unified().use(parse).use(gfm).use(rehype, { allowDangerousHtml: true, clobberPrefix: '' }).use(() => raw).use(stringify);
+  const pages = new Map();
+  const links = [];
+  for (const locale of ['en-US', 'zh-CN']) pages.set(localizedRoute('/', locale), { anchors: new Set() });
+  for (const { body, ...page } of input) {
+    const tree = parser.runSync(parser.parse(body));
+    const anchors = new Set(page.demos.map(({ id }) => `${page.name.slice(1).replace(/\//g, '-')}-demo-${id}`));
+    const toc = [];
+    const slugger = new Slugger();
+    visit(tree, 'element', (node) => {
+      if (node.properties.id) anchors.add(node.properties.id);
+      if (node.tagName === 'a' && node.properties.name) anchors.add(node.properties.name);
+    });
+    visit(tree, 'element', (node) => {
+      if (!/^h[1-6]$/.test(node.tagName)) return;
+      const text = toString(node).trim();
+      const legacy = text.replace(/\s+/g, '-');
+      const id = node.properties.id || slugger.slug(text) || `heading-${toc.length + 1}`;
+      node.properties.id = id;
+      anchors.add(id);
+      const shortName = {
+        '/components/modal': text === 'API' && 'Modal',
+        '/components-pro/field': text === 'FormField' && 'Field',
+        '/components/tree': /^Tree props$/i.test(text) && 'Tree',
+        '/components-pro/modal': /^ModalProvider\b/.test(text) && 'ModalProvider',
+        '/components-pro/select': /^Select\.(AddNewOptionPrompt\w+)$/.exec(text)?.[1],
+      }[page.name];
+      for (const alias of [legacy, shortName]) {
+        if (alias && !anchors.has(alias)) {
+          node.children.unshift({ type: 'element', tagName: 'span', properties: { id: alias, ariaHidden: 'true' }, children: [] });
+          anchors.add(alias);
+        }
+      }
+      toc.push({ text, id, level: Number(node.tagName[1]) });
+    });
+    pages.set(page.route, { ...page, tree, anchors, toc });
+  }
+  const demos = {};
+  const documents = [...pages.values()].filter((page) => page.tree).map(({ tree, anchors, ...page }) => {
+    const rewrite = (href) => {
+      const entry = resolveLink(href, page, pages, base);
+      if (!entry) return href;
+      const target = pages.get(entry.target);
+      entry.status = !target ? 'missing-page' : entry.anchor && !target.anchors.has(entry.anchor) ? 'missing-anchor' : 'ok';
+      links.push(entry);
+      return entry.href;
+    };
+    visit(tree, 'element', (node) => {
+      if (node.tagName === 'a' && typeof node.properties.href === 'string') node.properties.href = rewrite(node.properties.href);
+    });
+    if (typeof page.meta.link === 'string') page.meta = { ...page.meta, link: rewrite(page.meta.link) };
+    const refs = page.demos.map((demo) => {
+      if (!demos[demo.file]) {
+        const render = (text) => String(parser.processSync(text));
+        const content = typeof demo.content === 'string' ? render(demo.content)
+          : Object.fromEntries(Object.entries(demo.content).map(([locale, text]) => [locale, render(text)]));
+        demos[demo.file] = { ...demo, content };
+      }
+      return { id: demo.id, file: demo.file };
+    });
+    const api = tree.children.findIndex((node) => node.tagName === 'h2' && /^API\b/i.test(toString(node)));
+    const html = (nodes) => parser.stringify({ type: 'root', children: nodes });
+    if (page.kind === 'article' && page.meta.timeline) {
+      const groups = [];
+      for (const node of tree.children) {
+        if (!groups.length || node.tagName === 'h2') groups.push([]);
+        groups[groups.length - 1].push(node);
+      }
+      tree.children = [{ type: 'element', tagName: 'ol', properties: { className: ['c7n-doc-timeline'] },
+        children: groups.map((children) => ({ type: 'element', tagName: 'li', properties: {}, children })) }];
+    }
+    return { ...page, demos: refs, anchors: [...anchors], html: parser.stringify(tree),
+      ...(page.kind === 'component' && api >= 0 && { intro: html(tree.children.slice(0, api)), api: html(tree.children.slice(api)) }) };
+  });
+  return { documents, links, demos };
+}
+
+module.exports = { readMarkdown, compilePages };

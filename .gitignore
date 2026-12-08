@@ -23,6 +23,9 @@ node_modules/
 npm-debug.log
 nohup.out
 _site
+/_site-new/
+/site-new/.dumi/tmp*/
+/site-new/.generated/
 dist
 /lib
 /es

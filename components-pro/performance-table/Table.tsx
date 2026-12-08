@@ -928,7 +928,9 @@ export default class PerformanceTable extends React.Component<TableProps, TableS
           (child: any) => child && child.fixed,
         );
       }
-      this.setState({ shouldFixedColumn: shouldFixedColumn });
+      if (shouldFixedColumn !== state.shouldFixedColumn) {
+        this.setState({ shouldFixedColumn });
+      }
     }
 
     if (

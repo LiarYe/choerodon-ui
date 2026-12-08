@@ -1,3 +1,10 @@
+## 2026-12-08
+
+- 新增基于 dumi 2.4.57 的中英文文档站，复用根项目的 React 19 和组件源码。兼容现有 API 文档、站内链接和 Markdown 示例，保留独立 iframe、跨层弹窗及 Mock 演示，无需搬迁组件文档或逐个改写旧示例。
+- 根目录的 `npm start` 和 `npm run site` 默认使用新站。开发或构建前需运行 `npm run install:site-new`；静态产物及部署目录改为 `_site-new`，旧 BiSheng 站仍可通过 `start:legacy` 和 `site:legacy` 使用。
+- 修复 PerformanceTable 在固定列状态未变化时重复更新、导致页面无响应的问题。iframe 上传移除 `findDOMNode` 回退，无可用宿主节点时沿用百分比尺寸；Pro Tooltip、配置、Grid 和内部 Tree 的纯类型改用显式类型导出，保留原有运行时导出。
+- 补充文档链接、静态站点和热更新检查脚本。据站点验收记录，生产构建通过 1858 条静态路由和 13 项浏览器检查，热更新尚未完成验收。
+
 ## 2026-12-04
 
 - 修复 Pro Modal 打开时因展开的属性中包含 `key` 而触发 React 19 警告的问题，保留弹窗标识及确定、取消回调行为。

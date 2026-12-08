@@ -65,7 +65,7 @@ overwriteDefaultConfig<Config>(defaults);
 
 export { InputSuffixCompName };
 
-export { Status, Formatter };
+export type { Status, Formatter };
 
 export type renderEmptyHandler = (componentName?: string) => ReactNode;
 

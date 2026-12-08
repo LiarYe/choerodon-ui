@@ -1,5 +1,4 @@
 import React, { Component } from 'react';
-import * as ReactDOM from 'react-dom';
 import classNames from 'classnames';
 import isString from 'lodash/isString';
 import isArray from 'lodash/isArray';
@@ -227,8 +226,7 @@ class IframeUploader extends Component {
   updateIframeWH() {
     const iframe = this.getIframeNode();
     const { current } = this.rootRef;
-    const { findDOMNode } = ReactDOM;
-    const root = current && current.nodeType === 1 ? current : findDOMNode && findDOMNode(this);
+    const root = current && current.nodeType === 1 ? current : null;
     // Without an exposed host on React 19, follow the CSS containing block instead.
     iframe.style.width = root ? `${root.offsetWidth}px` : '100%';
     iframe.style.height = root ? `${root.offsetHeight}px` : '100%';
