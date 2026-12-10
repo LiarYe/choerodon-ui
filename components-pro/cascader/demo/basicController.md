@@ -15,6 +15,7 @@ controller
 
 ```jsx
 import { Cascader} from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const options = [{
   value: 'zhejiang',
@@ -44,7 +45,7 @@ function onChange(value) {
   console.log(value);
 }
 
-ReactDOM.render(
-  <Cascader value={["zhejiang", "hangzhou", "xihu"]} options={options} onChange={onChange} placeholder="Please select" />,
-  mountNode);
+createRoot(document.getElementById('container')).render(
+  <Cascader value={["zhejiang", "hangzhou", "xihu"]} options={options} onChange={onChange} placeholder="Please select" />
+);
 ```

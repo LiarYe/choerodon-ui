@@ -15,10 +15,11 @@ A standard progress bar.
 
 ````jsx
 import { Tooltip, Progress } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Tooltip title="3 done / 3 in progress / 4 to do">
     <Progress percent={60} successPercent={30} />
-  </Tooltip>,
-  mountNode);
+  </Tooltip>
+);
 ````

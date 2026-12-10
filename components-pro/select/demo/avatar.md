@@ -15,6 +15,7 @@ Support avatar display in dropdown options.
 
 ```jsx
 import { useDataSet, Select, Form } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const App = () => {
   const optionsDs = useDataSet(() => ({
@@ -71,5 +72,5 @@ const App = () => {
 };
 
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

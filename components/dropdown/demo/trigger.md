@@ -15,6 +15,7 @@ The default trigger mode is `hover`, you can change it to `click`.
 
 ````jsx
 import { Menu, Dropdown, Icon, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const menu = (
   <Menu>
@@ -29,7 +30,7 @@ const menu = (
   </Menu>
 );
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Dropdown overlay={menu} trigger={['click']}>
       <a className="c7n-dropdown-link" href="#">
@@ -39,6 +40,6 @@ ReactDOM.render(
     <Dropdown overlay={menu} trigger="click">
       <Button shape="circle" icon="more_vert" />
     </Dropdown>
-  </div>,
-  mountNode);
+  </div>
+);
 ````

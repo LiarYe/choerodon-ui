@@ -14,7 +14,9 @@ title:
 There are three layout for form: `horizontal`, `vertical`, `inline`.
 
 ```jsx
+import React from 'react';
 import { Form, Input, Button, Radio } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const FormItem = Form.Item;
 
@@ -70,5 +72,5 @@ class FormLayoutDemo extends React.Component {
   }
 }
 
-ReactDOM.render(<FormLayoutDemo />, mountNode);
+createRoot(document.getElementById('container')).render(<FormLayoutDemo />);
 ```

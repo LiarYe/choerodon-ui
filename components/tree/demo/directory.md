@@ -14,7 +14,9 @@ title:
 Built-in directory tree. `multiple` support `ctrl(Windows)` / `command(Mac)` selection.
 
 ```tsx
+import React from 'react';
 import { Tree } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const { DirectoryTree } = Tree;
 
@@ -57,5 +59,5 @@ const Demo: React.FC<{}> = () => {
   );
 };
 
-ReactDOM.render(<Demo />, mountNode);
+createRoot(document.getElementById('container')!).render(<Demo />);
 ```

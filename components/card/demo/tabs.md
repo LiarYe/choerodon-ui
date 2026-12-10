@@ -14,7 +14,9 @@ title:
 More content can be hosted.
 
 ````jsx
+import React from 'react';
 import { Card } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const tabList = [{
   key: 'tab1',
@@ -83,7 +85,7 @@ class TabsCard extends React.Component {
   }
 }
 
-ReactDOM.render(
-  <TabsCard />,
-  mountNode);
+createRoot(document.getElementById('container')).render(
+  <TabsCard />
+);
 ````

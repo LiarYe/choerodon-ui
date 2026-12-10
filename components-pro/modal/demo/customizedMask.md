@@ -14,7 +14,9 @@ title:
 Customized mask.
 
 ```jsx
+import React from 'react';
 import { useModal, Button, Modal, ModalProvider } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const maskStyle = {
   backgroundColor: 'rgb(0, 193, 255,.3)',
@@ -59,5 +61,5 @@ const App = () => {
   );
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

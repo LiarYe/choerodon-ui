@@ -14,7 +14,9 @@ title:
 Normal login form which can contain more elements.
 
 ```jsx
+import React from 'react';
 import { Form, Icon, Input, Button, Checkbox } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const FormItem = Form.Item;
 
@@ -73,7 +75,7 @@ class NormalLoginForm extends React.Component {
 
 const WrappedNormalLoginForm = Form.create()(NormalLoginForm);
 
-ReactDOM.render(<WrappedNormalLoginForm />, mountNode);
+createRoot(document.getElementById('container')).render(<WrappedNormalLoginForm />);
 ```
 
 ```css

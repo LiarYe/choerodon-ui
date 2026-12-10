@@ -15,12 +15,13 @@ Disabled checkbox.
 
 ````jsx
 import { Checkbox } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Checkbox defaultChecked={false} disabled />
     <br />
     <Checkbox defaultChecked disabled />
-  </div>,
-  mountNode);
+  </div>
+);
 ````

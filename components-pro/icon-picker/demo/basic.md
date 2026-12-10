@@ -15,13 +15,13 @@ Icon Picker.
 
 ````jsx
 import { IconPicker } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 function handleChange(value, oldValue) {
   console.log('[datepicker]', value, '[oldValue]', oldValue);
 }
 
-ReactDOM.render(
-  <IconPicker onChange={handleChange} />,
-  mountNode
+createRoot(document.getElementById('container')).render(
+  <IconPicker onChange={handleChange} />
 );
 ````

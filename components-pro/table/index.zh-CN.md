@@ -78,7 +78,7 @@ subtitle: 表格
 | pristine | 显示原始值 | boolean | false |
 | onExpand | 点击展开图标时触发 | (expanded, record) => void |  |
 | onBodyExpand | 点击表格体展开图标时触发 | (expanded) => void |  |
-| virtual | 是否开启虚拟滚动,当设置表格高度 `style={{ height: xxx }}` 时有效 | boolean | [globalConfig.tableVirtual(/components/configure#API) |
+| virtual | 是否开启虚拟滚动,当设置表格高度 `style={{ height: xxx }}` 时有效 | boolean | [globalConfig.tableVirtual](/components/configure#API) |
 | virtualCell | 虚拟单元格 | boolean | [globalConfig.tableVirtualCell](/components/configure#API) |
 | columnBuffer | 列的缓冲区。开启虚拟滚动后，在可见区域之前/之后要呈现的额外列数。且 columnBuffer 的值大于或等于 columnThreshold 的值| number | 3 |
 | columnThreshold | 列的阈值。开启虚拟滚动后，在呈现新列之前可见的列数。且 columnThreshold 的值小于或等于 columnBuffer 的值 | number | 3 |
@@ -89,14 +89,14 @@ subtitle: 表格
 | editorNextKeyEnterDown            | 是否开启回车跳转下一行编辑                                                                                                                                                                                                             | boolean                                     | true    |
 | onDragEnd | 完成拖拽后的触发事件 | (dataSet:DataSet,columns:ColumnProps[],resultDrag: DropResult, provided: ResponderProvided) => void |  |
 | onDragEndBefore |完成拖拽后,切换位置之前的触发事件，可以通过 resultDrag.destination.droppableId === 'table' or ‘tableHeader’ 来判断是行拖拽还是列拖拽,返回false阻止拖拽换位置。树形拖拽可通过 recordIndexFromTo 获取到正确的记录索引: \[sourceRecordIndex, destinationRecordIndex\] | (dataSet:DataSet,columns:ColumnProps[],resultDrag: DropResult, provided: ResponderProvided, recordIndexFromTo: \[number?, number?\]) => false \| void \|resultDrag   | - |
-| dragDropContextProps | react-beautiful-dnd DragDropContextProps | [DragDropContextProps](https://github.com/atlassian/react-beautiful-dnd/blob/master/docs/api/drag-drop-context.md) |  |
-| columnsDragRender | 控制列的拖拽渲染，从这里可以实现对默认的拖拽的一些自定义的设置，需要参阅react-beautiful-dnd | 请查看DragRender[配置项](#DragRender)  |  |
+| dragDropContextProps | 传给内置拖拽上下文的属性 | [DragDropContextProps](https://github.com/hello-pangea/dnd/blob/main/docs/api/drag-drop-context.md) |  |
+| columnsDragRender | 自定义列拖拽行为和拖动预览 | 见 [DragRender](#DragRender) |  |
 | rowDragRender | 自定义行拖拽行为和拖动预览。 | 请查看DragRender[配置项](#DragRender) |  |
 | keyboard | 开启关闭新增的快捷按钮事件 | boolean | [globalConfig.tableKeyboard](/components/configure#API) |
 | treeLoadData | 树形异步加载数据 | ({ record, dataSet }) => Promise | |
 | treeAsync | 树形异步加载，需要后端接口配合，对应的数据源会自动调用查询接口，接口参数中会带有 parentField 对应的参数名和 idField 对应的参数值，接口返回的数据会附加到已有的数据之中 | boolean |  |
 | rowNumber | 显示行号 | boolean \| ({ record, dataSet, text, pathNumbers }) => ReactNode | |
-| clientExportQuantity | 导出一次轮询数量 | number | 100 |
+| clientExportQuantity | 客户端导出时每批查询的记录数 | number | 100 |
 | showSelectionTips | 是否显示选中记录提示  | boolean | [globalConfig.tableShowSelectionTips](/components/configure#API) |
 | showCachedTips | 是否显示缓存记录提示， 优先级高于 showSelectionTips  | boolean | [globalConfig.tableShowCachedTipsTips](/components/configure#API) |
 | showCachedSelection | 是否显示缓存选中记录  | boolean | |
@@ -105,7 +105,6 @@ subtitle: 表格
 | showAllPageSelectionButton | 是否显示切换跨页全选按钮  | boolean | |
 | customizable | 是否显示个性化设置入口按钮  | boolean | [globalConfig.customizable](/components/configure#API) |
 | customizedCode | 个性化编码，设置后默认将会存储列拖拽等个性化设置更改到 localStorage，如果要存储到后端, 请重写[全局配置](/components/configure)中的表格个性化钩子： `customizedSave` `customizedLoad` | string | |
-| clientExportQuantity | 客户端查询导出，查询数目设置  | number | |
 | treeQueryExpanded | 树形结构下queryBar触发查询,自动展开树形结构  | boolean | |
 | aggregation | 是否是聚合视图， 若有个性化则以个性化配置为主  | boolean | |
 | onAggregationChange | 聚合视图变更钩子， 在个性化配置变更时触发  | (aggregation) => void | |
@@ -233,7 +232,7 @@ subtitle: 表格
 | onBeforeQuery | 查询前回调, 返回 false 则不查询 | () => (Promise<boolean \| void> \| boolean \| void) |  |
 | onQuery | 查询回调 | () => void |  |
 | onReset | 重置回调，type 参数为 'clear' 表示是在清空模糊搜索框时被调用，为 undefined 表示是在重置查询条件时被调用 | (type?: 'clear') => void |  |
-| onRefresh | 刷新按钮回调，返回false | Promise.resolve(false)或Promise.reject()不会刷新查询， 其他自动查询 | () => Promise&lt;boolean&gt; |  |
+| onRefresh | 刷新按钮回调，返回 `false`、Promise 兑现为 `false` 或 Promise 拒绝时不触发查询，否则自动查询 | `() => Promise<boolean \| undefined> \| boolean \| undefined \| void` |  |
 | onFieldEnterDown | 字段回车回调 | ({ e, name, dataSet }) => void |  |
 | showSingleLine | 筛选条是否单行显示 | boolean |  |
 | tableFilterBarButtonIcon | Table 动态筛选条按钮是否展示icon。true 展示默认icon，false不展示，对象类型可以分别设置具体icon | boolean \| { saveIconType?: string \| boolean; saveAsIconType?: string \| boolean; resetIconType?: string \| boolean; } |  |
@@ -243,7 +242,7 @@ subtitle: 表格
 | 参数        | 说明                   | 类型   | 默认值   |
 | ----------- | ---------------------- | ------ | -------- |
 | searchText | 模糊查询参数名 | string | params |
-| suffixes | 过滤条后缀渲染区 | | filter \| ReactElement |  |
+| suffixes | 过滤条后缀渲染区 | `Array<'filter' \| ReactElement \| ((props: { queryDataSet?: DataSet; dataSet: DataSet }) => ReactElement)>` |  |
 | prefixes | 过滤条前缀渲染区 | React.ReactElement<any>[] |  |
 | tableFilterAdapter | 过滤条请求适配器 | TransportProps |  |
 
@@ -287,7 +286,7 @@ subtitle: 表格
 
 ### DragRender
 
-可以满足自定义更多的渲染需求，注意会覆盖默认值，建议阅读 中文地址[react-beautiful-dnd](https://github.com/chinanf-boy/react-beautiful-dnd-zh)或者英文地址[react-beautiful-dnd](https://github.com/atlassian/react-beautiful-dnd) 以及当前table[代码示例](https://github.com/open-hand/choerodon-ui/blob/master/components-pro/table/TableTBody.tsx)
+自定义拖拽渲染会覆盖默认值。拖拽属性请参考 [@hello-pangea/dnd 文档](https://github.com/hello-pangea/dnd)。跨表拖拽请使用 `choerodon-ui` 导出的 `DragDropContext`，配置见 `customDragDropContenxt`。
 
 可以注意一下设置
 新增拖拽例的key值 DRAG_KEY = '__drag-column__';

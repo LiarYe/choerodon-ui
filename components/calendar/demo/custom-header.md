@@ -16,6 +16,7 @@ Customize Calendar header content.
 ````jsx
 import React from 'react';
 import { Calendar, Col, Radio, Row, Select } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const App = () => {
   const onPanelChange = (value, mode) => {
@@ -108,7 +109,7 @@ const App = () => {
   );
 };
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ````
 
 ```css

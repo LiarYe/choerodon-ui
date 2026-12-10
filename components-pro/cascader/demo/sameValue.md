@@ -18,7 +18,9 @@ Same business value.
 Note: the `valueField` of the `DataSet` corresponds to the `id`, which must be different. However, other fields can be set to store the business `value`.
 
 ```jsx
+import React from 'react';
 import { Cascader, DataSet } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 class App extends React.Component {
   data = [
@@ -132,7 +134,7 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode);
+createRoot(document.getElementById('container')).render(
+  <App />
+);
 ```

@@ -21,7 +21,9 @@ Generally, the mainnav is placed on the left side of the page, and the secondary
 The level of the aisde navigation is scalable. The first, second, and third level navigations could be present more fluently and relevantly, and aside navigation can be fixed, allowing the user to quickly switch and spot the current position, improving the user experience. However, this navigation occupies some horizontal space of the contents
 
 ```jsx
+import React from 'react';
 import { Layout, Menu, Breadcrumb, Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const { Header, Content, Footer, Sider } = Layout;
 const SubMenu = Menu.SubMenu;
@@ -97,7 +99,7 @@ class SiderDemo extends React.Component {
   }
 }
 
-ReactDOM.render(<SiderDemo />, mountNode);
+createRoot(document.getElementById('container')).render(<SiderDemo />);
 ```
 
 ```css

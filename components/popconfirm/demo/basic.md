@@ -15,6 +15,7 @@ The basic example.
 
 ````jsx
 import { Popconfirm, message } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 function confirm(e) {
   console.log(e);
@@ -26,9 +27,9 @@ function cancel(e) {
   message.error('Click on No');
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Popconfirm title="Are you sure delete this task?" onConfirm={confirm} onCancel={cancel} okText="Yes" cancelText="No">
     <a href="#">Delete</a>
-  </Popconfirm>,
-  mountNode);
+  </Popconfirm>
+);
 ````

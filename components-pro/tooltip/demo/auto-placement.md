@@ -16,6 +16,7 @@ Automatically pop up at the optimal position.
 ````jsx
 // import { configure } from 'choerodon-ui';
 import { Tooltip, TextField, Button } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 // configure({
 //   tooltipAutoPlacement: true,
@@ -35,7 +36,7 @@ const App = () => {
   );
 };
 
-ReactDOM.render(
-  <App />,
-  mountNode);
+createRoot(document.getElementById('container')).render(
+  <App />
+);
 ````

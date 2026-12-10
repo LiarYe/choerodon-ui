@@ -14,7 +14,9 @@ title:
 Only one menu pop-up can be selected for each option, which can realize the selection of large amounts of data. You can switch the selection level through the head
 
 ````jsx
+import React from 'react';
 import { Cascader } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const options = [{
   value: 'chengdu',
@@ -77,5 +79,5 @@ class LazyOptions extends React.Component {
   }
 }
 
-ReactDOM.render(<LazyOptions />, mountNode);
+createRoot(document.getElementById('container')).render(<LazyOptions />);
 ````

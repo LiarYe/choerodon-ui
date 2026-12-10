@@ -14,7 +14,9 @@ title:
 download BarCode
 
 ```jsx
+import React from 'react';
 import { BarCode } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 class App extends React.Component {
 
@@ -28,7 +30,7 @@ class App extends React.Component {
     return (
       <div className="HpQrcode">
        <div style={{margin:'10 0'}}>
-            <a ref={(ref) => this.downloadRef = ref} onClick={this.download}>
+            <a ref={(ref) => { this.downloadRef = ref; }} onClick={this.download}>
                 download
             </a>
        </div>
@@ -38,5 +40,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

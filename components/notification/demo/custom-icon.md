@@ -15,6 +15,7 @@ The icon can be customized to any react node.
 
 ````jsx
 import { Button, notification, Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const openNotification = () => {
   notification.open({
@@ -24,7 +25,7 @@ const openNotification = () => {
   });
 };
 
-ReactDOM.render(
-  <Button type="primary" onClick={openNotification}>Open the notification box</Button>,
-  mountNode);
+createRoot(document.getElementById('container')).render(
+  <Button type="primary" onClick={openNotification}>Open the notification box</Button>
+);
 ````

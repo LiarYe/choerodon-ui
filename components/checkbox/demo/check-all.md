@@ -14,7 +14,9 @@ title:
 The `indeterminate` property can help you to achieve a 'check all' effect.
 
 ```jsx
+import React from 'react';
 import { Checkbox } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const CheckboxGroup = Checkbox.Group;
 
@@ -67,5 +69,5 @@ class App extends React.Component {
   };
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

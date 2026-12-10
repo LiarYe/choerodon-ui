@@ -14,7 +14,9 @@ title:
 Tab's position: left, right, top or bottom.
 
 ```jsx
+import React from 'react';
 import { Tabs, Select } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const TabPane = Tabs.TabPane;
 const Option = Select.Option;
@@ -60,5 +62,5 @@ class Demo extends React.Component {
   }
 }
 
-ReactDOM.render(<Demo />, mountNode);
+createRoot(document.getElementById('container')).render(<Demo />);
 ```

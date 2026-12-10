@@ -14,8 +14,10 @@ title:
 Options Cascade
 
 ````jsx
+import React from 'react';
 import { Divider } from 'choerodon-ui';
 import { DataSet, Select, Row, Col } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 function handleDataSetChange({ record, value, oldValue }) {
   console.log('[dataset]', value, '[oldValue]', oldValue, '[record.toJSONData()]', record.toJSONData());
@@ -89,8 +91,7 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````

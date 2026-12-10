@@ -15,6 +15,7 @@ We preset a series of colorful Badge styles for use in different situations. You
 
 ````jsx
 import { Badge, Divider } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const colors = [
   'pink',
@@ -34,7 +35,7 @@ const colors = [
   'gray',
 ];
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <>
     <Divider orientation="left">Presets</Divider>
     <div>
@@ -54,7 +55,6 @@ ReactDOM.render(
       <br />
       <Badge color="#108ee9" text="#108ee9" />
     </>
-  </>,
-  mountNode,
+  </>
 );
 ````

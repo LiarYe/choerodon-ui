@@ -14,7 +14,9 @@ title:
 Anchor target scroll to screen center.
 
 ```jsx
+import React from 'react';
 import { Anchor } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const { Link } = Anchor;
 
@@ -43,5 +45,5 @@ class AnchorExample extends React.Component {
   }
 }
 
-ReactDOM.render(<AnchorExample />, mountNode);
+createRoot(document.getElementById('container')).render(<AnchorExample />);
 ```

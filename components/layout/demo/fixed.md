@@ -16,10 +16,11 @@ Fixed Header is generally used to fix the top navigation to facilitate page swit
 
 ```jsx
 import { Layout, Menu, Breadcrumb } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const { Header, Content, Footer } = Layout;
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Layout>
     <Header style={{ position: 'fixed', width: '100%' }}>
       <div className="logo" />
@@ -43,8 +44,7 @@ ReactDOM.render(
       <div style={{ background: '#fff', padding: 24, minHeight: 380 }}>Content</div>
     </Content>
     <Footer style={{ textAlign: 'center' }}>Choerodon UI</Footer>
-  </Layout>,
-  mountNode,
+  </Layout>
 );
 ```
 

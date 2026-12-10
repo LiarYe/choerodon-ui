@@ -15,12 +15,13 @@ There are `primary` button, `default` button, `dashed` button.
 
 ````jsx
 import { Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Button funcType="raised">Rasied</Button>
     <Button funcType="flat">Flat</Button>
     <Button shape="circle" funcType="flat" icon="search" />
-  </div>,
-  mountNode);
+  </div>
+);
 ````

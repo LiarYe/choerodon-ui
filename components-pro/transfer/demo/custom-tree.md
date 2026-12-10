@@ -13,9 +13,10 @@ title:
 
 Use the tree component as a custom render list.
 
-````jsx
+````tsx
 import React from 'react';
 import { DataSet, Tree, Transfer } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const defaultLeftTreeData = [{
   expand: true,
@@ -163,8 +164,7 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode
+createRoot(document.getElementById('container')!).render(
+  <App />
 );
 ````

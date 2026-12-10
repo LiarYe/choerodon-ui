@@ -19,6 +19,7 @@ We can upload serveral files at once in modern browsers by giving the input the 
 
 ```jsx
 import { Upload, Icon, message } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const Dragger = Upload.Dragger;
 
@@ -39,7 +40,7 @@ const props = {
   },
 };
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Dragger {...props}>
     <p className="c7n-upload-drag-icon">
       <Icon type="inbox" />
@@ -49,7 +50,6 @@ ReactDOM.render(
       Support for a single or bulk upload. Strictly prohibit from uploading company data or other
       band files
     </p>
-  </Dragger>,
-  mountNode,
+  </Dragger>
 );
 ```

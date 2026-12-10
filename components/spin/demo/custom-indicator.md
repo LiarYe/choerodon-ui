@@ -15,6 +15,7 @@ Use custom loading indicator.
 
 ````jsx
 import { Spin } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const c7nIcon = (
   <span className="custom-spin-dot">
@@ -25,13 +26,13 @@ const c7nIcon = (
   </span>
 );
 
-ReactDOM.render((
+createRoot(document.getElementById('container')).render((
   <div>
     <Spin indicator={c7nIcon} size="small" />
     <Spin indicator={c7nIcon} />
     <Spin indicator={c7nIcon} size="large" />
   </div>
-), mountNode);
+));
 ````
 
 ```css

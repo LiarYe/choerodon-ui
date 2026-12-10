@@ -14,7 +14,9 @@ title:
 Vertical menu with inline submenus.
 
 ```jsx
+import React from 'react';
 import { Menu, Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const SubMenu = Menu.SubMenu;
 const MenuItemGroup = Menu.ItemGroup;
@@ -86,5 +88,5 @@ class Sider extends React.Component {
   }
 }
 
-ReactDOM.render(<Sider />, mountNode);
+createRoot(document.getElementById('container')).render(<Sider />);
 ```

@@ -15,8 +15,9 @@ Show successful results.
 
 ```jsx
 import { Result, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Result
     status="success"
     title="Successfully Purchased Cloud Server ECS!"
@@ -27,7 +28,6 @@ ReactDOM.render(
       </Button>,
       <Button funcType="raised" key="buy">Buy Again</Button>,
     ]}
-  />,
-  mountNode,
+  />
 );
 ```

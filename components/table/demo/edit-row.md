@@ -14,7 +14,9 @@ title:
 Table with editable rows.
 
 ````jsx
+import React from 'react';
 import { Table, Input, Popconfirm } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const data = [];
 for (let i = 0; i < 100; i++) {
@@ -132,7 +134,7 @@ class EditableTable extends React.Component {
   }
 }
 
-ReactDOM.render(<EditableTable />, mountNode);
+createRoot(document.getElementById('container')).render(<EditableTable />);
 ````
 
 ````css

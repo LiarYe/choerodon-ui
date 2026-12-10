@@ -14,7 +14,9 @@ title:
 Renderer.
 
 ```jsx
+import React from 'react';
 import { DataSet, TextField, Icon, Row, Col } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 function valueRenderer({ value }) {
   return `${value}个`;
@@ -50,5 +52,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

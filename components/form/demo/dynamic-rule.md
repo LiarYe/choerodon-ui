@@ -14,7 +14,9 @@ title:
 Perform different check rules according to different situations.
 
 ```jsx
+import React from 'react';
 import { Form, Input, Button, Checkbox } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const FormItem = Form.Item;
 
@@ -90,5 +92,5 @@ class DynamicRule extends React.Component {
 }
 
 const WrappedDynamicRule = Form.create()(DynamicRule);
-ReactDOM.render(<WrappedDynamicRule />, mountNode);
+createRoot(document.getElementById('container')).render(<WrappedDynamicRule />);
 ```

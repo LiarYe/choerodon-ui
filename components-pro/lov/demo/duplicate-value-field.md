@@ -15,6 +15,7 @@ Open the multiple LOV to see two records whose `code` is `DUPLICATE` on the firs
 
 ```jsx
 import { DataSet, Lov } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const dataSet = new DataSet({
   autoCreate: true,
@@ -53,5 +54,5 @@ function App() {
   );
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

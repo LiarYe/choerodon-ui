@@ -14,7 +14,9 @@ title:
 Customize Trigger Token by `mentionsKey` props. Default to `@`, `Array<string>` also supported.
 
 ```jsx
+import React from 'react';
 import { Mentions } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { Option } = Mentions;
 
@@ -52,5 +54,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

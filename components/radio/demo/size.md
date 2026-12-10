@@ -15,11 +15,12 @@ There are three sizes available: large, medium, and small. It can coordinate wit
 
 ```jsx
 import { Radio } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const RadioButton = Radio.Button;
 const RadioGroup = Radio.Group;
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <div>
       <RadioGroup defaultValue="a" size="large">
@@ -45,7 +46,6 @@ ReactDOM.render(
         <RadioButton value="d">Chengdu</RadioButton>
       </RadioGroup>
     </div>
-  </div>,
-  mountNode,
+  </div>
 );
 ```

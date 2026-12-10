@@ -14,8 +14,10 @@ title:
 Line.
 
 ````jsx
+import React from 'react';
 import { useState, useMemo } from 'react';
 import { Tree, Switch, Icon, DataSet } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 function nodeRenderer({ record }) {
   return record.get('text');
@@ -93,5 +95,5 @@ const Demo = () => {
   );
 };
 
-ReactDOM.render(<Demo />, mountNode);
+createRoot(document.getElementById('container')).render(<Demo />);
 ````

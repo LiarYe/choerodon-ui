@@ -14,7 +14,9 @@ title:
 Embedded.
 
 ```jsx
+import React from 'react';
 import { useModal, Button, ModalProvider } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const ModalContent = () => {
   return (
@@ -48,7 +50,7 @@ const OpenModalButton = ({ children, drawer, autoCenter }) => {
 }
 
 const App = () => {
-  const containerRef = React.useRef();
+  const containerRef = React.useRef(null);
   const getContainer = React.useCallback(() => containerRef.current, []);
   return (
     <div ref={containerRef} style={{ height: 300, backgroundColor: '#eee', overflow: 'auto' }}>
@@ -65,5 +67,5 @@ const App = () => {
   );
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

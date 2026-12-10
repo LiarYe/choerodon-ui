@@ -16,8 +16,9 @@ Display Alert as a banner at top of page.
 
 ````jsx
 import { Alert } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Alert message="Warning text" banner />
     <br />
@@ -26,6 +27,6 @@ ReactDOM.render(
     <Alert showIcon={false} message="Warning text without icon" banner />
     <br />
     <Alert type="error" message="Error text" banner />
-  </div>,
-  mountNode);
+  </div>
+);
 ````

@@ -14,7 +14,9 @@ title:
 For letter type Avatar, when the letters are too long to display, the font size can be automatically adjusted according to the width of the Avatar.
 
 ````jsx
+import React from 'react';
 import { Avatar, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const UserList = ['U', 'Lucy', 'Tom', 'Edward'];
 const colorList = ['#f56a00', '#7265e6', '#ffbf00', '#00a2ae'];
@@ -50,6 +52,5 @@ class Autoset extends React.Component {
   }
 }
 
-ReactDOM.render(<Autoset />,
-  mountNode);
+createRoot(document.getElementById('container')).render(<Autoset />);
 ````

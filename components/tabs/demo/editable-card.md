@@ -14,7 +14,9 @@ title:
 Only card type Tabs support adding & closable. +Use `closable={false}` to disable close.
 
 ```jsx
+import React from 'react';
 import { Tabs } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const TabPane = Tabs.TabPane;
 
@@ -81,5 +83,5 @@ class Demo extends React.Component {
   }
 }
 
-ReactDOM.render(<Demo />, mountNode);
+createRoot(document.getElementById('container')).render(<Demo />);
 ```

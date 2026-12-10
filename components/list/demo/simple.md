@@ -23,6 +23,7 @@ Customizing the header and footer of list by setting `header` and `footer` prope
 
 ```jsx
 import { List } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const data = [
   'Racing car sprays burning fuel into crowd.',
@@ -32,7 +33,7 @@ const data = [
   'Los Angeles battles huge wildfires.',
 ];
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <h3 style={{ marginBottom: 16 }}>Default Size</h3>
     <List
@@ -60,7 +61,6 @@ ReactDOM.render(
       dataSource={data}
       renderItem={item => <List.Item>{item}</List.Item>}
     />
-  </div>,
-  mountNode,
+  </div>
 );
 ```

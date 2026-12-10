@@ -15,6 +15,7 @@ Open either dropdown to see duplicate-value options disabled by default with hin
 
 ```jsx
 import { DataSet, Select } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { Option } = Select;
 
@@ -59,5 +60,5 @@ function App() {
   );
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

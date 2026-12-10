@@ -16,6 +16,7 @@ Basic Usage, set datasource of autocomplete with `dataSource` property.
 
 ````jsx
 import { Button, Input, AutoComplete } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const Option = AutoComplete.Option;
 const OptGroup = AutoComplete.OptGroup;
@@ -104,7 +105,7 @@ function Complete() {
   );
 }
 
-ReactDOM.render(<Complete />, mountNode);
+createRoot(document.getElementById('container')).render(<Complete />);
 ````
 
 ````css

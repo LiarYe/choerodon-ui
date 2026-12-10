@@ -15,8 +15,9 @@ Set size of numeral Badge.
 
 ````jsx
 import { Badge } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <>
     <Badge count={8} size="default">
       <a href="#" className="head-example" />
@@ -24,7 +25,6 @@ ReactDOM.render(
     <Badge count={8} size="small">
       <a href="#" className="head-example" />
     </Badge>
-  </>,
-  mountNode,
+  </>
 );
 ````

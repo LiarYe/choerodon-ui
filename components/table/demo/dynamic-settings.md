@@ -14,7 +14,9 @@ title:
 Select different settings to see the result.
 
 ```jsx
+import React from 'react';
 import { Table, Icon, Switch, Radio, Form, Divider } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const FormItem = Form.Item;
 
@@ -184,7 +186,7 @@ class Demo extends React.Component {
   }
 }
 
-ReactDOM.render(<Demo />, mountNode);
+createRoot(document.getElementById('container')).render(<Demo />);
 ```
 
 <style>

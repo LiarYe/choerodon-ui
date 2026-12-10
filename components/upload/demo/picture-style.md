@@ -16,6 +16,7 @@ If uploaded file is a picture, the thumbnail can be shown. `IE8/9` do not suppor
 
 ````jsx
 import { Upload, Button, Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const fileList = [{
   uid: -1,
@@ -44,7 +45,7 @@ const props2 = {
   className: 'upload-list-inline',
 };
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Upload {...props}>
       <Button>
@@ -58,8 +59,8 @@ ReactDOM.render(
         <Icon type="file_upload" /> upload
       </Button>
     </Upload>
-  </div>,
-  mountNode);
+  </div>
+);
 ````
 
 ````css

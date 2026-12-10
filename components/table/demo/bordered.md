@@ -15,6 +15,7 @@ Add border, title and footer for table.
 
 ````jsx
 import { Table } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const columns = [{
   title: 'Name',
@@ -46,15 +47,15 @@ const data = [{
   address: 'Sidney No. 1 Lake Park',
 }];
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Table
     columns={columns}
     dataSource={data}
     bordered
     title={() => 'Header'}
     footer={() => 'Footer'}
-  />,
-  mountNode);
+  />
+);
 ````
 
 ````css

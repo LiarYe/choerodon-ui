@@ -18,6 +18,7 @@ Used together with `react-router@4` or other router.
 ````jsx
 import { HashRouter as Router, Route, Switch, Link, withRouter } from 'react-router-dom';
 import { Breadcrumb, Alert } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const Apps = () => (
   <ul className="app-list">
@@ -73,11 +74,11 @@ const Home = withRouter((props) => {
   );
 });
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Router>
     <Home />
-  </Router>,
-  mountNode);
+  </Router>
+);
 ````
 
 ````css

@@ -15,6 +15,7 @@ The `onChange` callback function will fire when the user changes the slider's va
 
 ```jsx
 import { Slider } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 function onChange(value) {
   console.log('onChange: ', value);
@@ -24,7 +25,7 @@ function onAfterChange(value) {
   console.log('onAfterChange: ', value);
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Slider defaultValue={30} onChange={onChange} onAfterChange={onAfterChange} />
     <Slider
@@ -34,7 +35,6 @@ ReactDOM.render(
       onChange={onChange}
       onAfterChange={onAfterChange}
     />
-  </div>,
-  mountNode,
+  </div>
 );
 ```

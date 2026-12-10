@@ -14,7 +14,9 @@ title:
 Select your favourite topics.
 
 ```jsx
+import React from 'react';
 import { Tag } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const CheckableTag = Tag.CheckableTag;
 
@@ -51,5 +53,5 @@ class HotTags extends React.Component {
   }
 }
 
-ReactDOM.render(<HotTags />, mountNode);
+createRoot(document.getElementById('container')).render(<HotTags />);
 ```

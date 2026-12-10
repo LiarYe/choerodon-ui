@@ -1,7 +1,7 @@
 import moment from 'moment';
 import MockDate from 'mockdate';
 import mock from 'xhr-mock';
-import { mockTempleList } from '../site/theme/mock';
+import { mockTempleList } from '../site-new/src/mocks';
 
 export function setup() {
   mock.setup();

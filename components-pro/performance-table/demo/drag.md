@@ -21,7 +21,8 @@ import { PerformanceTable, Icon } from 'choerodon-ui/pro';
 import { HTML5Backend } from 'react-dnd-html5-backend';
 
 import '../../../components-pro/performance-table/style/index.less';
-import fakeData from '../../../site/theme/mock/performance-data/users';
+import fakeData from '../../../site-new/src/mocks/performance-data/users';
+import { createRoot } from 'react-dom/client';
 
 const { Column, Cell, HeaderCell  } = PerformanceTable;
 
@@ -168,8 +169,7 @@ function DraggableTable() {
   );
 }
 
-ReactDOM.render(
-  <DraggableTable />,
-  mountNode
+createRoot(document.getElementById('container')).render(
+  <DraggableTable />
 );
 ````

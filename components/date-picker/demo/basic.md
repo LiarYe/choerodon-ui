@@ -15,6 +15,7 @@ Basic use case. Users can select or input a date in panel.
 
 ```jsx
 import { DatePicker } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const { MonthPicker, RangePicker, WeekPicker } = DatePicker;
 
@@ -22,7 +23,7 @@ function onChange(date, dateString) {
   console.log(date, dateString);
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <DatePicker onChange={onChange} label="日期框" />
     <br />
@@ -31,7 +32,6 @@ ReactDOM.render(
     <RangePicker onChange={onChange} label="日期范围" />
     <br />
     <WeekPicker onChange={onChange} placeholder="Select week" label="选择周" />
-  </div>,
-  mountNode,
+  </div>
 );
 ```

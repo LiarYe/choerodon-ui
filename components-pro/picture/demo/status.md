@@ -13,6 +13,7 @@ title:
 
 ````jsx
 import { Picture } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const App = () => {
 
@@ -27,8 +28,7 @@ const App = () => {
   )
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode,
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````

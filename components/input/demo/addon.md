@@ -15,6 +15,7 @@ Using pre & post tabs example.
 
 ```jsx
 import { Input, Select, Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const Option = Select.Option;
 
@@ -33,7 +34,7 @@ const selectAfter = (
   </Select>
 );
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <div style={{ marginBottom: 16 }}>
       <Input addonBefore="Http://" addonAfter=".com" defaultValue="mysite" maxLength={30} />
@@ -44,7 +45,6 @@ ReactDOM.render(
     <div style={{ marginBottom: 16 }}>
       <Input addonAfter={<Icon type="settings" />} label="mysite" />
     </div>
-  </div>,
-  mountNode,
+  </div>
 );
 ```

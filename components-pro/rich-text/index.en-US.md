@@ -20,7 +20,7 @@ Rich text editor.
 | ----- | -------- | -------- | ------------------ |
 | options | Editor configuration, see [Quill 2 configuration](https://quilljs.com/docs/configuration/)| object | |
 | mode | Editor mode, optional value editor preview | string | `editor` |
-| toolbar | Toolbar, optional value is hook or built-in type: normal none | string | ({ dataSet, id }) => ReactNode | `normal` |
+| toolbar | Use `normal` for the built-in toolbar, `none` to hide it, or a custom render function. | `'normal' \| 'none' \| ((props: { dataSet?: DataSet; id?: string }) => ReactNode)` | `normal` |
 
 For more attributes, please refer to [FormField](/components-pro/field/#FormField).
 

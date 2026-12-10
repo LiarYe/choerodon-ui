@@ -15,6 +15,7 @@ Basic list.
 
 ```jsx
 import { List, Avatar } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const data = [
   {
@@ -31,7 +32,7 @@ const data = [
   },
 ];
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <List
     itemLayout="horizontal"
     dataSource={data}
@@ -44,7 +45,6 @@ ReactDOM.render(
         />
       </List.Item>
     )}
-  />,
-  mountNode,
+  />
 );
 ```

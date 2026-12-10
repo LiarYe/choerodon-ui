@@ -14,8 +14,10 @@ title:
 DataSet Binding
 
 ````jsx
+import React from 'react';
 import { Popover } from 'choerodon-ui';
 import { Attachment, DataSet, Form, Button } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const App = () => {
   const ds = React.useMemo(() => new DataSet({
@@ -62,8 +64,7 @@ const App = () => {
   );
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode,
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````

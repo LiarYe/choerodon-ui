@@ -15,6 +15,7 @@ For instance, add an external link after the selected value.
 
 ````jsx
 import { Cascader } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const options = [{
   value: 'zhejiang',
@@ -59,12 +60,12 @@ const displayRender = (labels, selectedOptions) => labels.map((label, i) => {
   return <span key={option.value}>{label} / </span>;
 });
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Cascader
     options={options}
     defaultValue={['zhejiang', 'hangzhou', 'xihu']}
     displayRender={displayRender}
     style={{ width: '100%' }}
-  />,
-  mountNode);
+  />
+);
 ````

@@ -15,8 +15,9 @@ The icon should be placed in front of the text.
 
 ````jsx
 import { Breadcrumb, Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Breadcrumb>
     <Breadcrumb.Item href="">
       <Icon type="home" />
@@ -28,6 +29,6 @@ ReactDOM.render(
     <Breadcrumb.Item>
       Application
     </Breadcrumb.Item>
-  </Breadcrumb>,
-  mountNode);
+  </Breadcrumb>
+);
 ````

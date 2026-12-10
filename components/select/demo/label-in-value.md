@@ -19,6 +19,7 @@ The label of the selected item will be packed as an object for passing to the on
 
 ```jsx
 import { Select } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const Option = Select.Option;
 
@@ -26,7 +27,7 @@ function handleChange(value) {
   console.log(value); // { key: "lucy", label: "Lucy (101)" }
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Select
     labelInValue
     defaultValue={{ key: 'lucy' }}
@@ -35,7 +36,6 @@ ReactDOM.render(
   >
     <Option value="jack">Jack (100)</Option>
     <Option value="lucy">Lucy (101)</Option>
-  </Select>,
-  mountNode,
+  </Select>
 );
 ```

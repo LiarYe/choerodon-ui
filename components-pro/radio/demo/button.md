@@ -15,17 +15,17 @@ Button display.
 
 ````jsx
 import { Radio } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 function handleChange(value, oldValue) {
   console.log('[button]', value, '[oldValue]', oldValue);
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <form>
     <Radio mode="button" name="base" value="A" onChange={handleChange} defaultChecked>A</Radio>
     <Radio mode="button" name="base" value="B" onChange={handleChange}>B</Radio>
     <Radio mode="button" name="base" value="C" onChange={handleChange}>C</Radio>
-  </form>,
-  mountNode
+  </form>
 );
 ````

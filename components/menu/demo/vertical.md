@@ -15,6 +15,7 @@ Submenus open as pop-ups.
 
 ```jsx
 import { Menu, Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const SubMenu = Menu.SubMenu;
 const MenuItemGroup = Menu.ItemGroup;
@@ -23,7 +24,7 @@ function handleClick(e) {
   console.log('click', e);
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Menu onClick={handleClick} style={{ width: 256 }} mode="vertical">
     <SubMenu
       key="sub1"
@@ -73,7 +74,6 @@ ReactDOM.render(
       <Menu.Item key="11">Option 11</Menu.Item>
       <Menu.Item key="12">Option 12</Menu.Item>
     </SubMenu>
-  </Menu>,
-  mountNode,
+  </Menu>
 );
 ```

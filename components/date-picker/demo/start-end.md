@@ -18,7 +18,9 @@ When `RangePicker` does not satisfied your requirements, try to implement simila
 > * Improve user experience with `open` and `onOpenChange`.
 
 ````jsx
+import React from 'react';
 import { DatePicker } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 class DateRange extends React.Component {
   state = {
@@ -95,5 +97,5 @@ class DateRange extends React.Component {
   }
 }
 
-ReactDOM.render(<DateRange />, mountNode);
+createRoot(document.getElementById('container')).render(<DateRange />);
 ````

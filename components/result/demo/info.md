@@ -15,8 +15,9 @@ Show processing results.
 
 ```jsx
 import { Result, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Result
     title="Your operation has been executed"
     extra={
@@ -24,7 +25,6 @@ ReactDOM.render(
         Go Console
       </Button>
     }
-  />,
-  mountNode,
+  />
 );
 ```

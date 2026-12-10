@@ -15,6 +15,7 @@ Another type Tabs, which doesn't support vertical mode.
 
 ```jsx
 import { Tabs } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const TabPane = Tabs.TabPane;
 
@@ -22,7 +23,7 @@ function callback(key) {
   console.log(key);
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Tabs onChange={callback} type="second-level">
     <TabPane tab="Tab 1" key="1">
       Content of Tab Pane 1
@@ -33,7 +34,6 @@ ReactDOM.render(
     <TabPane tab="Tab 3" key="3">
       Content of Tab Pane 3
     </TabPane>
-  </Tabs>,
-  mountNode,
+  </Tabs>
 );
 ```

@@ -15,6 +15,7 @@ Manually destroying a modal.
 
 ```jsx
 import { Modal, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 function success() {
   const modal = Modal.success({
@@ -24,5 +25,5 @@ function success() {
   setTimeout(() => modal.destroy(), 1000);
 }
 
-ReactDOM.render(<Button onClick={success}>Success</Button>, mountNode);
+createRoot(document.getElementById('container')).render(<Button onClick={success}>Success</Button>);
 ```

@@ -15,10 +15,11 @@ The Tab with Icon.
 
 ```jsx
 import { Tabs, Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const TabPane = Tabs.TabPane;
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Tabs defaultActiveKey="2">
     <TabPane
       tab={
@@ -42,7 +43,6 @@ ReactDOM.render(
     >
       Tab 2
     </TabPane>
-  </Tabs>,
-  mountNode,
+  </Tabs>
 );
 ```

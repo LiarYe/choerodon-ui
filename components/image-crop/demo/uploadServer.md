@@ -15,6 +15,8 @@ image crop by server, it would upload the natural image and the crop info to ser
 
 
 ```jsx
+import React from 'react';
+import { createRoot } from 'react-dom/client';
 import { Icon, Modal,ImageCrop, Upload } from 'choerodon-ui';
 
 class PicturesWall extends React.Component {
@@ -70,5 +72,6 @@ class PicturesWall extends React.Component {
   }
 }
 
-ReactDOM.render(<PicturesWall />, mountNode);
+createRoot(document.getElementById('container')).render(<PicturesWall />);
+```
 

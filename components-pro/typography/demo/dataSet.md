@@ -16,6 +16,7 @@ Use DataSet to control
 ```jsx
 import React from 'react'
 import { Typography, DataSet, Form } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { Text, Link, Title, Paragraph } = Typography;
 
@@ -63,8 +64,7 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode,
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ```

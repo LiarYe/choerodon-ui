@@ -22,8 +22,8 @@ elif [ "$TEST_TYPE" = test:dom ]; then
   npm --prefix tests-react19 run preview:build
   npm test -- -w 2 --coverage
   bash <(curl -s https://codecov.io/bash)
-elif [ "$TEST_TYPE" = bisheng:build ]; then
-  npm run install:legacy
+elif [ "$TEST_TYPE" = site:build ]; then
+  npm run install:site-new
   npm run site
 elif [ "$TEST_TYPE" = test:node ]; then
   npm run test-node -- -w 2

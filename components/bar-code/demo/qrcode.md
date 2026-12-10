@@ -14,8 +14,10 @@ title:
 QRCode
 
 ```jsx
+import React from 'react';
 import { TextField } from 'choerodon-ui/pro';
 import { BarCode } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const App = () => {
   const [text, setText] = React.useState('https://open.hand-china.com/choerodon-ui/zh');
@@ -34,5 +36,5 @@ const App = () => {
   );
 };
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

@@ -15,11 +15,12 @@ Group。
 
 ```jsx
 import { Steps} from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const Step = Steps.Step;
 const StepGroup = Steps.StepGroup;
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Steps className="group-demo" current={0}>
     <StepGroup headerIcon="instance" headerText="必填项" >
       <Step title="标题名称"  />
@@ -29,8 +30,7 @@ ReactDOM.render(
       <Step title="标题名称"  />
       <Step title="标题名称"  />
     </StepGroup>
-  </Steps>,
-  mountNode,
+  </Steps>
 );
 ```
 

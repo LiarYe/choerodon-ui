@@ -29,7 +29,7 @@ title: Picture
 | preview | 可预览 | boolean | true |
 | previewUrl | 预览时的路径， 默认为src | string |  |
 | downloadUrl | 预览时的下载路径 | string \| Function |  |
-| previewTarget | 预览方式，若设置则通过a标签来预览， 默认是弹窗预览 | string |  |
+| previewTarget | `preview` 启用时，设置此项会使用链接的 `target`（如 `_blank` 或 iframe 名称）打开预览，而不使用内置预览弹窗 | string | - |
 | index | 序号, 配合[Picture.Provider](#Picture.Provider)进行组预览 | number |  |
 | status | 状态 | 'empty' \| 'loaded' \| 'error' \| 'loading' |  |
 | objectFit | 填充方式, [ObjectFit](#ObjectFit) | ObjectFit | 'fill' |

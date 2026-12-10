@@ -14,8 +14,10 @@ title:
 DataSet binding.
 
 ````jsx
+import React from 'react';
 import { DataSet, PercentField, Row, Col } from 'choerodon-ui/pro';
 import { configure } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 configure({
   useZeroFilledDecimal: true,
@@ -56,8 +58,7 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````

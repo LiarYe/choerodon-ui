@@ -14,8 +14,10 @@ title:
 AutoHeight.
 
 ````jsx
+import React from 'react';
 import { PerformanceTable } from 'choerodon-ui/pro';
-import fakeLargeData from '../../../site/theme/mock/performance-data/fakeLargeData.json';
+import fakeLargeData from '../../../site-new/src/mocks/performance-data/fakeLargeData.json';
+import { createRoot } from 'react-dom/client';
 
 class AutoHeightTable extends React.Component {
 
@@ -75,8 +77,7 @@ class AutoHeightTable extends React.Component {
   }
 }
 
-ReactDOM.render(
-  <AutoHeightTable />,
-  mountNode
+createRoot(document.getElementById('container')).render(
+  <AutoHeightTable />
 );
 ````

@@ -16,12 +16,13 @@ Display the document sample.
 ```jsx
 import React from 'react';
 import { Typography } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { Title, Paragraph, Text, Link } = Typography;
 
 const blockContent = `自汉得宣布开源以来，Choerodon猪齿鱼已被上千个组织所使用，帮助企业完成软件的生命周期管理，从而更快、更频繁地交付更稳定的软件。经过一千一百多天的奋战，2021年06月30日，Choerodon猪齿鱼迎来了1.0先行版正式发布，标志着Choerodon猪齿鱼走向的成熟和稳定，欢迎各位升级体验。`;
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Typography>
     <Title>Introduction</Title>
     <Paragraph>
@@ -101,7 +102,6 @@ ReactDOM.render(
     <Paragraph>
       按<Text keyboard>Esc</Text>键退出阅读……
     </Paragraph>
-  </Typography>,
-  mountNode,
+  </Typography>
 );
 ```

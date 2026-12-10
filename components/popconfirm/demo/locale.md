@@ -15,10 +15,11 @@ Set `okText` and `cancelText` props to customise the button's labels.
 
 ````jsx
 import { Popconfirm } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Popconfirm title="Are you sure？" okText="Yes" cancelText="No">
     <a href="#">Delete</a>
-  </Popconfirm>,
-  mountNode);
+  </Popconfirm>
+);
 ````

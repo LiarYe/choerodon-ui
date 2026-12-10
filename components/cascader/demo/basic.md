@@ -15,6 +15,7 @@ Cascade selection box for selecting province/city/district.
 
 ````jsx
 import { Cascader } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const options = [{
   value: 'zhejiang',
@@ -44,7 +45,7 @@ function onChange(value) {
   console.log(value);
 }
 
-ReactDOM.render(
-  <Cascader label="cascader" options={options} onChange={onChange} placeholder="Please select" />,
-  mountNode);
+createRoot(document.getElementById('container')).render(
+  <Cascader label="cascader" options={options} onChange={onChange} placeholder="Please select" />
+);
 ````

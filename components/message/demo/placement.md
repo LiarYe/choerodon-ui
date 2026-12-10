@@ -15,6 +15,7 @@ Message Placement
 
 ````jsx
 import { message, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const handleClick = (placement) => {
   message.destroy();
@@ -26,7 +27,7 @@ const handleClick = (placement) => {
   message.success(placement, undefined, undefined, placement);
 };
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Button onClick={() => { handleClick('topLeft'); }}>topLeft</Button>
     <Button onClick={() => { handleClick('top'); }}>top</Button>
@@ -40,6 +41,6 @@ ReactDOM.render(
     <Button onClick={() => { handleClick('bottomLeft'); }}>bottomLeft</Button>
     <Button onClick={() => { handleClick('bottom'); }}>bottom</Button>
     <Button onClick={() => { handleClick('bottomRight'); }}>bottomRight</Button>
-  </div>,
-  mountNode);
+  </div>
+);
 ````

@@ -14,7 +14,9 @@ title:
 The most basic usage of `Transfer` involves providing the source data and target keys arrays, plus the rendering and some callback functions.
 
 ````jsx
+import React from 'react';
 import { Transfer } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const mockData = [];
 for (let i = 0; i < 20; i++) {
@@ -73,5 +75,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ````

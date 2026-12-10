@@ -14,7 +14,9 @@ title:
 Click the menu and you will see that all the other menus gets collapsed to keep the entire menu compact.
 
 ```jsx
+import React from 'react';
 import { Menu, Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const SubMenu = Menu.SubMenu;
 
@@ -94,5 +96,5 @@ class Sider extends React.Component {
   }
 }
 
-ReactDOM.render(<Sider />, mountNode);
+createRoot(document.getElementById('container')).render(<Sider />);
 ```

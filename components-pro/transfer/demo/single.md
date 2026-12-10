@@ -15,6 +15,7 @@ Radio select.
 
 ````jsx
 import { Transfer, Switch } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 function handleChange(value, oldValue) {
   console.log('[basic new]', value, '[basic old]', oldValue);
@@ -22,12 +23,11 @@ function handleChange(value, oldValue) {
 
 const { Option } = Transfer;
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Transfer multiple={false} onChange={handleChange}>
     <Option value="jack">Jack</Option>
     <Option value="lucy">Lucy</Option>
     <Option value="wu">Wu</Option>
-  </Transfer>,
-  mountNode
+  </Transfer>
 );
 ````

@@ -17,10 +17,10 @@ ColorPicker.
 
 ````jsx
 import { ColorPicker } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
-  <ColorPicker defaultValue="#f1c7f2" />,
-  mountNode
+createRoot(document.getElementById('container')).render(
+  <ColorPicker defaultValue="#f1c7f2" />
 );
 
 ````

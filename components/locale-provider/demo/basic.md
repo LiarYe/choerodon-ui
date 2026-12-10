@@ -16,6 +16,7 @@ Wrap your app with `LocaleProvider`, and apply the corresponding language packag
 ````jsx
 import { Pagination, LocaleProvider } from 'choerodon-ui';
 import enUS from 'choerodon-ui/lib/locale-provider/en_US';
+import { createRoot } from 'react-dom/client';
 
 const App = () => (
   <div>
@@ -23,9 +24,9 @@ const App = () => (
   </div>
 );
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <LocaleProvider locale={enUS}>
     <App />
-  </LocaleProvider>,
-  mountNode);
+  </LocaleProvider>
+);
 ````

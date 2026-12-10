@@ -19,8 +19,9 @@ If you want specific control over the positioning and placement of the `Icon`, t
 
 ```jsx
 import { Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Button type="primary" funcType="raised" shape="circle" icon="search" />
     <Button type="primary" funcType="raised" icon="search">
@@ -30,7 +31,6 @@ ReactDOM.render(
     <Button type="primary" funcType="flat" icon="search">
       Search
     </Button>
-  </div>,
-  mountNode,
+  </div>
 );
 ```

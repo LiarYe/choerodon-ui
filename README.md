@@ -46,21 +46,21 @@ import 'choerodon-ui/dist/choerodon-ui.css'; // or 'choerodon-ui/dist/choerodon-
 import 'choerodon-ui/dist/choerodon-ui-pro.css'; // or 'choerodon-ui/dist/choerodon-ui-pro.less'
 ```
 
-Or [import components on demand](https://open-hand.github.io/choerodon-ui/en/docs/other/introduce#%E6%8C%89%E9%9C%80%E5%8A%A0%E8%BD%BD)
+Or [import components on demand](https://open-hand.github.io/choerodon-ui/docs/react/introduce#use-modularized-choerodon-ui).
 
 
 ## Internationalization
 
-See [i18n](https://open-hand.github.io/choerodon-ui/en/docs/other/i18n).
+See [i18n](https://open-hand.github.io/choerodon-ui/docs/react/i18n).
 
 ## Links
 
-- [Home page](https://open-hand.github.io/choerodon-ui/en)
-- [Components](https://open-hand.github.io/choerodon-ui/en/docs/other/introduce)
+- [Home page](https://open-hand.github.io/choerodon-ui/index-en)
+- [Components](https://open-hand.github.io/choerodon-ui/components/button/)
 - [Change Log](CHANGELOG.en-US.md)
 - [Scaffold Market](http://scaffold.ant.design)
 - [rc-components](http://react-component.github.io/)
-- [Customize Theme](https://open-hand.github.io/choerodon-ui/customize-theme)
+- [Customize Theme](https://open-hand.github.io/choerodon-ui/docs/react/customize-theme)
 
 ## Local Development
 
@@ -68,13 +68,15 @@ See [i18n](https://open-hand.github.io/choerodon-ui/en/docs/other/i18n).
 $ git clone https://github.com/open-hand/choerodon-ui.git
 $ cd choerodon-ui
 $ npm install
-$ npm run install:legacy  # documentation site only
+$ npm run install:site-new
 $ npm start
 ```
 
+Open the address printed by `npm start`. Use `npm run site` to build the static documentation site into `_site-new`. See the [documentation site guide](site-new/README.md) for local development and preview commands.
+
 ## Deployment
 
-On a fresh checkout, install the root dependencies and run `npm run install:legacy` before deploying the site.
+On a fresh checkout, follow the steps above to install the root and site dependencies before deploying. The deployment command builds and publishes `_site-new`. The legacy `site/` directory will be removed once the new site is stable.
 
 ```bash
 $ npm run deploy
@@ -85,5 +87,3 @@ $ npm run deploy
 ```bash
 $ npm run pub
 ```
-
-Open your browser and visit http://127.0.0.1:8001 , see more at https://open-hand.github.io/choerodon-ui/en/tutorials/introduction .

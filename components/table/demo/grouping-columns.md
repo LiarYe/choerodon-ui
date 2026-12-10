@@ -15,6 +15,7 @@ Group table head with `columns[n].children`.
 
 ```jsx
 import { Table, Tabs } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const columns = [{
   title: 'Name',
@@ -94,10 +95,9 @@ for (let i = 0; i < 100; i++) {
   });
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Tabs>
-    <Tabs.TabPane tab={1}>
-    </Tabs.TabPane>
+    <Tabs.TabPane tab={1} />
     <Tabs.TabPane tab={2} forceRender>
       <Table
         columns={columns}
@@ -106,6 +106,6 @@ ReactDOM.render(
         scroll={{ x: '130%', y: 240 }}
       />
     </Tabs.TabPane>
-  </Tabs>,
-  mountNode);
+  </Tabs>
+);
 ```

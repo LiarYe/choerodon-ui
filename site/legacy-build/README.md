@@ -7,7 +7,7 @@
 根目录安装依赖不会安装站点工具。需要启动或构建站点时，请先安装根依赖，再在仓库根目录显式安装站点依赖：
 
 ```powershell
-npm run install:legacy
+npm ci --prefix site/legacy-build --legacy-peer-deps --no-audit --no-fund
 ```
 
 显式入口使用当前 npm 对站点锁执行 `ci`。更新子项目依赖时使用 `npm install --prefix site/legacy-build --legacy-peer-deps --ignore-scripts`，同时保留子目录的 `package-lock.json`。`--legacy-peer-deps` 用于兼容旧插件的 peer 声明，仅作用于这次子项目安装。不要使用 `npm audit fix --force` 自动升级这套 webpack 4 工具链。
@@ -32,4 +32,4 @@ Node 17 及以上会自动为子进程补充 `--openssl-legacy-provider`，保�
 
 应用模块优先从根 `node_modules` 解析，React、ReactDOM、MobX、mobx-react 显式绑定根版本，防止独立工具树引入多份运行时。Webpack 及其 HMR 模块固定从独立工具树解析，避免 dev-server 的相对请求回到根 Webpack。主题插件使用绝对目录，并保留查询参数，以适配 BiSheng 在根 cwd 下的 Node 和浏览器双端解析。
 
-根 `package.json` 的 `start`、`site` 等命令已接入本目录的 `start.js`，不再调用根 BiSheng CLI。不要在根目录使用裸 `bisheng` 或 `npx bisheng` 替代它。
+根 `package.json` 的 `start`、`site` 命令使用新文档站。旧站需通过本目录的 `start.js` 或子项目 npm 脚本启动和构建，不要在根目录使用裸 `bisheng` 或 `npx bisheng`。

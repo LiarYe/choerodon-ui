@@ -15,12 +15,13 @@ Spin in a container.
 
 ````jsx
 import { Spin } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div className="example">
     <Spin />
-  </div>,
-  mountNode);
+  </div>
+);
 ````
 
 ````css

@@ -14,7 +14,9 @@ title:
 Drawer.
 
 ```jsx
+import React from 'react';
 import { useModal, Button } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const App = () => {
   const Modal = useModal();
@@ -79,5 +81,5 @@ const App = () => {
   );
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

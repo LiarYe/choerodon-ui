@@ -14,9 +14,11 @@ title:
 Autocomplete with remote ajax data.
 
 ```jsx
+import React from 'react';
 import { Select } from 'choerodon-ui';
 import jsonp from 'fetch-jsonp';
 import queryString from 'querystringify';
+import { createRoot } from 'react-dom/client';
 
 const Option = Select.Option;
 
@@ -85,5 +87,5 @@ class SearchInput extends React.Component {
   }
 }
 
-ReactDOM.render(<SearchInput placeholder="input search text" style={{ width: 200 }} />, mountNode);
+createRoot(document.getElementById('container')).render(<SearchInput placeholder="input search text" style={{ width: 200 }} />);
 ```

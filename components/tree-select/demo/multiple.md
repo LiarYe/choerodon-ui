@@ -14,7 +14,9 @@ title:
 Multiple selection usage.
 
 ```jsx
+import React from 'react';
 import { TreeSelect } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const TreeNode = TreeSelect.TreeNode;
 
@@ -54,5 +56,5 @@ class Demo extends React.Component {
   }
 }
 
-ReactDOM.render(<Demo />, mountNode);
+createRoot(document.getElementById('container')).render(<Demo />);
 ```

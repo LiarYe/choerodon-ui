@@ -14,7 +14,9 @@ title:
 The ToolTip has 12 placements choice.
 
 ````jsx
+import React from 'react';
 import { Tooltip, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const text = <span>prompt text</span>;
 
@@ -74,9 +76,9 @@ const App = () => {
   );
 };
 
-ReactDOM.render(
-  <App />,
-  mountNode);
+createRoot(document.getElementById('container')).render(
+  <App />
+);
 ````
 
 <style>

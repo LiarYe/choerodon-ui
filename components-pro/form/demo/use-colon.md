@@ -29,6 +29,7 @@ import {
   Dropdown,
   Icon,
 } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { Option } = Select;
 
@@ -73,7 +74,7 @@ const dropdown = (
   </Dropdown>
 );
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Form id="basic" style={{ width: '4rem' }} useColon>
     <TextField
       label="手机号"
@@ -125,7 +126,6 @@ ReactDOM.render(
         重置
       </Button>
     </div>
-  </Form>,
-  mountNode,
+  </Form>
 );
 ```

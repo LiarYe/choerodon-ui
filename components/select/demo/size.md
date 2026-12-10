@@ -14,7 +14,9 @@ title:
 The height of the input field for the select defaults to 32px. If size is set to large, the height will be 40px, and if set to small, 24px.
 
 ```jsx
+import React from 'react';
 import { Select, Radio } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const Option = Select.Option;
 
@@ -87,7 +89,7 @@ class SelectSizesDemo extends React.Component {
   }
 }
 
-ReactDOM.render(<SelectSizesDemo />, mountNode);
+createRoot(document.getElementById('container')).render(<SelectSizesDemo />);
 ```
 
 ```css

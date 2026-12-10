@@ -14,7 +14,9 @@ title:
 Call `Upload`'s `startUpload` method directly. You can use `showUploadBtn={false}` to hide the original upload button.
 
 ```jsx
+import React from 'react';
 import { Upload, Button, Form, Output } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 
 const props = {
@@ -52,5 +54,5 @@ class Demo extends React.Component {
   }
 }
 
-ReactDOM.render(<Demo />, mountNode);
+createRoot(document.getElementById('container')).render(<Demo />);
 ```

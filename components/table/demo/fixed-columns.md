@@ -23,6 +23,7 @@ To fix some columns and scroll inside other columns, and you must set `scroll.x`
 
 ````jsx
 import { Table } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const columns = [
   { title: 'Full Name', width: 100, dataIndex: 'name', key: 'name', fixed: 'left' },
@@ -56,5 +57,5 @@ const data = [{
   address: 'London Park',
 }];
 
-ReactDOM.render(<Table columns={columns} dataSource={data} scroll={{ x: 1300 }} />, mountNode);
+createRoot(document.getElementById('container')).render(<Table columns={columns} dataSource={data} scroll={{ x: 1300 }} />);
 ````

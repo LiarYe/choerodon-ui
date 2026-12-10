@@ -14,7 +14,9 @@ title:
 Simply format the toolbar. The array format toolbar is in the RichText component, and the height of the toolbar should be considered for the outer wrapper.
 
 ````jsx
+import React from 'react';
 import { RichText, Switch } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const style = { height: 200 };
 
@@ -64,8 +66,7 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode,
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````

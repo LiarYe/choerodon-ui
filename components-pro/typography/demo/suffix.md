@@ -16,6 +16,7 @@ add suffix ellipsis support.
 ```jsx
 import React from 'react'
 import { Typography, Range } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { Paragraph } = Typography;
 
@@ -54,5 +55,5 @@ class Demo extends React.Component {
   }
 }
 
-ReactDOM.render(<Demo />, mountNode);
+createRoot(document.getElementById('container')).render(<Demo />);
 ```

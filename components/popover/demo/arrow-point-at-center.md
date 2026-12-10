@@ -15,6 +15,7 @@ The arrow points to the center of the target element, which set `arrowPointAtCen
 
 ````jsx
 import { Popover, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const text = <span>Title</span>;
 const content = (
@@ -24,7 +25,7 @@ const content = (
   </div>
 );
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Popover placement="topLeft" title={text} content={content}>
       <Button>Align edge / 边缘对齐</Button>
@@ -32,6 +33,6 @@ ReactDOM.render(
     <Popover placement="topLeft" title={text} content={content} arrowPointAtCenter>
       <Button>Arrow points to center / 箭头指向中心</Button>
     </Popover>
-  </div>,
-  mountNode);
+  </div>
+);
 ````

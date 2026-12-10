@@ -15,8 +15,9 @@ Basic usage example.
 
 ```jsx
 import { TextArea, Row, Col } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Row gutter={10}>
     <Col span={8}>
       <TextArea placeholder="Basic usage" />
@@ -27,7 +28,6 @@ ReactDOM.render(
     <Col span={8}>
       <TextArea placeholder="disabled" disabled />
     </Col>
-  </Row>,
-  mountNode,
+  </Row>
 );
 ```

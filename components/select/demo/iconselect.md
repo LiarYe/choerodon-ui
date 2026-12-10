@@ -15,8 +15,9 @@ Icon Select.
 
 ````jsx
 import { IconSelect } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
-  <IconSelect showAll style={{ width: '300px' }} defaultValue={['root']} />,
-  mountNode);
+createRoot(document.getElementById('container')).render(
+  <IconSelect showAll style={{ width: '300px' }} defaultValue={['root']} />
+);
 ````

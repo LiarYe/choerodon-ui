@@ -14,6 +14,7 @@ title:
 Data Group.
 
 ```jsx
+import React from 'react';
 import {
   useDataSet,
   Table,
@@ -21,6 +22,7 @@ import {
   SelectBox,
   Switch,
 } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { Option } = SelectBox;
 
@@ -162,5 +164,5 @@ const App = () => {
   );
 };
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

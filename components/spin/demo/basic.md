@@ -15,6 +15,7 @@ A simple loading status.
 
 ````jsx
 import { Spin } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(<Spin />, mountNode);
+createRoot(document.getElementById('container')).render(<Spin />);
 ````

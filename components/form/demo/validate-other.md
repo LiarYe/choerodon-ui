@@ -14,6 +14,7 @@ title:
 Demostration for validataion configuration for form controls which are not show in the above demos.
 
 ```jsx
+import React from 'react';
 import {
   Form,
   Select,
@@ -26,6 +27,7 @@ import {
   Icon,
   Rate,
 } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const FormItem = Form.Item;
 const Option = Select.Option;
@@ -169,7 +171,7 @@ class Demo extends React.Component {
 
 const WrappedDemo = Form.create()(Demo);
 
-ReactDOM.render(<WrappedDemo />, mountNode);
+createRoot(document.getElementById('container')).render(<WrappedDemo />);
 ```
 
 ```css

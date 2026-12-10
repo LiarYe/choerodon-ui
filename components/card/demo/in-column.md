@@ -15,8 +15,9 @@ Cards usually cooperate with grid column layout in overview page.
 
 ````jsx
 import { Card, Col, Row } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div style={{ background: '#ECECEC', padding: '30px' }}>
     <Row gutter={16}>
       <Col span={8}>
@@ -29,6 +30,6 @@ ReactDOM.render(
         <Card title="Card title" bordered={false}>Card content</Card>
       </Col>
     </Row>
-  </div>,
-  mountNode);
+  </div>
+);
 ````

@@ -52,7 +52,7 @@ The following APIs are shared by DatePicker, MonthPicker, RangePicker, WeekPicke
 | style | to customize the style of the input box | object | {} |
 | onOpenChange | a callback function, can be executed whether the popup calendar is popped up or closed | function(status) | - |
 | onPanelChange | callback when picker panel mode is changed | function(value, mode) | - |
-| mode | picker panel mode | `time|date|month|year` | 'date' |
+| mode | Picker panel mode: `time`, `date`, `month`, or `year`. RangePicker also accepts an array to set each panel separately. | string \| string[] | 'date' |
 | processValue | 日期控件值变更时，自动补全时间为23:59:59 | boolean |   |
 
 ### Common Methods
@@ -103,7 +103,7 @@ The following APIs are shared by DatePicker, MonthPicker, RangePicker, WeekPicke
 | Property | Description | Type | Default |
 | -------- | ----------- | ---- | ------- |
 | defaultValue | to set default date | \[[moment](http://momentjs.com/), [moment](http://momentjs.com/)] | - |
-| disabledTime | to specify the time that cannot be selected | function(dates: [moment, moment], partial: `'start'|'end'`) | - |
+| disabledTime | to specify the time that cannot be selected | `(date: Moment \| RangePickerValue, partial: 'start' \| 'end') => { disabledHours?: () => number[]; disabledMinutes?: () => number[]; disabledSeconds?: () => number[] }` | - |
 | format | to set the date format | string | "YYYY-MM-DD HH:mm:ss" |
 | ranges | preseted ranges for quick selection | { \[range: string\]&#x3A; [moment](http://momentjs.com/)\[] } \| () => { \[range: string\]&#x3A; [moment](http://momentjs.com/)\[] } | - |
 | renderExtraFooter | render extra footer in panel | () => React.ReactNode | - |

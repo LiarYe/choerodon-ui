@@ -16,6 +16,7 @@ picture Crop and Download
 ```jsx
 import { ImageCrop, Button } from 'choerodon-ui';
 import { useState, useCallback } from 'react';
+import { createRoot } from 'react-dom/client';
 
 const Demo = () => {
     const [visable, setVisiable] = useState(false)
@@ -71,8 +72,7 @@ const Demo = () => {
     )
 }
 
-ReactDOM.render(
-  <Demo />,
-  mountNode,
+createRoot(document.getElementById('container')).render(
+  <Demo />
 );
 ```

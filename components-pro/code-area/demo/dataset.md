@@ -16,7 +16,9 @@ across: true
 Dataset.
 
 ````jsx
+import React from 'react';
 import { CodeArea, DataSet } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const jsonText = `{
   "compilerOptions": {
@@ -58,8 +60,7 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````

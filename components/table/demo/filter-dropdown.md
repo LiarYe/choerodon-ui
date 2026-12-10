@@ -19,6 +19,7 @@ Use `filters` to generate filter menu in columns, `onFilter` to determine filter
 
 ````jsx
 import { Table } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const columns = [{
   title: 'Name',
@@ -88,7 +89,7 @@ function onChange(pagination, filters, sorter) {
   console.log('params', pagination, filters, sorter);
 }
 
-ReactDOM.render(
-  <Table columns={columns} dataSource={data} onChange={onChange} filterBar={false} />,
-  mountNode);
+createRoot(document.getElementById('container')).render(
+  <Table columns={columns} dataSource={data} onChange={onChange} filterBar={false} />
+);
 ````

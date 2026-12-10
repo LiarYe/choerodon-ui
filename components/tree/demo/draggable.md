@@ -14,7 +14,9 @@ title:
 Drag treeNode to insert after the other treeNode or insert into the other parent TreeNode.
 
 ```jsx
+import React from 'react';
 import { Tree } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const TreeNode = Tree.TreeNode;
 
@@ -108,7 +110,7 @@ class Demo extends React.Component {
   };
 
   onDragEnterBefore = (info) => {
-    const { dragNode, node } = info;
+    const { node } = info;
     if (node.key === '0-0-1-1' && (node.dragOver || node.dragOverGapTop || node.dragOverGapBottom)) {
       return false;
     }
@@ -149,7 +151,7 @@ class Demo extends React.Component {
   }
 }
 
-ReactDOM.render(<Demo />, mountNode);
+createRoot(document.getElementById('container')).render(<Demo />);
 ```
 
 ```css

@@ -15,6 +15,7 @@ To customize the style or font of the close button.
 
 ````jsx
 import { Button, notification } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const close = () => {
   console.log('Notification was closed. Either the close button was clicked or duration time elapsed.');
@@ -36,9 +37,9 @@ const openNotification = () => {
   });
 };
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Button type="primary" onClick={openNotification}>
     Open the notification box
-  </Button>,
-  mountNode);
+  </Button>
+);
 ````

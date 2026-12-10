@@ -16,6 +16,7 @@ just only to configure the url you can upload the avatar .
 ```jsx
 import { ImageCrop, Avatar } from 'choerodon-ui';
 import { useState, useCallback } from 'react';
+import { createRoot } from 'react-dom/client';
 
 const AvatarUploader = ImageCrop.AvatarUploader
 
@@ -48,8 +49,7 @@ const  Demo = () => {
     )
 }
 
-ReactDOM.render(
-  <Demo />,
-  mountNode,
+createRoot(document.getElementById('container')).render(
+  <Demo />
 );
 ```

@@ -14,10 +14,12 @@ ProfessionalBar
 ProfessionalBar example.
 
 ````jsx
+import React from 'react';
 import '../../../components-pro/performance-table/style/index.less';
-import fakeLargeData from '../../../site/theme/mock/performance-data/fakeLargeData.json';
+import fakeLargeData from '../../../site-new/src/mocks/performance-data/fakeLargeData.json';
 import { Button, PerformanceTable, DataSet } from 'choerodon-ui/pro';
 import { Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const { Column, HeaderCell, Cell } = PerformanceTable;
 
@@ -147,8 +149,7 @@ class EmptyDataTable extends React.Component {
     );
   }
 }
-ReactDOM.render(
-  <EmptyDataTable />,
-  mountNode
+createRoot(document.getElementById('container')).render(
+  <EmptyDataTable />
 );
 ````

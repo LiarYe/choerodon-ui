@@ -14,7 +14,9 @@ title:
 Use `beforeUpload` to return false to control the list of uploaded files
 
 ```jsx
+import React from 'react';
 import { Upload, message } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 
 class App extends React.Component {
@@ -70,5 +72,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

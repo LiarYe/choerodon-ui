@@ -14,9 +14,11 @@ title:
 Custom toolbar.
 
 ````jsx
+import React from 'react';
 import { RichText, DataSet, Button, Modal } from 'choerodon-ui/pro';
 import { Icon } from 'choerodon-ui';
 import { observer } from 'mobx-react';
+import { createRoot } from 'react-dom/client';
 
 const defaultValue = [{ 'insert': 'defaultValue' }];
 
@@ -77,8 +79,7 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode,
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````

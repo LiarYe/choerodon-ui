@@ -16,10 +16,11 @@ Provides multiple types of text and link.
 ```jsx
 import React from 'react';
 import { Typography } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { Text, Link } = Typography;
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <main style={{display: "flex",flexDirection: "column"}}>
     <Text>Choerodon-ui (default)</Text>
     <Text type="secondary">Choerodon-ui (secondary)</Text>
@@ -37,7 +38,6 @@ ReactDOM.render(
     <Link href="https://open-hand.gitee.io/choerodon-ui/zh" target="_blank">
       Choerodon-ui (Link)
     </Link>
-  </main>,
-  mountNode,
+  </main>
 );
 ```

@@ -14,7 +14,9 @@ title:
 Table with editable cells.
 
 ````jsx
+import React from 'react';
 import { Table, Input, Icon, Button, Popconfirm } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 class EditableCell extends React.Component {
   state = {
@@ -164,7 +166,7 @@ class EditableTable extends React.Component {
   }
 }
 
-ReactDOM.render(<EditableTable />, mountNode);
+createRoot(document.getElementById('container')).render(<EditableTable />);
 ````
 
 ````css

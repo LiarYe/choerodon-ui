@@ -16,8 +16,9 @@ Show Image of watermark
 ````jsx
 import React from 'react';
 import { WaterMark } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <WaterMark
     height={200}
     width={200}
@@ -46,6 +47,6 @@ ReactDOM.render(
         assumenda eligendi itaque eum voluptate non!
       </p>
     </div>
-  </WaterMark>,
-  mountNode);
+  </WaterMark>
+);
 ````

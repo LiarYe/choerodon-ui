@@ -15,6 +15,7 @@ Mouse to click, focus and move in.
 
 ````jsx
 import { Popover, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const content = (
   <div>
@@ -23,7 +24,7 @@ const content = (
   </div>
 );
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Popover content={content} title="Title" trigger="hover">
       <Button>Hover me</Button>
@@ -34,6 +35,6 @@ ReactDOM.render(
     <Popover content={content} title="Title" trigger="click">
       <Button>Click me</Button>
     </Popover>
-  </div>,
-  mountNode);
+  </div>
+);
 ````

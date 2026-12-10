@@ -20,6 +20,7 @@ import {
   Table,
   Button,
 } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const HeaderButtons = observer(props => {
   const isDisabled = props.dataSet.selected.length === 0;
@@ -103,5 +104,5 @@ const App = observer(() => {
   );
 });
 
-ReactDOM.render(<App />, document.getElementById('container'));
+createRoot(document.getElementById('container')).render(<App />);
 ```

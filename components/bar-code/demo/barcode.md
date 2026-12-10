@@ -14,8 +14,10 @@ title:
 BarCode
 
 ```jsx
+import React from 'react';
 import { BarCode } from 'choerodon-ui';
 import { TextField } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const App = () => {
   const [text, setText] = React.useState('1234567');
@@ -34,5 +36,5 @@ const App = () => {
   );
 };
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

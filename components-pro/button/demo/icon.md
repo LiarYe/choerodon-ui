@@ -16,7 +16,9 @@ Buttons display mode, flat and raised, default raised.
 
 
 ````jsx
+import React from 'react';
 import { Button, Icon, Row, Col } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const App = () => {
   const [flag, setFlag] = React.useState(true);
@@ -89,8 +91,8 @@ const App = () => {
   );
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode);
+createRoot(document.getElementById('container')).render(
+  <App />
+);
 
 ````

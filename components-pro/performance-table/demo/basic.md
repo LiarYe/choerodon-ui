@@ -14,9 +14,11 @@ title:
 Drag a row to a new position and release it. The table shows the new order immediately and passes the reordered data as the third argument to `onDragEnd`.
 
 ````jsx
+import React from 'react';
 import '../../../components-pro/performance-table/style/index.less';
-import fakeLargeData from '../../../site/theme/mock/performance-data/fakeLargeData.json';
+import fakeLargeData from '../../../site-new/src/mocks/performance-data/fakeLargeData.json';
 import { Button, PerformanceTable } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { Column, HeaderCell, Cell } = PerformanceTable;
 
@@ -118,7 +120,5 @@ const Table = () => {
   );
 };
 
-ReactDOM.render(<Table />,
-  mountNode
-);
+createRoot(document.getElementById('container')).render(<Table />);
 ````

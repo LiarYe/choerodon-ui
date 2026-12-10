@@ -14,7 +14,9 @@ title:
 Separate trigger button and result.
 
 ````jsx
+import React from 'react';
 import { Cascader } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const options = [{
   value: 'zhejiang',
@@ -56,5 +58,5 @@ class CitySwitcher extends React.Component {
   }
 }
 
-ReactDOM.render(<CitySwitcher />, mountNode);
+createRoot(document.getElementById('container')).render(<CitySwitcher />);
 ````

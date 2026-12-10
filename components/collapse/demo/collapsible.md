@@ -16,6 +16,7 @@ Specify the trigger area of collapsible by `collapsible`.
 ```tsx
 import { Collapse, Space } from 'choerodon-ui';
 import React from 'react';
+import { createRoot } from 'react-dom/client';
 
 const Panel = Collapse.Panel;
 
@@ -26,7 +27,7 @@ const text = `
 `;
 
 
-ReactDOM.render(
+createRoot(document.getElementById('container')!).render(
   <>
     <Collapse>
       <Panel collapsible="header" header="This panel can't be collapsed" key="1">
@@ -39,7 +40,6 @@ ReactDOM.render(
         <p>{text}</p>
       </Panel>
     </Collapse>
-  </>,
-  mountNode,
+  </>
 );
 ```

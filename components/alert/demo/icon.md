@@ -15,8 +15,9 @@ Decent icon make information more clear and more friendly.
 
 ````jsx
 import { Alert } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Alert message="Success Tips" type="success" showIcon />
     <Alert message="Informational Notes" type="info" showIcon />
@@ -46,6 +47,6 @@ ReactDOM.render(
       type="error"
       showIcon
     />
-  </div>,
-  mountNode);
+  </div>
+);
 ````

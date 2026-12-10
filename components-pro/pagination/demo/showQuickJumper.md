@@ -14,8 +14,10 @@ title:
 Quickly jump to a page.
 
 ````jsx
+import React from 'react';
 import { DataSet, Pagination, Button, Form, Switch } from 'choerodon-ui/pro';
 import { observer } from 'mobx-react-lite';
+import { createRoot } from 'react-dom/client';
 
 function handleChange(page, pageSize) {
   console.log('[pagination]', page, pageSize);
@@ -43,8 +45,7 @@ const App = observer(() => {
   );
 });
 
-ReactDOM.render(
-  <App />,
-  mountNode
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````

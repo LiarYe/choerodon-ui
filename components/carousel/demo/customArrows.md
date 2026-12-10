@@ -15,6 +15,7 @@ Configure the class class name to customize the arrow style, or you can use prev
 
 ````jsx
 import { Carousel } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 function SampleNextArrow(props) {
   const { className, style, onClick } = props;
@@ -38,14 +39,14 @@ function SamplePrevArrow(props) {
   );
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Carousel arrows className="my-class" prevArrow={<SamplePrevArrow />} nextArrow={<SampleNextArrow />}>
     <div><h3>1</h3></div>
     <div><h3>2</h3></div>
     <div><h3>3</h3></div>
     <div><h3>4</h3></div>
-  </Carousel>,
-  mountNode);
+  </Carousel>
+);
 ````
 
 ````css

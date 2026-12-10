@@ -15,8 +15,9 @@ title:
 
 ````jsx
 import { Badge } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Badge count={99}>
       <a href="#" className="head-example" />
@@ -30,6 +31,6 @@ ReactDOM.render(
     <Badge count={1000} overflowCount={999}>
       <a href="#" className="head-example" />
     </Badge>
-  </div>,
-  mountNode);
+  </div>
+);
 ````

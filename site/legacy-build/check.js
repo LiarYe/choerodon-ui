@@ -30,7 +30,7 @@ const demoPlugin = theme.plugins.find(plugin => plugin.includes('bisheng-plugin-
 const demoConfig = JSON.parse(decodeURIComponent(demoPlugin.split('babelConfig=')[1]));
 const acorn = createRequire(legacy.resolve('webpack/package.json'))('acorn');
 const transformed = legacy.load('bisheng-plugin-react/lib/transformer')(
-  'const Demo = () => <div>{data?.items?.[0] ?? "fallback"}</div>; ReactDOM.render(<Demo />, mountNode);',
+  'import { createRoot } from "react-dom/client"; const Demo = () => <div>{data?.items?.[0] ?? "fallback"}</div>; createRoot(document.getElementById("container")!).render(<Demo />);',
   demoConfig,
 );
 assert(transformed.includes('React.createElement(Demo'));

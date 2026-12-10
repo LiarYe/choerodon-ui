@@ -15,6 +15,7 @@ The combination of radio button style.
 
 ```jsx
 import { Radio } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const RadioButton = Radio.Button;
 const RadioGroup = Radio.Group;
@@ -23,7 +24,7 @@ function onChange(e) {
   console.log(`radio checked:${e.target.value}`);
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <div>
       <RadioGroup onChange={onChange} defaultValue="a">
@@ -51,7 +52,6 @@ ReactDOM.render(
         <RadioButton value="d">Chengdu</RadioButton>
       </RadioGroup>
     </div>
-  </div>,
-  mountNode,
+  </div>
 );
 ```

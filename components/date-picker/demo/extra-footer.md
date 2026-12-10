@@ -15,17 +15,17 @@ Render extra footer in panel for customized requirements.
 
 ```jsx
 import { DatePicker } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const { RangePicker, MonthPicker } = DatePicker;
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <DatePicker renderExtraFooter={() => 'extra footer'} />
     <DatePicker renderExtraFooter={() => 'extra footer'} showTime />
     <RangePicker renderExtraFooter={() => 'extra footer'} />
     <RangePicker renderExtraFooter={() => 'extra footer'} showTime />
     <MonthPicker renderExtraFooter={() => 'extra footer'} placeholder="Select month" />
-  </div>,
-  mountNode,
+  </div>
 );
 ```

@@ -16,8 +16,10 @@ title:
 File preview
 
 ```jsx
+import React from 'react';
 import { Row, Col } from 'choerodon-ui';
 import { Attachment } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 // 视频文件类型
 const attachmentUUID1 = 'qwera34a-fa37-4e92-be9d-5cf726fb1472';
@@ -80,8 +82,7 @@ const App = () => {
   );
 };
 
-ReactDOM.render(
-  <App />,
-  mountNode,
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ```

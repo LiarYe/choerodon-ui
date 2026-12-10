@@ -15,11 +15,12 @@ Both the top navigation and the sidebar, commonly used in application site.
 
 ```jsx
 import { Layout, Menu, Breadcrumb, Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const { SubMenu } = Menu;
 const { Header, Content, Sider } = Layout;
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Layout>
     <Header className="header">
       <div className="logo" />
@@ -97,8 +98,7 @@ ReactDOM.render(
         </Content>
       </Layout>
     </Layout>
-  </Layout>,
-  mountNode,
+  </Layout>
 );
 ```
 

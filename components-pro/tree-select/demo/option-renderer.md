@@ -15,6 +15,7 @@ Use `optionRenderer` input property.
 
 ```jsx
 import { DataSet, TreeSelect, Button, Row, Col, Menu, Tooltip, Icon } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const Item = Menu.Item;
 
@@ -61,5 +62,5 @@ const App = () => {
   );
 };
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

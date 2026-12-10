@@ -15,6 +15,7 @@ Display a global loading indicator, which is dismissed by itself asynchronously.
 
 ````jsx
 import { message, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const success = () => {
   const hide = message.loading('Action in progress..', 0);
@@ -22,7 +23,7 @@ const success = () => {
   setTimeout(hide, 2500);
 };
 
-ReactDOM.render(
-  <Button onClick={success}>Display a loading indicator</Button>,
-  mountNode);
+createRoot(document.getElementById('container')).render(
+  <Button onClick={success}>Display a loading indicator</Button>
+);
 ````

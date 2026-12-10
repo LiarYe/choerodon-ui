@@ -15,6 +15,7 @@ This component can be rendered by using `dateCellRender` and `monthCellRender` w
 
 ````jsx
 import { Calendar, Badge } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 function getListData(value) {
   let listData;
@@ -75,9 +76,9 @@ function monthCellRender(value) {
   ) : null;
 }
 
-ReactDOM.render(
-  <Calendar dateCellRender={dateCellRender} monthCellRender={monthCellRender} />,
-  mountNode);
+createRoot(document.getElementById('container')).render(
+  <Calendar dateCellRender={dateCellRender} monthCellRender={monthCellRender} />
+);
 ````
 
 ````css

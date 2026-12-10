@@ -15,11 +15,11 @@ The vertical direction of the Range
 
 ````jsx
 import { Range } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div style={{ height: 200 }}>
     <Range vertical min={0} max={100} step={5} />
-  </div>,
-  mountNode
+  </div>
 );
 ````

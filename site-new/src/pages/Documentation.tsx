@@ -1,8 +1,15 @@
-import { useEffect } from 'react';
-import DemoCard, { demoAnchor, localized, visibleDemos } from './DemoPreview';
-import DemoEnvironment from './DemoEnvironment';
 import { Link, useLocation } from 'dumi';
+import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { Icon, message } from 'choerodon-ui';
+import { categories } from 'choerodon-ui-font';
+import { localeContext } from 'choerodon-ui/pro';
+import type { Locale as ProLocale } from 'choerodon-ui/pro/lib/locale-context/locale';
+// The site shares the version of the library in this workspace, not an installed distribution.
+// eslint-disable-next-line import/no-relative-packages
 import { version } from '../../../package.json';
+import DemoCard, { EditLink, demoAnchor, localized, visibleDemos } from './DemoPreview';
+import DemoEnvironment from './DemoEnvironment';
 import documentIndex from '../adapters/document-index';
 import logo from '../assets/home/logo-title.svg';
 import banner from '../assets/home/banner-bg.svg';
@@ -35,7 +42,7 @@ const normalize = (route: string) => route.replace(/\/$/, '') || '/';
 const sectionOf = (route: string) => route.split('/')[1];
 const belongsToSection = (doc: Document, item: Document) => item.kind === doc.kind &&
   (doc.kind !== 'component' || sectionOf(item.route) === sectionOf(doc.route));
-const homeRoute = (cn: boolean) => cn ? '/' : '/index-en';
+const homeRoute = (cn: boolean) => cn ? '/index-cn' : '/';
 const title = (doc: Document) => [doc.meta.title || doc.name.split('/').pop(), doc.meta.subtitle].filter(Boolean).join(' ');
 
 const repository = 'https://github.com/open-hand/choerodon-ui';
@@ -103,14 +110,57 @@ function SiteFooter({ cn }: { cn: boolean }) {
   </footer>;
 }
 
+const obsoleteIcons = new Set(['outstanding_tasks', 'unallocated_question', 'unfinished_question']);
+
+function IconCatalog({ cn }: { cn: boolean }) {
+  async function copyIcon(name: string) {
+    try {
+      await navigator.clipboard.writeText(`<Icon type="${name}" />`);
+      message.success(cn ? '已复制' : 'Copied');
+    } catch {
+      message.error(cn ? '复制失败' : 'Copy failed');
+    }
+  }
+  const entries = Object.entries(categories) as [keyof ProLocale['Icon'], string[]][];
+  return <>{entries.map(([category, icons]) => <section key={category}>
+    <h3>{localeContext.get<ProLocale, 'Icon'>('Icon', category)}{localeContext.get<ProLocale, 'Icon'>('Icon', 'icons')}</h3>
+    <ul className="c7n-doc-icon-list">{icons.filter((name) => !obsoleteIcons.has(name)).map((name) => <li key={name}>
+      <button type="button" onClick={() => { copyIcon(name); }}><Icon type={name} aria-hidden="true" /> {name}</button>
+    </li>)}</ul>
+  </section>)}</>;
+}
+
+function ComponentIntro({ doc, ready }: { doc: Document; ready: boolean }) {
+  const body = useRef<HTMLDivElement>(null);
+  const [catalog, setCatalog] = useState<Element | null>(null);
+  useEffect(() => {
+    setCatalog(body.current?.querySelector('#c7n-icon-catalog') ?? null);
+  }, [doc]);
+  return <>
+    <div ref={body} className="markdown" dangerouslySetInnerHTML={{ __html: doc.intro ?? doc.html }} />
+    {ready && catalog && createPortal(<IconCatalog cn={doc.locale === 'zh-CN'} />, catalog)}
+  </>;
+}
+
+function DocumentPager({ doc }: { doc: Document }) {
+  const pages = documents.filter((item) => belongsToSection(doc, item) && item.locale === doc.locale && !item.meta.disabled && !item.meta.link);
+  const index = pages.indexOf(doc);
+  if (index < 0) return null;
+  return <footer className="c7n-doc-pager">
+    {pages[index - 1] && <Link to={pages[index - 1].route}>← {title(pages[index - 1])}</Link>}
+    {pages[index + 1] && <Link to={pages[index + 1].route}>{title(pages[index + 1])} →</Link>}
+  </footer>;
+}
+
 function DocumentBody({ doc }: { doc: Document }) {
   return <div className="markdown" dangerouslySetInnerHTML={{ __html: doc.html }} />;
 }
 
 export function ArticlePage({ doc }: { doc: Document }) {
   return <article className="c7n-doc-content" lang={doc.locale}>
-    <h1>{title(doc)}</h1>
+    <h1>{title(doc)} <EditLink file={doc.file} locale={doc.locale} /></h1>
     <DocumentBody doc={doc} />
+    <DocumentPager doc={doc} />
   </article>;
 }
 
@@ -118,11 +168,9 @@ export function ComponentPage({ doc, ready }: { doc: Document; ready: boolean })
   const demos = visibleDemos(doc.demos);
   const cn = doc.locale === 'zh-CN';
   const columns = doc.meta.cols === 1 || demos.some(({ cols }) => cols === 1) ? 1 : 2;
-  const pages = documents.filter((item) => belongsToSection(doc, item) && item.locale === doc.locale && !item.meta.disabled);
-  const index = pages.indexOf(doc);
   return <article className="c7n-doc-content" lang={doc.locale}>
-    <h1>{title(doc)}</h1>
-    <div className="markdown" dangerouslySetInnerHTML={{ __html: doc.intro ?? doc.html }} />
+    <h1>{title(doc)} <EditLink file={doc.file} locale={doc.locale} /></h1>
+    <ComponentIntro key={doc.file} doc={doc} ready={ready} />
     {demos.length > 0 && <>
       <h2>{cn ? '代码演示' : 'Examples'}</h2>
       <div className={`c7n-demo-grid c7n-demo-grid-${columns}`}>
@@ -130,10 +178,7 @@ export function ComponentPage({ doc, ready }: { doc: Document; ready: boolean })
       </div>
     </>}
     {doc.api && <div className="markdown" dangerouslySetInnerHTML={{ __html: doc.api }} />}
-    <footer className="c7n-doc-pager">
-      {pages[index - 1] && <Link to={pages[index - 1].route}>← {title(pages[index - 1])}</Link>}
-      {pages[index + 1] && <Link to={pages[index + 1].route}>{title(pages[index + 1])} →</Link>}
-    </footer>
+    <DocumentPager doc={doc} />
   </article>;
 }
 
@@ -141,7 +186,7 @@ export default function Documentation() {
   const { pathname, search, hash } = useLocation();
   const route = normalize(pathname);
   const doc = documents.find((item) => normalize(item.route) === route);
-  const locale = doc?.locale || (route === '/index-en' ? 'en-US' : 'zh-CN');
+  const locale = doc?.locale || (route === '/index-cn' ? 'zh-CN' : 'en-US');
   const section = sectionOf(route);
   const cn = locale === 'zh-CN';
   const translated = doc && documents.find((item) => item.name === doc.name && item.locale !== locale);

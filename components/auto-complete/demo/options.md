@@ -14,7 +14,9 @@ title:
 You could pass `AutoComplete.Option` as children of `AutoComplete`, instead of using `dataSource`。
 
 ````jsx
+import React from 'react';
 import { AutoComplete } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const Option = AutoComplete.Option;
 
@@ -50,5 +52,5 @@ class Complete extends React.Component {
   }
 }
 
-ReactDOM.render(<Complete />, mountNode);
+createRoot(document.getElementById('container')).render(<Complete />);
 ````

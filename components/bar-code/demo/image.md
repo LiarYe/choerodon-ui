@@ -15,8 +15,10 @@ title:
 
 ```jsx
 import { BarCode } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 
-ReactDOM.render(
-    <BarCode value="我是一个有图片的二维码" imageSettings={{ src:"https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png", height:30, width:30, excavate:true}} />, mountNode);
+createRoot(document.getElementById('container')).render(
+    <BarCode value="我是一个有图片的二维码" imageSettings={{ src:"https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png", height:30, width:30, excavate:true}} />
+);
 ```

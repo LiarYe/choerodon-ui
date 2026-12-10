@@ -15,6 +15,7 @@ Hzero theme.
 
 ```jsx
 import { Form, Switch, DataSet, Pagination, Icon } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 function pagerRenderer(page, type) {
   switch (type) {
@@ -38,7 +39,7 @@ function sizeChangerRenderer({ text }) {
   return `${text} 条/页`;
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Pagination
     showSizeChangerLabel={false}
     showTotal={false}
@@ -51,7 +52,6 @@ ReactDOM.render(
     total={50}
     pageSize={10}
     page={1}
-  />,
-  mountNode,
+  />
 );
 ```

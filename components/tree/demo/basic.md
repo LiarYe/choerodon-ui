@@ -14,7 +14,9 @@ title:
 The most basic usage, tell you how to use checkable, selectable, disabled, defaultExpandKeys, and etc.
 
 ```jsx
+import React from 'react';
 import { Tree } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const TreeNode = Tree.TreeNode;
 
@@ -51,5 +53,5 @@ class Demo extends React.Component {
   }
 }
 
-ReactDOM.render(<Demo />, mountNode);
+createRoot(document.getElementById('container')).render(<Demo />);
 ```

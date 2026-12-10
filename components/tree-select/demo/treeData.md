@@ -14,7 +14,9 @@ title:
 The tree structure can be populated using `treeData` property. This is a quick and easy way to provide the tree content.
 
 ```jsx
+import React from 'react';
 import { TreeSelect } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const treeData = [
   {
@@ -65,5 +67,5 @@ class Demo extends React.Component {
   }
 }
 
-ReactDOM.render(<Demo />, mountNode);
+createRoot(document.getElementById('container')).render(<Demo />);
 ```

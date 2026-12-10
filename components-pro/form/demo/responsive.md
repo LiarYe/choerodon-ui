@@ -15,10 +15,11 @@ Responsive.
 
 ````jsx
 import { Form, TextField, Password, NumberField, EmailField, UrlField, DatePicker, Select, SelectBox, Button } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { Option } = Select;
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Form
     columns={{ xs: 1, sm: 1, md: 2, lg: 2, xl: 3, xxl: 5 }}
     labelWidth={{ xs: 'auto', sm: 50, md: 50, lg: 100, xl: 100, xxl: 'auto' }}
@@ -45,7 +46,6 @@ ReactDOM.render(
       <Button type="submit">注册</Button>
       <Button type="reset" style={{ marginLeft: 8 }}>重置</Button>
     </div>
-  </Form>,
-  mountNode
+  </Form>
 );
 ````

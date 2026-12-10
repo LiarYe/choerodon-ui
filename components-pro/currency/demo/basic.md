@@ -16,8 +16,9 @@ Basic usage example.
 ````jsx
 import { Currency, Row, Col } from 'choerodon-ui/pro';
 import { ConfigProvider } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <ConfigProvider inputDecimalSeparatorFollowLang>
       <Row gutter={10}>
@@ -32,7 +33,6 @@ ReactDOM.render(
         </Col>
       </Row>
     </ConfigProvider>
-  </div>,
-  mountNode
+  </div>
 );
 ````

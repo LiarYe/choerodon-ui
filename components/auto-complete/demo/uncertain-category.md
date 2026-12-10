@@ -15,7 +15,9 @@ Demonstration of [Lookup Patterns: Uncertain Category](/docs/spec/reaction#Looku
 Basic Usage, set datasource of autocomplete with `dataSource` property.
 
 ````jsx
+import React from 'react';
 import { Button, Input, AutoComplete } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const Option = AutoComplete.Option;
 
@@ -88,7 +90,7 @@ class Complete extends React.Component {
   }
 }
 
-ReactDOM.render(<Complete />, mountNode);
+createRoot(document.getElementById('container')).render(<Complete />);
 ````
 
 ````css

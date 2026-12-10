@@ -15,6 +15,7 @@ Setting `itemLayout` property with `vertical` to create a vertical list.
 
 ```jsx
 import { List, Avatar, Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const listData = [];
 for (let i = 0; i < 5; i++) {
@@ -43,7 +44,7 @@ const IconText = ({ type, text }) => (
   </span>
 );
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <List
     itemLayout="vertical"
     size="large"
@@ -73,7 +74,6 @@ ReactDOM.render(
         {item.content}
       </List.Item>
     )}
-  />,
-  mountNode,
+  />
 );
 ```

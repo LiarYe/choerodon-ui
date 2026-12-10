@@ -14,7 +14,9 @@ title:
 Switch field editor to lov /select. based on other field values.
 
 ```jsx
+import React from 'react';
 import { DataSet, Table, Button, Switch, Select } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { Column } = Table;
 
@@ -211,5 +213,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

@@ -17,6 +17,7 @@ Dragger upload
 import React from 'react';
 import { Icon } from 'choerodon-ui';
 import { Attachment } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { Dragger } = Attachment
 
@@ -48,8 +49,7 @@ const App = () => {
   );
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode,
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````

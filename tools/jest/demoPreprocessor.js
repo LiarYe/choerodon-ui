@@ -34,29 +34,47 @@ function createDemo({ types: t }) {
   return {
     visitor: {
       Program(path) {
-        const importReact = t.ImportDeclaration(
-          [t.importDefaultSpecifier(t.Identifier('React'))],
-          t.StringLiteral('react'),
-        );
-        path.unshiftContainer('body', importReact);
-      },
-
-      CallExpression(path) {
-        if (
-          path.node.callee.object &&
-          path.node.callee.object.name === 'ReactDOM' &&
-          path.node.callee.property.name === 'render'
-        ) {
-          const app = t.VariableDeclaration('const', [
-            t.VariableDeclarator(t.Identifier('__Demo'), path.node.arguments[0]),
-          ]);
-          // 参考 https://github.com/babel/babel/blob/8d492b159b342cfd1f399e4292e3cb12a895e1d3/packages/babel-plugin-transform-typescript/src/enum.js#L28
-          path.scope.registerDeclaration(path.replaceWith(app)[0]);
-          const exportDefault = t.ExportDefaultDeclaration(t.Identifier('__Demo'));
-          path.insertAfter(exportDefault);
-          path.insertAfter(app);
-          path.remove();
+        if (!path.scope.hasOwnBinding('React')) {
+          path.unshiftContainer('body', t.importDeclaration(
+            [t.importDefaultSpecifier(t.identifier('React'))],
+            t.stringLiteral('react'),
+          ));
         }
+        path.get('body').forEach(statement => {
+          if (!statement.isExpressionStatement()) return;
+          const call = statement.get('expression');
+          if (!call.isCallExpression()) return;
+          const callee = call.get('callee');
+          if (!callee.isMemberExpression({ computed: false }) || !callee.get('property').isIdentifier({ name: 'render' })) return;
+
+          const object = callee.get('object');
+          const args = call.node.arguments;
+          if (object.isIdentifier() && args.length >= 2) {
+            const binding = path.scope.getBinding(object.node.name);
+            const fromReactDOM = binding &&
+              (binding.path.isImportDefaultSpecifier() || binding.path.isImportNamespaceSpecifier()) &&
+              binding.path.parent.source.value === 'react-dom';
+            if (fromReactDOM || (!binding && object.isIdentifier({ name: 'ReactDOM' }))) {
+              statement.replaceWith(t.exportDefaultDeclaration(args[0]));
+            }
+            return;
+          }
+
+          if (args.length !== 1 || !object.isCallExpression() || object.node.arguments.length !== 1) return;
+          const factory = object.get('callee');
+          if (!factory.isIdentifier()) return;
+          const binding = path.scope.getBinding(factory.node.name);
+          if (!binding || !binding.path.isImportSpecifier() ||
+            binding.path.node.imported.name !== 'createRoot' ||
+            binding.path.parent.source.value !== 'react-dom/client') return;
+
+          statement.replaceWith(t.exportDefaultDeclaration(args[0]));
+          if (binding.referencePaths.length === 1) {
+            const declaration = binding.path.parentPath;
+            if (declaration.node.specifiers.length === 1) declaration.remove();
+            else binding.path.remove();
+          }
+        });
       },
 
       ImportDeclaration(path) {

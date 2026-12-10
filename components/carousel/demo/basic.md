@@ -15,19 +15,20 @@ Basic usage.
 
 ````jsx
 import { Carousel } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 function onChange(a, b, c) {
   console.log(a, b, c);
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Carousel className="c7n-slick-slide" afterChange={onChange} arrows>
     <div><h3>1</h3></div>
     <div><h3>2</h3></div>
     <div><h3>3</h3></div>
     <div><h3>4</h3></div>
-  </Carousel>,
-  mountNode);
+  </Carousel>
+);
 ````
 
 ````css

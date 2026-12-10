@@ -15,6 +15,7 @@ Breadcrumbs support drop down menu.
 
 ```jsx
 import { Breadcrumb } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const renderLink = ({listItemName}) => {
   return (
@@ -55,7 +56,7 @@ const data = [
   },
 ];
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Breadcrumb separator='>'>
     <Breadcrumb.Item >首页</Breadcrumb.Item>
     <Breadcrumb.Item menuList={data}>
@@ -65,8 +66,7 @@ ReactDOM.render(
       <a href="">办公设备</a>
     </Breadcrumb.Item>
     <Breadcrumb.Item>会议音频视频</Breadcrumb.Item>
-  </Breadcrumb>,
-  mountNode,
+  </Breadcrumb>
 );
 ```
 ```css 

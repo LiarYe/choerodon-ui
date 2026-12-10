@@ -15,6 +15,7 @@ A notification box can pop up from `topRight` or `bottomRight` or `bottomLeft` o
 
 ````jsx
 import { Button, Select, notification } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const { Option } = Select;
 const options = ['topLeft', 'topRight', 'bottomLeft', 'bottomRight'];
@@ -25,7 +26,7 @@ const openNotification = () => {
   });
 };
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Select
       defaultValue="topRight"
@@ -44,6 +45,6 @@ ReactDOM.render(
     >
       Open the notification box
     </Button>
-  </div>,
-  mountNode);
+  </div>
+);
 ````

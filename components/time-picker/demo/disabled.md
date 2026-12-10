@@ -17,8 +17,9 @@ A disabled state of the `TimePicker`.
 ````jsx
 import { TimePicker } from 'choerodon-ui';
 import moment from 'moment';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
-  <TimePicker defaultValue={moment('12:08:23', 'HH:mm:ss')} disabled />,
-  mountNode);
+createRoot(document.getElementById('container')).render(
+  <TimePicker defaultValue={moment('12:08:23', 'HH:mm:ss')} disabled />
+);
 ````

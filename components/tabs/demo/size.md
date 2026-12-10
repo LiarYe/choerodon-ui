@@ -14,7 +14,9 @@ title:
 Large size tabs are usally used in page header, and small size could be used in Modal.
 
 ```jsx
+import React from 'react';
 import { Tabs, Radio } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const { TabPane } = Tabs;
 
@@ -50,5 +52,5 @@ class Demo extends React.Component {
   }
 }
 
-ReactDOM.render(<Demo />, mountNode);
+createRoot(document.getElementById('container')).render(<Demo />);
 ```

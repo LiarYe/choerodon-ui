@@ -32,6 +32,7 @@ import {
   Cascader,
   InputNumber,
 } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const FormItem = Form.Item;
 const Option = Select.Option;
@@ -47,7 +48,7 @@ const formItemLayout = {
   },
 };
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Form>
     <FormItem
       {...formItemLayout}
@@ -135,7 +136,6 @@ ReactDOM.render(
     <FormItem {...formItemLayout} label="Success" hasFeedback validateStatus="success">
       <InputNumber style={{ width: '100%' }} />
     </FormItem>
-  </Form>,
-  mountNode,
+  </Form>
 );
 ```

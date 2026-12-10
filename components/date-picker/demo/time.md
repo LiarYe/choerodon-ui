@@ -15,6 +15,7 @@ This property provide an additional time selection. When `showTime` is an Object
 
 ```jsx
 import { DatePicker } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const { RangePicker } = DatePicker;
 
@@ -27,7 +28,7 @@ function onOk(value) {
   console.log('onOk: ', value);
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <DatePicker
       showTime
@@ -44,7 +45,6 @@ ReactDOM.render(
       onChange={onChange}
       onOk={onOk}
     />
-  </div>,
-  mountNode,
+  </div>
 );
 ```

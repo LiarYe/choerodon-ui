@@ -14,7 +14,9 @@ title:
 The default is to close the menu when you click on menu items, this feature can be turned off.
 
 ````jsx
+import React from 'react';
 import { Menu, Dropdown, Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 class OverlayVisible extends React.Component {
   state = {
@@ -52,5 +54,5 @@ class OverlayVisible extends React.Component {
   }
 }
 
-ReactDOM.render(<OverlayVisible />, mountNode);
+createRoot(document.getElementById('container')).render(<OverlayVisible />);
 ````

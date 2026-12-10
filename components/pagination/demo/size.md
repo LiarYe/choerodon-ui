@@ -15,12 +15,13 @@ Size.
 
 ````jsx
 import { Pagination } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 function showTotal(total) {
   return `总共 ${total} 条`;
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Pagination tiny={false} size="large" total={50} showTotal={false} showSizeChanger={false} />
     <Pagination tiny={false} size="large" total={50} showTotal={false} showSizeChanger showQuickJumper />
@@ -28,8 +29,8 @@ ReactDOM.render(
     <Pagination tiny={false} size="small" total={50} showTotal={false} showSizeChanger={false} />
     <Pagination tiny={false} size="small" total={50} showTotal={false} showSizeChanger showQuickJumper />
     <Pagination tiny={false} size="small" total={50} showTotal={showTotal} showSizeChanger={false} />
-  </div>,
-  mountNode);
+  </div>
+);
 ````
 
 <style>

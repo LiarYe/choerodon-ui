@@ -15,10 +15,11 @@ We can customize the rendering of date cells in the calendar by providing a `dat
 
 ```jsx
 import { DatePicker } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const { RangePicker } = DatePicker;
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <DatePicker
       dateRender={current => {
@@ -48,7 +49,6 @@ ReactDOM.render(
         );
       }}
     />
-  </div>,
-  mountNode,
+  </div>
 );
 ```

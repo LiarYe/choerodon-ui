@@ -15,11 +15,11 @@ For multi-line input.
 
 ```jsx
 import { Input } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const { TextArea } = Input;
 
-ReactDOM.render(
-  <TextArea rows={4} maxLength={20} label="textarea" placeholder="textarea usage" />,
-  mountNode,
+createRoot(document.getElementById('container')).render(
+  <TextArea rows={4} maxLength={20} label="textarea" placeholder="textarea usage" />
 );
 ```

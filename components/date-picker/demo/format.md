@@ -16,12 +16,13 @@ We can set the date format by `format`.
 ```jsx
 import { DatePicker } from 'choerodon-ui';
 import moment from 'moment';
+import { createRoot } from 'react-dom/client';
 
 const { MonthPicker, RangePicker } = DatePicker;
 
 const dateFormat = 'YYYY/MM/DD';
 const monthFormat = 'YYYY/MM';
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <DatePicker defaultValue={moment('2015/01/01', dateFormat)} format={dateFormat} />
     <br />
@@ -31,7 +32,6 @@ ReactDOM.render(
       defaultValue={[moment('2015/01/01', dateFormat), moment('2015/01/01', dateFormat)]}
       format={dateFormat}
     />
-  </div>,
-  mountNode,
+  </div>
 );
 ```

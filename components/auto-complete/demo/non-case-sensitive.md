@@ -15,6 +15,7 @@ A non-case-sensitive AutoComplete
 
 ````jsx
 import { AutoComplete } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const dataSource = ['Burns Bay Road', 'Downing Street', 'Wall Street'];
 
@@ -29,5 +30,5 @@ function Complete() {
   );
 }
 
-ReactDOM.render(<Complete />, mountNode);
+createRoot(document.getElementById('container')).render(<Complete />);
 ````

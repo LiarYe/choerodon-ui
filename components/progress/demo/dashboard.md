@@ -15,9 +15,10 @@ By setting `type=dashboard`, you can get a dashboard style of progress easily.
 
 ````jsx
 import { Progress } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(<>
+createRoot(document.getElementById('container')).render(<>
   <Progress type="dashboard" percent={75} />
   <Progress type="dashboard" showPointer percent={75} />
-</>, mountNode);
+</>);
 ````

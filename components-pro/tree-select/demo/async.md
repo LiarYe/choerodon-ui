@@ -14,8 +14,10 @@ title:
 Asynchronous lazy loading Options. 当有分页时，请使用object类型字段，并且通过接口查询出显示值绑定到该字段上， 因为选项只会加载第一页数据，导致没有匹配的显示值。
 
 ```jsx
+import React from 'react';
 import { DataSet, TreeSelect, Row, Col } from 'choerodon-ui/pro';
 import axios from 'axios';
+import { createRoot } from 'react-dom/client';
 
 // 这里面可以控制node结点的判断来实现是否展示为叶结点
 function nodeCover({record}){
@@ -161,5 +163,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

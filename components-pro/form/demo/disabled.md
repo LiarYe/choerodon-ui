@@ -14,6 +14,7 @@ title:
 Form.
 
 ````jsx
+import React from 'react';
 import {
   DataSet,
   Form,
@@ -38,6 +39,7 @@ import {
   ColorPicker,
   IconPicker,
 } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { Option } = Select;
 const { TreeNode } = TreeSelect;
@@ -197,8 +199,7 @@ const App = () => {
   );
 };
 
-ReactDOM.render(
-  <App />,
-  mountNode
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````

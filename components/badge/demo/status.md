@@ -15,8 +15,9 @@ Standalone badge with status.
 
 ````jsx
 import { Badge } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Badge status="success" />
     <Badge status="error" />
@@ -33,6 +34,6 @@ ReactDOM.render(
     <Badge status="processing" text="Processing" />
     <br />
     <Badge status="warning" text="Warning" />
-  </div>,
-  mountNode);
+  </div>
+);
 ````

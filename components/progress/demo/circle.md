@@ -15,14 +15,15 @@ A circular progress bar.
 
 ````jsx
 import { Progress } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Progress type="circle" percent={75} />
     <Progress type="circle" percent={70} status="exception" />
     <Progress type="circle" percent={100} />
-  </div>,
-  mountNode);
+  </div>
+);
 ````
 
 <style>

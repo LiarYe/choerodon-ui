@@ -15,12 +15,13 @@ Display value within it's situation with `formatter`, and we usually use `parser
 
 ````jsx
 import { InputNumber } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 function onChange(value) {
   console.log('changed', value);
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <InputNumber
       defaultValue={1000}
@@ -38,6 +39,6 @@ ReactDOM.render(
       parser={value => value.replace('%', '')}
       onChange={onChange}
     />
-  </div>,
-  mountNode);
+  </div>
+);
 ````

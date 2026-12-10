@@ -14,7 +14,9 @@ title:
 Update rendering example.
 
 ```jsx
+import React from 'react';
 import { useModal, Button } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const ModalContent = ({ modal }) => {
   modal.handleOk(() => {
@@ -66,5 +68,5 @@ const App = () => {
   );
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

@@ -14,7 +14,9 @@ title:
 `Form.create` will collect and validate form data automatically. But if you don't need this feature or the default behaviour cannot satisfy your business, you can drop `Form.create` and handle form data manually.
 
 ```jsx
+import React from 'react';
 import { Form, InputNumber } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const FormItem = Form.Item;
 
@@ -70,5 +72,5 @@ class RawForm extends React.Component {
   }
 }
 
-ReactDOM.render(<RawForm />, mountNode);
+createRoot(document.getElementById('container')).render(<RawForm />);
 ```

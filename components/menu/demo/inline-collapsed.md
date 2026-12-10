@@ -18,7 +18,9 @@ Inline menu could be collapsed.
 Here is [a complete demo](/components/layout/#components-layout-demo-side) with sider layout.
 
 ```jsx
+import React from 'react';
 import { Menu, Icon, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const SubMenu = Menu.SubMenu;
 
@@ -93,5 +95,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

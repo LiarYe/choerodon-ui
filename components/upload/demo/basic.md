@@ -15,6 +15,7 @@ Classic mode. File selection dialog pops up when upload button is clicked.
 
 ````jsx
 import { Upload, message, Button, Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const props = {
   name: 'file',
@@ -39,11 +40,11 @@ const props = {
   },
 };
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Upload {...props}>
     <Button>
       <Icon type="file_upload" /> Click to Upload
     </Button>
-  </Upload>,
-  mountNode);
+  </Upload>
+);
 ````

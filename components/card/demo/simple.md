@@ -15,12 +15,13 @@ A simple card only containing a content area.
 
 ````jsx
 import { Card } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Card style={{ width: 300 }}>
     <p>Card content</p>
     <p>Card content</p>
     <p>Card content</p>
-  </Card>,
-  mountNode);
+  </Card>
+);
 ````

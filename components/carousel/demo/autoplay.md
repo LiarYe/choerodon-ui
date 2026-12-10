@@ -15,13 +15,14 @@ Timing of scrolling to the next card/picture.
 
 ````jsx
 import { Carousel } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Carousel autoplay className="c7n-slick-slide">
     <div><h3>1</h3></div>
     <div><h3>2</h3></div>
     <div><h3>3</h3></div>
     <div><h3>4</h3></div>
-  </Carousel>,
-  mountNode);
+  </Carousel>
+);
 ````

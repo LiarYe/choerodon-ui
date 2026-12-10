@@ -15,14 +15,15 @@ Use `type="vertical"` make it vertical.
 
 ````jsx
 import { Divider } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     Text
     <Divider type="vertical" />
     <a href="#">Link</a>
     <Divider type="vertical" />
     <a href="#">Link</a>
-  </div>,
-  mountNode);
+  </div>
+);
 ````

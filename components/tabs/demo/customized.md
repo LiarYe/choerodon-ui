@@ -14,7 +14,9 @@ title:
 Customized.
 
 ```jsx
+import React from 'react';
 import { Tabs } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const TabPane = Tabs.TabPane;
 
@@ -50,8 +52,7 @@ const App = () => {
   )
 };
 
-ReactDOM.render(
-  <App />,
-  mountNode,
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ```

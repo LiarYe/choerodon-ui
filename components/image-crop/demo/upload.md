@@ -14,6 +14,8 @@ title:
 image crop and upload, you can't use the upload `beforeUpload`and `accept` of props , others can normal use .
 
 ```jsx
+import React from 'react';
+import { createRoot } from 'react-dom/client';
 import { Icon, Modal,ImageCrop, Upload } from 'choerodon-ui';
 
 class PicturesWall extends React.Component {
@@ -69,5 +71,6 @@ class PicturesWall extends React.Component {
   }
 }
 
-ReactDOM.render(<PicturesWall />, mountNode);
+createRoot(document.getElementById('container')).render(<PicturesWall />);
+```
 

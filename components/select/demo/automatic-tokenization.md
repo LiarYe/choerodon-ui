@@ -15,6 +15,7 @@ Try to copy `Lucy,Jack` to the input. Only available in tags and multiple mode.
 
 ```jsx
 import { Select } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const Option = Select.Option;
 
@@ -27,10 +28,9 @@ function handleChange(value) {
   console.log(`selected ${value}`);
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Select mode="tags" style={{ width: '100%' }} onChange={handleChange} tokenSeparators={[',']}>
     {children}
-  </Select>,
-  mountNode,
+  </Select>
 );
 ```

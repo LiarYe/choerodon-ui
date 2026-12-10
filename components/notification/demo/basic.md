@@ -15,6 +15,7 @@ The simplest usage that close the notification box after 4.5s.
 
 ````jsx
 import { Button, notification } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const openNotification = () => {
   notification.open({
@@ -23,7 +24,7 @@ const openNotification = () => {
   });
 };
 
-ReactDOM.render(
-  <Button type="primary" onClick={openNotification}>Open the notification box</Button>,
-  mountNode);
+createRoot(document.getElementById('container')).render(
+  <Button type="primary" onClick={openNotification}>Open the notification box</Button>
+);
 ````

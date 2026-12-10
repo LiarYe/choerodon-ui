@@ -14,7 +14,9 @@ title:
 Add prefix or suffix icons inside input.
 
 ````jsx
+import React from 'react';
 import { Input, Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 class App extends React.Component {
   constructor(props) {
@@ -44,14 +46,14 @@ class App extends React.Component {
         label="username"
         value={userName}
         onChange={this.onChangeUserName}
-        ref={node => this.userNameInput = node}
+        ref={node => { this.userNameInput = node; }}
         copy
       />
     );
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ````
 
 ````css

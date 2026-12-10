@@ -14,11 +14,13 @@ title:
 DynamicFilterBar.
 
 ```jsx
+import React from 'react';
 import { DataSet, Table, Button, NumberField } from 'choerodon-ui/pro';
 import { observer } from 'mobx-react';
 import { observable } from 'mobx-react-lite';
 import { action, toJS } from 'mobx';
 import moment from 'moment';
+import { createRoot } from 'react-dom/client';
 
 const { DynamicFilterBar } = Table;
 const optionData = [{ text: '男', value: 'M' }, { text: '女', value: 'F' }];
@@ -320,5 +322,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

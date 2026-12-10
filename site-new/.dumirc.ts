@@ -1,9 +1,10 @@
 import path from 'path';
+import { createRequire } from 'module';
 import { defineConfig } from 'dumi';
 
-const alias = require('./config/aliases');
 const root = path.resolve(__dirname, '..');
-const { createRequire } = require('module');
+const alias = require('./config/aliases');
+
 const rootRequire = createRequire(path.join(root, 'package.json'));
 const NpmImportPlugin = rootRequire('less-plugin-npm-import');
 const demoQuery = /(?:^\?|&)c7n-demo(?:&|$)/;
@@ -19,6 +20,7 @@ export default defineConfig({
   hash: true,
   exportStatic: {},
   mfsu: false,
+  fastRefresh: false,
   themeConfig: { name: 'Choerodon UI' },
   locales: [
     { id: 'en-US', name: 'English', suffix: '' },
@@ -33,6 +35,10 @@ export default defineConfig({
   extraBabelPlugins: [require.resolve('@babel/plugin-proposal-export-default-from')],
   lessLoader: { plugins: [new NpmImportPlugin({ prefix: '~' })] },
   chainWebpack(config) {
+    if (!production) {
+      // 保留 Umi 的编译消息客户端；没有 module.hot 时，编译成功后会整页刷新。
+      config.plugins.delete('hmr');
+    }
     if (!production && process.env.C7N_HMR_CHECK === '1') {
       config.plugin('c7n-hmr-check').use(class {
         apply(compiler) {

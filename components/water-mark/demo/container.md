@@ -16,11 +16,12 @@ Use the getcontainer property to specify container rendering
 ````jsx
 import React from 'react';
 import { WaterMark } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <>
     <WaterMark content="Choerodon-ui" getContainer={()=> document.getElementById('water-mark')} />
     <div style={{ height: 500 }} id="water-mark" />
-  </>,
-  mountNode);
+  </>
+);
 ````

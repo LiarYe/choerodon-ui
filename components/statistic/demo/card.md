@@ -15,8 +15,9 @@ Display statistic data in Card.
 
 ```jsx
 import { Statistic, Card, Row, Col,Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div className="site-statistic-demo-card">
     <Row gutter={16}>
       <Col span={12}>
@@ -44,8 +45,7 @@ ReactDOM.render(
         </Card>
       </Col>
     </Row>
-  </div>,
-  mountNode,
+  </div>
 );
 ```
 

@@ -14,8 +14,10 @@ title:
 Upload files manually after `beforeUpload` returns `false`.
 
 ````jsx
+import React from 'react';
 import { Upload, Button, Icon, message } from 'choerodon-ui';
 import reqwest from 'reqwest';
+import { createRoot } from 'react-dom/client';
 
 class Demo extends React.Component {
   state = {
@@ -101,7 +103,7 @@ class Demo extends React.Component {
   }
 }
 
-ReactDOM.render(<Demo />, mountNode);
+createRoot(document.getElementById('container')).render(<Demo />);
 ````
 
 ````css

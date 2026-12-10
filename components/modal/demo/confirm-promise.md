@@ -15,6 +15,7 @@ To use `confirm()` to popup confirmation modal dialog. Let onCancel/onOk functio
 
 ```jsx
 import { Modal, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const confirm = Modal.confirm;
 
@@ -31,5 +32,5 @@ function showConfirm() {
   });
 }
 
-ReactDOM.render(<Button onClick={showConfirm}>Confirm</Button>, mountNode);
+createRoot(document.getElementById('container')).render(<Button onClick={showConfirm}>Confirm</Button>);
 ```

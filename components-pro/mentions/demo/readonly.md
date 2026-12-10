@@ -15,6 +15,7 @@ Configurate `disabled` and `readOnly`.
 
 ```jsx
 import { Mentions } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { Option } = Mentions;
 
@@ -41,5 +42,5 @@ function App() {
   );
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

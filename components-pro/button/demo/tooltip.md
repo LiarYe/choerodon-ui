@@ -16,7 +16,9 @@ Use Tooltip to show button text content.
 
 
 ````jsx
+import React from 'react';
 import { Button, Tooltip } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const App = () => {
   const [flag, setFlag] = React.useState(true);
@@ -66,8 +68,7 @@ const App = () => {
   )
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````

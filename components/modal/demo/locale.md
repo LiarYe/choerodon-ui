@@ -14,7 +14,9 @@ title:
 To customize the text of the buttons, you need to set `okText` and `cancelText` props.
 
 ```jsx
+import React from 'react';
 import { Modal, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 class LocalizedModal extends React.Component {
   state = { visible: false };
@@ -63,12 +65,11 @@ function confirm() {
   });
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <LocalizedModal />
     <br />
     <Button onClick={confirm}>Confirm</Button>
-  </div>,
-  mountNode,
+  </div>
 );
 ```

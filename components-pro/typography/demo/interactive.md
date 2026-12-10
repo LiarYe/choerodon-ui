@@ -17,6 +17,7 @@ Provide additional interactive capacity of copyable.
 import React from 'react';
 import { Typography } from 'choerodon-ui/pro';
 import { Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const { Paragraph } = Typography;
 
@@ -80,5 +81,5 @@ const Demo = () => {
   );
 };
 
-ReactDOM.render(<Demo />, mountNode);
+createRoot(document.getElementById('container')).render(<Demo />);
 ```

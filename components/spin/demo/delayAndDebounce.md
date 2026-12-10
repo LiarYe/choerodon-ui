@@ -14,7 +14,9 @@ title:
 Specifies a delay for loading state. If `spinning` ends during delay, loading status won't appear.
 
 ````jsx
+import React from 'react';
 import { Spin, Alert, Switch } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 class Card extends React.Component {
   state = { loading: false }
@@ -42,5 +44,5 @@ class Card extends React.Component {
   }
 }
 
-ReactDOM.render(<Card />, mountNode);
+createRoot(document.getElementById('container')).render(<Card />);
 ````

@@ -14,10 +14,12 @@ title:
 Bar for Combo
 
 ```jsx
+import React from 'react';
 import { DataSet, Table, Button, Icon } from 'choerodon-ui/pro';
 import { observer } from 'mobx-react';
 import { observable } from 'mobx-react-lite';
 import { action, toJS } from 'mobx';
+import { createRoot } from 'react-dom/client';
 
 
 const { comboFilterBar } = Table;
@@ -265,5 +267,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

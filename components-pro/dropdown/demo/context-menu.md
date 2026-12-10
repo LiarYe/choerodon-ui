@@ -15,6 +15,7 @@ The default trigger mode is `hover`, you can change it to `click`.
 
 ````jsx
 import { Menu, Dropdown } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const menu = (
   <Menu>
@@ -24,9 +25,9 @@ const menu = (
   </Menu>
 );
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Dropdown overlay={menu} trigger={['contextMenu']}>
     <span style={{ userSelect: 'none' }}>Right Click on Me</span>
-  </Dropdown>,
-  mountNode);
+  </Dropdown>
+);
 ````

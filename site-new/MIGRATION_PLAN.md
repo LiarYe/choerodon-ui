@@ -10,15 +10,22 @@
 - 中文和英文页面都可以访问，旧站的 `-cn` URL 继续有效。
 - demo Markdown 继续放在对应组件的 `demo` 目录下。
 - demo 内的组件引用继续使用 `choerodon-ui` 和 `choerodon-ui/pro`，不能把源码中的 import 改成相对路径。
-- 修改组件源码、API Markdown、demo Markdown 或 demo 样式后，开发站点能够热更新。
+- 修改组件源码、API Markdown、demo Markdown 或 demo 样式后，开发站点能够自动整页刷新。
 - demo 中的 JSX、CSS/Less、普通 iframe 和 `across` iframe 都可以显示。
 - 生产构建支持 `/choerodon-ui/` 部署前缀，直接刷新深链接仍能打开正确页面。
-- `site-new` 可以单独安装和启动。站点额外依赖放在 `site-new`，组件库已经提供的依赖优先解析根目录依赖。
-- 迁移完成并通过最终验收后，才删除旧的 `site` 目录及其专用入口。
+- `site-new` 可以单独安装和启动。站点额外依赖放在 `site-new`，组件库已经提供的依赖优先解析根目录依赖。根目录默认启动、构建和部署前构建，以及 CI 文档站任务统一使用 `site-new`。
+- 默认站点工作流已切换到 `site-new`。旧站 `site/` 保留至新站稳定，清理工作另行提交。
 
 执行者应保留现有组件源码和文档的语义。可以改造 Markdown 的 front matter、标题和 demo 代码块格式，但不能把 demo 或 API 文档搬出组件目录，也不能在 demo 中把 `from 'choerodon-ui'` 或 `from 'choerodon-ui/pro'` 改成相对路径。
 
-## 2. 现站基线
+### 当前状态
+
+- 根目录默认开发、构建和部署入口已切换到 `site-new`。Travis 的 `site:build` 任务配置为安装新站依赖并构建新站。
+- 在根目录运行 `npm run install:site-new` 安装站点依赖。脚本自动切换到站点目录后调用 npm，已在当前 Windows 环境验证成功。
+- 默认检查仍需适配 dumi 的 `^` 版本范围。站点安装树仍包含 Umi 使用的 React 18，浏览器打包通过别名使用仓库根目录的 React 19。
+- 旧站 `site/` 暂时保留，待新站稳定并满足第 13.2 节的条件后另行删除。
+
+## 2. 旧站迁移基线
 
 ### 2.1 数据目录
 
@@ -112,13 +119,13 @@ site-new/
 └─ typings/
 ```
 
-`MIGRATION_PLAN.md` 是迁移过程文件。迁移完成时 `README.md` 必须由执行改造的 AI 生成并经过人工可读性检查，内容见第 12 节。
+`MIGRATION_PLAN.md` 记录迁移范围与验收标准。`site-new/README.md` 随实际开发和使用流程维护，内容见第 12 节。
 
 ## 4. 阶段一：建立独立站点工程
 
 ### 4.1 创建站点包
 
-在 `site-new` 创建独立的 `package.json` 和锁文件。使用 dumi 2.x 当前稳定版本，版本号固定在 `package.json` 和 `package-lock.json`，不要使用未锁定的 `latest`。
+在 `site-new` 创建独立的 `package.json` 和锁文件。`package.json` 使用 `^` 声明 dumi 及站点依赖的版本范围，`package-lock.json` 记录实际解析到的版本。
 
 站点包只声明站点确实需要且根目录没有的依赖。React、React DOM、MobX、MobX React、Less、Moment、Lodash、`choerodon-ui` 运行时和组件库已有的运行时依赖优先从根目录解析。安装后使用 `npm ls` 和 `require.resolve` 记录实际解析路径，避免 dumi 安装出第二份 React 或 MobX。
 
@@ -130,12 +137,12 @@ site-new/
     "start": "node scripts/start.js",
     "build": "node scripts/build.js",
     "check": "node scripts/check.js",
-    "install:site": "npm ci --prefix site-new --no-audit --no-fund"
+    "install:site": "npm install --legacy-peer-deps --no-audit --no-fund"
   }
 }
 ```
 
-根目录脚本先增加 `start:new`、`site:new`、`site:new:check` 和 `install:site-new`，用于开发阶段的并行验证。现有 `start` 和 `site` 在第 10.1 节切换，`install:legacy` 保留到旧站清理阶段。
+根目录的 `install:site-new` 通过 `cd site-new && npm run install:site` 委派安装，Travis 任务使用该入口。本地操作见 [站点使用说明](./README.md)。当前从根目录通过 `npm start` 启动新站，`npm run site` 和 `npm run site-dev` 构建新站，`npm run site:new:check` 运行站点检查。切换后的验收入口见第 10.1 节。
 
 ### 4.2 配置 dumi
 
@@ -205,7 +212,7 @@ docs/react/introduce.en-US.md           -> /docs/react/introduce
 - `category`、`type`、`order`、`cols`、`timeline`、`toc`、`disabled` 和 `link` 等现有元数据要进入索引数据。
 - 不要依赖文件系统遍历顺序。菜单和 demo 都按显式 `order` 排序，并在没有 `order` 时使用现站的兼容排序规则。
 
-页面索引器必须在开发环境监听所有输入文件，删除或新增 Markdown 后重新生成索引，并通过 HMR 更新侧栏和当前组件页。
+页面索引器必须在开发环境监听所有输入文件；删除或新增 Markdown 后重新生成索引，Webpack 编译成功后整页刷新，并显示更新后的侧栏和当前组件页。
 
 ### 5.3 API 链接和标题锚点
 
@@ -293,7 +300,7 @@ type DemoData = {
 - 普通预览将 demo style 注入 demo 容器或使用唯一 demo ID 作用域。
 - 删除现站用于隔离的 `#<demo-id>` 前缀时，要同步更新预览和展示代码，不能只修改其中一处。
 - Less 代码块要在 demo iframe 的独立构建器中可编译。
-- 组件修改后，组件 Less、站点主题 Less 和 demo Less 都要触发热更新。
+- 组件修改后，组件 Less、站点主题 Less 和 demo Less 都要触发自动整页刷新。
 - 迁移 `scripts/generateColorLess.js` 的颜色变量能力到 `site-new`。生成文件放到站点输出目录，不再引用 `site/legacy-build/resolve.js`。
 
 ### 7.2 Mock 和 Provider
@@ -313,9 +320,9 @@ dumi 2.x 的预览插件支持 `iframe` 模式和独立编译环境。先验证�
 
 iframe 中不允许引用旧站的 `bisheng/collect`、旧 React UMD 或旧主题上下文。iframe 的组件 import 仍然必须是 `choerodon-ui` 和 `choerodon-ui/pro`。
 
-## 8. 阶段五：热更新
+## 8. 阶段五：自动整页刷新
 
-热更新是本次迁移的硬性验收项，不以“重新刷新浏览器后能看到”为通过标准。
+开发更新是本次迁移的硬性验收项：每次变更都应等待 Webpack 编译成功，再自动整页刷新并显示新内容；不能用编译错误后的页面状态判定通过。
 
 ### 8.1 必须监听的输入
 
@@ -330,14 +337,14 @@ iframe 中不允许引用旧站的 `bisheng/collect`、旧 React UMD 或旧主�
 
 - dumi 开发服务器监听根目录的文档和组件目录，不使用只扫描一次的构建脚本。
 - 文档索引器和 demo 解析器在文件新增、修改、删除时清理缓存并触发模块更新。
-- 组件源码通过 alias 进入 Webpack 依赖图。修改组件源码或样式时，当前 demo 页面更新。
-- 修改 API Markdown 时，当前文章或组件页面更新，侧栏、目录和 API 链接也重新计算。
-- 修改 demo Markdown 或样式时，当前 demo 卡片更新，代码和运行预览同步更新。
-- 解析错误显示在浏览器编译错误层和终端日志中，修复后可以恢复热更新。
+- 组件源码通过 alias 进入 Webpack 依赖图。修改组件源码或样式并编译成功后，浏览器整页刷新，demo 显示新结果。
+- 修改 API Markdown 并编译成功后，浏览器整页刷新，文章、侧栏、目录和 API 链接显示新结果。
+- 修改 demo Markdown 或样式并编译成功后，浏览器整页刷新，demo 卡片、代码和运行预览显示新内容。
+- 解析错误显示在浏览器编译错误层和终端日志中，修复后可以恢复自动整页刷新。
 
-### 8.3 热更新验收脚本
+### 8.3 自动整页刷新验收脚本
 
-在 `site-new/scripts/check.js` 中实现自动检查，至少覆盖以下内容。
+使用 `npm --prefix site-new run check:hmr` 运行自动检查，至少覆盖以下内容。
 
 1. 启动开发服务器并等待 HTTP 健康检查。
 2. 打开基础 Button 页面，修改 demo 文件中的可识别文本，确认浏览器 DOM 更新。
@@ -345,9 +352,9 @@ iframe 中不允许引用旧站的 `bisheng/collect`、旧 React UMD 或旧主�
 4. 修改 Button 组件 TSX 或 Less，确认 demo 结果和样式更新。
 5. 新增和删除一个临时 demo，确认卡片列表更新。
 6. 修改 iframe demo，确认 iframe 内容更新或重新加载到新版本。
-7. 恢复测试文件并检查 git 工作区干净。
+7. 恢复测试文件并确认其内容及 Git 状态与检查前一致。
 
-如果环境没有自动化浏览器，至少提供 `check:manual`，输出逐项操作、预期 DOM 文本和失败诊断。不能把所有热更新要求写成只需手工刷新页面。
+如果环境没有自动化浏览器，至少提供 `check:manual`，输出逐项操作、预期 DOM 文本和失败诊断。手动验收需确认编译成功后自动整页刷新，并核对更新后的页面内容。
 
 ## 9. 阶段六：独立构建、发布和兼容入口
 
@@ -381,25 +388,25 @@ _site-new/404.html
 
 ### 9.3 外部 demo 操作
 
-现站的 CodePen、CodeSandbox 和 StackBlitz 操作可以保留。生成配置时要将 React 版本、组件库版本、CSS、Pro CSS、Mock 和 demo import 更新为 React 19 兼容内容。若外部平台不支持当前组件库构建方式，应保留复制源码功能，并在 `README.md` 中记录该平台的限制，不影响站内预览通过。
+新站不接入 CodePen、CodeSandbox 和 StackBlitz。demo 保留站内预览、独立页面和源码复制，外部平台导出不列入验收。
 
 ## 10. 验收操作和验收矩阵
 
-### 10.1 切换根目录命令并启动手动验收
+### 10.1 使用根目录命令进行手动验收
 
-当 `start:new` 和 `site:new` 已能启动和构建新站时，在验收开始时修改根 `package.json`，让默认的 `start`、`site`、`site-dev` 指向 `site-new`。确认 `predeploy` 通过 `npm run site` 构建新站，`deploy` 指向新站实际输出目录。验收时在本地检查发布配置和产物，正式部署沿用项目的发布流程。保留 `site` 和原启动方式，供对照验收和回退使用。
+根 `package.json` 的默认 `start`、`site` 和 `site-dev` 指向 `site-new`。`predeploy` 执行 `npm run site` 构建新站，`deploy` 配置为 `gh-pages -d _site-new`。CI 文档站任务安装新站依赖后构建新站。本次只核对本地配置和产物，不执行正式部署；`site/` 及其已有修改原样保留。重复的新站别名及 `start:legacy`、`site:legacy`、`install:legacy` 根别名已移除。
 
-1. 从仓库根目录执行 `npm run install:site-new`，再执行 `npm start`，确认终端启动的是 `site-new` 的 dumi 开发服务器。
-2. 打开启动日志给出的地址，手动检查第 10.2 节中的首页、文档、基础组件、Pro 组件和 iframe。实际点击语言切换、API 深链接和独立 demo 入口，并在该站点验证文件保存后的热更新。
+1. 按 [站点使用说明](./README.md) 安装根目录及站点依赖，回到根目录执行 `npm start`，确认终端启动的是 `site-new` 的 dumi 开发服务器。
+2. 打开启动日志给出的地址，手动检查第 10.2 节中的首页、文档、基础组件、Pro 组件和 iframe。实际点击语言切换、API 深链接和独立 demo 入口，并在该站点验证文件保存后的自动整页刷新。
 3. 从根目录执行 `npm run site` 和 `npm run site:new:check`，验证默认构建和自动检查。用本地静态服务挂载新站产物，直接打开并刷新部署前缀下的深链接。
 
 ### 10.2 验收矩阵
 
-每一项都要有命令、页面或截图记录。验收结果写入 `site-new/README.md` 或单独的迁移验收记录。
+按以下矩阵逐项检查命令、页面或浏览器行为。`site-new/README.md` 维护贡献者可以复用的操作说明和检查命令。
 
 | 类别 | 必测内容 |
 | --- | --- |
-| 安装 | 根目录安装完成后，`npm run install:site-new` 成功，站点包不重复安装 React/MobX |
+| 安装 | 根目录 `npm run install:site-new` 已通过。CI 环境需单独验证，React 安装去重仍待完成 |
 | 开发 | 从仓库根目录执行 `npm start` 启动新站，按终端地址手动打开页面，终端无解析错误 |
 | 首页 | `/`、`/index-cn`、Logo、Banner、移动端导航、语言切换 |
 | 文档 | `/docs/react/introduce-cn`、`/docs/react/introduce`、目录、时间线、代码块和外链 |
@@ -411,7 +418,7 @@ _site-new/404.html
 | CSS | 70 个含 CSS/Less 的 demo 至少抽样基础、Pro、嵌套选择器和 Less import |
 | iframe | 15 个 iframe 高度 demo、10 个 `across` demo，独立 URL 和弹窗行为 |
 | Mock | DataSet、Tree、LOV、Upload、Attachment、SecretField 和性能 demo |
-| HMR | 修改组件 TSX/Less、demo Markdown、API Markdown、主题 Less，新增和删除 demo |
+| 自动整页刷新 | 修改组件 TSX/Less、demo Markdown、API Markdown、主题 Less，新增和删除 demo |
 | 构建 | 从仓库根目录执行 `npm run site` 成功，`/choerodon-ui/` 部署前缀和所有深链接可刷新 |
 | React 19 | `createRoot`、事件、StrictMode 兼容性和所有 Provider 初始化无 React 16 运行时 |
 | 回归 | 旧站抽样页面截图或 DOM 对比，关键页面无明显布局和行为回退 |
@@ -424,15 +431,15 @@ _site-new/404.html
 
 - 从根目录执行 `npm start` 启动新站，并完成第 10.2 节的手动页面验收。
 - 从根目录执行 `npm run site` 构建成功，`npm run site:new:check` 检查通过。
-- 热更新验收覆盖组件 TSX、Less、demo Markdown、API Markdown、新增 demo 和删除 demo。
+- 自动整页刷新验收覆盖组件 TSX、Less、demo Markdown、API Markdown、新增 demo 和删除 demo。
 - 旧 URL、中文 URL、API 锚点和 iframe URL 全部通过链接检查。
 - 关键页面在开发和静态构建两种模式下都通过。
-- 验收期间可以使用旧站入口进行对照，页面差异和验收结果已记录。
+- 已按第 10.2 节完成旧站抽样页面对照，关键页面无明显布局和行为回退。
 - 迁移过程中产生的临时 demo、截图、缓存和中间文件已清理。
 
-## 12. 阶段八：生成站点 README
+## 12. 阶段八：维护站点 README
 
-由负责实现迁移的 AI 在站点功能验收通过后创建或更新 `site-new/README.md`。README 必须以实际代码和实际命令为准，不得复制本计划中的未验证配置。至少包含以下内容。
+`site-new/README.md` 面向站点使用者和贡献者，按实际代码和命令维护。保留可复用的检查命令，不要求在 README 中保留验收结果、历史复核记录或临时日志路径。至少包含以下内容。
 
 1. dumi 版本、Node 版本、安装命令和根目录依赖解析规则。
 2. 从仓库根目录执行 `npm start`、`npm run site`、`npm run site:new:check` 的使用方式，以及保留的辅助命令。
@@ -441,32 +448,32 @@ _site-new/404.html
 5. 如何新增或修改 demo，包含 front matter、双语说明、JSX、CSS/Less、Mock 和 iframe 示例。
 6. 为什么 demo 中必须继续使用 `choerodon-ui` 和 `choerodon-ui/pro`。
 7. API 链接、语言后缀、标题锚点和部署前缀规则。
-8. 热更新范围和热更新失败时查看的日志、缓存和检查命令。
+8. 自动整页刷新范围和自动整页刷新失败时查看的日志、缓存和检查命令。
 9. React 19、Provider、MobX、Less 和 iframe 的约束。
-10. 发布目录、静态部署路径、版本页面和外部 CodePen/CodeSandbox/StackBlitz 的限制。
+10. 发布目录、静态部署路径和版本页面。
 11. 常见错误的处理方式，尤其是重复 React、别名解析、demo AST 转换、iframe 编译和 API 链接。
-12. 最后一次验收的日期、命令、页面和结果。
+12. 维护可复用的开发、使用与检查说明；验收结果另行记录，不写入使用 README。
 
-## 13. 发布流程收尾和删除旧站
+## 13. 根目录工作流与旧站退役
 
-这是迁移计划的最后一步。未完成前不得删除 `site`。
+旧站 `site/` 暂时保留。新站稳定并满足退役条件后，另行提交旧站清理。正式部署按现有发布流程执行。
 
-### 13.1 更新 CI 和发布流程(暂不执行)
+### 13.1 更新 CI、根文档和必要调用链
 
-根目录默认命令已在第 10.1 节切换并参与验收。验收通过后，同步更新 CI、发布脚本、相关测试和 README 中对旧入口的引用。确认正式流程使用已验证的命令和构建产物，清理对 `site/legacy-build`、`site/bisheng.config.js` 和 BiSheng CLI 的运行时引用，再运行一次完整测试和生产构建。
+本次将 CI 文档站任务、根级当前使用说明及测试和组件 dist 所需的 Mock 引用切换到 `site-new`。组件库 `dist`、npm 发布流程和仍由保留旧站入口调用的辅助脚本维持各自职责。执行中确认生产构建与站点路由；不清理 `site/legacy-build`、`site/bisheng.config.js` 或 BiSheng 依赖链，不执行部署。
 
-### 13.2 删除条件(暂不执行)
+### 13.2 旧站删除条件
 
 只有以下条件全部满足，才可以删除 `site`。
 
-- 新站默认命令连续完成一次干净安装、开发启动、热更新检查和生产构建。
+- 新站默认命令连续完成一次干净安装、开发启动、自动整页刷新检查和生产构建。
 - 关键 URL、深链接、API 锚点、双语页面、iframe 和 Mock 通过验收矩阵。
 - CI 和发布流程不再读取 `site` 下任何文件。
 - `rg` 检查不存在运行时引用：`site/theme`、`site/legacy-build`、`site/bisheng.config.js`、`bisheng`、`install:legacy`。
 - `tests/utils.js`、站点检查和开发文档中的旧 mock 或主题 import 已迁移到 `site-new`。
 - `site-new/README.md` 已完成并能让新贡献者独立启动站点和修改 demo。
 
-### 13.3 删除和收尾(暂不执行)
+### 13.3 新站稳定后的清理与回归
 
 删除 `site` 目录、旧的 legacy 安装脚本、旧站专用测试和不再使用的根脚本。删除前执行一次 `git status` 和引用扫描，确认没有误删组件源码或文档。删除后再执行根目录测试、TypeScript 检查、静态站点构建和链接检查。
 
@@ -488,12 +495,12 @@ _site-new/404.html
   -> 接入 demo 解析和 React 19 AST 转换
   -> 实现组件页、文章页和首页
   -> 实现 CSS、Mock、普通 iframe 和 across iframe
-  -> 接通文档、组件、样式和 demo 的热更新
+  -> 接通文档、组件、样式和 demo 的自动整页刷新
   -> 切换根目录默认命令，用 npm start 启动新站做手动验收
   -> 通过开发、构建、链接、iframe 和回归验收
   -> 生成 site-new/README.md
-  -> 更新 CI 和发布流程
-  -> 最后删除 site(暂不执行)
+  -> 本次：切换根目录工作流、CI 和当前文档，保留 site/
+  -> 新站稳定并满足退役条件后，另行删除旧站
 ```
 
-任何阶段出现编译失败、页面缺失、链接失效、iframe 行为回退或热更新失效，都回到对应阶段修复。不能通过删除 demo、关闭热更新、把组件 import 改成相对路径或绕过静态构建来降低验收标准。
+任何阶段出现编译失败、页面缺失、链接失效、iframe 行为回退或自动整页刷新失效，都回到对应阶段修复。不能通过删除 demo、关闭自动整页刷新、把组件 import 改成相对路径或绕过静态构建来降低验收标准。

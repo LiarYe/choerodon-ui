@@ -15,6 +15,7 @@ The most basic example. The size of the floating layer depends on the contents r
 
 ````jsx
 import { Popover, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const content = (
   <div>
@@ -23,11 +24,11 @@ const content = (
   </div>
 );
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Popover content={content} title="Title">
     <Button type="primary">Hover me</Button>
-  </Popover>,
-  mountNode);
+  </Popover>
+);
 ````
 
 <style>

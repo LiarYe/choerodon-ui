@@ -14,8 +14,10 @@ tags select，随意输入的内容（scroll the menu）
 Select with tags, transform input to tag (scroll the menu)
 
 ````jsx
+import React from 'react';
 import { Select } from 'choerodon-ui';
 import classNames from 'classnames';
+import { createRoot } from 'react-dom/client';
 
 const Option = Select.Option;
 
@@ -35,7 +37,7 @@ function handleRender(liNode, value) {
   });
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Select
     mode="tags"
     style={{ width: '100%' }}
@@ -46,6 +48,6 @@ ReactDOM.render(
     allowClear
   >
     {children}
-  </Select>,
-  mountNode);
+  </Select>
+);
 ````

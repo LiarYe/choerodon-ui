@@ -15,18 +15,19 @@ Tiny size pagination.
 
 ````jsx
 import { Pagination } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 function showTotal(total) {
   return `总共 ${total} 条`;
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Pagination total={50} />
     <Pagination total={50} showSizeChanger showQuickJumper />
     <Pagination total={50} showTotal={showTotal} />
-  </div>,
-  mountNode);
+  </div>
+);
 ````
 
 <style>

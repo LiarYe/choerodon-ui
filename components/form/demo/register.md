@@ -14,6 +14,7 @@ title:
 Fill in this form to create a new account for you.
 
 ```jsx
+import React from 'react';
 import {
   Form,
   Input,
@@ -27,6 +28,7 @@ import {
   AutoComplete,
   InputNumber,
 } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const FormItem = Form.Item;
 const AutoCompleteOption = AutoComplete.Option;
@@ -297,5 +299,5 @@ class RegistrationForm extends React.Component {
 
 const WrappedRegistrationForm = Form.create()(RegistrationForm);
 
-ReactDOM.render(<WrappedRegistrationForm />, mountNode);
+createRoot(document.getElementById('container')).render(<WrappedRegistrationForm />);
 ```

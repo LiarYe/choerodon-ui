@@ -15,6 +15,7 @@ Append an extra `FormData` instance to a file upload request. Please checkout th
 
 ```jsx
 import { Upload } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 
 const props = {
@@ -32,10 +33,9 @@ const props = {
   onUploadSuccess: response => console.log(response),
 };
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Upload {...props} />
-  </div>,
-  mountNode,
+  </div>
 );
 ```

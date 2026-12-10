@@ -53,7 +53,7 @@ subtitle: 日期选择框
 | style | 自定义输入框样式 | object | {} |
 | onOpenChange | 弹出日历和关闭日历的回调 | function(status) | 无 |
 | onPanelChange | 日期面板变化时的回调 | function(value, mode) | - |
-| mode | 日期面板的状态 | `time|date|month|year` | 'date' |
+| mode | 日期面板模式，可选 `time`、`date`、`month`、`year`；RangePicker 可以用数组分别设置两个面板 | string \| string[] | 'date' |
 | processValue | 日期控件值变更时，拦截并返回一个新的值 | (value: Moment) => Moment |   |
 
 ### 共同的方法
@@ -103,7 +103,7 @@ subtitle: 日期选择框
 | 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
 | defaultValue | 默认日期 | [moment](http://momentjs.com/)\[] | 无 |
-| disabledTime | 不可选择的时间 | function(dates: [moment, moment], partial: `'start'|'end'`) | 无 |
+| disabledTime | 不可选择的时间 | `(date: Moment \| RangePickerValue, partial: 'start' \| 'end') => { disabledHours?: () => number[]; disabledMinutes?: () => number[]; disabledSeconds?: () => number[] }` | 无 |
 | format | 展示的日期格式 | string | "YYYY-MM-DD HH:mm:ss" |
 | ranges       | 预设时间范围快捷选择 | { \[range: string\]&#x3A; [moment](http://momentjs.com/)\[] } \| () => { \[range: string\]&#x3A; [moment](http://momentjs.com/)\[] } | 无 |
 | renderExtraFooter | 在面板中添加额外的页脚 | () => React.ReactNode | - |

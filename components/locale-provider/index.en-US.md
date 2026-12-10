@@ -9,7 +9,7 @@ title: LocaleProvider
 
 ## Usage
 
-`LocaleProvider` takes use of [context](https://facebook.github.io/react/docs/context.html), a feature of React, to accomplish global effectiveness by wrapping the app only once.
+`LocaleProvider` takes use of [context](https://react.dev/learn/passing-data-deeply-with-context), a feature of React, to accomplish global effectiveness by wrapping the app only once.
 
 ```jsx
 import { LocaleProvider } from 'choerodon-ui';

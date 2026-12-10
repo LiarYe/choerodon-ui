@@ -14,7 +14,9 @@ title:
 Horizontal login form is often used in navigation bar.
 
 ```jsx
+import React from 'react';
 import { Form, Icon, Input, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const FormItem = Form.Item;
 
@@ -78,5 +80,5 @@ class HorizontalLoginForm extends React.Component {
 
 const WrappedHorizontalLoginForm = Form.create()(HorizontalLoginForm);
 
-ReactDOM.render(<WrappedHorizontalLoginForm />, mountNode);
+createRoot(document.getElementById('container')).render(<WrappedHorizontalLoginForm />);
 ```

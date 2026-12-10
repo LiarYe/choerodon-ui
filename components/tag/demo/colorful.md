@@ -16,8 +16,9 @@ And you can always set it to a hex color string for custom color.
 
 ````jsx
 import { Tag } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <h4 style={{ marginBottom: 16 }}>Presets:</h4>
     <div>
@@ -62,8 +63,8 @@ ReactDOM.render(
       <Tag color="#87d068">#87d068</Tag>
       <Tag color="#108ee9">#108ee9</Tag>
     </div>
-  </div>,
-  mountNode);
+  </div>
+);
 ````
 
 ````css

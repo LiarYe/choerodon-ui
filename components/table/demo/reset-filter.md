@@ -22,7 +22,9 @@ Control filters and sorters by `filteredValue` and `sortOrder`.
 > 3. `column.key` is required.
 
 ````jsx
+import React from 'react';
 import { Table, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const data = [{
   key: '1',
@@ -146,7 +148,7 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ````
 
 ````css

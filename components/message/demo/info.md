@@ -15,12 +15,13 @@ Normal messages as feedbacks.
 
 ````jsx
 import { message, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const info = () => {
   message.info('This is a normal message');
 };
 
-ReactDOM.render(
-  <Button type="primary" onClick={info}>Display normal message</Button>,
-  mountNode);
+createRoot(document.getElementById('container')).render(
+  <Button type="primary" onClick={info}>Display normal message</Button>
+);
 ````

@@ -10,7 +10,9 @@ title:
 ## en-US
 
 ```jsx
+import React from 'react';
 import { Form, DatePicker, TimePicker, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const FormItem = Form.Item;
 const MonthPicker = DatePicker.MonthPicker;
@@ -103,5 +105,5 @@ class TimeRelatedForm extends React.Component {
 
 const WrappedTimeRelatedForm = Form.create()(TimeRelatedForm);
 
-ReactDOM.render(<WrappedTimeRelatedForm />, mountNode);
+createRoot(document.getElementById('container')).render(<WrappedTimeRelatedForm />);
 ```

@@ -14,7 +14,9 @@ title:
 There are two built-in themes: 'light' and 'dark'. The default value is 'light'.
 
 ````jsx
+import React from 'react';
 import { Menu, Icon, Switch } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const SubMenu = Menu.SubMenu;
 
@@ -82,5 +84,5 @@ class Sider extends React.Component {
   }
 }
 
-ReactDOM.render(<Sider />, mountNode);
+createRoot(document.getElementById('container')).render(<Sider />);
 ````

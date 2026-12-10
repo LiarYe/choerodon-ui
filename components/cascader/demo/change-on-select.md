@@ -15,6 +15,7 @@ Allow only select parent options.
 
 ````jsx
 import { Cascader } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const options = [{
   value: 'zhejiang',
@@ -44,7 +45,7 @@ function onChange(value) {
   console.log(value);
 }
 
-ReactDOM.render(
-  <Cascader options={options} onChange={onChange} changeOnSelect />,
-  mountNode);
+createRoot(document.getElementById('container')).render(
+  <Cascader options={options} onChange={onChange} changeOnSelect />
+);
 ````

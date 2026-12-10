@@ -15,6 +15,7 @@ Basic Usage.
 
 ```jsx
 import { Select } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const Option = Select.Option;
 
@@ -22,7 +23,7 @@ function handleChange(value) {
   console.log(`selected ${value}`);
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Select
       label="Select"
@@ -41,7 +42,6 @@ ReactDOM.render(
     <Select defaultValue="lucy" style={{ width: 200 }} allowClear disabled>
       <Option value="lucy">Lucy</Option>
     </Select>
-  </div>,
-  mountNode,
+  </div>
 );
 ```

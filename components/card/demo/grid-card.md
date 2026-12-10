@@ -15,13 +15,14 @@ Grid style card content.
 
 ````jsx
 import { Card } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const gridStyle = {
   width: '25%',
   textAlign: 'center',
 };
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Card title="Card Title">
     <Card.Grid style={gridStyle}>Content</Card.Grid>
     <Card.Grid style={gridStyle}>Content</Card.Grid>
@@ -30,6 +31,6 @@ ReactDOM.render(
     <Card.Grid style={gridStyle}>Content</Card.Grid>
     <Card.Grid style={gridStyle}>Content</Card.Grid>
     <Card.Grid style={gridStyle}>Content</Card.Grid>
-  </Card>,
-  mountNode);
+  </Card>
+);
 ````

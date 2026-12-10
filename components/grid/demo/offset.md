@@ -17,8 +17,9 @@ title:
 
 ```jsx
 import { Row, Col } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Row>
       <Col span={8}>col-8</Col>
@@ -39,7 +40,6 @@ ReactDOM.render(
         col-12 col-offset-6
       </Col>
     </Row>
-  </div>,
-  mountNode,
+  </div>
 );
 ```

@@ -15,6 +15,7 @@ If you need several buttons, we recommend that you use 1 primary button + n seco
 
 ```jsx
 import { Button, Menu, Dropdown, Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 function handleMenuClick(e) {
   console.log('click', e);
@@ -28,7 +29,7 @@ const menu = (
   </Menu>
 );
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Button type="primary">primary</Button>
     <Button>secondary</Button>
@@ -37,7 +38,6 @@ ReactDOM.render(
         Actions <Icon type="down" />
       </Button>
     </Dropdown>
-  </div>,
-  mountNode,
+  </div>
 );
 ```

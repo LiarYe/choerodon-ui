@@ -15,6 +15,7 @@ Click a button to upload after selecting files.
 
 ```jsx
 import { Upload } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 
 const props = {
@@ -27,10 +28,9 @@ const props = {
   uploadImmediately: false,
 };
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Upload {...props} />
-  </div>,
-  mountNode,
+  </div>
 );
 ```

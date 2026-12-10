@@ -14,7 +14,9 @@ title:
 Range values via property `range`.
 
 ````jsx
+import React from 'react';
 import { DataSet, Output, Row, Col } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 class App extends React.Component {
   ds = new DataSet({
@@ -44,8 +46,7 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````

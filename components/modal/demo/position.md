@@ -15,12 +15,22 @@ After release `1.0`,  Modal's `align` prop was removed. You can use `style.top` 
 set position of modal dialog.
 
 ````jsx
+import React from 'react';
 import { Modal, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 class App extends React.Component {
   state = {
     modal1Visible: false,
     modal2Visible: false,
+  }
+
+  preview = React.createRef();
+
+  getModalContainer = () => {
+    const container = document.createElement('div');
+    this.preview.current.appendChild(container);
+    return container;
   }
 
   setModal1Visible(modal1Visible) {
@@ -33,7 +43,7 @@ class App extends React.Component {
 
   render() {
     return (
-      <div>
+      <div ref={this.preview}>
         <Button type="primary" onClick={() => this.setModal1Visible(true)}>Display a modal dialog at 20px to Top</Button>
         <Modal
           title="20px to Top"
@@ -50,6 +60,7 @@ class App extends React.Component {
         <Button type="primary" onClick={() => this.setModal2Visible(true)}>Vertically centered modal dialog</Button>
         <Modal
           title="Vertically centered modal dialog"
+          getContainer={this.getModalContainer}
           wrapClassName="vertical-center-modal"
           visible={this.state.modal2Visible}
           onOk={() => this.setModal2Visible(false)}
@@ -64,7 +75,7 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ````
 
 ````css

@@ -15,6 +15,7 @@ A button is on the left, and a related functional menu is on the right.
 
 ````jsx
 import { Menu, Dropdown, Icon, message } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 function handleButtonClick(e) {
   message.info('Click on left button.');
@@ -34,7 +35,7 @@ const menu = (
   </Menu>
 );
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Dropdown.Button onClick={handleButtonClick} overlay={menu} funcType="flat">
       Dropdown
@@ -50,6 +51,6 @@ ReactDOM.render(
      <Dropdown.Button onClick={handleButtonClick} overlay={menu} icon={<Icon type="more_horiz" />}>
       Dropdown
     </Dropdown.Button>
-  </div>,
-  mountNode);
+  </div>
+);
 ````

@@ -14,7 +14,9 @@ title:
 Style of navigation
 
 ```jsx
+import React from 'react';
 import { Steps, Button, message } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const Step = Steps.Step;
 
@@ -98,7 +100,7 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```
 
 ```css

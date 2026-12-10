@@ -14,7 +14,9 @@ title:
 Synchronize with [InptNumber](/components/input-number/) component.
 
 ````jsx
+import React from 'react';
 import { Slider, InputNumber, Row, Col } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 class IntegerStep extends React.Component {
   state = {
@@ -79,10 +81,10 @@ class DecimalStep extends React.Component {
   }
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <IntegerStep />
     <DecimalStep />
-  </div>,
-  mountNode);
+  </div>
+);
 ````

@@ -14,7 +14,9 @@ title:
 A dynamic progress bar is better.
 
 ```jsx
+import React from 'react';
 import { Progress, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const ButtonGroup = Button.Group;
 
@@ -52,5 +54,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

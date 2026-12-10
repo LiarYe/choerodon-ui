@@ -18,8 +18,6 @@ toc: false
 
 > `?` 为可选。
 
-完整的图标设计规范请访问 [图标规范](/docs/spec/icon)。
-
 ## 如何使用
 
 使用 `<Icon />` 标签声明组件，指定图标对应的 type 属性，示例代码如下:
@@ -113,9 +111,9 @@ customFontName | 自定义字体库 | string | -
 属性 | 说明 | 类型 | 默认值
 -----|-----|-----|------
 type | 图标类型 | string | -
-width | svg 宽度 | string /| number | -
-height | svg 高度 | string /| number | -
-scriptUrl | iconfont 生成链接配置 | string /| string[] | -
+width | svg 宽度 | `string \| number` | -
+height | svg 高度 | `string \| number` | -
+scriptUrl | iconfont 生成链接配置 | `string \| string[]` | -
 
 同时也支持生成自定义icon的方法
 

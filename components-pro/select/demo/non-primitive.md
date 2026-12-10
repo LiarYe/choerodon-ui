@@ -15,6 +15,7 @@ Non Primitive Value.
 
 ````jsx
 import { Select } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 function handleChange(value, oldValue) {
   console.log('[primitive new]', value, '[basic old]', oldValue);
@@ -22,12 +23,11 @@ function handleChange(value, oldValue) {
 
 const { Option } = Select;
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Select placeholder="请选择" primitiveValue={false} onChange={handleChange}>
     <Option value="jack">Jack</Option>
     <Option value="lucy">Lucy</Option>
     <Option value="wu">Wu</Option>
-  </Select>,
-  mountNode
+  </Select>
 );
 ````

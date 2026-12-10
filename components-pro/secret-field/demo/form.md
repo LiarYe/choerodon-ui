@@ -12,8 +12,10 @@ title:
 ## en-US
 
 ```jsx
+import React from 'react';
 import { Row, Col, configure } from 'choerodon-ui';
 import { DataSet, SecretField, Form, Axios } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 configure({
   secretFieldFetchVerifyCode() {
@@ -101,5 +103,5 @@ const App = () => {
   );
 };
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

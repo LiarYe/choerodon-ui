@@ -15,6 +15,7 @@ Use virtual list through `height` prop.
 
 ```jsx
 import { Tree } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 function dig(path = '0', level = 3) { 
   const list = [];
@@ -36,5 +37,5 @@ function dig(path = '0', level = 3) {
 
 const treeData = dig();
 
-ReactDOM.render(<Tree checkable treeData={treeData} height={233} defaultExpandAll />, mountNode);
+createRoot(document.getElementById('container')).render(<Tree checkable treeData={treeData} height={233} defaultExpandAll />);
 ```

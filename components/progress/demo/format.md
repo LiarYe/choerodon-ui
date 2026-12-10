@@ -15,13 +15,14 @@ You can custom text format by setting `format`.
 
 ````jsx
 import { Progress } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Progress type="circle" percent={75} format={percent => `${percent} Days`} />
     <Progress type="circle" percent={100} format={() => 'Done'} />
-  </div>,
-  mountNode);
+  </div>
+);
 ````
 
 <style>

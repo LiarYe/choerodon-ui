@@ -14,7 +14,9 @@ title:
 When setting a fixed height for the entire Tabs or using flex=1 to fill the entire outer container, the header of the inner label can be fixed but the content is flexible and scroll bars appear.
 
 ```jsx
+import React from 'react';
 import { Tabs, Select } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const TabPane = Tabs.TabPane;
 const Option = Select.Option;
@@ -58,8 +60,7 @@ const App = () => {
   )
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode,
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ```

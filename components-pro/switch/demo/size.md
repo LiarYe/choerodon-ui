@@ -15,14 +15,15 @@ title:
 
 ````jsx
 import { Switch } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Switch size="large" defaultChecked />
     <br />
     <Switch defaultChecked />
     <br />
     <Switch size="small" defaultChecked />
-  </div>,
-  mountNode);
+  </div>
+);
 ````

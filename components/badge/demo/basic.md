@@ -15,8 +15,9 @@ Simplest Usage. Badge will be hidden when `count` is `0`, but we can use `showZe
 
 ````jsx
 import { Badge } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Badge count={5}>
       <a href="#" className="head-example" />
@@ -24,8 +25,8 @@ ReactDOM.render(
     <Badge count={0} showZero>
       <a href="#" className="head-example" />
     </Badge>
-  </div>,
-  mountNode);
+  </div>
+);
 ````
 
 <style>

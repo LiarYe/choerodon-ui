@@ -15,9 +15,9 @@ Restrict input.
 
 ````jsx
 import { TextField } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
-  <TextField placeholder="限制数字" restrict="0-9" />,
-  mountNode
+createRoot(document.getElementById('container')).render(
+  <TextField placeholder="限制数字" restrict="0-9" />
 );
 ````

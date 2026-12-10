@@ -16,8 +16,10 @@ across: true
 Across iframe, Does not take effect when cross-domain.
 
 ```jsx
+import React from 'react';
 import { Popover } from 'choerodon-ui';
 import { Modal, Button, Table, DataSet } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const App = () => {
   const ds = React.useMemo(() => new DataSet({ autoCreate: true, fields:[{ name: 'birth', type: 'date' }] }), []);
@@ -54,5 +56,5 @@ const App = () => {
   );
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

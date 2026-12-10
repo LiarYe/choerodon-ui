@@ -14,10 +14,12 @@ title:
 Wrap both tables in one `DragDropContext` from `choerodon-ui`. Enable `rowDraggable` and `customDragDropContenxt` on each table and give each a distinct `id` to identify its drop area.
 
 ````jsx
+import React from 'react';
 import '../../../components-pro/performance-table/style/index.less';
-import fakeLargeData from '../../../site/theme/mock/performance-data/fakeLargeData.json';
+import fakeLargeData from '../../../site-new/src/mocks/performance-data/fakeLargeData.json';
 import { Button, PerformanceTable } from 'choerodon-ui/pro';
 import { DragDropContext } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const { Column, HeaderCell, Cell } = PerformanceTable;
 
@@ -136,7 +138,5 @@ const Table = () => {
   );
 };
 
-ReactDOM.render(<Table />,
-  mountNode
-);
+createRoot(document.getElementById('container')).render(<Table />);
 ````

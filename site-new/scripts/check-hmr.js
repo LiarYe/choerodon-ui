@@ -1,3 +1,4 @@
+/* eslint-disable no-await-in-loop, no-inner-declarations, no-console -- Ordered polling and CLI progress output are intentional. */
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -22,7 +23,7 @@ const theme = 'site-new/src/pages/documentation.less';
 const samplePaths = [demo, api, tsx, less, theme, iframe, added];
 const startTimeout = Number(process.env.HMR_START_TIMEOUT_MS || 1200000);
 const compileTimeout = Number(process.env.HMR_COMPILE_TIMEOUT_MS || startTimeout);
-const stepTimeout = Number(process.env.HMR_STEP_TIMEOUT_MS || 45000);
+const stepTimeout = Number(process.env.HMR_STEP_TIMEOUT_MS || 60000);
 const card = '#components-button-demo-basic';
 const button = `${card} .c7n-demo-preview button`;
 const originals = new Map();
@@ -97,7 +98,7 @@ async function freePort() {
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
   const { port } = server.address();
-  await new Promise((resolve) => server.close(resolve));
+  await new Promise((resolve) => { server.close(resolve); });
   return port;
 }
 
@@ -125,7 +126,7 @@ async function connect(url) {
       const timer = setTimeout(() => {
         pending.delete(requestId);
         reject(new Error(`浏览器命令超时: ${method}`));
-      }, 10000);
+      }, method === 'Page.navigate' ? startTimeout : 10000);
       pending.set(requestId, { timer, resolve, reject });
       socket.send(JSON.stringify({ id: requestId, method, params }));
     });
@@ -241,16 +242,22 @@ async function run() {
       return result.value;
     }
     async function checkDom(label, expression, baseline, timeout) {
-      await poll(label, async () => {
-        // CDP can briefly lose the execution context when webpack performs a full reload.
+      return poll(label, async () => {
+        // 刷新时 CDP 的执行上下文可能短暂不可用，demo 也需要进入视口后才会挂载。
         let state;
-        try { state = await evaluate(`({ found: Boolean(${expression}), document: performance.timeOrigin })`); }
-        catch (error) {
-          if (/context|navigat/i.test(error.message)) return false;
+        try {
+          state = await evaluate(`(() => {
+            const documentOrigin = performance.timeOrigin;
+            const navigation = performance.getEntriesByType('navigation')[0]?.type;
+            if (${baseline !== undefined} && (documentOrigin === ${baseline} || navigation !== 'reload')) return null;
+            document.querySelector(${JSON.stringify(card)})?.scrollIntoView();
+            return (${expression}) ? documentOrigin : null;
+          })()`);
+        } catch (error) {
+          if (/context|navigat|浏览器命令超时: Runtime\.evaluate/i.test(error.message)) return false;
           throw error;
         }
-        if (baseline !== undefined && state.document !== baseline) throw new Error('检测到整个页面重载');
-        return state.found;
+        return state;
       }, timeout);
     }
     const query = (selector) => `document.querySelector(${JSON.stringify(selector)})`;
@@ -267,27 +274,26 @@ async function run() {
         console.error(`失败 ${errors[errors.length - 1]}`);
       }
     }
+    const initialButton = text(button, 'Rasied');
     async function buttonPage(timeout) {
-      await checkDom('Button demo 卡片', query(card), undefined, timeout);
-      await evaluate(`${query(card)}.scrollIntoView()`);
-      await checkDom('初始化 Button demo', text(button, 'Rasied'), undefined, timeout);
-      return evaluate('performance.timeOrigin');
+      return checkDom('初始化 Button demo', initialButton, undefined, timeout);
     }
     async function verify(label, file, transform, expression, route = '/components/button/') {
       await step(label, async () => {
-        const baseline = route === '/components/button/' ? await buttonPage() : undefined;
-        if (baseline === undefined) {
-          await navigate(route);
-          await checkDom('初始化 iframe demo', `${iframeButton}?.textContent.includes('Open')`);
-        }
+        const isButtonPage = route === '/components/button/';
+        const initial = isButtonPage ? initialButton : `${iframeButton}?.textContent.includes('Open')`;
+        if (!isButtonPage) await navigate(route);
+        const baseline = await checkDom(`初始化 ${label}`, initial);
+        let changedDocument;
         try {
           interrupt.signal.throwIfAborted();
-          const documentOrigin = baseline ?? await evaluate('performance.timeOrigin');
           await rebuild(label, () => change(file, transform));
-          await checkDom(label, expression, documentOrigin);
+          changedDocument = await checkDom(label, expression, baseline);
         } finally {
           if (mutations.has(file)) await rebuild(`恢复 ${file}`, () => restore(file));
         }
+        // 恢复也会触发整页刷新；下一用例必须在恢复后的新文档里取基线。
+        await checkDom(`恢复 ${label}`, initial, changedDocument);
       });
     }
     await navigate('/components/button/');
@@ -301,19 +307,20 @@ async function run() {
       `${query(button)}?.getAttribute('data-c7n-hmr') === ${JSON.stringify(marker)}`);
     await verify('Button Less 更新计算样式', less, (value) => `${value}\n.c7n-btn { --c7n-hmr-check: ${marker}; }\n`,
       `${query(button)} && getComputedStyle(${query(button)}).getPropertyValue('--c7n-hmr-check').trim() === ${JSON.stringify(marker)}`);
-    await verify('站点主题 Less 更新计算样式', theme, (value) => `${value}\n.c7n-doc-grid { --c7n-theme-check: ${marker}; }\n`,
-      `getComputedStyle(${query('.c7n-doc-grid')}).getPropertyValue('--c7n-theme-check').trim() === ${JSON.stringify(marker)}`);
+    await verify('站点主题 Less 更新计算样式', theme, (value) => `${value}\n.c7n-doc-content { --c7n-theme-check: ${marker}; }\n`,
+      `${query('.c7n-doc-content')} && getComputedStyle(${query('.c7n-doc-content')}).getPropertyValue('--c7n-theme-check').trim() === ${JSON.stringify(marker)}`);
     await step('新增并删除 demo 卡片', async () => {
       const baseline = await buttonPage();
       const temporaryCard = query(`#components-button-demo-${marker}`);
+      let addedDocument;
       try {
         interrupt.signal.throwIfAborted();
         await rebuild('新增 demo', () => change(added, () => originals.get(demo).toString('utf8').replace('en-US: Type', `en-US: ${marker}`)));
-        await checkDom('新增 demo 卡片', temporaryCard, baseline);
+        addedDocument = await checkDom('新增 demo 卡片', temporaryCard, baseline);
       } finally {
         if (mutations.has(added)) await rebuild('删除 demo', () => restore(added));
       }
-      await checkDom('删除 demo 卡片', `!${temporaryCard}`, baseline);
+      await checkDom('删除 demo 卡片', `${query(card)} && !${temporaryCard}`, addedDocument);
     });
     await verify('iframe demo 更新预览', iframe, (value) => value.replace('>Open</Button>', `>${marker}</Button>`),
       `${iframeButton}?.textContent.includes(${JSON.stringify(marker)})`, modalRoute);

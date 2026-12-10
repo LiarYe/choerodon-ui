@@ -14,7 +14,9 @@ title:
 Determing which panel to show with `mode` and `onPanelChange`.
 
 ```jsx
+import React from 'react';
 import { DatePicker } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const { RangePicker } = DatePicker;
 
@@ -70,12 +72,11 @@ class ControlledRangePicker extends React.Component {
   }
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <ControlledDatePicker />
     <br />
     <ControlledRangePicker />
-  </div>,
-  mountNode,
+  </div>
 );
 ```

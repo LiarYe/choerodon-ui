@@ -21,6 +21,12 @@
       "es2017.object"
     ],
     "paths": {
+      "choerodon-ui": [
+        "./components/index"
+      ],
+      "choerodon-ui/pro": [
+        "./components-pro/index"
+      ],
       "choerodon-ui/lib/*": [
         "./components/*"
       ],

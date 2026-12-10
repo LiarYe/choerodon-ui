@@ -15,6 +15,7 @@ Customize the background, border and margin styles for each panel.
 
 ```jsx
 import { Collapse } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const Panel = Collapse.Panel;
 
@@ -32,7 +33,7 @@ const customPanelStyle = {
   overflow: 'hidden',
 };
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Collapse bordered={false} defaultActiveKey={['1']}>
     <Panel header="This is panel header 1" key="1" style={customPanelStyle}>
       <p>{text}</p>
@@ -43,7 +44,6 @@ ReactDOM.render(
     <Panel header="This is panel header 3" key="3" style={customPanelStyle}>
       <p>{text}</p>
     </Panel>
-  </Collapse>,
-  mountNode,
+  </Collapse>
 );
 ```

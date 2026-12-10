@@ -18,7 +18,9 @@ Control a Tooltip's behavior via setting `hidden` property.
 After defining `hidden` property, the `Tooltip` component won't listen to regular events like mouse hover. The visibility of the `Tooltip` depends entirely on the `hidden` property. This feature can be used for displaying error message programatically.
 
 ````jsx
+import React from 'react';
 import { Tooltip, Button } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 class Demo extends React.Component {
   state = {
@@ -53,5 +55,5 @@ class Demo extends React.Component {
   }
 }
 
-ReactDOM.render(<Demo />, mountNode);
+createRoot(document.getElementById('container')).render(<Demo />);
 ````

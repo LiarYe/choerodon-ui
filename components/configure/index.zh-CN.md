@@ -336,11 +336,11 @@ const prefixCls = getConfig('prefixCls');
 
 | 属性              | 说明                | 类型                                |
 | ----------------- | ------------------- | ----------------------------------- |
-| secretFieldEnable | 获取是否开启数据操作保护 | () => boolean |  |
-| secretFieldTypes | 获取验证方式以及验证号码 | () => object[] |  |
-| secretFieldFetchVerifyCode | 校验验证码 | (type: string) => Promise<object> |  |
-| secretFieldQueryData | 获取真实数据 | ({type: string, _token: string, fieldName: string, captchaKey: string, captcha: string, action: string }) => Promise |  |
-| secretFieldSaveData | 保存编辑后的数据 | ({ _token: string, fieldName: string, value: string }) => Promise |  |
+| secretFieldEnable | 获取是否开启数据操作保护 | `() => boolean` |
+| secretFieldTypes | 获取验证方式以及验证号码 | `() => object[]` |
+| secretFieldFetchVerifyCode | 请求发送验证码 | `(type: string) => Promise<object>` |
+| secretFieldQueryData | 获取真实数据 | `(params: object) => Promise<object \| string>` |
+| secretFieldSaveData | 保存编辑后的数据 | `(params: object) => Promise<object \| string>` |
 
 
 ### AxiosRequestConfig

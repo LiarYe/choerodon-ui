@@ -14,7 +14,9 @@ title:
 Multiple selection via property `multiple`.
 
 ````jsx
+import React from 'react';
 import { DataSet, SelectBox, Row, Col } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 function handleChange(value, oldValue) {
   console.log('[multiple]', value, '[oldValue]', oldValue);
@@ -63,8 +65,7 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````

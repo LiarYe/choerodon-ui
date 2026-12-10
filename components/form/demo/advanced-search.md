@@ -18,7 +18,9 @@ Three columns layout is often used for advanced searching of data table.
 Because the width of label is not fixed, you may need to adjust it by customizing its style.
 
 ```jsx
+import React from 'react';
 import { Form, Row, Col, Input, Button, Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const FormItem = Form.Item;
 
@@ -83,12 +85,11 @@ class AdvancedSearchForm extends React.Component {
 }
 
 const WrappedAdvancedSearchForm = Form.create()(AdvancedSearchForm);
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <WrappedAdvancedSearchForm />
     <div className="search-result-list">Search Result List</div>
-  </div>,
-  mountNode,
+  </div>
 );
 ```
 

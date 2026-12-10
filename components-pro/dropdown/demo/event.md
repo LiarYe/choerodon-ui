@@ -15,6 +15,7 @@ An event will be triggered when you click menu items, in which you can make diff
 
 ````jsx
 import { Menu, Dropdown, Icon, message, Button } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 const onClick = function ({ key }) {
   message.info(`Click on item ${key}`);
 };
@@ -27,11 +28,11 @@ const menu = (
   </Menu>
 );
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Dropdown overlay={menu}>
     <Button>
       Click me, Click menu item <Icon type="arrow_drop_down" />
     </Button>
-  </Dropdown>,
-  mountNode);
+  </Dropdown>
+);
 ````

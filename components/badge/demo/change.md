@@ -14,7 +14,9 @@ title:
 The count will be animated as it changes.
 
 ```jsx
+import React from 'react';
 import { Badge, Button, Icon, Switch } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const ButtonGroup = Button.Group;
 
@@ -68,5 +70,5 @@ class Demo extends React.Component {
   }
 }
 
-ReactDOM.render(<Demo />, mountNode);
+createRoot(document.getElementById('container')).render(<Demo />);
 ```

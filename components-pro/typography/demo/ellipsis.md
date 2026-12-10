@@ -14,7 +14,9 @@ title:
 Multiple line ellipsis support. You can use `tooltip` to config ellipsis tooltip. Recommend `expandable` when have lots of content.
 
 ```tsx
+import React from 'react';
 import { Typography, Switch } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { Paragraph, Text } = Typography;
 
@@ -58,5 +60,5 @@ const Demo = () => {
   );
 };
 
-ReactDOM.render(<Demo />, mountNode);
+createRoot(document.getElementById('container')!).render(<Demo />);
 ```

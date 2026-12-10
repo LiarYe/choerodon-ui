@@ -15,12 +15,13 @@ Example of creating a search box by grouping a standard input with a search butt
 
 ```jsx
 import { Input } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const Search = Input.Search;
 
 const onSearch = value => console.log(value);
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Search
       placeholder="input search text"
@@ -33,7 +34,6 @@ ReactDOM.render(
     <br />
     <br />
     <Search placeholder="input search text" onSearch={onSearch} enterButton="Search" size="large" />
-  </div>,
-  mountNode,
+  </div>
 );
 ```

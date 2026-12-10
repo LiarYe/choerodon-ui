@@ -15,6 +15,7 @@ Basic usage.
 
 ```jsx
 import { Mentions } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { Option, getMentions } = Mentions;
 
@@ -28,7 +29,7 @@ function onSelect(option, mentionsKey) {
   console.log('select:', option, 'mentionsKey:', mentionsKey);
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Mentions
     style={{ width: '100%' }}
     onChange={onChange}
@@ -38,7 +39,6 @@ ReactDOM.render(
     <Option value="mike">mike</Option>
     <Option value="jason">jason</Option>
     <Option value="Kevin">Kevin</Option>
-  </Mentions>,
-  mountNode,
+  </Mentions>
 );
 ```

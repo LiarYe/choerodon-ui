@@ -18,12 +18,13 @@ where `xs = {6}` is equivalent to `xs = {{span: 6}}`.
 
 ````jsx
 import { Row, Col } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Row>
     <Col xs={{ span: 5, offset: 1 }} lg={{ span: 6, offset: 2 }}>Col</Col>
     <Col xs={{ span: 11, offset: 1 }} lg={{ span: 6, offset: 2 }}>Col</Col>
     <Col xs={{ span: 5, offset: 1 }} lg={{ span: 6, offset: 2 }}>Col</Col>
-  </Row>,
-  mountNode);
+  </Row>
+);
 ````

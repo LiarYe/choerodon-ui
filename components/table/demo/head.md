@@ -23,6 +23,7 @@ Uses `defaultSortOrder` to make a column sorted by default.
 
 ````jsx
 import { Table } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const columns = [{
   title: 'Name',
@@ -86,7 +87,7 @@ function onChange(pagination, filters, sorter) {
   console.log('params', pagination, filters, sorter);
 }
 
-ReactDOM.render(
-  <Table columns={columns} dataSource={data} onChange={onChange} />,
-  mountNode);
+createRoot(document.getElementById('container')).render(
+  <Table columns={columns} dataSource={data} onChange={onChange} />
+);
 ````

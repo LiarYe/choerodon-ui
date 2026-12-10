@@ -15,13 +15,14 @@ There are 4 types of Alert: `success`, `info`, `warning`, `error`.
 
 ````jsx
 import { Alert } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Alert message="Success Text" type="success" />
     <Alert message="Info Text" type="info" />
     <Alert message="Warning Text" type="warning" />
     <Alert message="Error Text" type="error" />
-  </div>,
-  mountNode);
+  </div>
+);
 ````

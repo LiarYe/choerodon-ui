@@ -15,6 +15,7 @@ Support select half star.
 
 ````jsx
 import { Rate } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(<Rate allowHalf defaultValue={2.5} />, mountNode);
+createRoot(document.getElementById('container')).render(<Rate allowHalf defaultValue={2.5} />);
 ````

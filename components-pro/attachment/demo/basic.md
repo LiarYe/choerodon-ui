@@ -14,10 +14,12 @@ title:
 Basic Usage
 
 ````jsx
+import React from 'react';
 import { configure, Row, Col, notification, message } from 'choerodon-ui';
 import { Attachment, Button, Axios } from 'choerodon-ui/pro';
 import uuid from 'uuid/v4';
 import moment from 'moment';
+import { createRoot } from 'react-dom/client';
 
 const fetchList = ({ attachmentUUID }) => {
   return Axios.get(`/attachment/${attachmentUUID}`).then(response => {
@@ -156,8 +158,7 @@ const App = () => {
   );
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode,
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````

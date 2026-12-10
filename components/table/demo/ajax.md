@@ -20,8 +20,10 @@ This example shows how to fetch and present data from remote server, and how to 
 **Note, this example use [Mock API](https://randomuser.me) that you can look up in Network Console.**
 
 ````jsx
+import React from 'react';
 import { Table } from 'choerodon-ui';
 import reqwest from 'reqwest';
+import { createRoot } from 'react-dom/client';
 
 const columns = [{
   title: 'Name',
@@ -105,5 +107,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ````

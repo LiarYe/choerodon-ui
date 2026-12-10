@@ -14,7 +14,9 @@ title:
 Label Layout.
 
 ````jsx
+import React from 'react';
 import { Form, TextField, Password, NumberField, EmailField, UrlField, DatePicker, Switch, CheckBox, Select, SelectBox, TextArea, CodeArea, Range, Icon, Button, Output, RichText, Radio } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { Option } = Select;
 
@@ -142,8 +144,7 @@ const App = () => {
   );
 };
 
-ReactDOM.render(
-  <App />,
-  mountNode
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````

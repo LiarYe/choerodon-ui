@@ -15,8 +15,9 @@ Replace the default icon with customized text.
 
 ````jsx
 import { Alert } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
-  <Alert message="Info Text" type="info" closeText="Close Now" />,
-  mountNode);
+createRoot(document.getElementById('container')).render(
+  <Alert message="Info Text" type="info" closeText="Close Now" />
+);
 ````

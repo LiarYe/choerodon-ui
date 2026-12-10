@@ -15,6 +15,7 @@ The simplest usage.
 
 ````jsx
 import { Rate } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(<Rate className="zz" />, mountNode);
+createRoot(document.getElementById('container')).render(<Rate className="zz" />);
 ````

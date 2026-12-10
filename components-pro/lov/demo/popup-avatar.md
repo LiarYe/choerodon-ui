@@ -14,7 +14,9 @@ title:
 popup avatar.
 
 ```jsx
+import React from 'react';
 import { DataSet, Form, Lov } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 function nodeRenderer({ record }) {
   return record.get('text');
@@ -94,5 +96,5 @@ const App = () => {
   );
 };
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

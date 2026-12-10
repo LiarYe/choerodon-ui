@@ -15,10 +15,11 @@ title:
 
 ```jsx
 import { Input } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const { TextArea } = Input;
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <TextArea placeholder="Autosize height based on content lines" autosize />
     <div style={{ margin: '24px 0' }} />
@@ -26,7 +27,6 @@ ReactDOM.render(
       placeholder="Autosize height with minimum and maximum number of lines"
       autosize={{ minRows: 2, maxRows: 6 }}
     />
-  </div>,
-  mountNode,
+  </div>
 );
 ```

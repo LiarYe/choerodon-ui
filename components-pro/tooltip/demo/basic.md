@@ -15,10 +15,11 @@ The simplest usage.
 
 ````jsx
 import { Tooltip } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Tooltip title="prompt text" theme="light">
     <span>Tooltip will show when mouse enter.</span>
-  </Tooltip>,
-  mountNode);
+  </Tooltip>
+);
 ````

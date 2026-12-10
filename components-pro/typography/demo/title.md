@@ -16,17 +16,17 @@ Display title in different level.
 ```jsx
 import React from 'react';
 import { Typography } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { Title } = Typography;
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <>
     <Title>h1. Choerodon-ui</Title>
     <Title level={2}>h2. Choerodon-ui</Title>
     <Title level={3}>h3. Choerodon-ui</Title>
     <Title level={4}>h4. Choerodon-ui</Title>
     <Title level={5}>h5. Choerodon-ui</Title>
-  </>,
-  mountNode,
+  </>
 );
 ```

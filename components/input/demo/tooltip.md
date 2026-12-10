@@ -14,7 +14,9 @@ title:
 You can use the Input in conjunction with [Tooltip](/components/tooltip) component to create a Numeric Input, which can provide a good experience for extra-long content display.
 
 ````jsx
+import React from 'react';
 import { Input, Tooltip } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 function formatNumber(value) {
   value += '';
@@ -93,7 +95,7 @@ class NumericInputDemo extends React.Component {
   }
 }
 
-ReactDOM.render(<NumericInputDemo />, mountNode);
+createRoot(document.getElementById('container')).render(<NumericInputDemo />);
 ````
 
 ````css

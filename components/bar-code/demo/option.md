@@ -15,6 +15,7 @@ option BarCode
 
 ```jsx
 import { BarCode } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const option = {
   width: 3,
@@ -26,5 +27,5 @@ const option = {
   fontSize: 24,
 };
 
-ReactDOM.render(<BarCode type="bar" value="123456789" option={option} />, mountNode);
+createRoot(document.getElementById('container')).render(<BarCode type="bar" value="123456789" option={option} />);
 ```

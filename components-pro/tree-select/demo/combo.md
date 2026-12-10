@@ -14,7 +14,9 @@ title:
 ComboBox.
 
 ````jsx
+import React from 'react';
 import { DataSet, TreeSelect, Row, Col } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 function handleChange(value) {
   console.log('[combo]', value);
@@ -76,8 +78,7 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````

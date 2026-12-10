@@ -18,7 +18,9 @@ Load options lazily with `loadData`.
 > Note: `loadData` cannot work with `showSearch`.
 
 ````jsx
+import React from 'react';
 import { Cascader } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const options = [{
   value: 'zhejiang',
@@ -71,5 +73,5 @@ class LazyOptions extends React.Component {
   }
 }
 
-ReactDOM.render(<LazyOptions />, mountNode);
+createRoot(document.getElementById('container')).render(<LazyOptions />);
 ````

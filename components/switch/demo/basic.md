@@ -15,12 +15,13 @@ The most basic usage.
 
 ```jsx
 import { Switch } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 function onChange(checked) {
   console.log(`switch to ${checked}`);
 }
 
-ReactDOM.render(<Switch defaultChecked onChange={onChange} />, mountNode);
+createRoot(document.getElementById('container')).render(<Switch defaultChecked onChange={onChange} />);
 ```
 
 <style>

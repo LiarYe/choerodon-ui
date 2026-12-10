@@ -16,6 +16,7 @@ You can render the crop area what you want.
 ```jsx
 import { ImageCrop, Button, Row, Col, Avatar } from 'choerodon-ui';
 import { useState, useCallback } from 'react';
+import { createRoot } from 'react-dom/client';
 
 const avatarRender = (src) => {
     const prefix = `c7n-image-crop`;
@@ -108,9 +109,8 @@ const Demo = () => {
     )
 }
 
-ReactDOM.render(
-  <Demo />,
-  mountNode,
+createRoot(document.getElementById('container')).render(
+  <Demo />
 );
 ```
 

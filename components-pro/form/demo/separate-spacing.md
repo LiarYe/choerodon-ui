@@ -15,6 +15,7 @@ Layout.
 
 ````jsx
 import { Form, TextField, Password, NumberField, EmailField, UrlField, DatePicker, Select, SelectBox, TextArea, Button } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { Option } = Select;
 
@@ -25,7 +26,7 @@ function passwordValidator(value, name, form) {
   return true;
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Form separateSpacing={{width: 30,height:30}}  labelWidth={[60, 70, 50]} columns={3}>
     <TextField colSpan={3} label="手机号" pattern="1[3-9]\d{9}" name="phone" required />
     <Password label="密码" name="password" required />
@@ -39,7 +40,6 @@ ReactDOM.render(
       <Button type="submit">注册</Button>
       <Button type="reset" style={{ marginLeft: 8 }}>重置</Button>
     </div>
-  </Form>,
-  mountNode
+  </Form>
 );
 ````

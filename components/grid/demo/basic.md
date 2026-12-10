@@ -19,8 +19,9 @@ You can create a basic grid system by using a single set of `Row` and `Col` grid
 
 ```jsx
 import { Row, Col } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Row>
       <Col span={12}>col-12</Col>
@@ -37,7 +38,6 @@ ReactDOM.render(
       <Col span={6}>col-6</Col>
       <Col span={6}>col-6</Col>
     </Row>
-  </div>,
-  mountNode,
+  </div>
 );
 ```

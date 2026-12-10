@@ -18,7 +18,9 @@ Input.Group example
 Note: You don't need `Col` to control the width in the `compact` mode.
 
 ```jsx
+import React from 'react';
 import { Input, Col, Select, InputNumber, DatePicker, AutoComplete, Cascader } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const InputGroup = Input.Group;
 const Option = Select.Option;
@@ -161,5 +163,5 @@ class CompactDemo extends React.Component {
   }
 }
 
-ReactDOM.render(<CompactDemo />, mountNode);
+createRoot(document.getElementById('container')).render(<CompactDemo />);
 ```

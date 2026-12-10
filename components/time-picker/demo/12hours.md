@@ -15,16 +15,17 @@ TimePicker of 12 hours format, with default format `h:mm:ss a`.
 
 ````jsx
 import { TimePicker } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 function onChange(time, timeString) {
   console.log(time, timeString);
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <TimePicker use12Hours onChange={onChange} />
     <TimePicker use12Hours format="h:mm:ss A" onChange={onChange} />
     <TimePicker use12Hours format="h:mm a" onChange={onChange} />
-  </div>,
-  mountNode);
+  </div>
+);
 ````

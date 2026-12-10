@@ -15,8 +15,10 @@ The Tree `selectable` property is set to `false`, and when `checkable` is `true`
 DataSet.
 
 ````jsx
+import React from 'react';
 import { DataSet, Tree, Button } from 'choerodon-ui/pro';
 import { Row, Col } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 function nodeRenderer({ record }) {
   return record.get('text');
@@ -72,8 +74,7 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode,
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````

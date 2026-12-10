@@ -12,6 +12,7 @@ title:
 ```jsx
 import { Collapse } from 'choerodon-ui';
 import { useDataSet, Button, Form, TextField } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const Panel = Collapse.Panel;
 
@@ -45,9 +46,8 @@ const App = () => {
   );
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode,
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ```
 

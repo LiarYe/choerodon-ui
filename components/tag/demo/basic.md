@@ -15,6 +15,7 @@ Usage of basic Tag, and it could be closable by set `closable` property. Closabl
 
 ```jsx
 import { Tag } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 function log(e) {
   console.log(e);
@@ -25,7 +26,7 @@ function preventDefault(e) {
   console.log('Clicked! But prevent default.');
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Tag>Tag 1</Tag>
     <Tag>
@@ -37,7 +38,6 @@ ReactDOM.render(
     <Tag closable onClose={preventDefault}>
       Prevent Default
     </Tag>
-  </div>,
-  mountNode,
+  </div>
 );
 ```

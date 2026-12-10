@@ -15,6 +15,7 @@ A borderless style of Collapse.
 
 ```jsx
 import { Collapse } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const Panel = Collapse.Panel;
 
@@ -25,7 +26,7 @@ const text = (
   </p>
 );
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Collapse bordered={false} defaultActiveKey={['1']}>
     <Panel header="This is panel header 1" key="1">
       {text}
@@ -36,7 +37,6 @@ ReactDOM.render(
     <Panel header="This is panel header 3" key="3">
       {text}
     </Panel>
-  </Collapse>,
-  mountNode,
+  </Collapse>
 );
 ```

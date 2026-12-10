@@ -19,10 +19,11 @@ The `size` can be set to `large`, `small` or left unset resulting in a default s
 
 ```jsx
 import { Button, Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const ButtonGroup = Button.Group;
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <h4>Basic</h4>
     <ButtonGroup>
@@ -55,8 +56,7 @@ ReactDOM.render(
       <Button type="primary" icon="cloud" />
       <Button type="primary" icon="cloud-download" />
     </ButtonGroup>
-  </div>,
-  mountNode,
+  </div>
 );
 ```
 

@@ -14,7 +14,9 @@ title:
 Vertical RadioGroup, with more radios.
 
 ```jsx
+import React from 'react';
 import { Radio, Input } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const RadioGroup = Radio.Group;
 
@@ -56,5 +58,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

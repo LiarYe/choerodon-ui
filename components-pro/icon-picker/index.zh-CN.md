@@ -21,7 +21,7 @@ title: IconPicker
 |-----------|------------------------------------------|------------|--------|
 | pageSize | 控制icon页面展示数量 | number  |  |
 | customFontName | 控制icon的自定义图标配置 | string |  |
-| icons | 配置需要的icons选择列表 | { [key: string]: string[]; } \| string[]|  |  |
+| icons | 配置需要的icons选择列表 | `{ [key: string]: string[] } \| string[]` |  |
 
 ### customFontName 属性说明
 

@@ -15,12 +15,13 @@ Date Picker.
 
 ````jsx
 import { QuarterPicker, DatePicker, MonthPicker, DateTimePicker, YearPicker, TimePicker, WeekPicker, Row, Col } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 function handleChange(value, oldValue) {
   console.log('[datepicker]', value && value.format(), '[oldValue]', oldValue && oldValue.format());
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Row gutter={10}>
     <Col span={12}>
       <DatePicker placeholder="Select date" inputReadOnly onChange={handleChange} useInvalidDate={false} />
@@ -46,7 +47,6 @@ ReactDOM.render(
     <Col span={12}>
       <QuarterPicker placeholder="Select quarter" onChange={handleChange} />
     </Col>
-  </Row>,
-  mountNode
+  </Row>
 );
 ````

@@ -15,8 +15,9 @@ Three sizes and two shapes are available.
 
 ````jsx
 import { Avatar } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <div>
       <Avatar size={64} icon="person" />
@@ -30,8 +31,8 @@ ReactDOM.render(
       <Avatar shape="square" icon="person" />
       <Avatar shape="square" size="small" icon="person" />
     </div>
-  </div>,
-  mountNode);
+  </div>
+);
 ````
 
 <style>

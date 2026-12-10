@@ -10,7 +10,7 @@ title: LocaleProvider
 
 ## 使用
 
-LocaleProvider 使用 React 的 [context](https://facebook.github.io/react/docs/context.html) 特性，只需在应用外围包裹一次即可全局生效。
+LocaleProvider 使用 React 的 [context](https://zh-hans.react.dev/learn/passing-data-deeply-with-context) 特性，只需在应用外围包裹一次即可全局生效。
 
 ```jsx
 import { LocaleProvider } from 'choerodon-ui';

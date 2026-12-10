@@ -14,7 +14,9 @@ title:
 Basic Usage
 
 ```jsx
+import React from 'react';
 import { Responsive, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 class App extends React.Component {
   state = { disabled: true };
@@ -59,5 +61,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

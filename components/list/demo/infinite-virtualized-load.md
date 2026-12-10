@@ -18,6 +18,7 @@ An example of infinite list & virtualized loading using [react-virtualized](http
 `Virtualized` rendering is a technique to mount big sets of data. It reduces the amount of rendered DOM nodes by tracking and hiding whatever isn't currently visible.
 
 ````jsx
+import React from 'react';
 import { List, message, Avatar, Spin } from 'choerodon-ui';
 
 import reqwest from 'reqwest';
@@ -26,6 +27,7 @@ import WindowScroller from 'react-virtualized/dist/commonjs/WindowScroller';
 import AutoSizer from 'react-virtualized/dist/commonjs/AutoSizer';
 import VList from 'react-virtualized/dist/commonjs/List';
 import InfiniteLoader from 'react-virtualized/dist/commonjs/InfiniteLoader';
+import { createRoot } from 'react-dom/client';
 
 const fakeDataUrl = 'https://randomuser.me/api/?results=5&inc=name,gender,email,nat&noinfo';
 
@@ -49,7 +51,7 @@ class VirtualizedExample extends React.Component {
     });
   }
 
-  componentWillMount() {
+  componentDidMount() {
     this.getData((res) => {
       this.setState({
         data: res.results,
@@ -147,7 +149,7 @@ class VirtualizedExample extends React.Component {
   }
 }
 
-ReactDOM.render(<VirtualizedExample />, mountNode);
+createRoot(document.getElementById('container')).render(<VirtualizedExample />);
 ````
 
 ````css

@@ -222,7 +222,7 @@ ${pkg.name} v${pkg.version}
   if (process.env.RUN_ENV === 'PRODUCTION') {
     const entry = ['./index'];
     const entryPro = ['./index-pro'];
-    const entryDemoDataMock = ['./site/theme/mock/browser-online-demo'];
+    const entryDemoDataMock = ['./site-new/src/mocks/browser-online-demo'];
 
     config.externals = {
       react: {

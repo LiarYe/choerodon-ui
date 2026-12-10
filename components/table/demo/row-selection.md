@@ -19,6 +19,7 @@ Rows can be selectable by making first column as a selectable column.
 
 ````jsx
 import { Table } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const columns = [{
   title: 'Name',
@@ -65,7 +66,7 @@ const rowSelection = {
   selections: true,
 };
 
-ReactDOM.render(
-  <Table rowSelection={rowSelection} columns={columns} dataSource={data} />,
-  mountNode);
+createRoot(document.getElementById('container')).render(
+  <Table rowSelection={rowSelection} columns={columns} dataSource={data} />
+);
 ````

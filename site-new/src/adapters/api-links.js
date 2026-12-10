@@ -21,8 +21,8 @@ function resolveLink(href, page, pages, base) {
     .replace(/^(components(?:-pro)?|docs)\//, '/$1/').replace(/^\/component-pro\//, '/components-pro/')
     .replace(/^\/(?:zh|en)\/procmp\/data-display\/table$/, '/components-pro/table');
   const candidates = !relative ? [current] : relative.startsWith('/') ? [relative] : [
-    path.resolve(path.dirname('/' + page.file), relative),
-    new URL(relative, 'https://docs.invalid' + current).pathname,
+    path.resolve(path.dirname(`/${page.file}`), relative),
+    new URL(relative, `https://docs.invalid${current}`).pathname,
   ];
   const routes = candidates.map((name) => localizedRoute(routeName(name), page.locale));
   let target = routes.find((route) => pages.has(route)) || routes[0];

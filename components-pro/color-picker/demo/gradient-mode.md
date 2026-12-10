@@ -16,6 +16,7 @@ Use `gradientMode="gradient"` for gradient-only editing or `gradientMode={['sing
 ````jsx
 import { Row, Col } from 'choerodon-ui';
 import { ColorPicker, Form } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const App = () => {
   return (
@@ -52,8 +53,7 @@ const App = () => {
   )
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````

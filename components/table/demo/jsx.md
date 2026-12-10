@@ -19,6 +19,7 @@ Using JSX style API (introduced in 2.5.0)
 
 ````jsx
 import { Table, Icon, Divider } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const { Column, ColumnGroup } = Table;
 
@@ -42,7 +43,7 @@ const data = [{
   address: 'Sidney No. 1 Lake Park',
 }];
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Table dataSource={data}>
     <ColumnGroup title="Name">
       <Column
@@ -81,6 +82,6 @@ ReactDOM.render(
         </span>
       )}
     />
-  </Table>,
-  mountNode);
+  </Table>
+);
 ````

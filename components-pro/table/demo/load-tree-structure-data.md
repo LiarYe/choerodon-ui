@@ -14,7 +14,9 @@ title:
 This scheme can be used when the data queried by the interface has a tree structure.
 
 ```jsx
+import React from 'react';
 import { DataSet, Table, Button } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const template = {
   creationDate: '2021-09-03 15:57:39',
@@ -159,5 +161,5 @@ const App = () => {
   );
 };
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

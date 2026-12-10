@@ -14,7 +14,9 @@ title:
 Searchable Tree.
 
 ````jsx
+import React from 'react';
 import { Tree, Input } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const TreeNode = Tree.TreeNode;
 const Search = Input.Search;
@@ -141,5 +143,5 @@ class SearchTree extends React.Component {
   }
 }
 
-ReactDOM.render(<SearchTree />, mountNode);
+createRoot(document.getElementById('container')).render(<SearchTree />);
 ````

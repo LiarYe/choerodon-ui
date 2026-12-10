@@ -13,6 +13,7 @@ const demoBabelConfig = encodeURIComponent(
   JSON.stringify({
     presets: [legacy.resolve('@babel/preset-react'), [legacy.resolve('@babel/preset-env'), { targets }]],
     plugins: [
+      require.resolve('../legacy-build/demo-mount'),
       [legacy.resolve('@babel/plugin-transform-typescript'), { isTSX: true }],
       [legacy.resolve('@babel/plugin-proposal-decorators'), { legacy: true }],
       [legacy.resolve('@babel/plugin-proposal-class-properties'), { loose: true }],

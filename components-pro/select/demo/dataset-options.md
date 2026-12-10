@@ -14,7 +14,9 @@ title:
 DataSet Options. 当有分页时，请使用object类型字段，并且通过接口查询出显示值绑定到该字段上， 因为选项只会加载第一页数据，导致没有匹配的显示值。
 
 ```jsx
+import React from 'react';
 import { DataSet, Select, Row, Col, Button } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 function handleDataSetChange({ record, name, value, oldValue }) {
   console.log(
@@ -143,5 +145,5 @@ class App extends React.Component {
 }
 
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

@@ -17,13 +17,13 @@ Link Button.
 
 ````jsx
 import { Button } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Button href="https://choerodon.io" target="_blank">跳转按钮</Button>
     <Button funcType="flat" href="https://choerodon.io" target="_blank">跳转按钮</Button>
     <Button funcType="flat" href="https://choerodon.io" target="_blank" icon="link" />
-  </div>,
-  mountNode
+  </div>
 );
 ````

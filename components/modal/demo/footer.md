@@ -20,7 +20,9 @@ the modal dialog will be closed.
 You could set `footer` to `null` if you don't need default footer buttons.
 
 ````jsx
+import React from 'react';
 import { Modal, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 class App extends React.Component {
   state = {
@@ -75,5 +77,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ````

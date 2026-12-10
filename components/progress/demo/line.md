@@ -15,8 +15,9 @@ A standard progress bar.
 
 ````jsx
 import { Progress } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Progress percent={30} />
     <Progress percent={50} status="active" />
@@ -24,6 +25,6 @@ ReactDOM.render(
     <Progress percent={100} />
     <Progress percent={50} showInfo={false} />
     <Progress percent={40} format={() => 'xxnawionfownfnqaowfaefwiefnow'} />
-  </div>,
-  mountNode);
+  </div>
+);
 ````

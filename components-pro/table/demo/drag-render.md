@@ -15,6 +15,7 @@ title:
 This example customizes the drag preview for a virtual row with `rowDragRender.renderClone`. Pass `key` separately and forward the remaining row props to `Table.TableRow` so the preview retains the original cells and column widths.
 
 ```jsx
+import React from 'react';
 import {
   DataSet,
   Table,
@@ -25,6 +26,7 @@ import {
   Modal,
   Button,
 } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { Column, TableRow } = Table;
 
@@ -164,5 +166,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

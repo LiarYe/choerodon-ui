@@ -16,8 +16,9 @@ If count equals 0, it won't display the dot.
 
 ````jsx
 import { Badge, Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Badge dot>
       <Icon type="notification" />
@@ -28,8 +29,8 @@ ReactDOM.render(
     <Badge dot>
       <a href="#">Link something</a>
     </Badge>
-  </div>,
-  mountNode);
+  </div>
+);
 ````
 
 <style>

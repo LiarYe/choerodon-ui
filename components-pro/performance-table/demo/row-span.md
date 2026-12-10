@@ -15,8 +15,9 @@ Complex row merge
 
 ````jsx
 import '../../../components-pro/performance-table/style/index.less';
-import fakeLargeData from '../../../site/theme/mock/performance-data/fakeLargeData.json';
+import fakeLargeData from '../../../site-new/src/mocks/performance-data/fakeLargeData.json';
 import { Button, PerformanceTable, useModal } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const rowSpan2 = [
   [1, 3, 5, 7, 9, 11],
@@ -157,7 +158,5 @@ const Table = () => {
   );
 };
 
-ReactDOM.render(<Table />,
-  mountNode
-);
+createRoot(document.getElementById('container')).render(<Table />);
 ````

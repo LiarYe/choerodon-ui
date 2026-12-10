@@ -14,7 +14,9 @@ title:
 A loading indicator can be added to a button by setting the `loading` property on the `Button`.
 
 ````jsx
+import React from 'react';
 import { Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 class App extends React.Component {
   state = {
@@ -54,5 +56,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ````

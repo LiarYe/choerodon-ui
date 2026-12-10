@@ -15,12 +15,13 @@ The badge can be wrapped with `a` tag to make it linkable.
 
 ````jsx
 import { Badge } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <a href="#">
     <Badge count={5}>
       <span className="head-example" />
     </Badge>
-  </a>,
-  mountNode);
+  </a>
+);
 ````

@@ -1,12 +1,15 @@
 const path = require('path');
-const { generateIndex } = require('../scripts/parse-docs');
 
 module.exports = function docsLoader() {
   const done = this.async();
   for (const file of ['scripts/parse-docs.js', 'src/adapters/markdown.js', 'src/adapters/api-links.js', 'src/adapters/demo.js']) {
-    this.addDependency(path.resolve(__dirname, '..', file));
+    const absolute = path.resolve(__dirname, '..', file);
+    this.addDependency(absolute);
+    if (this.mode === 'development') delete require.cache[absolute];
   }
-  // The parser modules run in Node, outside webpack's normal module graph.
+  // Webpack tracks these files, but the Node parser runs outside its module graph.
+  // eslint-disable-next-line global-require
+  const { generateIndex } = require('../scripts/parse-docs');
   this.cacheable(false);
   generateIndex(this.getOptions().base, this).then(({ documents, links, demos }) => {
     if (this.mode === 'production') this.emitFile('doc-links.json', JSON.stringify(links, null, 2));

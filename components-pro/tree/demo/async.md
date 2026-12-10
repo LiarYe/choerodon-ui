@@ -17,6 +17,7 @@ async
 import { DataSet, Tree, Row, Col } from 'choerodon-ui/pro';
 import React, { useMemo, useCallback } from 'react';
 import axios from 'axios';
+import { createRoot } from 'react-dom/client';
 
 
 // 这里面可以控制node结点的判断来实现是否展示为叶结点
@@ -98,8 +99,7 @@ const App = () => {
   )
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````

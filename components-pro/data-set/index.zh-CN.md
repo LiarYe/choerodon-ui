@@ -115,7 +115,7 @@ title: DataSet
 | locate(index) | 定位到指定记录, 如果`paging` 为 `true`和`server`，则做远程查询 为`server`指代的是根节点节点的index坐标| `index` - 记录索引 | Promise&lt;Record&gt; |
 | page(page) | 定位到指定页码，如果`paging` 为 `true`和`server`，则做远程查询 | `page` - 页码 | Promise&lt;any&gt; |
 | first() | 定位到第一条记录，如果`paging` 为 `true`和`server`，则做远程查询 为`server`指代的第一个根节点 |  | Promise&lt;Record&gt; |
-| last() | 定位到最后一条记录，如果`paging` 为 `true`和`server`，则做远程查询 为`server`指代的是最后的根节点  | Promise&lt;Record&gt; |
+| last() | 定位到最后一条记录。如果 `paging` 为 `true` 或 `server`，则可能进行远程查询。`server` 模式下定位到最后一个根节点 |  | `Promise<Record \| undefined>` |
 | pre() | 定位到上一条记录，如果`paging` 为 `true`和`server`，则做远程查询 为`server`指代的当前根节点的上一个根节点 |  | Promise&lt;Record&gt; |
 | next() | 定位到下一条记录，如果`paging` 为 `true`和`server`，则做远程查询 为`server`指代的当前根节点的下一个根节点 |  | Promise&lt;Record&gt; |
 | firstPage() | 定位到第一页，如果`paging` 为 `true`和`server`，则做远程查询 |  | Promise&lt;any&gt; |
@@ -191,8 +191,8 @@ title: DataSet
 | submitFailed | 提交失败事件 | ({ dataSet }) =&gt; void | `dataSet` - 数据集 | 是 |
 | select | 选择记录事件 | ({ dataSet, record, previous }) =&gt; void | `dataSet` - 数据集 `record` - 选择的记录 `previous` - 之前选择的记录，单选模式下有效 | 是 |
 | unSelect | 撤销选择记录事件 | ({ dataSet, record }) =&gt; void | `dataSet` - 数据集 `record` - 撤销选择的记录 | 是 |
-| selectAll | <废弃>全选记录事件 | ({ dataSet }) =&gt; void | `dataSet` - 数据集 | 是 |
-| unSelectAll | <废弃>撤销全选记录事件 | ({ dataSet }) =&gt; void | `dataSet` - 数据集 | 是 |
+| selectAll | 全选记录事件（已弃用，请改用 `batchSelect` 事件） | ({ dataSet }) =&gt; void | `dataSet` - 数据集 | 是 |
+| unSelectAll | 撤销全选记录事件（已弃用，请改用 `batchUnSelect` 事件） | ({ dataSet }) =&gt; void | `dataSet` - 数据集 | 是 |
 | batchSelect | 批量选择记录事件, 由 select, selectAll, batchSelect 和 treeSelect 方法触发 | ({ dataSet, records }) =&gt; void | `dataSet` - 数据集 `records` - 选择的记录集 | 是 |
 | batchUnSelect | 批量取消选择记录事件, 由 unSelect, unSelectAll, batchUnSelect 和 treeUnSelect 方法触发 | ({ dataSet, records }) =&gt; void | `dataSet` - 数据集 `records` - 选择的记录集 | 是 |
 | selectAllPage | 跨页全选事件 | ({ dataSet }) =&gt; void | `dataSet` - 数据集  | 是 |
@@ -297,7 +297,7 @@ title: DataSet
 | trueValue | 类型为 boolean 时，true 对应的值。当为数组时，默认使用数组第一个值，数组中的其他值会兼容显示  | boolean\|string\|number\|any[] | true |
 | falseValue | 类型为 boolean 时，false 对应的值。当为数组时，默认使用数组第一个值，数组中的其他值会兼容显示 | boolean\|string\|number\|any[] | false |
 | options | 下拉框组件的菜单数据集 | DataSet |  |
-| optionsProps | 值集组件的数据集配置 | DataSetProps \| | (DataSetProps) => DataSetProps |  |
+| optionsProps | 值集组件的数据集配置 | `DataSetProps \| ((props: DataSetProps) => DataSetProps)` |  |
 | group | 是否分组，如果是 number，则为分组的顺序(暂无实装) | boolean\|number |  |
 | defaultValue | 默认值 | any |  |
 | multiple | 是否为值数组。 当为字符串时，作为数据分隔符，查询时会将字符串分割成数组，提交时会将数组拼接成字符串 | boolean\| string | false |

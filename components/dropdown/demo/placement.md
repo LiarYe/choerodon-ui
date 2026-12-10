@@ -15,6 +15,7 @@ Support 6 placements.
 
 ````jsx
 import { Menu, Dropdown, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const menu = (
   <Menu>
@@ -30,7 +31,7 @@ const menu = (
   </Menu>
 );
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Dropdown overlay={menu} placement="bottomLeft">
       <Button>bottomLeft</Button>
@@ -51,8 +52,8 @@ ReactDOM.render(
     <Dropdown overlay={menu} placement="topRight">
       <Button>topRight</Button>
     </Dropdown>
-  </div>,
-  mountNode);
+  </div>
+);
 ````
 
 ````css

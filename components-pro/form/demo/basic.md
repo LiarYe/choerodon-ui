@@ -14,6 +14,7 @@ title:
 Form.
 
 ```jsx
+import React from 'react';
 import {
   Form,
   TextField,
@@ -29,6 +30,7 @@ import {
   Dropdown,
   Icon,
 } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { Option } = Select;
 
@@ -74,7 +76,7 @@ const dropdown = (
 );
 
 const App = () => {
-  const phoneRef = React.useRef();
+  const phoneRef = React.useRef(null);
   const validatePhone = React.useCallback(() => {
     const { current } = phoneRef;
     if (current) {
@@ -153,9 +155,8 @@ const App = () => {
   );
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode,
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ```
 

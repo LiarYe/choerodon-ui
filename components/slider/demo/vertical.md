@@ -15,6 +15,7 @@ The vertical Slider.
 
 ```jsx
 import { Slider } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const style = {
   float: 'left',
@@ -34,7 +35,7 @@ const marks = {
   },
 };
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div style={{ height: 300 }}>
     <div style={style}>
       <Slider vertical defaultValue={30} />
@@ -45,7 +46,6 @@ ReactDOM.render(
     <div style={style}>
       <Slider vertical range marks={marks} defaultValue={[26, 37]} />
     </div>
-  </div>,
-  mountNode,
+  </div>
 );
 ```

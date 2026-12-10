@@ -1,3 +1,4 @@
+/* eslint-disable no-console -- This CLI reports successful verification results to stdout. */
 const assert = require('assert/strict');
 const fs = require('fs');
 const path = require('path');
@@ -5,8 +6,8 @@ const { generateIndex } = require('./parse-docs');
 const { resolveLink } = require('../src/adapters/api-links');
 
 async function main() {
-  const base = process.env.SITE_BASE || '/choerodon-ui/';
-  const { documents, links } = await generateIndex(base);
+  const base = `${(process.env.SITE_BASE || '/choerodon-ui/').replace(/\/$/, '')}/`;
+  const { documents, links, demos } = await generateIndex(base);
   const pages = new Map(documents.map((doc) => [doc.route, doc]));
   assert.equal(pages.size, documents.length, 'Routes must be unique');
   for (const [locale, suffix] of [['zh-CN', '-cn'], ['en-US', '']]) {
@@ -27,8 +28,11 @@ async function main() {
     assert.equal(pages.get(`/docs/react/introduce${suffix}`).kind, 'article');
   }
   const missing = links.filter(({ status }) => status !== 'ok');
-  // These two original design documents are absent from this checkout in both locales.
-  for (const entry of missing) assert.match(entry.target, /^\/docs\/spec\/(stay|icon)(-cn)?$/, JSON.stringify(entry));
+  assert.deepEqual(missing, [], 'Every internal document and demo link must resolve');
+  for (const [locale, suffix] of [['zh-CN', '-cn'], ['en-US', '']]) {
+    assert.ok(demos['components/slider/demo/input-number.md'].content[locale]
+      .includes(`href="${base}components/input-number${suffix}/"`));
+  }
   if (process.argv.includes('--production')) {
     const output = path.resolve(__dirname, '../../_site-new');
     assert.deepEqual(JSON.parse(fs.readFileSync(path.join(output, 'doc-links.json'), 'utf8')), links);
@@ -38,7 +42,7 @@ async function main() {
       assert.ok(fs.readFileSync(file, 'utf8').includes(`src="${base}`), file);
     }
   }
-  console.log(`${documents.length} documents, ${links.length} links, ${missing.length} references to absent original design documents`);
+  console.log(`${documents.length} documents, ${links.length} links, ${missing.length} unresolved links`);
   console.log(`Pro Table → ${base}components-pro/data-set-cn/#Field-Props OK`);
 }
 

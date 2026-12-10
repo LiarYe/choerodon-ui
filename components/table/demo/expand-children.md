@@ -19,6 +19,7 @@ Display tree structure data in Table, control the indent width by setting `inden
 
 ````jsx
 import { Table } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const columns = [{
   title: 'Name',
@@ -100,7 +101,7 @@ const rowSelection = {
   },
 };
 
-ReactDOM.render(
-  <Table columns={columns} rowSelection={rowSelection} dataSource={data} />,
-  mountNode);
+createRoot(document.getElementById('container')).render(
+  <Table columns={columns} rowSelection={rowSelection} dataSource={data} />
+);
 ````

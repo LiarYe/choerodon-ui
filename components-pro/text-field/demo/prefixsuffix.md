@@ -15,8 +15,9 @@ Prefix & suffix.
 
 ````jsx
 import { TextField, Row, Col, Icon } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Row gutter={10}>
     <Col span={12}>
       <TextField placeholder="前缀" prefix={<Icon type="person" />} />
@@ -24,7 +25,6 @@ ReactDOM.render(
     <Col span={12}>
       <TextField placeholder="后缀" suffix={<Icon type="person" clearButton />} />
     </Col>
-  </Row>,
-  mountNode
+  </Row>
 );
 ````

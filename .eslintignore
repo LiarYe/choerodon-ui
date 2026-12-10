@@ -29,6 +29,10 @@ dataset/**/*
 shared/**/*
 node_modules
 _site
+/_site-new/
+/site-new/.dumi/tmp*/
+/site-new/.generated/
+/coverage/
 dist
 **/*.d.ts
 tools

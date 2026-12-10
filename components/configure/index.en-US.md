@@ -53,7 +53,7 @@ const prefixCls = getConfig('prefixCls');
 | selectReserveParam | 是否保留查询参数。 | boolean | true |
 | selectPagingOptionContent | 渲染分页 option | ReactNode | ··· |
 | selectTrigger | 下拉弹出触发方式 | Action[] | \['focus', 'click'] |
-| axios | Replace the built-in axios instance | AxiosInstance | |   |
+| axios | Replace the built-in axios instance | AxiosInstance |  |
 | autoCount | 默认 DataSet 的 autoCount | boolean | true |
 | dataKey | default dataKey of DataSet | string | rows |
 | totalKey | default totalKey of DataSet | string | total |
@@ -83,7 +83,7 @@ const prefixCls = getConfig('prefixCls');
 | tableShowCachedTips | Table默认显示缓存记录提示， 优先级高于 tableShowSelectionTips | boolean | false |
 | tableShowSortIcon | Table默认显示可排序icon | boolean | false |
 | tableAlwaysShowRowBox | Table是否一直显示rowbox,开启后在其他模式下也会显示rowbox | boolean | false |
-| tableUseMouseBatchChoose | Table是否使用鼠标批量选择,开启后在rowbox的情况下可以进行鼠标拖动批量选择,在起始的rowbox处按下,在结束位置松开 | boolean | false || pagination | 默认 pagination 的属性 | TablePaginationConfig \| false | 详见[Pagination](/components-pro/pagination/#Pagination) |
+| tableUseMouseBatchChoose | Table是否使用鼠标批量选择,开启后在rowbox的情况下可以进行鼠标拖动批量选择,在起始的rowbox处按下,在结束位置松开 | boolean | false |
 | tableEditorNextKeyEnterDown | Table是否开启可编辑行回车编辑下一行 | boolean | true |
 | tableColumnResizable | Default Table columnResizable; xZoom can be passed in to correct the calculation error caused by horizontal zoom | boolean \| { xZoom: number } | true |
 | tableColumnHideable | Default Table columnHideable | boolean | true |
@@ -333,11 +333,11 @@ const prefixCls = getConfig('prefixCls');
 
 | 属性              | 说明                | 类型                                |
 | ----------------- | ------------------- | ----------------------------------- |
-| secretFieldEnable | 获取是否开启数据操作保护 | () => boolean |  |
-| secretFieldTypes | 获取验证方式以及验证号码 | () => object[] |  |
-| secretFieldFetchVerifyCode | 校验验证码 | (type: string) => Promise<object> |  |
-| secretFieldQueryData | 获取真实数据 | ({type: string, _token: string, fieldName: string, captchaKey: string, captcha: string, action: string }) => Promise |  |
-| secretFieldSaveData | 保存编辑后的数据 | ({ _token: string, fieldName: string, value: string }) => Promise |  |
+| secretFieldEnable | Checks whether data operation protection is enabled | `() => boolean` |
+| secretFieldTypes | Gets the verification methods and contact numbers | `() => object[]` |
+| secretFieldFetchVerifyCode | Requests a verification code | `(type: string) => Promise<object>` |
+| secretFieldQueryData | Retrieves the unmasked data | `(params: object) => Promise<object \| string>` |
+| secretFieldSaveData | Saves the edited data | `(params: object) => Promise<object \| string>` |
 
 ### AxiosRequestConfig
 

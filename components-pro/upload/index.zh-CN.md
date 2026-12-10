@@ -33,7 +33,7 @@ cols: 1
 | withCredentials | 上传请求时是否携带 cookie | `boolean` | `false` |
 | appendUpload | 是否以追加形式添加文件至列表中 | `boolean` | `false` |
 | partialUpload | 只上传文件状态不是`success`的文件 | `boolean` | `true` |
-| beforeUpload | 上传文件之前的钩子，参数为上传的文件，可对文件在上传之前进行校验操作若返回 false 则停止上传。支持返回一个 Promise 对象，Promise 对象 reject 时则停止上传，resolve 时开始上传。 | `(file, fileList) => boolean | Promise` | - |
+| beforeUpload | 选择文件后逐个调用，参数为当前文件及本次选择的文件列表。同步返回 `false` 会排除当前文件；组件不会等待返回的 Promise，因此不能用 Promise 控制是否上传。 | `(file, fileList) => boolean \| PromiseLike<void>` | - |
 | showPreviewImage | 是否显示图片预览 | `boolean` | `true` |
 | showUploadBtn | 是否显示上传按钮 | `boolean` | `true` |
 | showUploadList | 是否显示上传列表 | `boolean` | `true` |

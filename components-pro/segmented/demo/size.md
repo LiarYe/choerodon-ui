@@ -14,7 +14,9 @@ title:
 There are three sizes: `small` `default` `large`.
 
 ```jsx
+import React from 'react';
 import { Segmented, Icon } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { Option } = Segmented;
 
@@ -57,5 +59,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

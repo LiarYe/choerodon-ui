@@ -15,6 +15,7 @@ Cascade selection box of different sizes.
 
 ````jsx
 import { Cascader } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const options = [{
   value: 'zhejiang',
@@ -44,11 +45,11 @@ function onChange(value) {
   console.log(value);
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Cascader size="large" options={options} onChange={onChange} /><br /><br />
     <Cascader options={options} onChange={onChange} /><br /><br />
     <Cascader size="small" options={options} onChange={onChange} /><br /><br />
-  </div>,
-  mountNode);
+  </div>
+);
 ````

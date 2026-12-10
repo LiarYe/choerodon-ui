@@ -20,7 +20,9 @@ title:
 clearButton suffix showLengthInfo group.
 
 ````jsx
+import React from 'react';
 import { TextField, Row, Col, Tooltip, Icon, Button } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 function handleCustom() {
   console.log('handleCustom');
@@ -68,9 +70,8 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````
 

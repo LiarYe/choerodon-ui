@@ -14,7 +14,9 @@ title:
 Seletion List
 
 ```jsx
+import React from 'react';
 import { List, Avatar } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const data = [
   {
@@ -73,8 +75,7 @@ class App extends React.Component {
 }
 
 
-ReactDOM.render(
-  <App />,
-  mountNode,
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ```

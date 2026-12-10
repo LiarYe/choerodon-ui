@@ -18,7 +18,9 @@ Control a Tooltip's theme color via setting `theme` property.
 When dealing with red error message, light theme is recommended.
 
 ````jsx
+import React from 'react';
 import { Tooltip, Button, Icon } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 class Demo extends React.Component {
   state = {
@@ -54,5 +56,5 @@ class Demo extends React.Component {
   }
 }
 
-ReactDOM.render(<Demo />, mountNode);
+createRoot(document.getElementById('container')).render(<Demo />);
 ````

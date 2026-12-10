@@ -15,12 +15,13 @@ formatter
 
 ````jsx
 import { NumberField, Row, Col } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 function log(value) {
   console.log(value);
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Row gutter={10}>
       <Col span={12} style={{ marginBottom: 10 }}>
@@ -33,7 +34,6 @@ ReactDOM.render(
         <NumberField formatter={(value)=>value} placeholder="请输入整数" step={1} onChange={log} />
       </Col>
     </Row>
-  </div>,
-  mountNode,
+  </div>
 );
 ````

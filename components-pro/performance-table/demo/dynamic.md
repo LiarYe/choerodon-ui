@@ -14,11 +14,13 @@ title:
 Basic usage example.
 
 ````jsx
-import fakeLargeData from '../../../site/theme/mock/performance-data/fakeLargeData.json';
-import users from '../../../site/theme/mock/performance-data/users.ts';
+import React from 'react';
+import fakeLargeData from '../../../site-new/src/mocks/performance-data/fakeLargeData.json';
+import users from '../../../site-new/src/mocks/performance-data/users.ts';
 import { Button, Checkbox, PerformanceTable } from 'choerodon-ui/pro';
 import isFunction from 'lodash/isFunction';
 import get from 'lodash/get';
+import { createRoot } from 'react-dom/client';
 
 const { Column, HeaderCell, Cell } = PerformanceTable;
 
@@ -156,8 +158,7 @@ class DynamicTable extends React.Component {
     );
   }
 }
-ReactDOM.render(
-  <DynamicTable />,
-  mountNode
+createRoot(document.getElementById('container')).render(
+  <DynamicTable />
 );
 ````

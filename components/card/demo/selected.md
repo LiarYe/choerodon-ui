@@ -14,7 +14,9 @@ title:
 A simple card only containing a content area.
 
 ````jsx
+import React from 'react';
 import { Card } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 class App extends React.Component {
 
@@ -59,7 +61,7 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode);
+createRoot(document.getElementById('container')).render(
+  <App />
+);
 ````

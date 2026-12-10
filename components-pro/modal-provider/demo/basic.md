@@ -14,7 +14,9 @@ title:
 Basic usage example.
 
 ```jsx
+import React from 'react';
 import { ModalProvider, Modal, Button, injectModal, useModal } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const Context = React.createContext('');
 
@@ -66,5 +68,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

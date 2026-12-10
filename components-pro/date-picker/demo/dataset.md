@@ -14,8 +14,10 @@ title:
 DataSet binding.
 
 ```jsx
+import React from 'react';
 import { DataSet, DatePicker, DateTimePicker, Row, Col } from 'choerodon-ui/pro';
 import moment from 'moment';
+import { createRoot } from 'react-dom/client';
 
 function handleDataSetChange({ value, oldValue }) {
   console.log(
@@ -56,5 +58,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

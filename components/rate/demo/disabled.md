@@ -15,6 +15,7 @@ Read only, can't use mouse to interact.
 
 ````jsx
 import { Rate } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(<Rate disabled defaultValue={2} />, mountNode);
+createRoot(document.getElementById('container')).render(<Rate disabled defaultValue={2} />);
 ````

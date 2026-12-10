@@ -15,6 +15,7 @@ Simplest Skeleton usage.
 
 ```jsx
 import { Skeleton } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(<Skeleton />, mountNode);
+createRoot(document.getElementById('container')).render(<Skeleton />);
 ```

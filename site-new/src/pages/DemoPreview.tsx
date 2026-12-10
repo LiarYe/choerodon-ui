@@ -19,9 +19,19 @@ export type DemoData = {
   language?: string; version: string; iframe?: number | string; across: boolean; only: boolean; preview: boolean; cols?: 1 | 2;
 };
 type Compiled = { default: ComponentType; css: string };
-export const demoAnchor = (demo: DemoData) => demo.file.replace('/demo/', '-demo-').replaceAll('/', '-').slice(0, -3);
+export const demoAnchor = (demo: DemoData) => demo.file.replace('/demo/', '-demo-').replace(/\//g, '-').slice(0, -3);
 export const localized = (value: Localized, locale: Locale) => typeof value === 'string' ? value : value[locale] || value['en-US'] || value['zh-CN'] || '';
 export const getDemo = (file: string): DemoData => demos[file];
+export function EditLink({ file, locale }: { file: string; locale: Locale }) {
+  const label = locale === 'zh-CN' ? '在 GitHub 上编辑此页' : 'Edit this page on GitHub';
+  return <Tooltip title={label}>
+    <a className="c7n-doc-edit" aria-label={label} href={`https://github.com/open-hand/choerodon-ui/edit/master/${file}`}
+      target="_blank" rel="noopener noreferrer">
+      <Icon type="edit" aria-hidden="true" />
+    </a>
+  </Tooltip>;
+}
+
 export const visibleDemos = (refs: { file: string }[]) => {
   const items = refs.map(({ file }) => getDemo(file));
   return items.some(({ only }) => only) ? items.filter(({ only }) => only) : items.filter(({ preview }) => preview);
@@ -29,8 +39,14 @@ export const visibleDemos = (refs: { file: string }[]) => {
 
 class DemoError extends Component<{ children: ReactNode }, { error?: Error }> {
   state: { error?: Error } = {};
+
   static getDerivedStateFromError(error: Error) { return { error }; }
-  render() { return this.state.error ? <pre role="alert">{this.state.error.message}</pre> : this.props.children; }
+
+  render() {
+    const { error } = this.state;
+    const { children } = this.props;
+    return error ? <pre role="alert">{error.message}</pre> : children;
+  }
 }
 
 export function CompiledDemo({ demo, locale }: { demo: DemoData; locale: Locale }) {

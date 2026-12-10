@@ -23,6 +23,7 @@ A Solution for displaying large amounts of data with long columns.
 
 ````jsx
 import { Table } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const columns = [
   { title: 'Full Name', width: 100, dataIndex: 'name', key: 'name', fixed: 'left' },
@@ -54,5 +55,5 @@ for (let i = 0; i < 100; i++) {
   });
 }
 
-ReactDOM.render(<Table columns={columns} dataSource={data} scroll={{ x: 1500, y: 300 }} />, mountNode);
+createRoot(document.getElementById('container')).render(<Table columns={columns} dataSource={data} scroll={{ x: 1500, y: 300 }} />);
 ````

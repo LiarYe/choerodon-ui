@@ -16,10 +16,11 @@ When dealing with long content, a fixed sider can provide a better user experien
 
 ```jsx
 import { Layout, Menu, Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const { Header, Content, Footer, Sider } = Layout;
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Layout>
     <Sider style={{ overflow: 'auto', height: '100vh', position: 'fixed', left: 0 }}>
       <div className="logo" />
@@ -161,8 +162,7 @@ ReactDOM.render(
       </Content>
       <Footer style={{ textAlign: 'center' }}>Choerodon UI</Footer>
     </Layout>
-  </Layout>,
-  mountNode,
+  </Layout>
 );
 ```
 

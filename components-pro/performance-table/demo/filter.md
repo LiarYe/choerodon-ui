@@ -14,9 +14,11 @@ filterBar
 filterBar example.
 
 ````jsx
+import React from 'react';
 import { Button, PerformanceTable, DataSet, TextField } from 'choerodon-ui/pro';
 import '../../../components-pro/performance-table/style/index.less';
-import fakeLargeData from '../../../site/theme/mock/performance-data/fakeLargeData.json';
+import fakeLargeData from '../../../site-new/src/mocks/performance-data/fakeLargeData.json';
+import { createRoot } from 'react-dom/client';
 
 const optionData = [
   { text: '男', value: 'M' },
@@ -197,8 +199,7 @@ class EmptyDataTable extends React.Component {
   }
 }
 
-ReactDOM.render(
-  <EmptyDataTable />,
-  mountNode,
+createRoot(document.getElementById('container')).render(
+  <EmptyDataTable />
 );
 ````

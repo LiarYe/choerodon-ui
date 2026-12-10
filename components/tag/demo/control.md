@@ -15,7 +15,9 @@ Generating a set of Tags by array, you can add and remove dynamically.
 It's based on `afterClose` event, which will be triggered while the close animation end.
 
 ````jsx
+import React from 'react';
 import { Tag, Input, Tooltip, Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 class EditableTagGroup extends React.Component {
   state = {
@@ -93,5 +95,5 @@ class EditableTagGroup extends React.Component {
   }
 }
 
-ReactDOM.render(<EditableTagGroup />, mountNode);
+createRoot(document.getElementById('container')).render(<EditableTagGroup />);
 ````

@@ -14,9 +14,11 @@ title:
 Row merge and column merge.
 
 ````jsx
+import React from 'react';
 import '../../../components-pro/performance-table/style/index.less';
-import fakeDataForColSpan from '../../../site/theme/mock/performance-data/usersForColSpan';
+import fakeDataForColSpan from '../../../site-new/src/mocks/performance-data/usersForColSpan';
 import { Button, PerformanceTable } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const transformData = (data) => {
   const rowCombineArr = [];
@@ -148,7 +150,5 @@ class Table extends React.Component {
   }
 }
 
-ReactDOM.render(<Table />,
-  mountNode
-);
+createRoot(document.getElementById('container')).render(<Table />);
 ````

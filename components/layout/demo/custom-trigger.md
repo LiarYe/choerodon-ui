@@ -14,7 +14,9 @@ title:
 If you want to use a customized trigger, you can hide the default one by setting `trigger={null}`.
 
 ```jsx
+import React from 'react';
 import { Layout, Menu, Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const { Header, Sider, Content } = Layout;
 
@@ -66,7 +68,7 @@ class SiderDemo extends React.Component {
   }
 }
 
-ReactDOM.render(<SiderDemo />, mountNode);
+createRoot(document.getElementById('container')).render(<SiderDemo />);
 ```
 
 ```css

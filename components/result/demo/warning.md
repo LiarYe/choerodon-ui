@@ -15,8 +15,9 @@ The result of the warning.
 
 ```jsx
 import { Result, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Result
     status="warning"
     title="There are some problems with your operation."
@@ -25,7 +26,6 @@ ReactDOM.render(
         Go Console
       </Button>
     }
-  />,
-  mountNode,
+  />
 );
 ```

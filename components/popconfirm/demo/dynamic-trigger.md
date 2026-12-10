@@ -14,7 +14,9 @@ title:
 Make it pop up under some conditions.
 
 ````jsx
+import React from 'react';
 import { Popconfirm, Switch, message } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 class App extends React.Component {
   state = {
@@ -72,5 +74,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ````

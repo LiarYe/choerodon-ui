@@ -19,7 +19,8 @@ import React from 'react';
 import { PerformanceTable, Icon, Button, CheckBox } from 'choerodon-ui/pro';
 
 import '../../../components-pro/performance-table/style/index.less';
-import fakeData from '../../../site/theme/mock/performance-data/users';
+import fakeData from '../../../site-new/src/mocks/performance-data/users';
+import { createRoot } from 'react-dom/client';
 
 
 class SortTable extends React.Component {
@@ -207,7 +208,5 @@ class SortTable extends React.Component {
   }
 }
 
-ReactDOM.render(<SortTable />,
-  mountNode
-);
+createRoot(document.getElementById('container')).render(<SortTable />);
 ````

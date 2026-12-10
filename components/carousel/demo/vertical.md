@@ -15,8 +15,9 @@ Vertical pagination.
 
 ````jsx
 import { Carousel } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Carousel vertical draggable theme="dark" verticalSwiping>
     <div>
       <div>
@@ -38,8 +39,8 @@ ReactDOM.render(
         <img alt="4" src="http://placekitten.com/g/400/200" />
       </div>
     </div>
-  </Carousel>,
-  mountNode);
+  </Carousel>
+);
 ````
 
 ````css

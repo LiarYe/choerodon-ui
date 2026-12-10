@@ -18,7 +18,9 @@ Render radios by configuring `options`.
 > support after `2.9.0`.
 
 ```jsx
+import React from 'react';
 import { Radio } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const RadioGroup = Radio.Group;
 
@@ -77,5 +79,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

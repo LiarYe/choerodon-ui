@@ -15,6 +15,7 @@ Use `defaultFileList` for uploaded files when page init.
 
 ````jsx
 import { Upload, Button, Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const props = {
   action: '//jsonplaceholder.typicode.com/posts/',
@@ -43,11 +44,11 @@ const props = {
   }],
 };
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Upload {...props}>
     <Button>
       <Icon type="file_upload" /> Upload
     </Button>
-  </Upload>,
-  mountNode);
+  </Upload>
+);
 ````

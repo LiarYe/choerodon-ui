@@ -19,8 +19,9 @@ You can set it to a object like `{ xs: 8, sm: 16, md: 24, lg: 32 }` for responsi
 
 ````jsx
 import { Row, Col } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div className="gutter-example">
     <Row gutter={16}>
       <Col className="gutter-row" span={6}>
@@ -36,8 +37,8 @@ ReactDOM.render(
         <div className="gutter-box">col-6</div>
       </Col>
     </Row>
-  </div>,
-  mountNode);
+  </div>
+);
 ````
 
 ````css

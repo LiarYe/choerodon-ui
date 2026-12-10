@@ -14,8 +14,10 @@ title:
 Complex combination with avatar and multiple paragraphs.
 
 ```jsx
+import React from 'react';
 import { TextArea, Button, DataSet, Skeleton } from 'choerodon-ui/pro';
 import { Avatar } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 function handleDataSetChange({ record, name, value, oldValue }) {
   console.log(
@@ -61,5 +63,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, document.getElementById('container'));
+createRoot(document.getElementById('container')).render(<App />);
 ```

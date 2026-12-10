@@ -15,14 +15,15 @@ Customized description content.
 
 ````jsx
 import { Spin, Alert } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Spin tip="Loading...">
     <Alert
       message="Alert message title"
       description="Further details about the context of this alert."
       type="info"
     />
-  </Spin>,
-  mountNode);
+  </Spin>
+);
 ````

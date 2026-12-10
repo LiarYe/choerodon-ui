@@ -29,6 +29,7 @@ title: Picture
 | preview | 可预览 | boolean | true |
 | previewUrl | 预览时的路径， 默认为src | string |  |
 | downloadUrl | 预览时的下载路径 | string \| Function |  |
+| previewTarget | When `preview` is enabled, sets the link target (for example, `_blank` or an iframe name) instead of using the built-in preview dialog. | string | - |
 | index | 序号, 配合[Picture.Provider](#Picture.Provider)进行组预览 | number |  |
 | status | 状态 | 'empty' \| 'loaded' \| 'error' \| 'loading' |  |
 | objectFit | 填充方式, [ObjectFit](#ObjectFit) | ObjectFit | 'fill' |

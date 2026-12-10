@@ -16,21 +16,23 @@ Buttons display mode, flat and raised, default raised.
 
 
 ````jsx
+import React from 'react';
 import { DataSet, Button } from 'choerodon-ui/pro';
 import { runInAction } from 'mobx';
+import { createRoot } from 'react-dom/client';
 
 class App extends React.Component {
-  ds = new DataSet();
-
-  state = {
-    loading: true,
-  };
-
-  componentWillMount() {
+  constructor(props) {
+    super(props);
+    this.ds = new DataSet();
     runInAction(() => {
       this.ds.status = 'submitting';
     });
   }
+
+  state = {
+    loading: true,
+  };
 
   handleClick = () => {
     this.setState({ loading: !this.state.loading });
@@ -53,8 +55,7 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````

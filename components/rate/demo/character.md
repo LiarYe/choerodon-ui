@@ -15,14 +15,15 @@ Replace the default star to other character like alphabet, digit, iconfont or ev
 
 ````jsx
 import { Rate, Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Rate character={<Icon type="heart" />} allowHalf />
     <br />
     <Rate character="A" allowHalf style={{ fontSize: 36 }} />
     <br />
     <Rate character="好" allowHalf />
-  </div>,
-  mountNode);
+  </div>
+);
 ````

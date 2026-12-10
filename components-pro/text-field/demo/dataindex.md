@@ -14,7 +14,9 @@ title:
 Use `dataIndex` to specify the data source of the data index, the default data source to take the current index
 
 ````jsx
+import React from 'react';
 import { DataSet, TextField, Row, Col } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const data = [
   { bind: 'data1' },
@@ -47,8 +49,7 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````

@@ -15,12 +15,13 @@ A smaller circular progress bar.
 
 ````jsx
 import { Progress } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Progress type="circle" percent={30} width={80} />
     <Progress type="circle" percent={70} width={80} status="exception" />
     <Progress type="circle" percent={100} width={80} />
-  </div>,
-  mountNode);
+  </div>
+);
 ````

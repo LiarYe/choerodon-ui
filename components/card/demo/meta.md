@@ -15,10 +15,11 @@ A Card that supports `cover`, `avatar`, `title` and `description`.
 
 ```jsx
 import { Card, Icon, Avatar } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const { Meta } = Card;
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Card
     style={{ width: 300 }}
     cover={
@@ -38,7 +39,6 @@ ReactDOM.render(
       title="Card title"
       description="This is the description"
     />
-  </Card>,
-  mountNode,
+  </Card>
 );
 ```

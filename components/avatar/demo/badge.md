@@ -15,8 +15,9 @@ Usually used for messages remind.
 
 ````jsx
 import { Avatar, Badge } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <span style={{ marginRight: 24 }}>
       <Badge count={1}><Avatar shape="square" icon="person" /></Badge>
@@ -24,6 +25,6 @@ ReactDOM.render(
     <span>
       <Badge dot><Avatar shape="square" icon="person" /></Badge>
     </span>
-  </div>,
-  mountNode);
+  </div>
+);
 ````

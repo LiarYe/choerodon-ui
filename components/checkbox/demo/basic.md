@@ -15,12 +15,13 @@ Basic usage of checkbox.
 
 ````jsx
 import { Checkbox } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 function onChange(e) {
   console.log(`checked = ${e.target.checked}`);
 }
 
-ReactDOM.render(
-  <Checkbox onChange={onChange}>Checkbox</Checkbox>,
-  mountNode);
+createRoot(document.getElementById('container')).render(
+  <Checkbox onChange={onChange}>Checkbox</Checkbox>
+);
 ````

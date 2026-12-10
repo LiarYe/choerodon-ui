@@ -15,6 +15,7 @@ A notification box with a icon at the left side.
 
 ````jsx
 import { Button, notification } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const openNotificationWithIcon = (type) => {
   notification[type]({
@@ -23,14 +24,14 @@ const openNotificationWithIcon = (type) => {
   });
 };
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Button onClick={() => openNotificationWithIcon('success')}>Success</Button>
     <Button onClick={() => openNotificationWithIcon('info')}>Info</Button>
     <Button onClick={() => openNotificationWithIcon('warning')}>Warning</Button>
     <Button onClick={() => openNotificationWithIcon('error')}>Error</Button>
-  </div>,
-  mountNode);
+  </div>
+);
 ````
 
 <style>

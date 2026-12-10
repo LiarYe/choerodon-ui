@@ -16,6 +16,7 @@ Disabled part of dates and time by `disabledDate` and `disabledTime` respectivel
 ```jsx
 import moment from 'moment';
 import { DatePicker } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const { MonthPicker, RangePicker } = DatePicker;
 
@@ -55,7 +56,7 @@ function disabledRangeTime(_, type) {
   };
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <DatePicker
       format="YYYY-MM-DD HH:mm:ss"
@@ -75,7 +76,6 @@ ReactDOM.render(
       }}
       format="YYYY-MM-DD HH:mm:ss"
     />
-  </div>,
-  mountNode,
+  </div>
 );
 ```

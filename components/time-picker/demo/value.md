@@ -14,7 +14,9 @@ value 和 onChange 需要配合使用。
 `value` and `onChange` should be used together,
 
 ````jsx
+import React from 'react';
 import { TimePicker } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 class Demo extends React.Component {
   state = {
@@ -31,5 +33,5 @@ class Demo extends React.Component {
   }
 }
 
-ReactDOM.render(<Demo />, mountNode);
+createRoot(document.getElementById('container')).render(<Demo />);
 ````

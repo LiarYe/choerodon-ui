@@ -32,12 +32,11 @@ title: BarCode
 | format | 条形码格式类型 | string | auto (CODE128) |
 | displayValue | 是否显示文本 | boolean | true |
 | text | 显示文本 | string | |
-| textPosition | 文本位置 | number | bottom |
-| width | 宽度 | number | 2 | 
+| width | 宽度 | number | 2 |
 | height | 高度 | number | 100 |
 | font | 字体 | string | monospace |
 | textAlign | 文本排列方式 | string | center |
-| textPosition | 文本位置 |	string | bottom |
+| textPosition | 文本位置 | 'top' \| 'bottom' | bottom |
 | textMargin | 字体间距 | number | 2 |
 | fontSize | 字体大小 | number | 20 |
 | background | 背景颜色（优先级高于bgColor）| string | #ffffff |

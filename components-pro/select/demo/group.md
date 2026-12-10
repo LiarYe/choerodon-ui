@@ -20,7 +20,9 @@ From the stack to the horizontal arrangement.
 You can create a basic grid system by using a single set of `Row` and` Col` grid assembly, all of the columns (Col) must be placed in `Row`.
 
 ````jsx
+import React from 'react';
 import { DataSet, Select, Row, Col } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { Option, OptGroup } = Select;
 
@@ -67,8 +69,7 @@ const App = () => {
   );
 };
 
-ReactDOM.render(
-  <App />,
-  mountNode
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````

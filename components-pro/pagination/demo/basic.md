@@ -14,8 +14,10 @@ title:
 Basic usage example.
 
 ```jsx
+import React from 'react';
 import { Form, Switch, DataSet, Pagination, NumberField, Button, Select } from 'choerodon-ui/pro';
 import { observer } from 'mobx-react';
+import { createRoot } from 'react-dom/client';
 
 function handleChange(page, pageSize) {
   console.log('[pagination]', page, pageSize);
@@ -72,5 +74,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

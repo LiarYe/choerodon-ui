@@ -15,6 +15,7 @@ Complex combination with avatar and multiple paragraphs.
 
 ```jsx
 import { Skeleton } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(<Skeleton avatar paragraph={{ rows: 4 }} />, mountNode);
+createRoot(document.getElementById('container')).render(<Skeleton avatar paragraph={{ rows: 4 }} />);
 ```

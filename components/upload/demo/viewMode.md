@@ -14,7 +14,9 @@ title:
 Set the display mode of upload list by `viewMode`, and set the style of upload list by `listType`.
 
 ````jsx
+import React from 'react';
 import { Upload, Icon, Modal, Select, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const { Option } = Select;
 
@@ -107,5 +109,5 @@ class ViewModeUpload extends React.Component {
   }
 }
 
-ReactDOM.render(<ViewModeUpload />, mountNode);
+createRoot(document.getElementById('container')).render(<ViewModeUpload />);
 ````

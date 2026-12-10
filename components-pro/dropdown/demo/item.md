@@ -15,6 +15,7 @@ Divider and disabled menu item.
 
 ````jsx
 import { Menu, Dropdown, Icon, Button } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const menu = (
   <Menu>
@@ -29,11 +30,11 @@ const menu = (
   </Menu>
 );
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Dropdown overlay={menu}>
     <Button>
       Click me <Icon type="arrow_drop_down" />
     </Button>
-  </Dropdown>,
-  mountNode);
+  </Dropdown>
+);
 ````

@@ -15,6 +15,7 @@ Clicking on an anchor does not record history.
 
 ```jsx
 import { Anchor } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const { Link } = Anchor;
 
@@ -23,7 +24,7 @@ const handleClick = (e, link) => {
   console.log(link);
 };
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Anchor affix={false} onClick={handleClick}>
     <Link href="#components-anchor-demo-basic" title="Basic demo" />
     <Link href="#components-anchor-demo-static" title="Static demo" />
@@ -31,7 +32,6 @@ ReactDOM.render(
       <Link href="#Anchor-Props" title="Anchor Props" />
       <Link href="#Link-Props" title="Link Props" />
     </Link>
-  </Anchor>,
-  mountNode,
+  </Anchor>
 );
 ```

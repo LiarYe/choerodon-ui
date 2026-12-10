@@ -14,6 +14,7 @@ title:
 
 ````jsx
 import { message, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const success = () => {
   message.loading('Action in progress..', 2.5)
@@ -21,8 +22,8 @@ const success = () => {
     .then(() => message.info('Loading finished is finished', 2.5));
 };
 
-ReactDOM.render(
-  <Button onClick={success}>Display a sequence of message</Button>,
-  mountNode);
+createRoot(document.getElementById('container')).render(
+  <Button onClick={success}>Display a sequence of message</Button>
+);
 ````
 

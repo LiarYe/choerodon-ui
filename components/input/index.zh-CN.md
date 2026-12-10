@@ -22,7 +22,7 @@ title: Input
 | addonBefore | 带标签的 input，设置前置标签 | string\|ReactNode |  |
 | defaultValue | 输入框默认内容 | string |  |
 | disabled | 是否禁用状态，默认为 false | boolean | false |
-| showPasswordEye | 是否显示type为password的俺就按住显示密码的眼睛，默认为 false | boolean | false |
+| showPasswordEye | 仅对 `type="password"` 生效。`false` 隐藏图标，`true` 或 `hold` 按住图标时显示密码，`nohold` 点击图标切换密码可见性 | `boolean \| 'hold' \| 'nohold'` | false |
 | id | 输入框的 id | string |  |
 | prefix | 带有前缀图标的 input | string\|ReactNode |  |
 | size | 控件大小。注：标准表单内的输入框大小限制为 `large`。可选 `large` `default` `small` | string | `default` |
@@ -36,7 +36,7 @@ title: Input
 
 > 如果 `Input` 在 `Form.Item` 内，并且 `Form.Item` 设置了 `id` 和 `options` 属性，则 `value` `defaultValue` 和 `id` 属性会被自动设置。
 
-Input 的其他属性和 React 自带的 [input](https://facebook.github.io/react/docs/events.html#supported-events) 一致。
+Input 的其他属性和 React 自带的 [input](https://zh-hans.react.dev/reference/react-dom/components/input#props) 一致。
 
 ### Input.TextArea
 
@@ -44,7 +44,7 @@ Input 的其他属性和 React 自带的 [input](https://facebook.github.io/reac
 
 | 参数 | 说明 | 类型 | 默认值 |
 | --- | --- | --- | --- |
-| autosize | 自适应内容高度，可设置为 `true|false` 或对象：`{ minRows: 2, maxRows: 6 }` | boolean\|object | false |
+| autosize | 自适应内容高度，可设置为 `true` 或 `false` 或对象：`{ minRows: 2, maxRows: 6 }` | boolean\|object | false |
 | defaultValue | 输入框默认内容 | string |  |
 | value | 输入框内容 | string |  |
 | onPressEnter | 按下回车的回调 | function(e) |  |

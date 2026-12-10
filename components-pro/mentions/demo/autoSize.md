@@ -15,15 +15,15 @@ Height autoSize.
 
 ```jsx
 import { Mentions } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { Option } = Mentions;
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Mentions autoSize style={{ width: '100%' }}>
     <Option value="mike">mike</Option>
     <Option value="jason">jason</Option>
     <Option value="Kevin">Kevin</Option>
-  </Mentions>,
-  mountNode,
+  </Mentions>
 );
 ```

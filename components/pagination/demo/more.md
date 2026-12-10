@@ -15,13 +15,15 @@ More pages.
 
 ````jsx
 import { Pagination } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Pagination
     defaultCurrent={6}
     total={500}
     tiny={false}
     showTotal={false}
     showSizeChanger={false}
-  />, mountNode);
+  />
+);
 ````

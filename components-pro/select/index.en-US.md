@@ -68,8 +68,8 @@ title: Select
 
 | 参数     | 说明   | 类型    | 默认值 |
 | -------- | ------ | ------- | ------ |
-| value    | 选项值 | any     |
-| disabled | 禁用   | boolean |        |  |
+| value    | 选项值 | any     |        |
+| disabled | 禁用   | boolean |        |
 
 ### Select.AddNewOptionPromptRenderProps
 

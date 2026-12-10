@@ -63,9 +63,11 @@ Select component to select value from options.
 | filter | `Select` query input | boolean | false |
 | filterValue | `Select` query input value | string | - |
 | onFilterChange | `Select` query input change | function(value) | - |
-| loading | data's loading | boolean\|[object](/components/spin-cn/#API) ([More]
+| loading | Whether options are loading; pass `SpinProps` to configure the spinner. | boolean \| [SpinProps](/components/spin/#API) | - |
 | choiceRemove | Only used `tags` and `multiple` ,Quicky remove value | boolean \| function(value) | true \| (value) => true |
 | onChoiceRemove | Only used `tags` and `multiple` ,Quicky remove value callback | function(value) | - |
+
+> The `combobox`, `multiple`, and `tags` boolean props were deprecated in favor of `mode` in 2.9.
 
 ### Select Methods
 

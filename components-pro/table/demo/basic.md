@@ -14,6 +14,7 @@ title:
 The most basic usage.
 
 ```jsx
+import React from 'react';
 import { configure, Icon } from 'choerodon-ui';
 import {
   DataSet,
@@ -30,6 +31,7 @@ import {
 } from 'choerodon-ui/pro';
 import { action } from 'mobx';
 import moment from 'moment';
+import { createRoot } from 'react-dom/client';
 
 // 导出配置
 configure({
@@ -593,5 +595,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

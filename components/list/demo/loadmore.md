@@ -14,9 +14,11 @@ title:
 Load more list with `loadMore` property.
 
 ```jsx
+import React from 'react';
 import { List, Avatar, Button, Spin } from 'choerodon-ui';
 
 import reqwest from 'reqwest';
+import { createRoot } from 'react-dom/client';
 
 const fakeDataUrl = 'https://randomuser.me/api/?results=5&inc=name,gender,email,nat&noinfo';
 
@@ -105,7 +107,7 @@ class LoadMoreList extends React.Component {
   }
 }
 
-ReactDOM.render(<LoadMoreList />, mountNode);
+createRoot(document.getElementById('container')).render(<LoadMoreList />);
 ```
 
 ```css

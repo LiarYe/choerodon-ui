@@ -15,9 +15,9 @@ Basic usage example.
 
 ````jsx
 import { Output } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
-  <Output value="hello" />,
-  mountNode
+createRoot(document.getElementById('container')).render(
+  <Output value="hello" />
 );
 ````

@@ -17,8 +17,9 @@ Use `row-flex` define `flex` layout, its child elements depending on the value o
 
 ```jsx
 import { Row, Col } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <p>sub-element align left</p>
     <Row type="flex" justify="start">
@@ -59,7 +60,6 @@ ReactDOM.render(
       <Col span={4}>col-4</Col>
       <Col span={4}>col-4</Col>
     </Row>
-  </div>,
-  mountNode,
+  </div>
 );
 ```

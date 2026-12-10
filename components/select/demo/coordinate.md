@@ -18,7 +18,9 @@ Coordinating the selection of provinces and cities is a common use case and demo
 Using the [Cascader](/components/cascader) component is strongly recommended instead as it is more flexible and capable.
 
 ```jsx
+import React from 'react';
 import { Select } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const Option = Select.Option;
 
@@ -73,5 +75,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

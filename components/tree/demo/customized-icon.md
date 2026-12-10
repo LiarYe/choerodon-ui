@@ -15,7 +15,9 @@ title:
 You can customize icons for different nodes by styles override.
 
 ```jsx
+import React from 'react';
 import { Tree, Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const TreeNode = Tree.TreeNode;
 
@@ -48,7 +50,7 @@ class Demo extends React.Component {
   }
 }
 
-ReactDOM.render(<Demo />, mountNode);
+createRoot(document.getElementById('container')).render(<Demo />);
 ```
 
 ```css

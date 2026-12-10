@@ -22,6 +22,7 @@ Keyboard and mouse can be used for providing or changing data.
 | addonBefore | The label text displayed before (on the left side of) the input field. | string\|ReactNode |  |
 | defaultValue | The initial input content | string |  |
 | disabled | Whether the input is disabled. | boolean | false |
+| showPasswordEye | Only applies to `type="password"`. `false` hides the icon, `true` or `hold` reveals the password while the icon is held, and `nohold` toggles visibility on click. | `boolean \| 'hold' \| 'nohold'` | false |
 | id | The ID for input | string |  |
 | prefix | The prefix icon for the Input. | string\|ReactNode |  |
 | size | The size of the input box. Note: in the context of a form, the `large` size is used. Available: `large` `default` `small` | string | `default` |
@@ -36,13 +37,13 @@ Keyboard and mouse can be used for providing or changing data.
 > When `Input` is used in a `Form.Item` context, if the `Form.Item` has the `id` and `options` props defined
 > then `value`, `defaultValue`, and `id` props of `Input` are automatically set.
 
-The rest of the props of Input are exactly the same as the original [input](https://facebook.github.io/react/docs/events.html#supported-events).
+The rest of the props of Input are exactly the same as the original [input](https://react.dev/reference/react-dom/components/input#props).
 
 ### Input.TextArea
 
 | Property | Description | Type | Default |
 | -------- | ----------- | ---- | ------- |
-| autosize | Height autosize feature, can be set to `true|false` or an object `{ minRows: 2, maxRows: 6 }` | boolean\|object | false |
+| autosize | Height autosize feature, can be set to `true`, `false`, or an object of the form `{ minRows: 2, maxRows: 6 }` | boolean\|object | false |
 | defaultValue | The initial input content | string |  |
 | value | The input content value | string |  |
 | onPressEnter | The callback function that is triggered when Enter key is pressed. | function(e) |  |

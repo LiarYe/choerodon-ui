@@ -15,6 +15,7 @@ In the various types of information modal dialog, only one button to close dialo
 
 ```jsx
 import { Modal, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 function info() {
   Modal.info({
@@ -50,13 +51,12 @@ function warning() {
   });
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Button onClick={info}>Info</Button>
     <Button onClick={success}>Success</Button>
     <Button onClick={error}>Error</Button>
     <Button onClick={warning}>Warning</Button>
-  </div>,
-  mountNode,
+  </div>
 );
 ```

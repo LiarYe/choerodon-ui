@@ -14,7 +14,9 @@ title:
 Show the dynamic switching mode (between 'inline' and 'vertical').
 
 ```jsx
+import React from 'react';
 import { Menu, Icon, Switch } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const { SubMenu } = Menu;
 
@@ -86,5 +88,5 @@ class Sider extends React.Component {
   }
 }
 
-ReactDOM.render(<Sider />, mountNode);
+createRoot(document.getElementById('container')).render(<Sider />);
 ```

@@ -17,14 +17,14 @@ Dashboard Progress.
 
 ````jsx
 import { Progress } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Progress value={75} type="dashboard" />
     <Progress value={100} type="dashboard" status="success" />
     <Progress value={25} type="dashboard" status="exception" />
-  </div>,
-  mountNode
+  </div>
 );
 
 ````

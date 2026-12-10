@@ -14,7 +14,9 @@ title:
 You can sort up and down, and customize the up and down buttons.
 
 ```jsx
+import React from 'react';
 import { Transfer } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const mockData = [];
 for (let i = 0; i < 20; i++) {
@@ -49,5 +51,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

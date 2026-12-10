@@ -15,6 +15,7 @@ Basic usage example.
 
 ````jsx
 import { PercentField, Row, Col } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const handleChange = (value, oldValue) => {
   console.log('[newValue]', value, '[oldValue]', oldValue);
@@ -43,8 +44,7 @@ const App = () => {
   );
 };
 
-ReactDOM.render(
-  <App />,
-  mountNode
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````

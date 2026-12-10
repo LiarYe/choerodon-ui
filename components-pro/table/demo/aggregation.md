@@ -14,6 +14,7 @@ title:
 Aggregation View.
 
 ```jsx
+import React from 'react';
 import moment from 'moment';
 import {
   DataSet,
@@ -27,6 +28,7 @@ import {
   Row,
   Col,
 } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { Column } = Table;
 
@@ -441,5 +443,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

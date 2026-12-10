@@ -23,7 +23,7 @@ title: Upload
 | --- | --- | --- | --- |
 | accept | 接受上传的文件类型, 详见 [input accept Attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#attr-accept) | string | 无 |
 | action | 必选参数, 上传的地址 | string | 无 |
-| beforeUpload | 上传文件之前的钩子，参数为上传的文件，若返回 `false` 则停止上传。支持返回一个 Promise 对象，Promise 对象 reject 时则停止上传，resolve 时开始上传。**注意：IE9 不支持该方法**。 | (file, fileList) => `boolean | Promise` | 无 |
+| beforeUpload | 上传前调用，参数为当前文件及本次上传的文件列表。同步返回 `false` 或返回拒绝的 Promise 时停止上传；Promise 成功兑现时继续上传，若兑现值为 `File` 或 `Blob` 则上传该值，否则上传原文件。**注意：IE9 不支持该方法**。 | `(file, fileList) => boolean \| PromiseLike<any>` | 无 |
 | customRequest | 通过覆盖默认的上传行为，可以自定义自己的上传实现 | Function | 无 |
 | data | 上传所需参数或返回上传参数的方法 | object\|function(file) | 无 |
 | defaultFileList | 默认已经上传的文件列表 | object\[] | 无 |
@@ -40,7 +40,7 @@ title: Upload
 | withCredentials | 上传请求时是否携带 cookie | boolean | false |
 | onChange | 上传文件改变时的状态，详见 [onChange](#onChange) | Function | 无 |
 | onPreview | 点击文件链接或预览图标时的回调 | Function(file) | 无 |
-| onRemove   | 点击移除文件时的回调，返回值为 false 时不移除。支持返回一个 Promise 对象，Promise 对象 resolve(false) 或 reject 时不移除。               | Function(file): `boolean | Promise` | 无   |
+| onRemove   | 点击移除文件时的回调，返回值为 false 时不移除。支持返回一个 Promise 对象，Promise 对象 resolve(false) 或 reject 时不移除。               | `(file: UploadFile) => boolean \| void`（运行时也支持 `Promise<boolean \| void>`） | 无   |
 | onSuccess   | 上传成功事件   | Function(response, file) | 无   |
 | onProgress   | 上传进度中事件   | Function({ percent }, file) | 无   |
 | onError   | 上传失败事件   | Function(error, response, file) | 无   |

@@ -16,6 +16,7 @@ Tree With Line
 ```jsx
 import { useState } from 'react';
 import { Tree, Switch, Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const treeData = [
   {
@@ -160,5 +161,5 @@ const Demo = () => {
   );
 };
 
-ReactDOM.render(<Demo />, mountNode);
+createRoot(document.getElementById('container')).render(<Demo />);
 ```

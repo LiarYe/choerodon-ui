@@ -14,6 +14,7 @@ title:
 Grid layout.
 
 ```jsx
+import React from 'react';
 import {
   DataSet,
   Form,
@@ -32,6 +33,7 @@ import {
   Col,
 } from 'choerodon-ui/pro';
 import { observer } from 'mobx-react';
+import { createRoot } from 'react-dom/client';
 
 const { Option } = Select;
 const { FormVirtualGroup } = Form;
@@ -190,8 +192,7 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode,
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ```

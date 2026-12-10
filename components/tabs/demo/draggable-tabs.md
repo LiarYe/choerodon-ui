@@ -13,7 +13,7 @@ title:
 
 Use renderTabBar property and dnd-kit to make tabs draggable.
 
-```jsx
+```tsx
 import { DndContext, PointerSensor, useSensor, DragEndEvent } from '@dnd-kit/core';
 import {
   arrayMove,
@@ -25,6 +25,7 @@ import { CSS } from '@dnd-kit/utilities';
 import React, { useState } from 'react';
 import { Tabs } from 'choerodon-ui';
 import { TextField } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 interface DraggableTabPaneProps extends React.HTMLAttributes<HTMLDivElement> {
   'data-node-key': string;
@@ -138,8 +139,7 @@ const App: React.FC = () => {
   );
 };
 
-ReactDOM.render(
-  <App />,
-  mountNode,
+createRoot(document.getElementById('container')!).render(
+  <App />
 );
 ```

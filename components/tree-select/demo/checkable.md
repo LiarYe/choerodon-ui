@@ -14,7 +14,9 @@ title:
 Multiple and checkable.
 
 ```jsx
+import React from 'react';
 import { TreeSelect } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const SHOW_PARENT = TreeSelect.SHOW_PARENT;
 
@@ -81,5 +83,5 @@ class Demo extends React.Component {
   }
 }
 
-ReactDOM.render(<Demo />, mountNode);
+createRoot(document.getElementById('container')).render(<Demo />);
 ```

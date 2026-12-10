@@ -15,14 +15,15 @@ A basic card containing a title, content and an extra corner content.
 
 ````jsx
 import { Card } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Card title="Card title" extra={<a href="#">More</a>} style={{ width: 300 }}>
     <p>Card content</p>
     <p>Card content</p>
     <p>Card content</p>
-  </Card>,
-  mountNode);
+  </Card>
+);
 ````
 
 <style>

@@ -17,8 +17,9 @@ By using `push` and`pull` class you can easily change column order.
 
 ```jsx
 import { Row, Col } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Row>
       <Col span={18} push={6}>
@@ -28,7 +29,6 @@ ReactDOM.render(
         col-6 col-pull-18
       </Col>
     </Row>
-  </div>,
-  mountNode,
+  </div>
 );
 ```

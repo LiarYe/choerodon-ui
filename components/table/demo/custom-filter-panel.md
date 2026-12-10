@@ -14,7 +14,9 @@ title:
 Implement a customized column search example via `filterDropdown`, `filterDropdownVisible` and `filterDropdownVisibleChange`.
 
 ```jsx
+import React from 'react';
 import { Table, Input, Button, Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const data = [
   {
@@ -98,7 +100,7 @@ class App extends React.Component {
         filterDropdown: (
           <div className="custom-filter-dropdown">
             <Input
-              ref={ele => (this.searchInput = ele)}
+              ref={ele => { this.searchInput = ele; }}
               placeholder="Search name"
               value={this.state.searchText}
               onChange={this.onInputChange}
@@ -148,7 +150,7 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```
 
 ```css

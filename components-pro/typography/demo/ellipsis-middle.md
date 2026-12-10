@@ -16,6 +16,7 @@ You can ellipsis content from middle by customize `ellipsis={{ suffix: ... }}`.
 ```jsx
 import React from 'react'
 import { Typography } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { Text } = Typography;
 
@@ -29,12 +30,11 @@ const EllipsisMiddle = ({ suffixCount, children }) => {
   );
 };
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <EllipsisMiddle suffixCount={12}>
     In the process of internal desktop applications development, many different design specs and
     implementations would be involved, which might cause designers and developers difficulties and
     duplication and reduce the efficiency of development.
-  </EllipsisMiddle>,
-  mountNode,
+  </EllipsisMiddle>
 );
 ```

@@ -15,6 +15,7 @@ Customize the response handler, including success and failure. This will overrid
 
 ```jsx
 import { Upload, message } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 
 const props = {
@@ -29,10 +30,9 @@ const props = {
   onUploadError: (error, response, file) => console.log(error, response, file),
 };
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Upload {...props} />
-  </div>,
-  mountNode,
+  </div>
 );
 ```

@@ -273,10 +273,10 @@
     "test-all-skip": "sh ./scripts/test-all.sh --skip",
     "lint": "npm run lint:script && npm run lint:demo && npm run lint:style",
     "lint:tsc": "npm run tsc",
-    "lint:script": "eslint **/*.{js,jsx,ts,tsx} --ext '.js,.jsx,.ts,.tsx'",
+    "lint:script": "eslint . --ext .js,.jsx,.ts,.tsx",
     "lint:md": "remark components/",
     "lint:demo": "cross-env RUN_ENV=DEMO eslint components/*/demo/*.md --ext '.md'",
-    "lint:style": "stylelint {site,components,components-pro}/**/*.less --syntax less",
+    "lint:style": "stylelint {site-new/src,components,components-pro}/**/*.less --syntax less",
     "lint-fix": "npm run lint-fix:script && npm run lint-fix:demo && npm run lint-fix:style",
     "lint-fix:script": "npm run lint:script -- --fix",
     "lint-fix:demo": "npm run lint:demo -- --fix",
@@ -287,14 +287,9 @@
     "tsc": "tsc --noEmit",
     "start": "npm --prefix site-new run start --",
     "site": "npm --prefix site-new run build --",
-    "start:legacy": "cross-env NODE_ENV=development BROWSER=chrome node ./site/legacy-build/start.js start",
-    "site:legacy": "cross-env NODE_ENV=production node ./site/legacy-build/start.js build --ssr",
     "site-with-test": "npm run site && jest choerodon-ui --notify --config=.jest.js --no-cache --coverage",
     "site-dev": "npm --prefix site-new run build --",
-    "install:legacy": "node ./site/legacy-build/install.js",
-    "install:site-new": "npm --prefix site-new run install:site",
-    "start:new": "npm --prefix site-new run start --",
-    "site:new": "npm --prefix site-new run build --",
+    "install:site-new": "cd site-new && npm run install:site",
     "site:new:check": "npm --prefix site-new run check --",
     "predeploy": "npm run site",
     "deploy": "gh-pages -d _site-new",
@@ -313,7 +308,7 @@
     "**/*.{js,jsx,ts,tsx}": [
       "npm run lint:script"
     ],
-    "{site,components,components-pro}/**/*.less": [
+    "{site-new/src,components,components-pro}/**/*.less": [
       "npm run lint:style"
     ],
     "components/*/demo/*.md": [

@@ -14,7 +14,9 @@ title:
 Basic modal.
 
 ````jsx
+import React from 'react';
 import { Modal, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 class App extends React.Component {
   state = { visible: false }
@@ -59,7 +61,7 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ````
 
 <style>

@@ -14,8 +14,10 @@ title:
 Asynchronous lazy loading implementation, concerns: 1.icon rendering problem, 2.onExpand event trigger，parent paging
 
 ```jsx
+import React from 'react';
 import { DataSet, Table, Button, Icon } from 'choerodon-ui/pro';
 import axios from 'axios';
+import { createRoot } from 'react-dom/client';
 
 const { Column } = Table;
 
@@ -83,7 +85,7 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```
 ````css
   /* 隐藏图标 */

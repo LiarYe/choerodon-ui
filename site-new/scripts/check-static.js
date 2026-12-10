@@ -1,3 +1,4 @@
+/* eslint-disable no-await-in-loop, no-console -- Static checks intentionally await requests and report progress in sequence. */
 const { existsSync, promises: fs } = require('fs');
 const http = require('http');
 const os = require('os');
@@ -10,7 +11,7 @@ const WebSocket = require('ws');
 const { getInputs } = require('./parse-docs');
 
 const output = path.resolve(__dirname, '../../_site-new');
-const base = '/choerodon-ui/';
+const base = `${(process.env.SITE_BASE || '/choerodon-ui/').replace(/\/$/, '')}/`;
 const apiRoutes = ['/components/configure#API', '/components-pro/data-set-cn/#Field-Props'];
 const keyRoutes = ['/', '/index-en', '/index-cn', '/docs/react/introduce', '/docs/react/introduce-cn',
   '/components/button/', '/components/button-cn/', '/components-pro/data-set/', '/components-pro/data-set-cn/',
@@ -94,7 +95,9 @@ async function check(origin) {
   const pages = new Set();
   const resources = new Map();
   const missing = `${base}__static_check_missing__`;
-  for (const url of [missing, `${missing}.js`, '/index.html']) {
+  const missingPaths = [missing, `${missing}.js`];
+  if (base !== '/') missingPaths.push('/index.html');
+  for (const url of missingPaths) {
     const response = await fetch(`${origin}${url}`);
     if (response.status !== 404) errors.add(`${url} 应返回 404，实际 ${response.status}`);
     await response.text();
@@ -284,7 +287,7 @@ async function runBrowserChecks(origin, send) {
   const expect = (label, expression) => waitFor(label, () => evaluate(expression));
   const show = (label, expression) => expect(label, visible(expression));
   // Keep the origin, deployment prefix and fragment exact; the router normalizes trailing slashes.
-  const locationIs = (route) => `location.href.replace(/\\/(?=[?#]|$)/, '') === ${quote(url(route).replace(/\/(?=[?#]|$)/, ''))}`;
+  const locationIs = (route, href = 'location.href') => `(${href})?.replace(/\\/(?=[?#]|$)/, '') === ${quote(url(route).replace(/\/(?=[?#]|$)/, ''))}`;
 
   async function click(label, expression) {
     // The element is scoped to a rendered preview, article, or frame, never to the source code panel.
@@ -330,24 +333,27 @@ async function runBrowserChecks(origin, send) {
     }
   }
 
-  await step('中文首页 → 英文首页 → 中文首页 → 中文介绍 → 英文介绍 → 中文介绍', async () => {
+  await step('英文兼容首页、默认英文首页及首页和介绍页语言切换', async () => {
+    const englishHome = matching('main.c7n-home[lang="en-US"] h2', 'Choerodon UI Features');
+    await navigate('/index-en');
+    await show('英文兼容首页正文', englishHome);
     await navigate('/');
-    await show('中文首页正文', matching('main.c7n-home[lang="zh-CN"] h2', 'Choerodon UI 特性'));
-    await click('从首页切换英文', matching('header nav a', 'English'));
-    await expect('英文首页 URL', locationIs('/index-en'));
-    await show('英文首页正文', matching('main.c7n-home[lang="en-US"] h2', 'Choerodon UI Features'));
+    await show('默认英文首页正文', englishHome);
     await click('从首页切换中文', matching('header nav a', '简体中文'));
-    await expect('中文首页 URL', locationIs('/'));
-    await show('切回中文首页正文', matching('main.c7n-home[lang="zh-CN"] h2', 'Choerodon UI 特性'));
-    await click('开始使用链接', matching('main.c7n-home a', '开始使用'));
-    await expect('中文介绍 URL', locationIs('/docs/react/introduce-cn'));
-    await show('中文介绍正文', matching(`${article}[lang="zh-CN"] .markdown h2`, '安装'));
-    await click('从介绍切换英文', matching('header nav a', 'English'));
+    await expect('中文首页 URL', locationIs('/index-cn'));
+    await show('中文首页正文', matching('main.c7n-home[lang="zh-CN"] h2', 'Choerodon UI 特性'));
+    await click('从首页切回英文', matching('header nav a', 'English'));
+    await expect('切回默认英文首页 URL', locationIs('/'));
+    await show('切回默认英文首页正文', englishHome);
+    await click('Getting Started 链接', matching('main.c7n-home a', 'Getting Started'));
     await expect('英文介绍 URL', locationIs('/docs/react/introduce'));
     await show('英文介绍正文', matching(`${article}[lang="en-US"] .markdown h2`, 'Installation'));
-    await click('从介绍切回中文', matching('header nav a', '简体中文'));
-    await expect('切回中文介绍 URL', locationIs('/docs/react/introduce-cn'));
-    await show('切回中文介绍正文', matching(`${article}[lang="zh-CN"] .markdown h2`, '安装'));
+    await click('从介绍切换中文', matching('header nav a', '简体中文'));
+    await expect('中文介绍 URL', locationIs('/docs/react/introduce-cn'));
+    await show('中文介绍正文', matching(`${article}[lang="zh-CN"] .markdown h2`, '安装'));
+    await click('从介绍切回英文', matching('header nav a', 'English'));
+    await expect('切回英文介绍 URL', locationIs('/docs/react/introduce'));
+    await show('切回英文介绍正文', matching(`${article}[lang="en-US"] .markdown h2`, 'Installation'));
   });
 
   await step('窄屏首页 Logo 与主导航', async () => {
@@ -424,6 +430,7 @@ async function runBrowserChecks(origin, send) {
       const caption = toggle?.closest('.c7n-demo-caption');
       const code = source?.querySelector('pre code');
       return toggle?.getAttribute('aria-expanded') === 'true' && ${visible('code')} && code.textContent.includes("from 'choerodon-ui'")
+        && code.textContent.includes("from 'react-dom/client'") && code.textContent.includes('createRoot(')
         && code.querySelector('.token.keyword') && caption.nextElementSibling === source
         && source.getBoundingClientRect().top >= caption.getBoundingClientRect().bottom - 1
         && getComputedStyle(caption.querySelector('h3')).whiteSpace === 'nowrap';
@@ -534,7 +541,7 @@ async function runBrowserChecks(origin, send) {
       const href = ${inner}?.URL;
       if (!href) return false;
       const child = new URL(href);
-      return child.origin + child.pathname === ${quote(url(route))} && child.searchParams.get('inner') === '1';
+      return ${locationIs(route, 'child.origin + child.pathname')} && child.searchParams.get('inner') === '1';
     })()`);
     await click('子 iframe Open 按钮', matching('main.c7n-iframe-content button', 'Open', inner));
     await show('外层文档中的弹窗标题', title);
@@ -548,7 +555,7 @@ async function runBrowserChecks(origin, send) {
     const alert = `main.c7n-iframe-content#${id} .c7n-alert`;
     await navigate('/components/alert/');
     await reveal(id);
-    await expect('普通 iframe 加载静态路由', `${inner}?.URL?.split('?')[0] === ${quote(url(route))}`);
+    await expect('普通 iframe 加载静态路由', locationIs(route, `${inner}?.URL?.split('?')[0]`));
     const warning = matching(`${alert} .c7n-alert-message`, 'Warning text', inner);
     await show('iframe 公告实际渲染', warning);
     await click('关闭可关闭公告', query(`${alert} .c7n-alert-close-icon`, inner));
@@ -564,7 +571,7 @@ async function main() {
     throw new Error(`缺少 ${output} 的首页。先完成 npm --prefix site-new run build。`);
   }
   const port = Number(process.env.STATIC_PORT || (process.argv.includes('--serve') ? 4173 : 0));
-  await new Promise((resolve, reject) => server.once('error', reject).listen(port, '127.0.0.1', resolve));
+  await new Promise((resolve, reject) => { server.once('error', reject).listen(port, '127.0.0.1', resolve); });
   const origin = `http://127.0.0.1:${server.address().port}`;
   console.log(`无 fallback 静态服务 ${origin}${base}`);
   if (process.argv.includes('--serve')) return;

@@ -17,8 +17,6 @@ We provide semantic name for every icon, and naming rules are as follows:
 
 > `?` means is optional.
 
-See more design detail at [here](/docs/spec/icon).
-
 ## How To Use
 
 Use tag `<Icon />` to create an icon and set its type in the type prop, for example:

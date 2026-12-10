@@ -14,6 +14,7 @@ title:
 Advanced Group.
 
 ```jsx
+import React from 'react';
 import {
   useDataSet,
   Table,
@@ -27,6 +28,7 @@ import {
   Button,
 } from 'choerodon-ui/pro';
 import { action } from 'mobx';
+import { createRoot } from 'react-dom/client';
 
 const { Option } = SelectBox;
 
@@ -614,5 +616,5 @@ const App = () => {
   );
 };
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

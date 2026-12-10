@@ -17,6 +17,7 @@ The watermark component is implemented as a pre watermark by default, that is, i
 import React from 'react';
 import { WaterMark } from 'choerodon-ui';
 import { Table, DataSet } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 class App extends React.Component {
   userDs = new DataSet({
@@ -78,7 +79,7 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(
-  <App />, 
-  mountNode);
+createRoot(document.getElementById('container')).render(
+  <App />
+);
 ````

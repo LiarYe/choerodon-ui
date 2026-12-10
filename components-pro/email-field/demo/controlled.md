@@ -14,7 +14,9 @@ title:
 Controlled TextField
 
 ````jsx
+import React from 'react';
 import { EmailField } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 class App extends React.Component {
   constructor(props) {
@@ -40,8 +42,7 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````

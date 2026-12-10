@@ -16,8 +16,9 @@ Avatar group display.
 ```tsx
 import React from 'react';
 import { Avatar,Divider, Tooltip } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')!).render(
   <>
     <Avatar.Group>
       <Avatar src="https://zos.alipayobjects.com/rmsportal/ODTLcjxAfvqbxHnVXCYX.png" />
@@ -61,5 +62,6 @@ ReactDOM.render(
       </Tooltip>
       <Avatar style={{ backgroundColor: '#1890ff' }} icon="event_available-o" />
     </Avatar.Group>
-  </>, mountNode)
+  </>
+);
 ```

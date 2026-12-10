@@ -15,10 +15,11 @@ The simplest usage for short messages.
 
 ````jsx
 import { Alert } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
-  <Alert message="Success Text" type="success" />,
-  mountNode);
+createRoot(document.getElementById('container')).render(
+  <Alert message="Success Text" type="success" />
+);
 ````
 
 <style>

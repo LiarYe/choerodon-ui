@@ -15,10 +15,11 @@ Disabled a tab.
 
 ```jsx
 import { Tabs } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const TabPane = Tabs.TabPane;
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Tabs defaultActiveKey="1">
     <TabPane tab="Tab 1" key="1">
       Tab 1
@@ -29,7 +30,6 @@ ReactDOM.render(
     <TabPane tab="Tab 3" key="3">
       Tab 3
     </TabPane>
-  </Tabs>,
-  mountNode,
+  </Tabs>
 );
 ```

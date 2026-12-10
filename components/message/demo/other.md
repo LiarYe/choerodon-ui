@@ -15,6 +15,7 @@ Messages of success, error and warning types.
 
 ````jsx
 import { message, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 message.config({
   top: '24px',
@@ -32,13 +33,13 @@ const warning = () => {
   message.warning('This is message of warning');
 };
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Button onClick={success}>Success</Button>
     <Button onClick={error}>Error</Button>
     <Button onClick={warning}>Warning</Button>
-  </div>,
-  mountNode);
+  </div>
+);
 ````
 
 <style>

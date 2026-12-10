@@ -14,8 +14,10 @@ title:
 support bigNumber.
 
 ````jsx
+import React from 'react';
 import { DataSet, NumberField, Form } from 'choerodon-ui/pro';
 import BigNumber from 'bignumber.js';
+import { createRoot } from 'react-dom/client';
 
 function handleDataSetChange({ record, name, value, oldValue }) {
   console.log('[dataset newValue]', value, '[oldValue]', oldValue, `[record.get('${name}')]`, record.get(name));
@@ -78,8 +80,7 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(
-  <App/>,
-  mountNode
+createRoot(document.getElementById('container')).render(
+  <App/>
 );
 ````

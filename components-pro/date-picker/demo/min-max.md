@@ -14,6 +14,7 @@ title:
 Specify Max value and Min value.
 
 ```jsx
+import React from 'react';
 import {
   DataSet,
   DatePicker,
@@ -26,6 +27,7 @@ import {
 import { ViewMode } from 'choerodon-ui/pro/lib/date-picker/enum';
 import moment from 'moment';
 import { observer } from 'mobx-react';
+import { createRoot } from 'react-dom/client';
 
 function filterDate(currentDate, selected, mode) {
   // currentDate 配合 mode，限制只能选择每周二
@@ -179,5 +181,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

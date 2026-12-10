@@ -15,13 +15,13 @@ Loading.
 
 ```jsx
 import { Progress } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Progress type="loading" size="small" />
     <Progress type="loading" status="success" />
     <Progress type="loading" size="large" status="exception" />
-  </div>,
-  mountNode,
+  </div>
 );
 ```

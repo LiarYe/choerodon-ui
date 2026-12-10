@@ -14,7 +14,9 @@ title:
 By configuring the dragable property, the Tree component as a whole is dragged, a single tree node is dragged, and the drag icon is controlled.
 
 ````jsx
+import React from 'react';
 import { DataSet, Tree, SelectBox, Form } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { Option } = SelectBox;
 
@@ -159,8 +161,7 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````

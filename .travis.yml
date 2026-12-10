@@ -10,7 +10,7 @@ env:
   - TEST_TYPE=test:es
   - TEST_TYPE=test:dom
   - TEST_TYPE=test:node
-  - TEST_TYPE=bisheng:build
+  - TEST_TYPE=site:build
 
 install: npm ci --strict-peer-deps
 

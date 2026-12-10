@@ -14,7 +14,9 @@ title:
 Modify matching method.For example, case insensitive
 
 ````jsx
+import React from 'react';
 import { AutoComplete, DataSet } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const matcher=(value,inputText)=>{
   return value.toLocaleLowerCase().includes(inputText.toLocaleLowerCase())
@@ -50,8 +52,7 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode,
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````

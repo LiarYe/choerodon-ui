@@ -14,8 +14,10 @@ title:
 A basic calendar component with Year/Month switch.
 
 ````jsx
+import React from 'react';
 import { Calendar, Alert } from 'choerodon-ui';
 import moment from 'moment';
+import { createRoot } from 'react-dom/client';
 
 class App extends React.Component {
   state = {
@@ -45,5 +47,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ````

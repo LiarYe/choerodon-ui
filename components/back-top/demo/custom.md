@@ -15,8 +15,9 @@ You can customize the style of the button, just note the size limit: no more tha
 
 ```jsx
 import { BackTop } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <BackTop>
       <div className="c7n-back-top-inner">UP</div>
@@ -24,8 +25,7 @@ ReactDOM.render(
     Scroll down to see the bottom-right
     <strong style={{ color: '#1088e9' }}> blue </strong>
     button.
-  </div>,
-  mountNode,
+  </div>
 );
 ```
 

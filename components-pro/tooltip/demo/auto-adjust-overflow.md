@@ -16,6 +16,7 @@ Adjust popup placement automatically when popup is invisible
 
 ````jsx
 import { Tooltip, Button } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const wrapStyles = {
   overflow: 'hidden',
@@ -24,7 +25,7 @@ const wrapStyles = {
   border: '1px solid #e9e9e9',
 };
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div style={wrapStyles}>
     <Tooltip placement="left" title="Prompt Text" getPopupContainer={trigger => trigger.parentElement}>
       <Button>Adjust automatically / 自动调整</Button>
@@ -33,6 +34,6 @@ ReactDOM.render(
     <Tooltip placement="left" title="Prompt Text" getPopupContainer={trigger => trigger.parentElement} autoAdjustOverflow={false}>
       <Button>Ingore / 不处理</Button>
     </Tooltip>
-  </div>,
-  mountNode);
+  </div>
+);
 ````

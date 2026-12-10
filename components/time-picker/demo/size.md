@@ -16,12 +16,13 @@ The input box comes in three sizes. large is used in the form, while the medium 
 ````jsx
 import { TimePicker } from 'choerodon-ui';
 import moment from 'moment';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <TimePicker defaultValue={moment('12:08:23', 'HH:mm:ss')} size="large" />
     <TimePicker defaultValue={moment('12:08:23', 'HH:mm:ss')} />
     <TimePicker defaultValue={moment('12:08:23', 'HH:mm:ss')} size="small" />
-  </div>,
-  mountNode);
+  </div>
+);
 ````

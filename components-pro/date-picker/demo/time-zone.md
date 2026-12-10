@@ -16,9 +16,11 @@ across: true
 show time zone.
 
 ```jsx
+import React from 'react';
 import { configure } from 'choerodon-ui';
 import { Form, TimePicker, DateTimePicker, Row, Col, SelectBox } from 'choerodon-ui/pro';
 import moment from 'moment';
+import { createRoot } from 'react-dom/client';
 
 const { Option } = SelectBox;
 
@@ -41,5 +43,5 @@ const App = () => {
   );
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

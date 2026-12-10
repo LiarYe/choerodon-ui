@@ -14,6 +14,7 @@ title:
 Bind DataSet.
 
 ```jsx
+import React from 'react';
 import {
   DataSet,
   Form,
@@ -29,6 +30,7 @@ import {
   Lov,
   Button,
 } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { Option } = Select;
 
@@ -148,5 +150,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

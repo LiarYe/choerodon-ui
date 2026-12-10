@@ -15,12 +15,13 @@ Basic usage example.
 
 ````jsx
 import { TextField, Row, Col, Tooltip } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 function log(value) {
   console.log('[basic]', value);
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Row gutter={10}>
     <Col span={8}>
       <TextField placeholder="请输入" onChange={log} showLengthInfo />
@@ -33,7 +34,6 @@ ReactDOM.render(
         <TextField value="不可用" disabled />
       </Tooltip>
     </Col>
-  </Row>,
-  mountNode
+  </Row>
 );
 ````

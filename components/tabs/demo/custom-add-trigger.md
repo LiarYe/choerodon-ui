@@ -14,7 +14,9 @@ title:
 Hide default plus icon, and bind event for customized trigger.
 
 ```jsx
+import React from 'react';
 import { Tabs, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const TabPane = Tabs.TabPane;
 
@@ -86,5 +88,5 @@ class Demo extends React.Component {
   }
 }
 
-ReactDOM.render(<Demo />, mountNode);
+createRoot(document.getElementById('container')).render(<Demo />);
 ```

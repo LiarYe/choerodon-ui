@@ -15,12 +15,13 @@ To show close button.
 
 ````jsx
 import { Alert } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const onClose = function (e) {
   console.log(e, 'I was closed.');
 };
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Alert
       message="Warning Text Warning Text Warning TextW arning Text Warning Text Warning TextWarning Text"
@@ -35,6 +36,6 @@ ReactDOM.render(
       closable
       onClose={onClose}
     />
-  </div>,
-  mountNode);
+  </div>
+);
 ````

@@ -14,7 +14,9 @@ title:
 Singleton.
 
 ````jsx
+import React from 'react';
 import { Tooltip, Row, Col } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const App = () => {
   const handleMouseEnter = React.useCallback((e) => Tooltip.show(e.target, {
@@ -34,7 +36,7 @@ const App = () => {
   )
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode);
+createRoot(document.getElementById('container')).render(
+  <App />
+);
 ````

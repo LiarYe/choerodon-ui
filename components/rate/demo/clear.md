@@ -15,12 +15,13 @@ Support set allow to clear star when click again.
 
 ````jsx
 import { Rate } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Rate defaultValue={3} /> allowClear: true
     <br />
     <Rate allowClear={false} defaultValue={3} /> allowClear: false
-  </div>,
-  mountNode);
+  </div>
+);
 ````

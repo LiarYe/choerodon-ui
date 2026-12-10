@@ -14,7 +14,9 @@ title:
 Customize Input Component
 
 ```jsx
+import React from 'react';
 import { AutoComplete, Input } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const { TextArea } = Input;
 
@@ -52,5 +54,5 @@ class Complete extends React.Component {
   }
 }
 
-ReactDOM.render(<Complete />, mountNode);
+createRoot(document.getElementById('container')).render(<Complete />);
 ```

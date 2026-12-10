@@ -15,6 +15,7 @@ Button View Mode. When disabled in this mode and the sub-element in the option i
 
 ```jsx
 import { SelectBox, Row, Col } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 function handleChange(value, oldValue) {
   console.log('[button new]', value, '[button old]', oldValue);
@@ -22,7 +23,7 @@ function handleChange(value, oldValue) {
 
 const { Option } = SelectBox;
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Row gutter={10}>
     <Col span={12}>
       <SelectBox mode="button" onChange={handleChange}>
@@ -38,7 +39,6 @@ ReactDOM.render(
         <Option value="wu">Wu</Option>
       </SelectBox>
     </Col>
-  </Row>,
-  mountNode,
+  </Row>
 );
 ```

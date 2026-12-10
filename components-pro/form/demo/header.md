@@ -15,6 +15,7 @@ Form Header.
 
 ````jsx
 import { Form, TextField, Password, NumberField, EmailField, UrlField, DatePicker, Select, SelectBox, Button } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { Option } = Select;
 
@@ -25,7 +26,7 @@ function passwordValidator(value, name, form) {
   return true;
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Form header="Custom Header">
     <TextField label="手机号" pattern="1[3-9]\d{9}" name="phone" required clearButton />
     <Password label="密码" name="password" required />
@@ -47,7 +48,6 @@ ReactDOM.render(
       <Button type="submit">注册</Button>
       <Button type="reset" style={{ marginLeft: 8 }}>重置</Button>
     </div>
-  </Form>,
-  mountNode
+  </Form>
 );
 ````

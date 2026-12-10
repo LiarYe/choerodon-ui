@@ -15,6 +15,7 @@ Cell renderer.
 
 ````jsx
 import { DatePicker } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 function dayRenderer(props, text, currentDate) {
   const dayInWeek = currentDate.get('d');
@@ -30,8 +31,7 @@ function cellRenderer(view) {
   }
 }
 
-ReactDOM.render(
-  <DatePicker placeholder="Select date" cellRenderer={cellRenderer} />,
-  mountNode
+createRoot(document.getElementById('container')).render(
+  <DatePicker placeholder="Select date" cellRenderer={cellRenderer} />
 );
 ````

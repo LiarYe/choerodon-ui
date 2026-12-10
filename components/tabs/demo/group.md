@@ -14,7 +14,9 @@ title:
 Grouping.
 
 ```jsx
+import React from 'react';
 import { Tabs, Radio } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const TabPane = Tabs.TabPane;
 const TabGroup = Tabs.TabGroup;
@@ -58,8 +60,7 @@ const App = () => {
   )
 };
 
-ReactDOM.render(
-  <App />,
-  mountNode,
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ```

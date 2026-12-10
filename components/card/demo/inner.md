@@ -15,8 +15,9 @@ It can be placed inside the ordinary card to display the information of the mult
 
 ````jsx
 import { Card } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Card title="Card title">
     <p
       style={{
@@ -43,6 +44,6 @@ ReactDOM.render(
     >
       Inner Card content
     </Card>
-  </Card>,
-  mountNode);
+  </Card>
+);
 ````

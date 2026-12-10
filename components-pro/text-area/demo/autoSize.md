@@ -14,7 +14,9 @@ title:
 The `autoSize` property defaults to the fact that only the height changes automatically. In addition, `autoSize` can be set as an object, specifying the maximum and minimum number of rows and columns.
 
 ```jsx
+import React from 'react';
 import { TextArea } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 class App extends React.Component {
 
@@ -30,5 +32,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

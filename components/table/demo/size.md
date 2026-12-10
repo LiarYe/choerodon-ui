@@ -15,6 +15,7 @@ Three compacted table size: `default` `large` and `small`, `small` size is used 
 
 ````jsx
 import { Table } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const columns = [{
   title: 'Name',
@@ -43,14 +44,14 @@ const data = [{
   address: 'Sidney No. 1 Lake Park',
 }];
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <h4>Large size table</h4>
     <Table columns={columns} dataSource={data} size="large" />
     <h4>Small size table</h4>
     <Table columns={columns} dataSource={data} size="small" />
-  </div>,
-  mountNode);
+  </div>
+);
 ````
 
 <style>#components-table-demo-size h4 { margin-bottom: 16px; }</style>

@@ -17,10 +17,11 @@ Display the title and paragraph.
 ```jsx
 import React from 'react';
 import { Typography } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { Title, Paragraph, Text } = Typography;
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <>
     <Title>Introduction</Title>
     <Paragraph>
@@ -111,7 +112,6 @@ ReactDOM.render(
         </li>
       </ol>
     </Paragraph>
-  </>,
-  mountNode,
+  </>
 );
 ```

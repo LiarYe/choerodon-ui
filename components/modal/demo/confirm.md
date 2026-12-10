@@ -15,6 +15,7 @@ To use `confirm()` to popup a confirmation modal dialog.
 
 ```jsx
 import { Modal, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const confirm = Modal.confirm;
 
@@ -47,13 +48,12 @@ function showDeleteConfirm() {
   });
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Button onClick={showConfirm}>Confirm</Button>
     <Button onClick={showDeleteConfirm} type="dashed">
       Delete
     </Button>
-  </div>,
-  mountNode,
+  </div>
 );
 ```

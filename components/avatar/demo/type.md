@@ -15,8 +15,9 @@ Image, Icon and letter are supported, and the latter two kinds avatar can have c
 
 ````jsx
 import { Avatar } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Avatar icon="person" />
     <Avatar>U</Avatar>
@@ -24,8 +25,8 @@ ReactDOM.render(
     <Avatar src="https://zos.alipayobjects.com/rmsportal/ODTLcjxAfvqbxHnVXCYX.png" />
     <Avatar style={{ color: '#f56a00', backgroundColor: '#fde3cf' }}>U</Avatar>
     <Avatar style={{ backgroundColor: '#87d068' }} icon="user" />
-  </div>,
-  mountNode);
+  </div>
+);
 ````
 
 <style>

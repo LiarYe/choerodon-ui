@@ -15,6 +15,7 @@ The menu has multiple levels.
 
 ````jsx
 import { Menu, Dropdown, Icon, Button } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 const SubMenu = Menu.SubMenu;
 
 const menu = (
@@ -32,11 +33,11 @@ const menu = (
   </Menu>
 );
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Dropdown overlay={menu}>
     <Button>
       Cascading menu <Icon type="arrow_drop_down" />
     </Button>
-  </Dropdown>,
-  mountNode);
+  </Dropdown>
+);
 ````

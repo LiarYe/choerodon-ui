@@ -15,14 +15,14 @@ Use `renderer` property to override the default render process.
 
 ````jsx
 import { Output } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 function rendererOne(param) {
   const { text } = param;
   return <span style={{ color: 'red' }}>{text}</span>;
 }
 
-ReactDOM.render(
-  <Output value="hello" renderer={rendererOne} />,
-  mountNode
+createRoot(document.getElementById('container')).render(
+  <Output value="hello" renderer={rendererOne} />
 );
 ````

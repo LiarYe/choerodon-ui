@@ -15,12 +15,13 @@ You can add extra actions to the right of Tabs.
 
 ```jsx
 import { Tabs, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const TabPane = Tabs.TabPane;
 
 const operations = <Button>Extra Action</Button>;
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Tabs tabBarExtraContent={operations}>
     <TabPane tab="Tab 1" key="1">
       Content of tab 1
@@ -31,7 +32,6 @@ ReactDOM.render(
     <TabPane tab="Tab 3" key="3">
       Content of tab 3
     </TabPane>
-  </Tabs>,
-  mountNode,
+  </Tabs>
 );
 ```

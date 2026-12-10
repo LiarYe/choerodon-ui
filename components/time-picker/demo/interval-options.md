@@ -14,8 +14,9 @@ Show stepped options by `hourStep` `minuteStep` `secondStep`.
 
 ````jsx
 import { TimePicker } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
-  <TimePicker minuteStep={15} secondStep={10} />,
-  mountNode);
+createRoot(document.getElementById('container')).render(
+  <TimePicker minuteStep={15} secondStep={10} />
+);
 ````

@@ -15,8 +15,9 @@ You can show the total number of data by setting `showTotal`.
 
 ````jsx
 import { Pagination } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Pagination
       total={85}
@@ -35,6 +36,6 @@ ReactDOM.render(
       tiny={false}
       showSizeChanger={false}
     />
-  </div>,
-  mountNode);
+  </div>
+);
 ````

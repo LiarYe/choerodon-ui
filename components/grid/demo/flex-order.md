@@ -15,8 +15,9 @@ To change the element sort by Flex layout order.
 
 ```jsx
 import { Row, Col } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Row type="flex">
       <Col span={6} order={4}>
@@ -32,7 +33,6 @@ ReactDOM.render(
         4 col-order-1
       </Col>
     </Row>
-  </div>,
-  mountNode,
+  </div>
 );
 ```

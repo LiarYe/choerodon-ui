@@ -15,15 +15,15 @@ By setting like this: `<Steps size="small">`, you can get a mini version.
 
 ```jsx
 import { Steps } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const Step = Steps.Step;
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Steps size="small" current={1}>
     <Step title="Finished" />
     <Step title="In Progress" />
     <Step title="Waiting" />
-  </Steps>,
-  mountNode,
+  </Steps>
 );
 ```

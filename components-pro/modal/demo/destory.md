@@ -15,6 +15,7 @@ destroyAll Destroy all pop-up Modal boxes.
 
 ```jsx
 import { Modal, Button } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 function destroyAll() {
   Modal.destroyAll()
@@ -31,5 +32,5 @@ function destroyConfirm() {
   }
 }
 
-ReactDOM.render(<Button onClick={destroyConfirm}>Open</Button>, mountNode);
+createRoot(document.getElementById('container')).render(<Button onClick={destroyConfirm}>Open</Button>);
 ```

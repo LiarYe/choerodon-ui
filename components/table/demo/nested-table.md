@@ -16,6 +16,7 @@ Showing more detailed info of every row.
 ````jsx
 
 import { Table, Badge, Menu, Dropdown, Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const menu = (
   <Menu>
@@ -104,7 +105,7 @@ function NestedTable() {
   );
 }
 
-ReactDOM.render(<NestedTable />, mountNode);
+createRoot(document.getElementById('container')).render(<NestedTable />);
 ````
 
 ````css

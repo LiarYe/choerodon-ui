@@ -14,7 +14,9 @@ title:
 Basic usage example.
 
 ````jsx
+import React from 'react';
 import { RichText, Switch } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const style = { height: 200 };
 
@@ -37,8 +39,7 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode,
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````

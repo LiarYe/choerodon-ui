@@ -14,7 +14,9 @@ title:
 After users upload picture, the thumbnail will be shown in list. The upload button will disappear when count meets limitation.
 
 ````jsx
+import React from 'react';
 import { Upload, Icon, Modal } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 class PicturesWall extends React.Component {
   state = {
@@ -79,7 +81,7 @@ class PicturesWall extends React.Component {
   }
 }
 
-ReactDOM.render(<PicturesWall />, mountNode);
+createRoot(document.getElementById('container')).render(<PicturesWall />);
 ````
 
 ````css

@@ -14,7 +14,9 @@ title:
 Horizontal top navigation menu.
 
 ```jsx
+import React from 'react';
 import { Menu, Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const SubMenu = Menu.SubMenu;
 const MenuItemGroup = Menu.ItemGroup;
@@ -73,5 +75,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

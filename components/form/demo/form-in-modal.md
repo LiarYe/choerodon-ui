@@ -14,7 +14,9 @@ title:
 When user visit a page with a list of items, and want to create a new item. The page can popup a form in Modal, then let user fills in the form to create an item.
 
 ```jsx
+import React from 'react';
 import { Button, Modal, Form, Input, Radio } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const FormItem = Form.Item;
 
@@ -105,7 +107,7 @@ class CollectionsPage extends React.Component {
   }
 }
 
-ReactDOM.render(<CollectionsPage />, mountNode);
+createRoot(document.getElementById('container')).render(<CollectionsPage />);
 ```
 
 ```css

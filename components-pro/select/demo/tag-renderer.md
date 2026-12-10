@@ -14,8 +14,10 @@ title:
 Customize Tag render.
 
 ```jsx
+import React from 'react';
 import { Tag } from 'choerodon-ui';
 import { Icon, Select, Form, useDataSet } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { Option }  = Select;
 
@@ -103,5 +105,5 @@ const App = () => {
   );
 };
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

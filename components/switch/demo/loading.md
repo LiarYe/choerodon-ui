@@ -15,12 +15,13 @@ Mark a pending state of switch.
 
 ````jsx
 import { Switch } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Switch loading defaultChecked />
     <br />
     <Switch size="small" loading />
-  </div>,
-  mountNode);
+  </div>
+);
 ````

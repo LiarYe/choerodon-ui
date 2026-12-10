@@ -15,6 +15,7 @@ You can disable showing arrow icon by passing `showArrow={false}` to `CollapsePa
 
 ```jsx
 import { Collapse } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const Panel = Collapse.Panel;
 
@@ -28,7 +29,7 @@ const text = `
   it can be found as a welcome guest in many households across the world.
 `;
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Collapse defaultActiveKey={['1']} onChange={callback}>
     <Panel header="This is panel header with arrow icon" key="1" hidden>
       <p>{text}</p>
@@ -36,7 +37,6 @@ ReactDOM.render(
     <Panel showArrow={false} header="This is panel header with no arrow icon" key="2">
       <p>{text}</p>
     </Panel>
-  </Collapse>,
-  mountNode,
+  </Collapse>
 );
 ```

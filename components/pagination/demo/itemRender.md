@@ -15,6 +15,7 @@ Use text link for prev and next button.
 
 ````jsx
 import { Pagination } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 function itemRender(current, type, originalElement) {
   if (type === 'prev') {
@@ -26,7 +27,7 @@ function itemRender(current, type, originalElement) {
   return originalElement;
 }
 
-ReactDOM.render(
-  <Pagination tiny={false} showTotal={false} showSizeChanger={false} total={500} itemRender={itemRender} />,
-  mountNode);
+createRoot(document.getElementById('container')).render(
+  <Pagination tiny={false} showTotal={false} showSizeChanger={false} total={500} itemRender={itemRender} />
+);
 ````

@@ -14,7 +14,9 @@ title:
 Popup
 
 ````jsx
+import React from 'react';
 import { Attachment, Row, Col } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const App = () => {
   const [value, setValue] = React.useState();
@@ -45,8 +47,7 @@ const App = () => {
   );
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode,
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````

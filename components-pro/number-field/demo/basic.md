@@ -15,12 +15,13 @@ Basic usage example.
 
 ````jsx
 import { NumberField, Row, Col } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 function log(value) {
   console.log(value);
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Row gutter={10} style={{ marginBottom: 10 }}>
       <Col span={12}>
@@ -38,7 +39,6 @@ ReactDOM.render(
         <NumberField placeholder="step = 1.1, min = -0.3" onChange={log} step={1.1} min={-0.3} valueChangeAction="input" />
       </Col>
     </Row>
-  </div>,
-  mountNode
+  </div>
 );
 ````

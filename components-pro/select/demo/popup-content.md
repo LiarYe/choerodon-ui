@@ -14,8 +14,10 @@ title:
 Custom dropdown
 
 ```jsx
+import React from 'react';
 import { Select, Button, TextField, Form, DataSet } from 'choerodon-ui/pro';
 import { observer } from 'mobx-react-lite';
+import { createRoot } from 'react-dom/client';
 
 function handleChange(value, oldValue) {
   console.log('[basic new]', value, '[basic old]', oldValue);
@@ -101,5 +103,5 @@ const App = observer(() => {
   );
 });
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

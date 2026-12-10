@@ -15,18 +15,18 @@ Make sure that Radio has the same name property to implement the radio function.
 
 ````jsx
 import { Radio } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 function handleChange(value) {
   console.log('[basic]', value);
 document.addEventListener('click', {handleEvent(e){ console.log(e)}}, {capture:false, once:true})
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <form>
     <Radio name="base" value="A" onChange={handleChange} defaultChecked>A</Radio>
     <Radio name="base" value="B" onChange={handleChange}>B</Radio>
     <Radio name="base" value="C" onChange={handleChange}>C</Radio>
-  </form>,
-  mountNode
+  </form>
 );
 ````

@@ -15,8 +15,9 @@ Resizable.
 
 ````jsx
 import { TextArea, Row, Col } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Row gutter={10}>
     <Col span={8}>
       <TextArea placeholder="resize both" resize="both" cols={40} />
@@ -27,7 +28,6 @@ ReactDOM.render(
     <Col span={8}>
       <TextArea placeholder="resize horizontal" resize="horizontal" cols={40} />
     </Col>
-  </Row>,
-  mountNode
+  </Row>
 );
 ````

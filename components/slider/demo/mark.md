@@ -18,6 +18,7 @@ when `step` is null, users can only slide the thumbs onto marks.
 
 ````jsx
 import { Slider } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const marks = {
   0: '0°C',
@@ -31,7 +32,7 @@ const marks = {
   },
 };
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <h4>included=true</h4>
     <Slider marks={marks} defaultValue={37} />
@@ -45,8 +46,8 @@ ReactDOM.render(
 
     <h4>step=null</h4>
     <Slider marks={marks} step={null} defaultValue={37} />
-  </div>,
-  mountNode);
+  </div>
+);
 ````
 
 <style>

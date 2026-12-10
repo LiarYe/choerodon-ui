@@ -14,7 +14,9 @@ title:
 Render addon contents to timepicker panel's bottom.
 
 ````jsx
+import React from 'react';
 import { TimePicker, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 class TimePickerAddonDemo extends React.Component {
   state = { open: false };
@@ -40,5 +42,5 @@ class TimePickerAddonDemo extends React.Component {
   }
 }
 
-ReactDOM.render(<TimePickerAddonDemo />, mountNode);
+createRoot(document.getElementById('container')).render(<TimePickerAddonDemo />);
 ````

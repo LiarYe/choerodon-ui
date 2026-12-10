@@ -17,6 +17,7 @@ the notification box will never close automatically.
 
 ````jsx
 import { Button, notification } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const openNotification = () => {
   const args = {
@@ -27,7 +28,7 @@ const openNotification = () => {
   notification.open(args);
 };
 
-ReactDOM.render(
-  <Button type="primary" onClick={openNotification}>Open the notification box</Button>,
-  mountNode);
+createRoot(document.getElementById('container')).render(
+  <Button type="primary" onClick={openNotification}>Open the notification box</Button>
+);
 ````

@@ -22,7 +22,9 @@ Customized or third-party form controls can be used in Form, too. Controls must 
 > - It must be a class component.
 
 ```jsx
+import React from 'react';
 import { Form, Input, Select, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const FormItem = Form.Item;
 const Option = Select.Option;
@@ -38,12 +40,8 @@ class PriceInput extends React.Component {
     };
   }
 
-  componentWillReceiveProps(nextProps) {
-    // Should be a controlled component.
-    if ('value' in nextProps) {
-      const value = nextProps.value;
-      this.setState(value);
-    }
+  getValue() {
+    return { ...this.state, ...this.props.value };
   }
 
   handleNumberChange = e => {
@@ -68,13 +66,13 @@ class PriceInput extends React.Component {
     // Should provide an event to pass value to Form.
     const onChange = this.props.onChange;
     if (onChange) {
-      onChange({ ...this.state, ...changedValue });
+      onChange({ ...this.getValue(), ...changedValue });
     }
   };
 
   render() {
     const { size } = this.props;
-    const state = this.state;
+    const state = this.getValue();
     return (
       <span>
         <Input
@@ -138,5 +136,5 @@ class Demo extends React.Component {
 
 const WrappedDemo = Form.create()(Demo);
 
-ReactDOM.render(<WrappedDemo />, mountNode);
+createRoot(document.getElementById('container')).render(<WrappedDemo />);
 ```

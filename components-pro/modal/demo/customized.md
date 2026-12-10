@@ -14,7 +14,9 @@ title:
 Customized.
 
 ```jsx
+import React from 'react';
 import { useModal, Button } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const ModalContent = ({ modal }) => {
   return (
@@ -48,5 +50,5 @@ const App = () => {
   );
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

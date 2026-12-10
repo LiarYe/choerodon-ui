@@ -15,6 +15,7 @@ You can customize the display for Steps with progress dot style.
 
 ```jsx
 import { Steps, Popover } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const Step = Steps.Step;
 
@@ -30,13 +31,12 @@ const customDot = (dot, { status, index }) => (
   </Popover>
 );
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Steps current={1} progressDot={customDot}>
     <Step title="Finished" description="You can hover on the dot." />
     <Step title="In Progress" description="You can hover on the dot." />
     <Step title="Waiting" description="You can hover on the dot." />
     <Step title="Waiting" description="You can hover on the dot." />
-  </Steps>,
-  mountNode,
+  </Steps>
 );
 ```

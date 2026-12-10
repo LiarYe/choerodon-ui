@@ -14,10 +14,12 @@ Table Tree
 Table tree example.
 
 ````jsx
+import React from 'react';
 
 import {Icon} from 'choerodon-ui';
 import { PerformanceTable } from 'choerodon-ui/pro';
-import fakeTreeData from '../../../site/theme/mock/performance-data/treeData';
+import fakeTreeData from '../../../site-new/src/mocks/performance-data/treeData';
+import { createRoot } from 'react-dom/client';
 
 class TreeTable extends React.Component {
   constructor(props) {
@@ -79,8 +81,7 @@ class TreeTable extends React.Component {
   }
 }
 
-ReactDOM.render(
-  <TreeTable />,
-  mountNode,
+createRoot(document.getElementById('container')).render(
+  <TreeTable />
 );
 ````

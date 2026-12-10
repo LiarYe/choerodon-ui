@@ -18,6 +18,7 @@ Used together with `react-router@2` `react-router@3`.
 ````jsx
 import { Router, Route, Link, hashHistory } from 'react-router';
 import { Breadcrumb, Alert } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const Apps = () => (
   <ul className="app-list">
@@ -42,7 +43,7 @@ const Home = ({ routes, params, children }) => (
   </div>
 );
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Router history={hashHistory}>
     <Route name="home" breadcrumbName="Home" path="/" component={Home}>
       <Route name="apps" breadcrumbName="Application List" path="apps" component={Apps}>
@@ -51,8 +52,8 @@ ReactDOM.render(
         </Route>
       </Route>
     </Route>
-  </Router>,
-  mountNode);
+  </Router>
+);
 ````
 
 ````css

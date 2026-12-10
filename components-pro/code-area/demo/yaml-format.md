@@ -16,11 +16,13 @@ across: true
 Use hotkey to format code.
 
 ```jsx
+import React from 'react';
 import { CodeArea, DataSet } from 'choerodon-ui/pro';
 // 引入格式化器，注意使用模块的默认导出
 import YAMLFormatter from 'choerodon-ui/pro/lib/code-area/formatters/YAMLFormatter';
 // 引入 yaml lint
 import 'choerodon-ui/pro/lib/code-area/lint/yaml';
+import { createRoot } from 'react-dom/client';
 // 处理 codemirror 的SSR问题， 如无需SSR，请用import代替require;
 if (typeof window !== 'undefined') {
   // 提供对应语言的语法高亮
@@ -61,5 +63,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

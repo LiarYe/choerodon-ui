@@ -15,8 +15,10 @@ across: true
 Set the title and function.
 
 ````jsx
+import React from 'react';
 import { CodeArea, DataSet, Button } from 'choerodon-ui/pro';
 import { Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 // 处理 codemirror 的SSR问题， 如无需SSR，请用import代替require;
 if (typeof window !== 'undefined') {
   // 提供对应语言的语法高亮
@@ -102,7 +104,7 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ````
 
 <style>

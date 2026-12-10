@@ -15,6 +15,7 @@ The default trigger mode is `click`, you can change it to `hover`.
 
 ````jsx
 import { Menu, Dropdown, Icon, Button } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const menu = (
   <Menu>
@@ -29,13 +30,13 @@ const menu = (
   </Menu>
 );
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Dropdown overlay={menu} trigger={['hover']}>
       <Button>
         Hover me <Icon type="arrow_drop_down" />
       </Button>
     </Dropdown>
-  </div>,
-  mountNode);
+  </div>
+);
 ````

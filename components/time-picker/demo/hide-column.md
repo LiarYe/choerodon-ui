@@ -16,10 +16,11 @@ While part of `format` is omitted, the corresponding column in panel will disapp
 ````jsx
 import { TimePicker } from 'choerodon-ui';
 import moment from 'moment';
+import { createRoot } from 'react-dom/client';
 
 const format = 'HH:mm';
 
-ReactDOM.render(
-  <TimePicker defaultValue={moment('12:08', format)} format={format} />,
-  mountNode);
+createRoot(document.getElementById('container')).render(
+  <TimePicker defaultValue={moment('12:08', format)} format={format} />
+);
 ````

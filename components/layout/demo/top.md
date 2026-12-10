@@ -21,10 +21,11 @@ Top-bottom structure is conform with the top-bottom viewing habit, it's a classi
 
 ```jsx
 import { Layout, Menu, Breadcrumb } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const { Header, Content, Footer } = Layout;
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Layout className="layout">
     <Header>
       <div className="logo" />
@@ -48,8 +49,7 @@ ReactDOM.render(
       <div style={{ background: '#fff', padding: 24, minHeight: 280 }}>Content</div>
     </Content>
     <Footer style={{ textAlign: 'center' }}>Choerodon UI</Footer>
-  </Layout>,
-  mountNode,
+  </Layout>
 );
 ```
 

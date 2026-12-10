@@ -19,6 +19,7 @@ Search and select options directly.
 
 ```jsx
 import { Cascader } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const options = [
   {
@@ -68,13 +69,12 @@ function filter(inputValue, path) {
   return path.some(option => option.label.toLowerCase().indexOf(inputValue.toLowerCase()) > -1);
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Cascader
     options={options}
     onChange={onChange}
     placeholder="Please select"
     showSearch={{ filter }}
-  />,
-  mountNode,
+  />
 );
 ```

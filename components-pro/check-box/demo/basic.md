@@ -11,18 +11,18 @@ title:
 
 ````jsx
 import { CheckBox } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 function handleChange(value, oldValue) {
   console.log('[basic]', value, '[oldValue]', oldValue);
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <CheckBox name="base" value="A" onChange={handleChange} defaultChecked>A</CheckBox>
     <CheckBox name="base" value="B" onChange={handleChange}>B</CheckBox>
     <CheckBox name="base" value="C" onChange={handleChange}>C</CheckBox>
     <CheckBox name="base" value="C" onChange={handleChange}>C</CheckBox>
-  </div>,
-  mountNode
+  </div>
 );
 ````

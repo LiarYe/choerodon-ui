@@ -15,12 +15,13 @@ Change `pageSize`.
 
 ````jsx
 import { Pagination } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 function onShowSizeChange(current, pageSize) {
   console.log(current, pageSize);
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Pagination
     tiny={false}
     showSizeChangerLabel={false}
@@ -28,6 +29,6 @@ ReactDOM.render(
     onShowSizeChange={onShowSizeChange}
     defaultCurrent={3}
     total={500}
-  />,
-  mountNode);
+  />
+);
 ````

@@ -14,7 +14,9 @@ title:
 Multiple selection, selecting from existing items (scroll the menu).
 
 ```jsx
+import React from 'react';
 import { Select, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const Option = Select.Option;
 
@@ -70,5 +72,5 @@ class SelectMulitpleDemo extends React.Component {
   }
 }
 
-ReactDOM.render(<SelectMulitpleDemo />, mountNode);
+createRoot(document.getElementById('container')).render(<SelectMulitpleDemo />);
 ```

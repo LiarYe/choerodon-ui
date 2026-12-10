@@ -14,9 +14,11 @@ title:
 Tables with row editing.
 
 ````jsx
+import React from 'react';
 
 import { PerformanceTable, TextField } from 'choerodon-ui/pro';
-import fakeData from '../../../site/theme/mock/performance-data/fakeLargeData.json';
+import fakeData from '../../../site-new/src/mocks/performance-data/fakeLargeData.json';
+import { createRoot } from 'react-dom/client';
 
 const { Column, HeaderCell, Cell, Row, CellGroup } = PerformanceTable;
 
@@ -149,7 +151,5 @@ class Table extends React.Component {
 }
 
 
-ReactDOM.render(<Table />,
-  mountNode
-);
+createRoot(document.getElementById('container')).render(<Table />);
 ````

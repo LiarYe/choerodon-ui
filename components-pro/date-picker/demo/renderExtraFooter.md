@@ -16,6 +16,7 @@ Extra Footer
 ````jsx
 import { QuarterPicker, DatePicker, MonthPicker, DateTimePicker, YearPicker, TimePicker, WeekPicker, Row, Col, Button } from 'choerodon-ui/pro';
 import moment from 'moment';
+import { createRoot } from 'react-dom/client';
 
 function handleChange(value, oldValue) {
   console.log('[datepicker]', value, '[oldValue]', oldValue);
@@ -181,8 +182,7 @@ const App = () => {
   );
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode,
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````

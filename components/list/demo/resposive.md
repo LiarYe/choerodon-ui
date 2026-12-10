@@ -15,6 +15,7 @@ Responsive grid list. The size property is as same as [Layout Grid](/components/
 
 ````jsx
 import { List, Card } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const data = [
   {
@@ -37,7 +38,7 @@ const data = [
   },
 ];
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <List
     grid={{ gutter: 16, xs: 1, sm: 2, md: 4, lg: 4, xl: 6, xxl: 3 }}
     dataSource={data}
@@ -46,6 +47,6 @@ ReactDOM.render(
         <Card title={item.title}>Card content</Card>
       </List.Item>
     )}
-  />,
-  mountNode);
+  />
+);
 ````

@@ -26,7 +26,7 @@ const eslintrc = {
   plugins: ['markdown', 'react', 'babel', 'jest', '@typescript-eslint'],
   overrides: [
     {
-      files: ['{components,components-pro,components-dataset,components-shared}/**/*.{js,jsx,ts,tsx}'],
+      files: ['{components,components-pro,components-dataset,components-shared}/**/*.{js,jsx,ts,tsx}', 'site-new/src/**/*.tsx'],
       excludedFiles: ['**/__tests__/**', '**/demo/**'],
       extends: ['plugin:react/jsx-runtime'],
     },
@@ -152,6 +152,13 @@ if (process.env.RUN_ENV === 'DEMO') {
   };
 
   Object.assign(eslintrc.rules, {
+    'comma-dangle': ['error', {
+      arrays: 'always-multiline',
+      objects: 'always-multiline',
+      imports: 'always-multiline',
+      exports: 'always-multiline',
+      functions: 'only-multiline',
+    }],
     indent: 'off',
     'no-console': 'off',
     'no-plusplus': 'off',

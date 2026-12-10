@@ -15,16 +15,16 @@ You can use your own custom icons by setting the property `icon` for `Steps.Step
 
 ```jsx
 import { Steps, Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const Step = Steps.Step;
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Steps>
     <Step status="finish" title="Login" icon={<Icon type="person_outline" />} />
     <Step status="finish" title="Verification" icon={<Icon type="panorama_vertical" />} />
     <Step status="process" title="Pay" icon={<Icon type="schedule" />} />
     <Step status="wait" title="Done" icon={<Icon type="tag_faces" />} />
-  </Steps>,
-  mountNode,
+  </Steps>
 );
 ```

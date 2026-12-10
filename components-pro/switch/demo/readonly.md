@@ -14,6 +14,8 @@ title:
 Read Only.
 
 ````jsx
+import React from 'react';
+import { createRoot } from 'react-dom/client';
 import { Switch, DataSet } from 'choerodon-ui/pro';
 
 const data = [{ rd: 'C' }];
@@ -39,7 +41,7 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode
+createRoot(document.getElementById('container')).render(
+  <App />
 );
+````

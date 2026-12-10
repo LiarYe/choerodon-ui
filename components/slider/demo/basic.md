@@ -14,7 +14,9 @@ title:
 Basic slider. When `range` is `true`, display as dual thumb mode. When `disable` is `true`, the slider will not be interactable.
 
 ````jsx
+import React from 'react';
 import { Slider, Switch } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 class Demo extends React.Component {
   state = {
@@ -37,7 +39,7 @@ class Demo extends React.Component {
   }
 }
 
-ReactDOM.render(<Demo />, mountNode);
+createRoot(document.getElementById('container')).render(<Demo />);
 ````
 
 <style>

@@ -26,7 +26,9 @@ You can gain full control over filelist by configuring `fileList`. You can accom
 3) filter successfully uploaded files according to response from server.
 
 ````jsx
+import React from 'react';
 import { Upload, Button, Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 class MyUpload extends React.Component {
   state = {
@@ -81,5 +83,5 @@ class MyUpload extends React.Component {
   }
 }
 
-ReactDOM.render(<MyUpload />, mountNode);
+createRoot(document.getElementById('container')).render(<MyUpload />);
 ````

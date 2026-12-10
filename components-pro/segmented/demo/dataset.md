@@ -14,7 +14,9 @@ title:
 DataSet Binding
 
 ````jsx
+import React from 'react';
 import { DataSet, Segmented } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { Option } = Segmented;
 
@@ -64,8 +66,7 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````

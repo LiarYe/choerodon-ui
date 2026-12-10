@@ -15,11 +15,11 @@ Callback with affixed state.
 
 ```jsx
 import { Affix, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Affix offsetTop={120} onChange={affixed => console.log(affixed)}>
     <Button>120px to affix top</Button>
-  </Affix>,
-  mountNode,
+  </Affix>
 );
 ```

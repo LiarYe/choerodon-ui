@@ -15,6 +15,7 @@ Generate a group of checkboxes from an array.
 
 ```jsx
 import { Checkbox } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const CheckboxGroup = Checkbox.Group;
 
@@ -34,7 +35,7 @@ const optionsWithDisabled = [
   { label: 'Orange', value: 'Orange', disabled: false },
 ];
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <CheckboxGroup
       label="这是一个label"
@@ -53,7 +54,6 @@ ReactDOM.render(
       defaultValue={['Apple']}
       onChange={onChange}
     />
-  </div>,
-  mountNode,
+  </div>
 );
 ```

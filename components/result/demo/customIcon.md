@@ -15,14 +15,14 @@ Custom icon.
 
 ```jsx
 import { Result, Button, Icon} from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Result
     icon={<Icon type="wb_incandescent-o" />}
     title="Great, we have done all the operations!"
     extra={<Button funcType="raised" type="primary">Next</Button>}
-  />,
-  mountNode,
+  />
 );
 ```

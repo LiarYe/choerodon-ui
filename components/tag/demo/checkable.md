@@ -18,7 +18,9 @@ title:
 > it is an absolute controlled component and has no uncontrolled mode.
 
 ```jsx
+import React from 'react';
 import { Tag } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const { CheckableTag } = Tag;
 
@@ -36,12 +38,11 @@ class MyTag extends React.Component {
   }
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <MyTag>Tag1</MyTag>
     <MyTag>Tag2</MyTag>
     <MyTag>Tag3</MyTag>
-  </div>,
-  mountNode,
+  </div>
 );
 ```

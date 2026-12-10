@@ -15,8 +15,9 @@ password input
 
 ````jsx
 import { Input, Row, Col } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Row gutter={8}>
     <Col span={8}>
       <Input placeholder="username" maxLength={50} required label="username" />
@@ -27,6 +28,6 @@ ReactDOM.render(
     <Col span={8}>
       <Input type="password" showPasswordEye placeholder="password" maxLength={20} required label="password" />
     </Col>
-  </Row>,
-  mountNode);
+  </Row>
+);
 ````

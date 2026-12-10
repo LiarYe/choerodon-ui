@@ -15,6 +15,7 @@ Grid Skeleton usage.
 
 ```jsx
 import { Skeleton } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(<Skeleton grid={{ rows: 4, column: 3, gutter: 16 }} paragraph={false} active />, mountNode);
+createRoot(document.getElementById('container')).render(<Skeleton grid={{ rows: 4, column: 3, gutter: 16 }} paragraph={false} active />);
 ```

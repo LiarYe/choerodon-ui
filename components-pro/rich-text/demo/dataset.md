@@ -14,7 +14,9 @@ title:
 Dataset.
 
 ````jsx
+import React from 'react';
 import { RichText, DataSet, Button } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const defaultValue = [{ 'insert': 'defaultValue' }];
 
@@ -71,8 +73,7 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode,
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````

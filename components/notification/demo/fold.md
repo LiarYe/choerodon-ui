@@ -15,6 +15,7 @@ Over count will collapse display, only use api of `notification.fold(config)`
 
 ```jsx
 import { Button, notification } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const openNotification = () => {
   notification.config({
@@ -31,10 +32,9 @@ const openNotification = () => {
   });
 };
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Button type="primary" onClick={openNotification}>
     Open the notification box
-  </Button>,
-  mountNode,
+  </Button>
 );
 ```

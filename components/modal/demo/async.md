@@ -15,7 +15,9 @@ Asynchronously close a modal dialog when a user clicked OK button, for example,
 you can use this pattern when you submit a form.
 
 ````jsx
+import React from 'react';
 import { Modal, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 class App extends React.Component {
   state = {
@@ -68,5 +70,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ````

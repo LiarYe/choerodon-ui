@@ -13,19 +13,20 @@ title:
 
 By using custom components, we can integrate table with react-dnd to implement drag sorting.
 
-```jsx
+```tsx
 import React, { useState, useCallback, useRef } from 'react';
 import { Table } from 'choerodon-ui';
 import { DndProvider, useDrag, useDrop, createDndContext } from 'react-dnd';
 import { HTML5Backend } from 'react-dnd-html5-backend';
 import update from 'immutability-helper';
+import { createRoot } from 'react-dom/client';
 
 const RNDContext = createDndContext(HTML5Backend);
 
 const type = 'DragableBodyRow';
 
 const DragableBodyRow = ({ index, moveRow, className, style, ...restProps }) => {
-  const ref = React.useRef();
+  const ref = React.useRef<HTMLTableRowElement>(null);
   const [{ isOver, dropClassName }, drop] = useDrop({
     accept: type,
     collect: monitor => {
@@ -137,7 +138,7 @@ const DragSortingTable: React.FC = () => {
   );
 };
 
-ReactDOM.render(<DragSortingTable />, mountNode);
+createRoot(document.getElementById('container')!).render(<DragSortingTable />);
 ```
 
 ```css

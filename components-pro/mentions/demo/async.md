@@ -14,8 +14,10 @@ title:
 async
 
 ```jsx
+import React from 'react';
 import { Mentions } from 'choerodon-ui/pro';
 import debounce from 'lodash/debounce';
+import { createRoot } from 'react-dom/client';
 
 const { Option } = Mentions;
 
@@ -75,7 +77,7 @@ class AsyncMention extends React.Component {
   }
 }
 
-ReactDOM.render(<AsyncMention />, mountNode);
+createRoot(document.getElementById('container')).render(<AsyncMention />);
 ```
 
 <style>

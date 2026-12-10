@@ -14,10 +14,12 @@ title:
 The example of infinite load with [react-infinite-scroller](https://github.com/CassetteRocks/react-infinite-scroller).
 
 ````jsx
+import React from 'react';
 import { List, message, Avatar, Spin } from 'choerodon-ui';
 import reqwest from 'reqwest';
 
 import InfiniteScroll from 'react-infinite-scroller';
+import { createRoot } from 'react-dom/client';
 
 const fakeDataUrl = 'https://randomuser.me/api/?results=5&inc=name,gender,email,nat&noinfo';
 
@@ -40,7 +42,7 @@ class InfiniteListExample extends React.Component {
     });
   }
 
-  componentWillMount() {
+  componentDidMount() {
     this.getData((res) => {
       this.setState({
         data: res.results,
@@ -101,7 +103,7 @@ class InfiniteListExample extends React.Component {
   }
 }
 
-ReactDOM.render(<InfiniteListExample />, mountNode);
+createRoot(document.getElementById('container')).render(<InfiniteListExample />);
 ````
 
 ````css

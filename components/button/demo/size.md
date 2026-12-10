@@ -18,7 +18,9 @@ Choerodon UI supports a default button size as well as a large and small size.
 If a large or small button is desired, set the `size` property to either `large` or `small` respectively. Omit the `size` property for a button with the default size.
 
 ```jsx
+import React from 'react';
 import { Button, Radio, Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 class ButtonSize extends React.Component {
   state = {
@@ -71,5 +73,5 @@ class ButtonSize extends React.Component {
   }
 }
 
-ReactDOM.render(<ButtonSize />, mountNode);
+createRoot(document.getElementById('container')).render(<ButtonSize />);
 ```

@@ -14,7 +14,9 @@ title:
 Add copywriting in rate components.
 
 ````jsx
+import React from 'react';
 import { Rate } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 class Rater extends React.Component {
   state = {
@@ -36,5 +38,5 @@ class Rater extends React.Component {
   }
 }
 
-ReactDOM.render(<Rater />, mountNode);
+createRoot(document.getElementById('container')).render(<Rater />);
 ````

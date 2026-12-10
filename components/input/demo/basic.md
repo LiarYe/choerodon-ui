@@ -15,8 +15,9 @@ Basic usage example.
 
 ````jsx
 import { Input, Row, Col } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Row gutter={8}>
     <Col span={12}>
       <Input placeholder="Basic usage" maxLength={50} required label="Basic" copy />
@@ -24,6 +25,6 @@ ReactDOM.render(
     <Col span={12}>
       <Input defaultValue="123" placeholder="Basic usage" maxLength={20} required label="Basic" disabled />
     </Col>
-  </Row>,
-  mountNode);
+  </Row>
+);
 ````

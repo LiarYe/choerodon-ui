@@ -19,6 +19,7 @@ Table cell supports `colSpan` and `rowSpan` that set in render return object. Wh
 
 ````jsx
 import { Table } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 // In the fifth row, other columns are merged into first column
 // by setting it's colSpan to be 0
@@ -120,6 +121,5 @@ const data = [{
   address: 'Dublin No. 2 Lake Park',
 }];
 
-ReactDOM.render(<Table columns={columns} dataSource={data} bordered />,
-  mountNode);
+createRoot(document.getElementById('container')).render(<Table columns={columns} dataSource={data} bordered />);
 ````

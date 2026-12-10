@@ -15,16 +15,16 @@ Use `tipFormatter` to format content of `Toolip`. If `tipFormatter` is null, hid
 
 ```jsx
 import { Slider } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 function formatter(value) {
   return `${value}%`;
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Slider tipFormatter={formatter} />
     <Slider tipFormatter={null} />
-  </div>,
-  mountNode,
+  </div>
 );
 ```

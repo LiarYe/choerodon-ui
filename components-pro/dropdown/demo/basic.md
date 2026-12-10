@@ -15,6 +15,7 @@ The most basic dropdown menu.
 
 ````jsx
 import { Menu, Dropdown, Icon, Button, Tooltip } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const menu = (
   <Menu>
@@ -35,13 +36,13 @@ const menu = (
   </Menu>
 );
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Dropdown overlay={menu}>
       <Button>
         Click me <Icon type="arrow_drop_down" />
       </Button>
     </Dropdown>
-  </div>,
-  mountNode);
+  </div>
+);
 ````

@@ -46,6 +46,9 @@ async function compilePages(input, base) {
         '/components/modal': text === 'API' && 'Modal',
         '/components-pro/field': text === 'FormField' && 'Field',
         '/components/tree': /^Tree props$/i.test(text) && 'Tree',
+        '/components/form': /^getFieldDecorator\(id, options\) (parameters|参数)$/.test(text) &&
+          (page.locale === 'zh-CN' ? 'getFieldDecorator-参数' : "getFieldDecorator's-parameters"),
+        '/docs/spec/reaction': text === '查询模式' && 'Lookup-Patterns',
         '/components-pro/modal': /^ModalProvider\b/.test(text) && 'ModalProvider',
         '/components-pro/select': /^Select\.(AddNewOptionPrompt\w+)$/.exec(text)?.[1],
       }[page.name];
@@ -61,25 +64,38 @@ async function compilePages(input, base) {
   }
   const demos = {};
   const documents = [...pages.values()].filter((page) => page.tree).map(({ tree, anchors, ...page }) => {
-    const rewrite = (href) => {
-      const entry = resolveLink(href, page, pages, base);
+    const rewrite = (href, source = page) => {
+      const entry = resolveLink(href, source, pages, base);
       if (!entry) return href;
       const target = pages.get(entry.target);
       entry.status = !target ? 'missing-page' : entry.anchor && !target.anchors.has(entry.anchor) ? 'missing-anchor' : 'ok';
       links.push(entry);
       return entry.href;
     };
-    visit(tree, 'element', (node) => {
-      if (node.tagName === 'a' && typeof node.properties.href === 'string') node.properties.href = rewrite(node.properties.href);
-    });
+    const rewriteTree = (htmlTree, source) => {
+      visit(htmlTree, 'element', (node) => {
+        if (node.tagName === 'a' && typeof node.properties.href === 'string') {
+          node.properties.href = rewrite(node.properties.href, source);
+        }
+      });
+    };
+    rewriteTree(tree, page);
+    if (page.name === '/components/icon') {
+      visit(tree, 'element', (node) => {
+        if (node.tagName === 'pre' && node.children[0]?.properties?.className?.includes('language-__react')) {
+          Object.assign(node, { tagName: 'div', properties: { id: 'c7n-icon-catalog' }, children: [] });
+        }
+      });
+    }
     if (typeof page.meta.link === 'string') page.meta = { ...page.meta, link: rewrite(page.meta.link) };
     const refs = page.demos.map((demo) => {
-      if (!demos[demo.file]) {
-        const render = (text) => String(parser.processSync(text));
-        const content = typeof demo.content === 'string' ? render(demo.content)
-          : Object.fromEntries(Object.entries(demo.content).map(([locale, text]) => [locale, render(text)]));
-        demos[demo.file] = { ...demo, content };
-      }
+      if (!demos[demo.file]) demos[demo.file] = { ...demo, content: {} };
+      const { locale, route } = page;
+      const text = typeof demo.content === 'string' ? demo.content
+        : demo.content[locale] || demo.content['en-US'] || demo.content['zh-CN'] || '';
+      const demoTree = parser.runSync(parser.parse(text));
+      rewriteTree(demoTree, { file: demo.file, locale, route });
+      demos[demo.file].content[locale] = parser.stringify(demoTree);
       return { id: demo.id, file: demo.file };
     });
     const api = tree.children.findIndex((node) => node.tagName === 'h2' && /^API\b/i.test(toString(node)));

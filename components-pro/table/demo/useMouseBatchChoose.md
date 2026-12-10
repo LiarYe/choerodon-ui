@@ -14,6 +14,7 @@ title:
 Click the starting rowbox, move the mouse to the ending rowbox, and select the options between the two rowboxes.
 
 ```jsx
+import React from 'react';
 import {
   DataSet,
   Table,
@@ -24,6 +25,7 @@ import {
   notification,
   AutoComplete,
 } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { Column } = Table;
 
@@ -385,5 +387,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

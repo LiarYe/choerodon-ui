@@ -20,7 +20,7 @@ cols: 1
 | ----- | -------- | -------- | ------------------ |
 | options | 编辑器配置，详见[Quill 2 配置](https://quilljs.com/docs/configuration/)| object |  |
 | mode | 编辑器模式，可选值 editor preview | string | `editor` |
-| toolbar | 工具栏，可选值为钩子或者内置类型：normal none | string | ({ dataSet, id }) => ReactNode | `normal` |
+| toolbar | 工具栏，可使用内置工具栏 `normal`、设为 `none` 隐藏，或提供自定义渲染函数 | `'normal' \| 'none' \| ((props: { dataSet?: DataSet; id?: string }) => ReactNode)` | `normal` |
 
 更多属性请参考 [FormField](/components-pro/field/#FormField)。
 

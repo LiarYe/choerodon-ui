@@ -16,14 +16,15 @@ The basic usage of WaterMark.
 ````jsx
 import React from 'react';
 import { WaterMark } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const content = "This is\nChoerodon-ui";
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <>
     <WaterMark content={content} gapX={100} gapY={100} height={50}>
       <div style={{ height: 500 }} />
     </WaterMark>
-  </>,
-  mountNode);
+  </>
+);
 ````

@@ -15,6 +15,7 @@ There are 12 `placement` options available. Use `arrowPointAtCenter` if you want
 
 ````jsx
 import { Popconfirm, message, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const text = 'Are you sure delete this task?';
 
@@ -22,7 +23,7 @@ function confirm() {
   message.info('Click on Yes.');
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div className="demo">
     <div style={{ marginLeft: 70, whiteSpace: 'nowrap' }}>
       <Popconfirm placement="topLeft" title={text} onConfirm={confirm} okText="Yes" cancelText="No">
@@ -68,8 +69,8 @@ ReactDOM.render(
         <Button>BR</Button>
       </Popconfirm>
     </div>
-  </div>,
-  mountNode);
+  </div>
+);
 ````
 
 <style>

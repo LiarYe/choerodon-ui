@@ -15,12 +15,13 @@ With text and icon.
 
 ````jsx
 import { Switch } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Switch checkedChildren="开" unCheckedChildren="关" defaultChecked />
     <br />
     <Switch checkedChildren="1" unCheckedChildren="0" />
-  </div>,
-  mountNode);
+  </div>
+);
 ````

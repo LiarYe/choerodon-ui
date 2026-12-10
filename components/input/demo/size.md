@@ -19,14 +19,15 @@ Note: Inside of forms, only the large size is used.
 
 ````jsx
 import { Input } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div className="example-input">
     <Input size="large" placeholder="large size" label="Large" maxLength="20" />
     <Input placeholder="default size" />
     <Input size="small" placeholder="small size" label="small" />
-  </div>,
-  mountNode);
+  </div>
+);
 ````
 
 <!-- ````css

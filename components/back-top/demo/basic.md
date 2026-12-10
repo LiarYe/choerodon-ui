@@ -15,14 +15,14 @@ The most basic usage.
 
 ```jsx
 import { BackTop } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <BackTop />
     Scroll down to see the bottom-right
     <strong style={{ color: 'rgba(64, 64, 64, 0.6)' }}> gray </strong>
     button.
-  </div>,
-  mountNode,
+  </div>
 );
 ```

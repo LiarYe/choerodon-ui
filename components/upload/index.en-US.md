@@ -22,7 +22,7 @@ Uploading is the process of publishing information (web pages, text, pictures, v
 | --- | --- | --- | --- |
 | accept | File types that can be accepted. See [input accept Attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#attr-accept) | string | - |
 | action | Required. Uploading URL | string | - |
-| beforeUpload | Hook function which will be executed before uploading. Uploading will be stopped with `false` or a rejected Promise returned. **Warning：this function is not supported in IE9**。 | (file, fileList) => `boolean | Promise` | - |
+| beforeUpload | Called before uploading, with the current file and the files in this batch. Returning `false` synchronously or rejecting the Promise stops the upload. If the Promise fulfills with a `File` or `Blob`, uploads that value; otherwise uploads the original file. **Not supported in IE9.** | `(file, fileList) => boolean \| PromiseLike<any>` | - |
 | customRequest | override for the default xhr behavior allowing for additional customization and ability to implement your own XMLHttpRequest | Function | - |
 | data | Uploading params or function which can return uploading params. | object\|function(file) | - |
 | defaultFileList | Default list of files that have been uploaded. | object\[] | - |
@@ -39,7 +39,7 @@ Uploading is the process of publishing information (web pages, text, pictures, v
 | withCredentials | ajax upload with cookie sent | boolean | false |
 | onChange | A callback function, can be executed when uploading state is changing. See [onChange](#onChange) | Function | - |
 | onPreview | A callback function, will be executed when file link or preview icon is clicked. | Function(file) | - |
-| onRemove | A callback function, will be executed when removing file button is clicked, remove event will be prevented when return value is `false` or a Promise which resolve(false) or reject. | Function(file): `boolean | Promise` | - |
+| onRemove | A callback function, will be executed when removing file button is clicked, remove event will be prevented when return value is `false` or a Promise which resolve(false) or reject. | `(file: UploadFile) => boolean \| void` (runtime also accepts `Promise<boolean \| void>`) | - |
 | onSuccess   | A callback function, will be executed when upload success.   | Function(response, file) | 无   |
 | onProgress   | A callback function, will be executed when upload in progress.   | Function({ percent }, file) | 无   |
 | onError   | A callback function, will be executed when upload error.   | Function(error, response, file) | 无   |

@@ -15,8 +15,9 @@ Add unit through `prefix` and `suffix`.
 
 ```jsx
 import { Statistic, Row, Col, Icon} from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Row gutter={16}>
     <Col span={12}>
       <Statistic title="Feedback" value={1128} prefix={<Icon type="people_outline-o" />} />
@@ -24,7 +25,6 @@ ReactDOM.render(
     <Col span={12}>
       <Statistic title="Unmerged" value={93} suffix="/ 100" />
     </Col>
-  </Row>,
-  mountNode,
+  </Row>
 );
 ```

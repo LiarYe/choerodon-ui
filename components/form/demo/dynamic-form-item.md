@@ -14,7 +14,9 @@ title:
 Add or remove form items dynamically.
 
 ```jsx
+import React from 'react';
 import { Form, Input, Icon, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const FormItem = Form.Item;
 
@@ -125,7 +127,7 @@ class DynamicFieldSet extends React.Component {
 }
 
 const WrappedDynamicFieldSet = Form.create()(DynamicFieldSet);
-ReactDOM.render(<WrappedDynamicFieldSet />, mountNode);
+createRoot(document.getElementById('container')).render(<WrappedDynamicFieldSet />);
 ```
 
 ```css

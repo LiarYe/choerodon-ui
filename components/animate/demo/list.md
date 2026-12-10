@@ -14,7 +14,9 @@ title:
 List member.
 
 ```jsx
+import React from 'react';
 import { Animate, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 class App extends React.PureComponent {
   state = { list: [1, 2, 3, 4] };
@@ -57,5 +59,5 @@ class App extends React.PureComponent {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

@@ -14,7 +14,9 @@ title:
 DataSet Binding
 
 ````jsx
+import React from 'react';
 import { Rate, Form, DataSet, Button, Radio } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 class Example extends React.Component {
 
@@ -50,5 +52,5 @@ class Example extends React.Component {
   }
 }
 
-ReactDOM.render(<Example />, mountNode);
+createRoot(document.getElementById('container')).render(<Example />);
 ````

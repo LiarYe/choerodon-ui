@@ -15,6 +15,7 @@ When there's too much information to show and the table can't display all at onc
 
 ````jsx
 import { Table } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const columns = [
   { title: 'Name', dataIndex: 'name', key: 'name' },
@@ -29,11 +30,11 @@ const data = [
   { key: 3, name: 'Joe Black', age: 32, address: 'Sidney No. 1 Lake Park', description: 'My name is Joe Black, I am 32 years old, living in Sidney No. 1 Lake Park.' },
 ];
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Table
     columns={columns}
     expandedRowRender={record => <p style={{ margin: 0 }}>{record.description}</p>}
     dataSource={data}
-  />,
-  mountNode);
+  />
+);
 ````

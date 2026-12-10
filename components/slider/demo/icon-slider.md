@@ -14,7 +14,9 @@ title:
 You can add an icon beside the slider to make it meaningful.
 
 ````jsx
+import React from 'react';
 import { Slider, Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 class IconSlider extends React.Component {
   state = {
@@ -41,7 +43,7 @@ class IconSlider extends React.Component {
   }
 }
 
-ReactDOM.render(<IconSlider min={0} max={20} />, mountNode);
+createRoot(document.getElementById('container')).render(<IconSlider min={0} max={20} />);
 ````
 
 ````css

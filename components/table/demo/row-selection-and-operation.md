@@ -15,7 +15,9 @@ To perform operations and clear selections after selecting some rows, use `rowSe
 
 
 ````jsx
+import React from 'react';
 import { Table, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const columns = [{
   title: 'Name',
@@ -88,5 +90,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ````

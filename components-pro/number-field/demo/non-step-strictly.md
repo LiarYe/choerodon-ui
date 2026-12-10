@@ -16,19 +16,19 @@ Step-strictly
 ````jsx
 import { NumberField, Row, Col } from 'choerodon-ui/pro';
 import { configure } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 function log(value) {
   console.log(value);
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Row gutter={10}>
       <Col span={12}>
         <NumberField placeholder="非严格步距,可以输入小数以及整数" nonStrictStep step={3} defaultValue={5}  onChange={log} />
       </Col>
     </Row>
-  </div>,
-  mountNode,
+  </div>
 );
 ````

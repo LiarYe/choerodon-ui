@@ -14,22 +14,24 @@ title:
 Numeric-only input box.
 
 ````jsx
+import React from 'react';
 import { InputNumber } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const App = () => {
   const [value, setValue] = React.useState(3);
 
-  function onChange(value) {
-    console.log('changed', value);
-    setValue(value)
-  }
+  const onChange = React.useCallback((nextValue) => {
+    console.log('changed', nextValue);
+    setValue(nextValue);
+  }, []);
 
   return (
     <InputNumber label="数字" min={1} max={10} value={value} onChange={onChange} />
   )
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode);
+createRoot(document.getElementById('container')).render(
+  <App />
+);
 ````

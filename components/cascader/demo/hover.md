@@ -15,6 +15,7 @@ Hover to expand sub menu, click to select option.
 
 ````jsx
 import { Cascader } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const options = [{
   value: 'zhejiang',
@@ -49,12 +50,12 @@ function displayRender(label) {
   return label[label.length - 1];
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Cascader
     options={options}
     expandTrigger="hover"
     displayRender={displayRender}
     onChange={onChange}
-  />,
-  mountNode);
+  />
+);
 ````

@@ -11,7 +11,7 @@ Used to store information in a QR code or in.
 
 ### BarCode
 
-| Property | Description | Type | optional | Default |
+| Property | Description | Type | Default |
 | --- | --- | --- | --- |
 | value | Text | string |  |
 | renderAs | Rendering method | 'canvas' \| 'svg' | canvas |
@@ -27,17 +27,16 @@ Used to store information in a QR code or in.
 
 Used to set barcode parameters.
 
-| Property | Description | Type | optional | Default |
+| Property | Description | Type | Default |
 | --- | --- | --- | --- |
 | format | Barcode format type | string | auto (CODE128) |
 | displayValue | Whether to display text | boolean | true |
 | text | Text | string | |
-| textPosition | Text position | number | bottom |
 | width | Width | number | 2 |
 | height | Height | number | 100 |
 | font | Font | string | monospace |
 | textAlign | Text arrangement | string | center |
-| textPosition | Text position | string | center |
+| textPosition | Text position | 'top' \| 'bottom' | bottom |
 | textMargin | Font spacing | number | 2 |
 | fontSize | Font size | number | 20 |
 | background | Background color（Priority is higher than bgColor）| string | #ffffff |

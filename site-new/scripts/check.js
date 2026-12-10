@@ -1,3 +1,4 @@
+/* eslint-disable no-console -- CLI output is part of the check command's interface. */
 const modes = new Map([
   ['--docs', './check-docs'],
   ['--static', './check-static'],
@@ -9,6 +10,8 @@ const modes = new Map([
 const args = process.argv.slice(2);
 if (args.length) {
   if (args.length === 1 && modes.has(args[0])) {
+    // Each mode is intentionally loaded only when selected.
+    // eslint-disable-next-line global-require, import/no-dynamic-require
     require(modes.get(args[0]));
   } else {
     const usage = '用法：node scripts/check.js [--docs|--static|--production|--serve|--hmr|--manual]';
@@ -25,6 +28,7 @@ const assert = require('assert/strict');
 const fs = require('fs');
 const path = require('path');
 const { createRequire } = require('module');
+const { compileDemo } = require('../config/demo-loader');
 const aliases = require('../config/aliases');
 const manifest = require('../package.json');
 const lock = require('../package-lock.json');
@@ -32,6 +36,7 @@ const lock = require('../package-lock.json');
 const root = path.resolve(__dirname, '../..');
 const rootRequire = createRequire(path.join(root, 'package.json'));
 assert.equal(require('dumi/package.json').version, manifest.dependencies.dumi);
+
 assert.equal(lock.packages['node_modules/dumi'].version, manifest.dependencies.dumi);
 
 const dependencies = ['react', 'react-dom', 'react-is', 'mobx', 'mobx-react', 'mobx-react-lite'];
@@ -58,3 +63,18 @@ for (const name of ['choerodon-ui', 'choerodon-ui/pro', 'choerodon-ui/lib', 'cho
   console.log(`${name}: ${target}`);
 }
 console.log(`dumi@${manifest.dependencies.dumi}: ${require.resolve('dumi/package.json')}`);
+
+const demo = path.join(root, 'components-pro/date-picker/demo/basic.md');
+const markdown = fs.readFileSync(demo, 'utf8');
+Promise.all([compileDemo(markdown, demo), compileDemo(markdown, demo, undefined, true)]).then(([output, styles]) => {
+  const [preview, metadata] = output.split('\nexport const demo = ');
+  assert.match(preview, /export default function \(\) \{ return \(<Row/);
+  assert.doesNotMatch(preview, /createRoot\s*\(/);
+  assert.match(metadata, /createRoot\(document\.getElementById\('container'\)\)\.render\(/);
+  for (const name of ['row', 'col', 'date-picker', 'quarter-picker']) {
+    const styleImport = `import '../../../components-pro/${name}/style';`;
+    assert.ok(styles.split('\n').includes(styleImport), `缺少样式入口 ${name}`);
+    assert.ok(preview.includes(styleImport), `预览缺少样式入口 ${name}`);
+  }
+  console.log('React 19 demo source, generated preview and component styles OK');
+}).catch((error) => { console.error(error); process.exitCode = 1; });

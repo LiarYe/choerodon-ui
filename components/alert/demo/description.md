@@ -15,8 +15,9 @@ Additional description for alert message.
 
 ````jsx
 import { Alert } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Alert
       message="Success Text"
@@ -38,6 +39,6 @@ ReactDOM.render(
       description="Error Description Error Description Error Description Error Description"
       type="error"
     />
-  </div>,
-  mountNode);
+  </div>
+);
 ````

@@ -17,6 +17,7 @@ Simple export a report
 import { Table,Button, Icon, Divider } from 'choerodon-ui';
 import React, { useState } from 'react';
 import axios from 'axios';
+import { createRoot } from 'react-dom/client';
 
 const columns = [{
   title: 'Name',
@@ -72,7 +73,7 @@ const App = () => {
    const dataParam = {};
    let iframe 
    
-   // eslint-disable-next-line no-unused-vars
+   // eslint-disable-next-line no-unused-vars, @typescript-eslint/no-unused-vars
    const handleExportPost = () => {
        setExported(true);
 
@@ -134,6 +135,6 @@ const App = () => {
 }
 
 
-ReactDOM.render(<App/>, mountNode);
+createRoot(document.getElementById('container')).render(<App/>);
 
 ````

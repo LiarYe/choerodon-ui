@@ -12,7 +12,9 @@ title:
 ## en-US
 
 ```jsx
+import React from 'react';
 import { Table, DataSet, SecretField } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const App = () => {
   const ds = React.useMemo(
@@ -65,5 +67,5 @@ const App = () => {
   return <Table dataSet={ds} columns={columns} />;
 };
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

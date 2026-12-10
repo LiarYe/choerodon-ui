@@ -19,10 +19,11 @@ Layout.Sider supports responsive layout.
 
 ```jsx
 import { Layout, Menu, Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const { Header, Content, Footer, Sider } = Layout;
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Layout>
     <Sider
       breakpoint="lg"
@@ -58,8 +59,7 @@ ReactDOM.render(
       </Content>
       <Footer style={{ textAlign: 'center' }}>Choerodon UI</Footer>
     </Layout>
-  </Layout>,
-  mountNode,
+  </Layout>
 );
 ```
 

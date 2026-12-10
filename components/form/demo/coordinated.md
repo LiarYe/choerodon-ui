@@ -14,7 +14,9 @@ title:
 Use `setFieldsValue` to set other control's value programmaticly.
 
 ```jsx
+import React from 'react';
 import { Form, Select, Input, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const FormItem = Form.Item;
 const Option = Select.Option;
@@ -70,5 +72,5 @@ class App extends React.Component {
 
 const WrappedApp = Form.create()(App);
 
-ReactDOM.render(<WrappedApp />, mountNode);
+createRoot(document.getElementById('container')).render(<WrappedApp />);
 ```

@@ -14,6 +14,7 @@ title:
 Cascade.
 
 ```jsx
+import React from 'react';
 import {
   DataSet,
   Table,
@@ -26,6 +27,7 @@ import {
   Tabs,
 } from 'choerodon-ui/pro';
 import { Link } from 'bisheng/router';
+import { createRoot } from 'react-dom/client';
 
 const { Column } = Table;
 const { TabPane } = Tabs;
@@ -329,5 +331,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<ModalProvider><App /></ModalProvider>, mountNode);
+createRoot(document.getElementById('container')).render(<ModalProvider><App /></ModalProvider>);
 ```

@@ -14,7 +14,9 @@ title:
 Controlled Select.
 
 ````jsx
+import React from 'react';
 import { Select } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { Option } = Select;
 
@@ -44,8 +46,7 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````

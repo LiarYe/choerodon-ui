@@ -14,7 +14,9 @@ title:
 Tab can be slide to left or right(up or down), which is used for a lot of tabs.
 
 ```jsx
+import React from 'react';
 import { Tabs, Radio } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const TabPane = Tabs.TabPane;
 
@@ -79,5 +81,5 @@ class SlidingTabsDemo extends React.Component {
   }
 }
 
-ReactDOM.render(<SlidingTabsDemo />, mountNode);
+createRoot(document.getElementById('container')).render(<SlidingTabsDemo />);
 ```

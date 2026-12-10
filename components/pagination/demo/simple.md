@@ -15,8 +15,9 @@ Simple mode.
 
 ````jsx
 import { Pagination } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
-  <Pagination simple defaultCurrent={2} total={50} />,
-  mountNode);
+createRoot(document.getElementById('container')).render(
+  <Pagination simple defaultCurrent={2} total={50} />
+);
 ````

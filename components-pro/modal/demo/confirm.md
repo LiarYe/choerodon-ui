@@ -15,6 +15,7 @@ Confirm.
 
 ```jsx
 import { Modal, Button } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 function doConfirm() {
   Modal.confirm({
@@ -50,7 +51,7 @@ function warning() {
   Modal.warning('订单信息不完整!');
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Button onClick={doConfirm}>Confirm</Button>
     <Button onClick={info}>Info</Button>
@@ -59,7 +60,6 @@ ReactDOM.render(
     <br />
     <br />
     <Button onClick={warning}>Warning</Button>
-  </div>,
-  mountNode,
+  </div>
 );
 ```

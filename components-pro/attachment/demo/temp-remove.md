@@ -14,8 +14,10 @@ title:
 Temporarily Remove
 
 ````jsx
+import React from 'react';
 import { observer } from 'mobx-react';
 import { Attachment, useModal, Form, Output, Button } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const attachmentUUID1 = '4c74a34a-fa37-4e92-be9d-5cf726fb1472';
 const attachmentUUID2 = '88888888-fa37-4e92-be9d-5cf726fb1472';
@@ -62,7 +64,7 @@ const Children = ({ attRef }) => {
 
 const App = () => {
   const modal = useModal();
-  const attRef = React.useRef();
+  const attRef = React.useRef(null);
 
   const handleOk = React.useCallback(() => {
     if (attRef?.current?.tempRemovedAttachments?.length > 0) {
@@ -101,8 +103,7 @@ const App = () => {
   );
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode,
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````

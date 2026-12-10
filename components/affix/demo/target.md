@@ -14,7 +14,9 @@ title:
 Set a `target` for 'Affix', which is listen to scroll event of target element (default is `window`).
 
 ````jsx
+import React from 'react';
 import { Affix, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 class Demo extends React.Component {
   render() {
@@ -32,7 +34,7 @@ class Demo extends React.Component {
   }
 }
 
-ReactDOM.render(<Demo />, mountNode);
+createRoot(document.getElementById('container')).render(<Demo />);
 ````
 
 <style>

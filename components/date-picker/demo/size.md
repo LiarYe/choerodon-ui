@@ -14,7 +14,9 @@ title:
 The input box comes in three sizes. `default` will be used if `size` is omitted.
 
 ```jsx
+import React from 'react';
 import { DatePicker, Radio } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const { MonthPicker, RangePicker, WeekPicker } = DatePicker;
 
@@ -50,5 +52,5 @@ class PickerSizesDemo extends React.Component {
   }
 }
 
-ReactDOM.render(<PickerSizesDemo />, mountNode);
+createRoot(document.getElementById('container')).render(<PickerSizesDemo />);
 ```

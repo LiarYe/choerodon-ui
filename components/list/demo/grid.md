@@ -15,6 +15,7 @@ Creating a grid list by setting the `grid` property of List
 
 ````jsx
 import { List, Card } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const data = [
   {
@@ -43,7 +44,7 @@ const data = [
   },
 ];
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <List
     grid={{ gutter: 16, column: 4 }}
     dataSource={data}
@@ -52,6 +53,6 @@ ReactDOM.render(
         <Card title={item.title}>Card content</Card>
       </List.Item>
     )}
-  />,
-  mountNode);
+  />
+);
 ````

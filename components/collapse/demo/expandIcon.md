@@ -15,6 +15,7 @@ ExpandIcon, expandIconPosition.
 
 ```jsx
 import { Collapse } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const Panel = Collapse.Panel;
 
@@ -28,7 +29,7 @@ const text = `
   it can be found as a welcome guest in many households across the world.
 `;
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Collapse 
     defaultActiveKey={['1']} 
     onChange={callback}
@@ -45,8 +46,7 @@ ReactDOM.render(
     <Panel header="This is panel header 3" key="3" disabled>
       <p>{text}</p>
     </Panel>
-  </Collapse>,
-  mountNode,
+  </Collapse>
 );
 ```
 

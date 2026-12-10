@@ -14,6 +14,7 @@ title:
 Components which need localization support are listed here, you can toggle the language in the demo.
 
 ```jsx
+import React from 'react';
 import {
   LocaleProvider,
   Pagination,
@@ -31,6 +32,7 @@ import {
 import zhCN from 'choerodon-ui/lib/locale-provider/zh_CN';
 import moment from 'moment';
 import 'moment/locale/zh-cn';
+import { createRoot } from 'react-dom/client';
 
 moment.locale('en');
 
@@ -162,7 +164,7 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```
 
 ```css

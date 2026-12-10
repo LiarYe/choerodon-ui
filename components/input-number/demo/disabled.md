@@ -14,7 +14,9 @@ title:
 Click the button to toggle between available and disabled states.
 
 ````jsx
+import React from 'react';
 import { InputNumber, Button } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 class App extends React.Component {
   state = {
@@ -39,5 +41,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ````

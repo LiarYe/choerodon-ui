@@ -15,6 +15,7 @@ The simplest use.
 
 ```jsx
 import { Radio } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(<Radio>Radio</Radio>, mountNode);
+createRoot(document.getElementById('container')).render(<Radio>Radio</Radio>);
 ```

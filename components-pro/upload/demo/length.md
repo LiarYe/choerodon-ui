@@ -15,6 +15,7 @@ Constraint the amount of filed being uploaded at one time.
 
 ```jsx
 import { Upload, message } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 
 const handleBefore = (file, fileList) => {
@@ -41,10 +42,9 @@ const props = {
   beforeUpload: handleBefore,
 };
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <div>
     <Upload {...props} />
-  </div>,
-  mountNode,
+  </div>
 );
 ```

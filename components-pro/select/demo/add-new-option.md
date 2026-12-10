@@ -17,6 +17,7 @@ title:
 import React, { useState, useEffect } from 'react';
 import { DataSet, Select, Button, Row, Col, Tooltip, Icon } from 'choerodon-ui/pro';
 import { configure, Spin } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const C7NAddNewOptionPromptRender = ({
   type,
@@ -183,8 +184,7 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````

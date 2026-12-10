@@ -15,12 +15,13 @@ Basic usage example.
 
 ````jsx
 import { EmailField, Row, Col } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 function log(value) {
   console.log('[basic]', value);
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Row gutter={10}>
     <Col span={8}>
       <EmailField placeholder="请输入" onChange={log} />
@@ -31,7 +32,6 @@ ReactDOM.render(
     <Col span={8}>
       <EmailField value="不可用" disabled />
     </Col>
-  </Row>,
-  mountNode
+  </Row>
 );
 ````

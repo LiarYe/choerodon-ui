@@ -14,8 +14,10 @@ title:
 Specify Max value and Min value.
 
 ```jsx
+import React from 'react';
 import { DataSet, NumberField, Row, Col } from 'choerodon-ui/pro';
 import moment from 'moment';
+import { createRoot } from 'react-dom/client';
 
 function filterDate(currentDate) {
   const dayInWeek = currentDate.get('d');
@@ -45,5 +47,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

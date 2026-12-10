@@ -14,7 +14,9 @@ title:
 Customize Search Bar.
 
 ```jsx
+import React from 'react';
 import { Button, DataSet, Form, Table } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { FilterBar } = Table;
 
@@ -128,5 +130,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

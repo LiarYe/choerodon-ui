@@ -14,7 +14,9 @@ title:
 Basic Usage
 
 ````jsx
+import React from 'react';
 import { Attachment, Row, Col } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const App = () => {
   const [value, setValue] = React.useState('4c74a34a-fa37-4e92-be9d-5cf726fb1472');
@@ -53,8 +55,7 @@ const App = () => {
   );
 }
 
-ReactDOM.render(
-  <App />,
-  mountNode,
+createRoot(document.getElementById('container')).render(
+  <App />
 );
 ````

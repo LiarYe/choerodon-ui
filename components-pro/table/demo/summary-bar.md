@@ -14,7 +14,9 @@ title:
 Summary Bar.
 
 ```jsx
+import React from 'react';
 import { DataSet, Table } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const optionData = [
   { text: '男', value: 'M' },
@@ -142,5 +144,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

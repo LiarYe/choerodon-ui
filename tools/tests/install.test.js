@@ -33,11 +33,13 @@ function run(result, env = { npm_execpath: npm }) {
 }
 
 assert.strictEqual(manifest.scripts.postinstall, undefined);
-assert.strictEqual(manifest.scripts['install:legacy'], 'node ./site/legacy-build/install.js');
+assert.strictEqual(manifest.scripts['install:site-new'], 'cd site-new && npm run install:site');
+assert.strictEqual(manifest.scripts['install:legacy'], undefined);
+assert.strictEqual(require('../../site-new/package.json').scripts['install:site'], 'npm install --legacy-peer-deps --no-audit --no-fund');
 assert.strictEqual(run({ status: 0 }), 0);
 assert.strictEqual(run({ status: 7 }), 7);
 assert.strictEqual(run({ status: null, signal: 'SIGTERM' }), 1);
 const failure = new Error('spawn failed');
 assert.throws(() => run({ error: failure }), error => error === failure);
-assert.throws(() => run({}, {}), /npm run install:legacy/);
-process.stdout.write('PASS explicit legacy install, npm arguments and failure propagation\n');
+assert.throws(() => run({}, {}), /npm ci --prefix site\/legacy-build --legacy-peer-deps --no-audit --no-fund/);
+process.stdout.write('PASS site install wiring and retained legacy installer contract\n');

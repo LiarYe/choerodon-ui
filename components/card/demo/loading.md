@@ -15,10 +15,11 @@ Shows a loading indicator while the contents of the card is being fetched.
 
 ````jsx
 import { Card } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Card loading title="Card title" style={{ width: '34%' }}>
     Whatever content
-  </Card>,
-  mountNode);
+  </Card>
+);
 ````

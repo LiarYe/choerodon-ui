@@ -15,12 +15,13 @@ Jump to a page directly.
 
 ```jsx
 import { Pagination } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 function onChange(pageNumber) {
   console.log('Page: ', pageNumber);
 }
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Pagination
     tiny={false}
     showSizeChangerLabel={false}
@@ -30,7 +31,6 @@ ReactDOM.render(
     defaultCurrent={2}
     total={500}
     onChange={onChange}
-  />,
-  mountNode,
+  />
 );
 ```

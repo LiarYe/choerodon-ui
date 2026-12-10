@@ -15,11 +15,12 @@ Both the top navigation and the sidebar, commonly used in documentation site.
 
 ```jsx
 import { Layout, Menu, Breadcrumb, Icon } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const { SubMenu } = Menu;
 const { Header, Content, Footer, Sider } = Layout;
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Layout>
     <Header className="header">
       <div className="logo" />
@@ -96,8 +97,7 @@ ReactDOM.render(
       </Layout>
     </Content>
     <Footer style={{ textAlign: 'center' }}>Choerodon UI</Footer>
-  </Layout>,
-  mountNode,
+  </Layout>
 );
 ```
 

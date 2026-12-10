@@ -15,10 +15,11 @@ Search the options while expanded.
 
 ```jsx
 import { Select } from 'choerodon-ui';
+import { createRoot } from 'react-dom/client';
 
 const Option = Select.Option;
 
-ReactDOM.render(
+createRoot(document.getElementById('container')).render(
   <Select
     style={{ width: 300 }}
     placeholder="Select a person"
@@ -37,7 +38,6 @@ ReactDOM.render(
     <Option value="jack2">Jack2</Option>
     <Option value="lucy2">Lucy2</Option>
     <Option value="tom2">Tom2</Option>
-  </Select>,
-  mountNode,
+  </Select>
 );
 ```

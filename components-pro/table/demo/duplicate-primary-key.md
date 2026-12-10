@@ -15,6 +15,7 @@ The current page contains two different records with the same `primaryKey='id'`.
 
 ```jsx
 import { DataSet, Table } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 const { Column } = Table;
 
@@ -43,5 +44,5 @@ function App() {
   );
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```

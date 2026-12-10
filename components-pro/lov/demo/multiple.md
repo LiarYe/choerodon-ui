@@ -14,8 +14,10 @@ title:
 Multiple values via property `multiple`.
 
 ```jsx
+import React from 'react';
 import { configure } from 'choerodon-ui';
 import { DataSet, Lov, message } from 'choerodon-ui/pro';
+import { createRoot } from 'react-dom/client';
 
 
 configure({
@@ -105,5 +107,5 @@ class App extends React.Component {
   }
 }
 
-ReactDOM.render(<App />, mountNode);
+createRoot(document.getElementById('container')).render(<App />);
 ```
