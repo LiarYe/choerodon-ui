@@ -77,8 +77,11 @@ function transformMount({ source, line }, file) {
     }
     return fs.existsSync(path.join(dir, 'index.less')) ? `import '../../../${entry}/index.less';` : '';
   }).filter(Boolean).join('\n');
+  const explicitStyles = declarations.filter(({ specifiers, source: request }) => (
+    specifiers.length === 0 && /\.(css|less)$|\/style(?:\/index)?$/.test(request.value)
+  )).map(({ start, end }) => source.slice(start, end)).join('\n');
   const code = edits.sort((a, b) => b.start - a.start).reduce((text, edit) => text.slice(0, edit.start) + edit.text + text.slice(edit.end), source);
-  return { code: `${imports}\n${react}${code}`, imports };
+  return { code: `${imports}\n${react}${code}`, imports: `${imports}\n${explicitStyles}` };
 }
 
 async function compileDemo(markdown, filename, addDependency = () => {}, stylesOnly = false) {

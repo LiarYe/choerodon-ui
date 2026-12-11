@@ -70,7 +70,7 @@ export function IframeDemo({ demo, route, locale, inner, refresh = 0 }: {
   return <iframe className="c7n-demo-frame" title={localized(demo.title, locale)} src={url} height={demo.iframe || 200} />;
 }
 
-export function AcrossDemo(props: { demo: DemoData; route: string; locale: Locale }) {
+export function AcrossDemo(props: Parameters<typeof IframeDemo>[0]) {
   const { demo } = props;
   const [error, setError] = useState<Error>();
   const [styled, setStyled] = useState(false);
@@ -80,7 +80,7 @@ export function AcrossDemo(props: { demo: DemoData; route: string; locale: Local
     return () => { active = false; };
   }, [demo.file]);
   if (error) return <pre role="alert">{error.message}</pre>;
-  return styled ? <IframeDemo {...props} inner /> : null;
+  return styled ? <IframeDemo {...props} /> : null;
 }
 
 export default function DemoCard({ demo, route, locale, ready }: { demo: DemoData; route: string; locale: Locale; ready: boolean }) {
@@ -110,10 +110,11 @@ export default function DemoCard({ demo, route, locale, ready }: { demo: DemoDat
       message.success(cn ? '已复制' : 'Copied');
     } catch { message.error(cn ? '复制失败' : 'Copy failed'); }
   }
+  const Frame = demo.across ? AcrossDemo : IframeDemo;
   return <section className="code-box c7n-demo-card" id={anchor} ref={container}>
     <div className="code-box-demo c7n-demo-preview">
       {ready && visible && (demo.iframe || demo.across
-        ? <IframeDemo demo={demo} route={route} locale={locale} refresh={refresh} />
+        ? <Frame demo={demo} route={route} locale={locale} inner={demo.across} refresh={refresh} />
         : <CompiledDemo key={`${demo.version}.${refresh}`} demo={demo} locale={locale} />)}
     </div>
     <div className="c7n-demo-caption">

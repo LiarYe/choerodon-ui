@@ -52,7 +52,7 @@ export default class AnimateChild extends PureComponent<AnimateChildProps, any> 
     }
   }
 
-  componentWillLeave(done: (child: AnimateChild) => void) {
+  componentWillLeave(done: (child: AnimateChild, cssFinished?: boolean) => void) {
     if (animUtil.isLeaveSupported(this.props)) {
       this.transition('leave', done);
     } else {
@@ -60,7 +60,7 @@ export default class AnimateChild extends PureComponent<AnimateChildProps, any> 
     }
   }
 
-  transition(animationType: string, finishCallback: (child: AnimateChild) => void) {
+  transition(animationType: string, finishCallback: (child: AnimateChild, cssFinished?: boolean) => void) {
     const { getNode } = this.props;
     const node = getNode ? getNode() : this.readHost?.();
     if (node) {
@@ -68,9 +68,9 @@ export default class AnimateChild extends PureComponent<AnimateChildProps, any> 
       const { transitionName, animation = {} } = props;
       const nameIsObj = typeof transitionName === 'object';
       this.stop();
-      const end = () => {
+      const end = (cssFinished?: boolean) => {
         this.stopper = null;
-        finishCallback(this);
+        finishCallback(this, cssFinished);
       };
       if (
         (isCssAnimationSupported || !animation[animationType]) &&
@@ -90,10 +90,10 @@ export default class AnimateChild extends PureComponent<AnimateChildProps, any> 
             name,
             active: activeName,
           },
-          end,
+          () => end(Boolean(this.stopper)),
         );
       } else {
-        this.stopper = animation[animationType](node, end);
+        this.stopper = animation[animationType](node, () => end());
       }
     } else {
       finishCallback(this);

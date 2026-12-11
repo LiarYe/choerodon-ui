@@ -27,6 +27,11 @@ async function main() {
     assert.ok(pages.get(`/components/button${suffix}/`).demos.some(({ id }) => id === 'basic'));
     assert.equal(pages.get(`/docs/react/introduce${suffix}`).kind, 'article');
   }
+  const tableSize = demos['components/table/demo/size.md'];
+  assert.match(tableSize.style, /#components-table-demo-size h4\s*\{\s*margin-bottom: 16px;/);
+  assert.ok(Object.values(tableSize.content).every((html) => !html.includes('<style>')));
+  assert.match(demos['components/grid/demo/gutter.md'].style, /\.gutter-box/);
+
   const missing = links.filter(({ status }) => status !== 'ok');
   assert.deepEqual(missing, [], 'Every internal document and demo link must resolve');
   for (const [locale, suffix] of [['zh-CN', '-cn'], ['en-US', '']]) {

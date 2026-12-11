@@ -4,6 +4,7 @@ import ModalProvider from 'choerodon-ui/pro/lib/modal-provider/ModalProvider';
 import ModalManager from 'choerodon-ui/pro/lib/modal-manager';
 
 const client = require('react-dom/client');
+const events = require('css-animation/lib/Event');
 
 describe('Pro Modal root selection', () => {
   const previous = global.IS_REACT_ACT_ENVIRONMENT;
@@ -105,6 +106,82 @@ describe('Pro Modal root selection', () => {
     await act(async () => { await handle.close(); });
     await act(async () => { jest.runAllTimers(); });
     expect(afterClose).toHaveBeenCalledTimes(2);
+  });
+
+  describe('leave animation cleanup', () => {
+    const originalEndEvents = events.endEvents.slice();
+    const finish = node => node.dispatchEvent(new Event('animationend', { bubbles: true }));
+
+    beforeAll(() => {
+      events.endEvents.splice(0, events.endEvents.length, 'animationend');
+    });
+
+    afterAll(() => {
+      events.endEvents.splice(0, events.endEvents.length, ...originalEndEvents);
+    });
+
+    it.each([
+      ['zoom', {}, true],
+      ['slide-right', { drawer: true }, false],
+    ])('commits hidden for %s and the mask at animation end', async (motion, props, destroyOnClose) => {
+      const afterClose = jest.fn();
+      const afterOpenChange = jest.fn();
+      let handle;
+      await act(async () => {
+        handle = Modal.open({ ...props, key: motion, destroyOnClose, afterClose, afterOpenChange });
+      });
+      const modal = document.querySelector('.c7n-pro-modal');
+      const mask = document.querySelector('.c7n-pro-mask');
+      await act(async () => {
+        finish(modal);
+        finish(mask);
+      });
+      await act(async () => { handle.close(); });
+      await act(async () => { jest.advanceTimersByTime(30); });
+      expect(modal.classList.contains(`${motion}-leave-active`)).toBe(true);
+      expect(mask.classList.contains('fade-leave-active')).toBe(true);
+      expect(modal.hidden).toBe(false);
+      expect(mask.hidden).toBe(false);
+
+      await act(async () => {
+        finish(modal);
+        expect(modal.hidden || !modal.isConnected).toBe(true);
+        finish(mask);
+        expect(mask.hidden).toBe(true);
+      });
+      expect(mask.hidden).toBe(true);
+      expect(modal.isConnected).toBe(!destroyOnClose);
+      if (!destroyOnClose) {
+        expect(modal.hidden).toBe(true);
+        await act(async () => { await handle.open(); });
+        expect(modal.hidden).toBe(false);
+        expect(getComputedStyle(modal).visibility).toBe('visible');
+      }
+      await act(async () => { jest.runAllTimers(); });
+      expect(afterClose).toHaveBeenCalledTimes(1);
+      expect(afterOpenChange.mock.calls.filter(([open]) => !open)).toEqual([[false]]);
+    });
+
+    it('keeps the lower modal and mask visible when reopening the top modal during leave', async () => {
+      const afterClose = jest.fn();
+      let handle;
+      await act(async () => {
+        Modal.open({ children: 'lower' });
+        handle = Modal.open({ key: 'upper', children: 'upper', afterClose });
+      });
+      const [lower, upper] = document.querySelectorAll('.c7n-pro-modal');
+      const mask = document.querySelector('.c7n-pro-mask');
+      await act(async () => { [lower, upper, mask].forEach(finish); });
+      await act(async () => { handle.close(); });
+      expect(upper.classList.contains('zoom-leave')).toBe(true);
+      expect(getComputedStyle(lower).visibility).toBe('visible');
+      expect(getComputedStyle(mask).visibility).toBe('visible');
+      await act(async () => { await handle.open(); });
+      await act(async () => { finish(upper); });
+      expect(upper.hidden).toBe(false);
+      expect(getComputedStyle(upper).visibility).toBe('visible');
+      expect(afterClose).not.toHaveBeenCalled();
+    });
   });
 
   it('uses the committed provider portal without creating a default root', async () => {

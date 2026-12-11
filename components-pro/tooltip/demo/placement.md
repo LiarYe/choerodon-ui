@@ -102,7 +102,7 @@ createRoot(document.getElementById('container')).render(
   margin-bottom: 8px;
   margin-left: 0;
 }
-#components-tooltip-demo-placement .c7n-pro-btn {
+#components-pro-tooltip-demo-placement .c7n-pro-btn {
   width: 70px;
   text-align: center;
   padding: 0;

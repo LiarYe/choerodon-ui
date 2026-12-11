@@ -35,9 +35,9 @@ const lock = require('../package-lock.json');
 
 const root = path.resolve(__dirname, '../..');
 const rootRequire = createRequire(path.join(root, 'package.json'));
-assert.equal(require('dumi/package.json').version, manifest.dependencies.dumi);
-
-assert.equal(lock.packages['node_modules/dumi'].version, manifest.dependencies.dumi);
+const dumiVersion = lock.packages['node_modules/dumi'].version;
+assert.equal(lock.packages[''].dependencies.dumi, manifest.dependencies.dumi);
+assert.equal(require('dumi/package.json').version, dumiVersion);
 
 const dependencies = ['react', 'react-dom', 'react-is', 'mobx', 'mobx-react', 'mobx-react-lite'];
 for (const name of dependencies) {

@@ -93,11 +93,7 @@ createRoot(document.getElementById('container')).render(<SelectSizesDemo />);
 ```
 
 ```css
-.code-box-demo .c7n-select {
+#components-select-demo-size .code-box-demo .c7n-select {
   margin: 0 8px 10px 0;
-}
-
-#components-select-demo-search-box .code-box-demo .c7n-select {
-  margin: 0;
 }
 ```

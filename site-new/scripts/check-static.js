@@ -480,6 +480,52 @@ async function runBrowserChecks(origin, send) {
     });
   }
 
+  await step('Icon 图标目录没有列表圆点', async () => {
+    await navigate('/components/icon-cn/');
+    await expect('图标项列表样式为 none', `(() => {
+      const items = [...document.querySelectorAll('.c7n-doc-icon-list > li')];
+      return items.length > 0 && items.every((item) => getComputedStyle(item).listStyleType === 'none');
+    })()`);
+  });
+
+  await step('Affix 随窗口滚动固定并复位', async () => {
+    const button = matching(`${preview('components-affix-demo-basic')} button`, 'Affix top');
+    await navigate('/components/affix-cn/');
+    await show('Affix top 按钮', button);
+    await evaluate('window.scrollTo(0, document.documentElement.scrollHeight)');
+    await expect('Affix top 固定在离视口顶部 10px 处', `(() => {
+      const fixed = (${button})?.closest('.c7n-affix');
+      return scrollY > 0 && fixed && getComputedStyle(fixed).position === 'fixed'
+        && Math.abs(fixed.getBoundingClientRect().top - 10) < 1;
+    })()`);
+    await evaluate('window.scrollTo(0, 0)');
+    await expect('Affix top 回到文档流', `scrollY === 0 && !(${button})?.closest('.c7n-affix')`);
+  });
+
+  await step('BackTop 随窗口滚动出现并返回页顶', async () => {
+    const id = 'components-back-top-demo-basic';
+    const backTop = query(`${preview(id)} .c7n-back-top`);
+    await navigate('/components/back-top-cn/');
+    await reveal(id);
+    await expect('BackTop 示例已加载', `(${query(`${preview(id)} strong`)})?.textContent.includes('gray')`);
+    await evaluate('window.scrollTo(0, document.documentElement.scrollHeight)');
+    await click('点击 BackTop', backTop);
+    await expect('窗口回到顶部且按钮隐藏', `scrollY === 0 && !${visible(backTop)}`);
+  });
+
+  await step('Anchor 示例点击后滚动到 API 章节', async () => {
+    const id = 'components-anchor-demo-basic';
+    await navigate('/components/anchor-cn/');
+    await reveal(id);
+    await click('点击 Anchor 的 API 项', matching(`${preview(id)} .c7n-anchor-link-title`, 'API'));
+    await expect('API 章节进入视口', `(() => {
+      const heading = document.getElementById('API')?.closest('h2');
+      if (!heading) return false;
+      const { top, bottom } = heading.getBoundingClientRect();
+      return scrollY > 0 && bottom > 0 && top < innerHeight;
+    })()`);
+  });
+
   await step('基础 Table 渲染表头与 John Brown 数据行', async () => {
     const id = 'components-table-demo-basic';
     await navigate('/components/table/');
@@ -532,10 +578,25 @@ async function runBrowserChecks(origin, send) {
     })()`);
   });
 
-  await step('Pro Modal across：在子 iframe 点击 Open，弹窗出现在外层文档', async () => {
+  await step('Pro Modal across：组件页和独立页的外层弹窗都有 Pro Table 样式', async () => {
+    const title = matching('.c7n-pro-modal-title', 'Across Iframe');
+    const cell = query('.c7n-pro-modal .c7n-pro-table-cell-inner');
+    const verifyModal = async (inner) => {
+      await click('子 iframe Open 按钮', matching('main.c7n-iframe-content button', 'Open', inner));
+      await show('外层文档中的弹窗标题', title);
+      await expect('子 iframe 没有弹窗标题', `!(${matching('.c7n-pro-modal-title', 'Across Iframe', inner)})`);
+      await expect('父文档的 Pro Table 单元格应用了组件样式', `(() => {
+        const cell = ${cell};
+        return cell && getComputedStyle(cell).position === 'relative' && getComputedStyle(cell).display === 'block';
+      })()`);
+    };
+
+    const id = 'components-pro-modal-demo-across-iframe';
+    await navigate(`/components-pro/modal-cn/#${id}`);
+    await reveal(id);
+    await verifyModal(frame(`${preview(id)} iframe.c7n-demo-frame`));
     const route = '/iframe/across-iframe/components-pro/modal/';
     const inner = frame('main.c7n-iframe-outer iframe.c7n-demo-frame');
-    const title = matching('.c7n-pro-modal-title', 'Across Iframe');
     await navigate(route);
     await expect('内层 iframe URL 和 across 标记', `(() => {
       const href = ${inner}?.URL;
@@ -543,9 +604,20 @@ async function runBrowserChecks(origin, send) {
       const child = new URL(href);
       return ${locationIs(route, 'child.origin + child.pathname')} && child.searchParams.get('inner') === '1';
     })()`);
-    await click('子 iframe Open 按钮', matching('main.c7n-iframe-content button', 'Open', inner));
-    await show('外层文档中的弹窗标题', title);
-    await expect('子 iframe 没有弹窗标题', `!(${matching('.c7n-pro-modal-title', 'Across Iframe', inner)})`);
+    await verifyModal(inner);
+  });
+
+  await step('Pro CodeArea 跨 iframe 示例加载显式导入的主题', async () => {
+    const id = 'components-pro-code-area-demo-theme';
+    const inner = frame(`${preview(id)} iframe.c7n-demo-frame`);
+    await navigate('/components-pro/code-area-cn/');
+    await reveal(id);
+    await click('切换 Eclipse 主题', query('main.c7n-iframe-content label.c7n-pro-switch-wrapper', inner));
+    await show('iframe 编辑器切换到 Eclipse 主题', query('.CodeMirror.cm-s-eclipse', inner));
+    await expect('外层文档也加载了显式主题样式', `[...document.styleSheets].some((sheet) => {
+      if (sheet.href && new URL(sheet.href).origin !== location.origin) return false;
+      return [...sheet.cssRules].some((rule) => rule.selectorText?.includes('.cm-s-eclipse'));
+    })`);
   });
 
   await step('普通 Alert iframe：渲染公告并关闭其中一条', async () => {

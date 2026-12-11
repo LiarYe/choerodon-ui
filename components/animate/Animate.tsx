@@ -7,6 +7,7 @@ import {
   ReactElement,
   ReactNode,
 } from 'react';
+import { flushSync } from 'react-dom';
 import omit from 'lodash/omit';
 import noop from 'lodash/noop';
 import {
@@ -311,7 +312,7 @@ export default class Animate extends PureComponent<AnimateProps> {
     }
   };
 
-  handleDoneLeaving = (key: Key, childRef) => {
+  handleDoneLeaving = (key: Key, childRef: AnimateChild, cssFinished?: boolean) => {
     const {
       props,
       state: { children },
@@ -332,12 +333,12 @@ export default class Animate extends PureComponent<AnimateProps> {
         }
       };
       if (!isSameChildren(children, currentChildren, hiddenProp)) {
-        this.setState(
-          {
-            children: currentChildren,
-          },
-          end,
-        );
+        if (hiddenProp && cssFinished) {
+          // Commit hidden in the same turn that the CSS leave classes are removed.
+          flushSync(() => this.setState({ children: currentChildren }, end));
+        } else {
+          this.setState({ children: currentChildren }, end);
+        }
       } else {
         end();
       }

@@ -14,7 +14,7 @@ export default function IframePage() {
   const inner = new URLSearchParams(search).get('inner') === '1';
   if (demo.across && !inner) {
     return <main className="c7n-iframe-outer" lang={locale}>
-      <AcrossDemo demo={demo} route={`/${collection}/${component}/`} locale={locale} />
+      <AcrossDemo demo={demo} route={`/${collection}/${component}/`} locale={locale} inner />
     </main>;
   }
   return <main className="c7n-iframe-content" id={demoAnchor(demo)} lang={locale}>

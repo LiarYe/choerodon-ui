@@ -89,3 +89,9 @@ class SearchInput extends React.Component {
 
 createRoot(document.getElementById('container')).render(<SearchInput placeholder="input search text" style={{ width: 200 }} />);
 ```
+
+```css
+#components-select-demo-search-box .code-box-demo .c7n-select {
+  margin: 0;
+}
+```

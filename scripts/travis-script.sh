@@ -24,6 +24,8 @@ elif [ "$TEST_TYPE" = test:dom ]; then
   bash <(curl -s https://codecov.io/bash)
 elif [ "$TEST_TYPE" = site:build ]; then
   npm run install:site-new
+  npm --prefix site-new run check
+  npm --prefix site-new run check -- --docs
   npm run site
 elif [ "$TEST_TYPE" = test:node ]; then
   npm run test-node -- -w 2

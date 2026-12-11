@@ -3,6 +3,7 @@ import * as ReactDOM from 'react-dom';
 import Trigger from 'choerodon-ui/lib/rc-components/trigger';
 import Animate from 'choerodon-ui/lib/animate';
 import AnimateChild from 'choerodon-ui/lib/animate/AnimateChild';
+import animationEvents from 'css-animation/lib/Event';
 
 const legacy = React.version.startsWith('16.');
 const createRoot = legacy ? null : require('react-dom/client').createRoot;
@@ -112,4 +113,66 @@ test('keyed transitions receive their own elements and finish with AnimateChild 
   render(null);
   if (legacy) expect(ref).toHaveBeenCalledWith(null);
   else expect(cleanup).toHaveBeenCalledTimes(1);
+});
+
+describe('Animate completion compatibility', () => {
+  let originalEndEvents;
+
+  beforeEach(() => {
+    originalEndEvents = animationEvents.endEvents.splice(0);
+    animationEvents.endEvents.push('animationend');
+  });
+
+  afterEach(() => {
+    render(null);
+    animationEvents.endEvents.splice(0, animationEvents.endEvents.length, ...originalEndEvents);
+  });
+
+  test.each([false, true])('default transitions finish without animation, hiddenProp=%s', retained => {
+    const done = jest.fn();
+    const view = hidden => (
+      <Animate hiddenProp={retained ? 'hidden' : undefined} onEnd={done}>
+        {retained || !hidden ? <i key="item" hidden={hidden} /> : null}
+      </Animate>
+    );
+    render(view(false));
+    expect(done).not.toHaveBeenCalled();
+    render(view(true));
+    expect(done.mock.calls).toEqual([['item', false, expect.any(AnimateChild)]]);
+    expect(container.querySelector('i')).toEqual(retained ? expect.objectContaining({ hidden: true }) : null);
+  });
+
+  test.each([false, true])('CSS completion distinguishes stopping from finishing, stopped=%s', stopped => {
+    const child = React.createRef();
+    const done = jest.fn();
+    render(<AnimateChild ref={child} transitionName="motion" transitionLeave><i /></AnimateChild>);
+    child.current.componentWillLeave(done);
+    const node = container.querySelector('i');
+    expect(node.classList.contains('motion-leave')).toBe(true);
+    if (stopped) child.current.stop();
+    else node.dispatchEvent(new Event('animationend', { bubbles: true }));
+    expect(done.mock.calls).toEqual([[child.current, !stopped]]);
+    expect(node.classList.contains('motion-leave')).toBe(false);
+    child.current.stop();
+    expect(done).toHaveBeenCalledTimes(1);
+  });
+
+  test('custom JS leave keeps its completion contract and supports a custom hiddenProp', () => {
+    let finish;
+    const leave = jest.fn((node, done) => { finish = done; return { stop: done }; });
+    const done = jest.fn();
+    const Content = React.forwardRef(({ isInactive }, ref) => <i ref={ref} hidden={isInactive} />);
+    const view = inactive => (
+      <Animate hiddenProp="isInactive" animation={{ leave }} onEnd={done}>
+        <Content key="item" isInactive={inactive} />
+      </Animate>
+    );
+    render(view(false));
+    render(view(true));
+    expect(leave).toHaveBeenCalledWith(container.querySelector('i'), expect.any(Function));
+    expect(container.querySelector('i').hidden).toBe(false);
+    ReactDOM.flushSync(() => finish());
+    expect(container.querySelector('i').hidden).toBe(true);
+    expect(done.mock.calls).toEqual([['item', false, expect.any(AnimateChild)]]);
+  });
 });

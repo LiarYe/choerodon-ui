@@ -8,11 +8,16 @@ function parseDemo({ meta, body, startLine }, file) {
   for (let i = 0; i < lines.length; i++) {
     const open = /^ {0,3}(`{3,}|~{3,})[ \t]*([\w-]*)[^`]*$/.exec(lines[i]);
     if (!open) {
-      if (/^\s*<style>\s*$/i.test(lines[i])) {
-        const start = i + 1;
-        while (++i < lines.length && !/^\s*<\/style>\s*$/i.test(lines[i])) { /* Read the legacy HTML style block. */ }
-        if (i === lines.length) throw new Error(`${file}:${startLine + start - 1}: 缺少 </style>`);
-        blocks.push({ lang: 'css', line: startLine + start, source: lines.slice(start, i).join('\n') });
+      const style = /^\s*<style(?:\s[^>]*)?>(.*)$/i.exec(lines[i]);
+      if (style) {
+        const source = [style[1]];
+        const line = startLine + i;
+        while (!/<\/style>\s*$/i.test(source[source.length - 1])) {
+          if (++i === lines.length) throw new Error(`${file}:${line}: 缺少 </style>`);
+          source.push(lines[i]);
+        }
+        source[source.length - 1] = source[source.length - 1].replace(/<\/style>\s*$/i, '');
+        blocks.push({ lang: 'css', line, source: source.join('\n') });
         continue;
       }
       prose.push(lines[i]);

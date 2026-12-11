@@ -19,6 +19,7 @@ import feature3 from '../assets/home/feature-3.svg';
 import feature4 from '../assets/home/feature-4.svg';
 import feature5 from '../assets/home/feature-5.svg';
 import feature6 from '../assets/home/feature-6.svg';
+import 'choerodon-ui/lib/grid/style/index.less';
 import './documentation.less';
 
 type Locale = 'en-US' | 'zh-CN';
@@ -125,7 +126,10 @@ function IconCatalog({ cn }: { cn: boolean }) {
   return <>{entries.map(([category, icons]) => <section key={category}>
     <h3>{localeContext.get<ProLocale, 'Icon'>('Icon', category)}{localeContext.get<ProLocale, 'Icon'>('Icon', 'icons')}</h3>
     <ul className="c7n-doc-icon-list">{icons.filter((name) => !obsoleteIcons.has(name)).map((name) => <li key={name}>
-      <button type="button" onClick={() => { copyIcon(name); }}><Icon type={name} aria-hidden="true" /> {name}</button>
+      <button type="button" onClick={() => { copyIcon(name); }}>
+        <Icon type={name} aria-hidden="true" />
+        <span>{name}</span>
+      </button>
     </li>)}</ul>
   </section>)}</>;
 }
@@ -200,7 +204,6 @@ export default function Documentation() {
   }
   useEffect(() => {
     if (!hash) {
-      document.querySelector('.c7n-doc-main')?.scrollTo(0, 0);
       window.scrollTo(0, 0);
       return;
     }
@@ -208,7 +211,7 @@ export default function Documentation() {
     try { id = decodeURIComponent(id); } catch { /* Keep an invalid fragment literal. */ }
     document.getElementById(id)?.scrollIntoView();
   }, [route, hash, doc]);
-  return <div className={`c7n-doc-site${doc ? ' c7n-doc-site-with-sidebar' : ''}`} lang={locale}>
+  return <div className="c7n-doc-site" lang={locale}>
     <header>
       <Link to={homeRoute(cn)}><img src={logo} width={250} height={32} alt="Choerodon UI" /></Link>
       <nav aria-label={cn ? '主导航' : 'Main navigation'}>
