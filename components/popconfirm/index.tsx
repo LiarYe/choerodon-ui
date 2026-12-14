@@ -66,6 +66,10 @@ export default class Popconfirm extends Component<PopconfirmProps, PopconfirmSta
     return this.tooltip.getPopupDomNode();
   }
 
+  getHostNode() {
+    return this.tooltip?.getHostNode() ?? null;
+  }
+
   onConfirm: MouseEventHandler<HTMLButtonElement> = e => {
     this.setVisible(false);
 

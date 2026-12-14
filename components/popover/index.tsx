@@ -32,6 +32,10 @@ export default class Popover extends Component<PopoverProps, {}> {
     return this.tooltip.getPopupDomNode();
   }
 
+  getHostNode() {
+    return this.tooltip?.getHostNode() ?? null;
+  }
+
   getOverlay = () => {
     const { title, content } = this.props;
     const prefixCls = this.getPrefixCls();

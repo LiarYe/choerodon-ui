@@ -3,6 +3,7 @@
   cloneElement,
   Component,
   CompositionEvent,
+  createRef,
   FocusEvent,
   InputHTMLAttributes,
   KeyboardEvent,
@@ -156,6 +157,10 @@ export default class Input extends Component<InputProps, any> {
   input: HTMLInputElement;
 
   rendered?: HTMLDivElement;
+
+  private readonly groupWrapper = createRef<HTMLSpanElement>();
+
+  private readonly inputWrapper = createRef<HTMLSpanElement>();
 
   prefix?: HTMLSpanElement;
 
@@ -392,6 +397,10 @@ export default class Input extends Component<InputProps, any> {
     this.rendered = node;
   };
 
+  getHostNode() {
+    return this.groupWrapper.current || this.inputWrapper.current || this.rendered || this.input || null;
+  }
+
   savePrefix = (node: HTMLSpanElement) => {
     this.prefix = node;
   };
@@ -563,6 +572,7 @@ export default class Input extends Component<InputProps, any> {
       return (
         <span
           className={affixWrapperCls}
+          ref={this.inputWrapper}
           style={props.style}
         >
           {prefix}
@@ -573,7 +583,7 @@ export default class Input extends Component<InputProps, any> {
     }
     if (hasBorder) {
       return (
-        <span className={`${prefixCls}-has-border`} style={props.style}>
+        <span className={`${prefixCls}-has-border`} ref={this.inputWrapper} style={props.style}>
           {cloneElement(children, { style: null })}
         </span>
       );
@@ -696,6 +706,7 @@ export default class Input extends Component<InputProps, any> {
       return (
         <span
           className={groupClassName}
+          ref={this.groupWrapper}
           style={props.style}
         >
           <span className={className}>
@@ -709,7 +720,7 @@ export default class Input extends Component<InputProps, any> {
     }
     if (lengthInfo) {
       return (
-        <span className={className} style={props.style}>
+        <span className={className} ref={this.groupWrapper} style={props.style}>
           {cloneElement(children, { style: null })}
           {lengthInfo}
         </span>

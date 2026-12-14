@@ -1,3 +1,9 @@
+## 2026-12-14
+
+- 修复 React 19 下悬停 Button 时 Dropdown 菜单不显示的问题，恢复 Input、Avatar、Progress、Slider 和折叠 Menu 菜单项的 Tooltip 定位。
+- 修复 DatePicker、MonthPicker 和 WeekPicker 的日历面板定位问题。Tooltip 包裹 Popconfirm 或 Popover 时，外层提示对齐到实际触发元素。
+- 补充 12 项弹层回归用例，覆盖悬停开关、聚焦提示、触发节点切换、嵌套弹层定位，以及原有 `ref` 和事件回调的保留。
+
 ## 2026-12-11
 
 - 优化新站 Icon 图标目录的响应式排列和主题色悬停效果，移除列表圆点；恢复 Grid 栅格示例的背景和间距，修正 Select、Pro Tooltip 示例样式的作用范围及 Markdown 内嵌样式的收集。

@@ -3,6 +3,7 @@
   ButtonHTMLAttributes,
   Children,
   cloneElement,
+  createRef,
   MouseEventHandler,
   PureComponent,
   ReactElement,
@@ -113,13 +114,19 @@ export default class Button extends PureComponent<ButtonProps, any> {
 
   delayTimeout: number;
 
-  element: HTMLButtonElement | null;
+  element: HTMLButtonElement | HTMLAnchorElement | null;
+
+  private readonly wrapper = createRef<HTMLSpanElement>();
 
   isTooltipShown?: boolean;
 
   saveRef = (element) => {
     this.element = element;
   };
+
+  getHostNode() {
+    return this.wrapper.current || this.element;
+  }
 
   constructor(props: ButtonProps) {
     super(props);
@@ -319,6 +326,7 @@ export default class Button extends PureComponent<ButtonProps, any> {
 
     return useWrapper ? (
       <span
+        ref={this.wrapper}
         // @ts-ignore
         disabled
         style={style}

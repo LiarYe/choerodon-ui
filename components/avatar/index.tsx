@@ -78,6 +78,10 @@ export default class Avatar extends Component<AvatarProps, AvatarState> {
     }
   }
 
+  getHostNode() {
+    return this.rootNode;
+  }
+
   setScale = () => {
     const childrenNode = this.avatarChildren;
     if (childrenNode) {

@@ -28,6 +28,10 @@ export class MenuItem extends React.Component {
 
   itemRef = React.createRef();
 
+  getHostNode() {
+    return this.itemRef.current;
+  }
+
   getItemRef(ref) {
     const { virtualRowRef } = this.props;
     if (ref !== this.attributeRef || virtualRowRef !== this.virtualRowRef) {
@@ -229,6 +233,6 @@ MenuItem.isMenuItem = true;
 const connected = connect(({ activeKey, selectedKeys }, { eventKey, subMenuKey }) => ({
   active: activeKey[subMenuKey] === eventKey,
   isSelected: selectedKeys.indexOf(eventKey) !== -1,
-}))(MenuItem);
+}), { forwardRef: true })(MenuItem);
 
 export default connected;

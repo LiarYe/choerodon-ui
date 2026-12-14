@@ -84,7 +84,7 @@ export default class Tooltip extends Component<TooltipProps, any> {
     autoAdjustOverflow: true,
   };
 
-  private tooltip: { getPopupDomNode(): HTMLElement | null } | null;
+  private tooltip: RcTooltip | null;
 
   declare context: ConfigContextValue;
 
@@ -119,6 +119,10 @@ export default class Tooltip extends Component<TooltipProps, any> {
     if (tooltip) {
       return tooltip.getPopupDomNode();
     }
+  }
+
+  getHostNode() {
+    return this.tooltip?.getHostNode() ?? null;
   }
 
   getPlacements() {
@@ -225,7 +229,7 @@ export default class Tooltip extends Component<TooltipProps, any> {
     domNode.style.transformOrigin = `${transformOrigin.left} ${transformOrigin.top}`;
   };
 
-  saveTooltip = (node: { getPopupDomNode(): HTMLElement | null } | null) => {
+  saveTooltip = (node: RcTooltip | null) => {
     this.tooltip = node;
   };
 

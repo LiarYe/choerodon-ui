@@ -1,4 +1,4 @@
-﻿import { Component, CSSProperties, ReactNode } from 'react';
+﻿import { Component, createRef, CSSProperties, ReactNode } from 'react';
 import classNames from 'classnames';
 import Icon from '../icon';
 import { Circle } from '../rc-components/progress';
@@ -60,6 +60,12 @@ export default class Progress extends Component<ProgressProps, {}> {
   };
 
   declare context: ConfigContextValue;
+
+  private readonly rootRef = createRef<HTMLDivElement>();
+
+  getHostNode() {
+    return this.rootRef.current;
+  }
 
   renderPointer = () => {
     const props = this.props;
@@ -245,7 +251,7 @@ export default class Progress extends Component<ProgressProps, {}> {
     );
 
     return (
-      <div {...restProps} className={classString}>
+      <div {...restProps} ref={this.rootRef} className={classString}>
         {progress}
       </div>
     );

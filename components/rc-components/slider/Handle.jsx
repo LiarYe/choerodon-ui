@@ -42,6 +42,10 @@ export default class Handle extends Component {
     this.focus();
   }
 
+  getHostNode() {
+    return this.handle;
+  }
+
   focus() {
     this.handle.focus();
   }

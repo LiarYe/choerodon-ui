@@ -36,6 +36,10 @@ class Tooltip extends Component {
     return this.trigger.getPopupDomNode();
   }
 
+  getHostNode() {
+    return this.trigger?.getRootDomNode() ?? null;
+  }
+
   saveTrigger = node => {
     this.trigger = node;
   };
