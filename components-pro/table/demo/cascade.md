@@ -26,7 +26,7 @@ import {
   Lov,
   Tabs,
 } from 'choerodon-ui/pro';
-import { Link } from 'bisheng/router';
+import { Link } from 'react-router-dom';
 import { createRoot } from 'react-dom/client';
 
 const { Column } = Table;

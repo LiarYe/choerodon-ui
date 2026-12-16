@@ -51,7 +51,7 @@ createRoot(document.getElementById('container')).render(
 ```
 
 <style>
-p {
+#components-collapse-demo-expandIcon .code-box-demo p {
   margin: 0;
 }
 </style>

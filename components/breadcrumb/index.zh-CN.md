@@ -50,12 +50,12 @@ title: Breadcrumb
 
 > 2.0 之后，`linkRender` 和 `nameRender` 被移除，请使用 `itemRender` 来代替。
 
-### 和 browserHistory 配合
+### 和 BrowserRouter 配合
 
-和 react-router 一起使用时，默认生成的 url 路径是带有 `#` 的，如果和 browserHistory 一起使用的话，你可以使用 `itemRender` 属性定义面包屑链接。
+面包屑默认生成带 `#` 的链接。在 React Router 6 的 `BrowserRouter` 中，可以通过 `itemRender` 使用 `Link` 生成不带 `#` 的路径。
 
 ```jsx
-import { Link } from 'react-router';
+import { Link } from 'react-router-dom';
 
 const routes = [{
   path: 'index',
@@ -69,7 +69,7 @@ const routes = [{
 }];
 function itemRender(route, params, routes, paths) {
   const last = routes.indexOf(route) === routes.length - 1;
-  return last ? <span>{route.breadcrumbName}</span> : <Link to={paths.join('/')}>{route.breadcrumbName}</Link>;
+  return last ? <span>{route.breadcrumbName}</span> : <Link to={`/${paths.join('/')}`}>{route.breadcrumbName}</Link>;
 }
 
 return <Breadcrumb itemRender={itemRender} routes={routes}/>;

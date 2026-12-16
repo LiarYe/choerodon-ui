@@ -83,7 +83,7 @@ export function AcrossDemo(props: Parameters<typeof IframeDemo>[0]) {
   return styled ? <IframeDemo {...props} /> : null;
 }
 
-export default function DemoCard({ demo, route, locale, ready }: { demo: DemoData; route: string; locale: Locale; ready: boolean }) {
+export default function DemoCard({ demo, route, locale, ready, order }: { demo: DemoData; route: string; locale: Locale; ready: boolean; order: number }) {
   const container = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
   const [refresh, setRefresh] = useState(0);
@@ -111,10 +111,12 @@ export default function DemoCard({ demo, route, locale, ready }: { demo: DemoDat
     } catch { message.error(cn ? '复制失败' : 'Copy failed'); }
   }
   const Frame = demo.across ? AcrossDemo : IframeDemo;
-  return <section className="code-box c7n-demo-card" id={anchor} ref={container}>
+  return <section className="code-box c7n-demo-card" id={anchor} ref={container} style={{ order }}>
     <div className="code-box-demo c7n-demo-preview">
       {ready && visible && (demo.iframe || demo.across
-        ? <Frame demo={demo} route={route} locale={locale} inner={demo.across} refresh={refresh} />
+        ? <div className="browser-mockup with-url">
+          <Frame demo={demo} route={route} locale={locale} inner={demo.across} refresh={refresh} />
+        </div>
         : <CompiledDemo key={`${demo.version}.${refresh}`} demo={demo} locale={locale} />)}
     </div>
     <div className="c7n-demo-caption">

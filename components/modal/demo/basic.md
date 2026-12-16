@@ -46,6 +46,7 @@ class App extends React.Component {
       <div>
         <Button type="primary" onClick={this.showModal}>Open</Button>
         <Modal
+          className="modal-demo-basic-dialog"
           title="Basic Modal"
           visible={this.state.visible}
           onOk={this.handleOk}
@@ -65,7 +66,7 @@ createRoot(document.getElementById('container')).render(<App />);
 ````
 
 <style>
-.c7n-modal p {
+.modal-demo-basic-dialog p {
   margin: 0;
 }
 </style>

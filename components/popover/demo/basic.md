@@ -25,14 +25,14 @@ const content = (
 );
 
 createRoot(document.getElementById('container')).render(
-  <Popover content={content} title="Title">
+  <Popover content={content} title="Title" overlayClassName="popover-demo-basic-overlay">
     <Button type="primary">Hover me</Button>
   </Popover>
 );
 ````
 
 <style>
-p {
+.popover-demo-basic-overlay p {
   margin: 0;
 }
 </style>

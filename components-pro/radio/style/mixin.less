@@ -80,6 +80,12 @@
   }
 }
 
+// Let custom label content receive pointer events over the transparent input.
+.radio-label-hit-area() {
+  position: relative;
+  z-index: 1;
+}
+
 .radio-invalid() {
   .@{pro-radio-prefix-cls}.@{pro-radio-prefix-cls}:hover:not(:checked) + .@{pro-radio-prefix-cls}-inner,
   .@{pro-radio-prefix-cls}-wrapper:hover .@{pro-radio-prefix-cls}.@{pro-radio-prefix-cls}:not(:checked) + .@{pro-radio-prefix-cls}-inner,

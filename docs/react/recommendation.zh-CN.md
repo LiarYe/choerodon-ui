@@ -7,7 +7,7 @@ title: 社区精选组件
 
 类型 | 推荐组件
 ----|--------
-路由 | [react-router](https://github.com/ReactTraining/react-router)
+路由 | [React Router 6](https://reactrouter.com/6.30.1/)
 布局 | [react-blocks](https://github.com/whoisandy/react-blocks) [react-flexbox-grid](https://github.com/roylee0704/react-flexbox-grid)
 拖拽 | [react-dnd](https://github.com/gaearon/react-dnd) [react-draggable](https://github.com/mzabriskie/react-draggable)
 代码编辑器 | [react-codemirror2](https://github.com/scniro/react-codemirror2)

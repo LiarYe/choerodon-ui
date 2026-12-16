@@ -1,6 +1,8 @@
 const fs = require('fs');
 const { load } = require('js-yaml');
 const Slugger = require('github-slugger');
+const Prism = require('prismjs');
+require('prismjs/components/')(['jsx', 'typescript', 'tsx', 'less', 'bash', 'json', 'diff']);
 const { localizedRoute, resolveLink } = require('./api-links');
 
 function readMarkdown(file, input = fs.readFileSync(file, 'utf8')) {
@@ -73,9 +75,29 @@ async function compilePages(input, base) {
       return entry.href;
     };
     const rewriteTree = (htmlTree, source) => {
-      visit(htmlTree, 'element', (node) => {
+      visit(htmlTree, 'element', (node, index, parent) => {
         if (node.tagName === 'a' && typeof node.properties.href === 'string') {
+          // GFM 将 [文字](网址 《标题》) 中的网址单独识别为自动链接。
+          const before = parent.children[index - 1];
+          const after = parent.children[index + 1];
+          const label = before?.type === 'text' && /\[([^[\]\n]+)\]\($/.exec(before.value);
+          const title = after?.type === 'text' && /^\s+《([^》\n]+)》\)/.exec(after.value);
+          if (label && title && toString(node) === node.properties.href) {
+            before.value = before.value.slice(0, -label[0].length);
+            after.value = after.value.slice(title[0].length);
+            node.children = [{ type: 'text', value: label[1] }];
+            node.properties.title = title[1];
+          }
           node.properties.href = rewrite(node.properties.href, source);
+        }
+        if (node.tagName === 'pre' && node.children[0]?.tagName === 'code') {
+          const code = node.children[0];
+          const language = code.properties.className?.find((name) => name.startsWith('language-'))?.slice(9) || 'jsx';
+          const grammar = Prism.languages[language];
+          if (grammar && typeof grammar === 'object' && code.children.every((child) => child.type === 'text')) {
+            const html = Prism.highlight(toString(code), grammar, language);
+            code.children = raw({ type: 'root', children: [{ type: 'raw', value: html }] }).children;
+          }
         }
       });
     };

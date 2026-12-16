@@ -45,7 +45,7 @@ createRoot(document.getElementById('container')).render(
 
 ````css
 /* For demo */
-.slick-slide img {
+#components-carousel-demo-vertical .slick-slide img {
   margin: auto;
 }
 ````

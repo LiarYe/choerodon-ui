@@ -27,7 +27,7 @@ createRoot(document.getElementById('container')).render(
 ````
 
 <style>
-.code-box-demo p {
+#components-card-demo-basic .code-box-demo p {
   margin: 0;
 }
 </style>

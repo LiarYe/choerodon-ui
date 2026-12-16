@@ -33,7 +33,7 @@ createRoot(document.getElementById('container')).render(
 
 ````css
 /* For demo */
-.c7n-slick-slide {
+#components-carousel-demo-basic .c7n-slick-slide {
   text-align: center;
   height: 160px;
   line-height: 160px;
@@ -41,7 +41,7 @@ createRoot(document.getElementById('container')).render(
   overflow: hidden;
 }
 
-.c7n-slick-slide h3 {
+#components-carousel-demo-basic .c7n-slick-slide h3 {
   color: #fff;
 }
 ````

@@ -52,7 +52,7 @@ createRoot(document.getElementById('container')).render(
 ```
 
 <style>
-p {
+#components-collapse-demo-dataset .code-box-demo p {
   margin: 0;
 }
 </style>

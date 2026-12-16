@@ -66,7 +66,21 @@ console.log(`dumi@${manifest.dependencies.dumi}: ${require.resolve('dumi/package
 
 const demo = path.join(root, 'components-pro/date-picker/demo/basic.md');
 const markdown = fs.readFileSync(demo, 'utf8');
-Promise.all([compileDemo(markdown, demo), compileDemo(markdown, demo, undefined, true)]).then(([output, styles]) => {
+const styleCases = [
+  ['components-pro/mentions/demo/async.md', /^\.demo-dynamic-option img\s*\{\s*width: 20px;/m],
+  ['components/auto-complete/demo/certain-category.md', /^\.certain-category-search-dropdown \.c7n-select-dropdown-menu-item-group-title\s*\{/m],
+  ['components/table/demo/custom-filter-panel.md', /^\.custom-filter-dropdown\s*\{/m],
+  ['components/modal/demo/basic.md', /^\.modal-demo-basic-dialog p\s*\{/m],
+  ['components/tooltip/demo/placement.md', /^#components-tooltip-demo-placement \.code-box-demo \.c7n-btn\s*\{/m],
+];
+Promise.all([
+  compileDemo(markdown, demo),
+  compileDemo(markdown, demo, undefined, true),
+  ...styleCases.map(([relative]) => {
+    const file = path.join(root, relative);
+    return compileDemo(fs.readFileSync(file, 'utf8'), file);
+  }),
+]).then(([output, styles, ...styleOutputs]) => {
   const [preview, metadata] = output.split('\nexport const demo = ');
   assert.match(preview, /export default function \(\) \{ return \(<Row/);
   assert.doesNotMatch(preview, /createRoot\s*\(/);
@@ -76,5 +90,9 @@ Promise.all([compileDemo(markdown, demo), compileDemo(markdown, demo, undefined,
     assert.ok(styles.split('\n').includes(styleImport), `缺少样式入口 ${name}`);
     assert.ok(preview.includes(styleImport), `预览缺少样式入口 ${name}`);
   }
-  console.log('React 19 demo source, generated preview and component styles OK');
+  styleCases.forEach(([relative, selector], index) => {
+    const [, serializedCss] = styleOutputs[index].match(/^export const css = (.+);$/m);
+    assert.match(JSON.parse(serializedCss), selector, `${relative}: demo CSS selector was changed`);
+  });
+  console.log('React 19 demo source, generated preview, component styles and demo CSS selectors OK');
 }).catch((error) => { console.error(error); process.exitCode = 1; });

@@ -18,8 +18,6 @@ for (const name of ['react', 'react-dom', 'react-is', 'mobx', 'mobx-react', 'mob
 }
 
 // Demo modules live outside the standalone site's node_modules lookup path.
-for (const name of ['c7n-react-router-3', 'c7n-react-router-dom-5', 'react-infinite-scroller']) {
-  alias[`${name}$`] = require.resolve(name);
-}
+alias['react-infinite-scroller$'] = require.resolve('react-infinite-scroller');
 
 module.exports = alias;

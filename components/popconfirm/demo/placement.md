@@ -74,13 +74,13 @@ createRoot(document.getElementById('container')).render(
 ````
 
 <style>
-.code-box-demo .demo {
+#components-popconfirm-demo-placement .code-box-demo .demo {
   overflow: auto;
 }
-.code-box-demo .c7n-popover-wrap > a {
+#components-popconfirm-demo-placement .code-box-demo .c7n-popover-wrap > a {
   margin-right: 8px;
 }
-.code-box-demo .c7n-btn {
+#components-popconfirm-demo-placement .code-box-demo .c7n-btn {
   margin-right: 8px;
   margin-bottom: 8px;
 }

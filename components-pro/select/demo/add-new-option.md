@@ -30,7 +30,7 @@ const C7NAddNewOptionPromptRender = ({
   disabledTooltip = {},
   onClick,
 }) => {
-  url = path;
+  const url = path;
 
   // TODO: 按钮根据用户是否有 url 权限, 判断是否禁用
   const [isDisabled, setIsDisabled] = useState(false);

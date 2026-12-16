@@ -48,7 +48,7 @@ title: Modal
 | autoCenter	| 是否居中显示	| boolean	| false |
 | contentStyle | 内容样式 | object |  |
 | bodyStyle | 内容体样式 | object |  |
-| closeOnLocationChange | 路由变更时自动关闭, 注意必须要有一个设置了 location 的 ModalProvider。由 ModalProvider 提供的 Modal， 即使 closeOnLocationChange 设为 false 也会因其 ModalProvider 的销毁而被强制关闭  | boolean | true |
+| closeOnLocationChange | Whether to close the modal when `location.pathname` changes. Pass `location` to ModalProvider. Unmounting the provider closes its modals even when this option is `false`.  | boolean | true |
 | resizable | 是否可调整大小 | boolean | false |
 | customizable | 是否开启个性化 | boolean | false |
 | customizedCode | 个性化编码，设置后默认将会存储调整大小后的宽高等个性化设置更改到 localStorage，如果要存储到后端, 请重写[全局配置](/components/configure)中的表格个性化钩子： `customizedSave` `customizedLoad` | string | |
@@ -67,52 +67,41 @@ title: Modal
 
 ### ModalProvider > v0.8.50
 
-- 使用 Modal 前，需要在页面根节点外包裹 [ModalProvider](/components-pro/modal-provider/#ModalProvider)。如果路由切换时要清空所有 Modal，需要在 ModalProvider 传入 location，如下所示。
-- 如果 Modal 要获取 React Context，请在对应的 Context.Provider 子节点外包裹 [ModalProvider](/components-pro/modal-provider/#ModalProvider)，并使用 ModalProvider 提供的 injectModal 或 useModal 来代替 Modal.open。
+- Wrap your application in [ModalProvider](/components-pro/modal-provider/). In React Router 6, render `App` inside a router such as `BrowserRouter` and pass the result of `useLocation()` to the provider. Modals close by default when `pathname` changes, not when only the query string or hash changes.
+- To access React context in a modal, place ModalProvider inside the relevant Context.Provider and use injectModal or useModal instead of Modal.open.
 
-```jsx harmony
+```jsx
 import { ModalProvider } from 'choerodon-ui/pro';
-import { withRouter } from 'react-router';
+import { useLocation } from 'react-router-dom';
 
-@withRouter
-class App extends React.Component {
-  render() {
-    const { location } = this.props;
-    return (
-      <ModalProvider location={location}>
-        <Main />
-      </ModalProvider>
-    );
-  }
+function App() {
+  const location = useLocation();
+  return (
+    <ModalProvider location={location}>
+      <Main />
+    </ModalProvider>
+  );
 }
-
-render(<App />, mountNode);
 ```
 
-### ModalContent <= v0.8.50
+### ModalContainer <= v0.8.50
 
-- 使用 Modal 前，需要在页面 Root 内插入 ModalContainer。如果路由切换时要清空所有 Modal，需要在 ModalContiner 传入 location，如下所示。
-- 如果 Modal 要获取 React Context，请将 ModalContainer 至于 Context.Provider 之下。
-- 为了避免多个 ModalContainer 之间 Context 错乱， ModalContainer 务必作为第一个子元素使用。
+- Older applications use ModalContainer. Render `App` inside a React Router 6 router as above.
+- To access React context, place ModalContainer inside the relevant Context.Provider. Make it the first child to avoid mixing contexts across containers.
 
-```jsx harmony
+```jsx
 import { ModalContainer } from 'choerodon-ui/pro';
-import { withRouter } from 'react-router';
+import { useLocation } from 'react-router-dom';
 
-@withRouter
-class App extends React.Component {
-  render() {
-    const { location } = this.props;
-    return (
-      <div>
-        <ModalContainer location={location} />
-        <Main />
-      </div>
-    );
-  }
+function App() {
+  const location = useLocation();
+  return (
+    <div>
+      <ModalContainer location={location} />
+      <Main />
+    </div>
+  );
 }
-
-render(<App />, mountNode);
 ```
 
 ### Modal.open

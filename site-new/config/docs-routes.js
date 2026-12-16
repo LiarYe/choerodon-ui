@@ -1,11 +1,30 @@
 const path = require('path');
-const { getInputs } = require('../scripts/parse-docs');
+
+const parserFiles = ['scripts/parse-docs.js', 'src/adapters/markdown.js', 'src/adapters/api-links.js', 'src/adapters/demo.js']
+  .map((file) => path.resolve(__dirname, '..', file));
+
+// 解析器在 Webpack 模块图之外运行。仅在源码变化时刷新一次，并解除旧模块引用。
+function refreshParser(compiler) {
+  if (!parserFiles.some((file) => compiler.modifiedFiles?.has(file) || compiler.removedFiles?.has(file))) return;
+  const loaders = [require.resolve('./demo-loader'), require.resolve('./docs-loader')];
+  for (const parent of [module, ...loaders.map((file) => require.cache[file])]) {
+    if (parent) parent.children = parent.children.filter((child) => !parserFiles.includes(child.filename));
+  }
+  for (const file of parserFiles) delete require.cache[file];
+}
 
 module.exports = (api) => {
+  api.chainWebpack((config) => {
+    config.plugin('c7n-parser').use(class {
+      apply(compiler) {
+        compiler.hooks.watchRun.tap('C7nParser', refreshParser);
+      }
+    });
+  });
   api.addTmpGenerateWatcherPaths(() => [
-    '../components/*/index.*.md', '../components-pro/*/index.*.md',
-    '../components/*/demo/*.md', '../components-pro/*/demo/*.md',
-    '../docs/{react,spec}/*.*.md', '../CHANGELOG.*.md',
+    '../components/*/{index.{en-US,zh-CN}.md,demo/*.md}',
+    '../components-pro/*/{index.{en-US,zh-CN}.md,demo/*.md}',
+    '../docs/{react,spec}/*.{en-US,zh-CN}.md', '../CHANGELOG.{en-US,zh-CN}.md',
   ].map((pattern) => ({ path: path.resolve(api.cwd, pattern).replace(/\\/g, '/'), events: ['add', 'unlink'] })));
 
   api.modifyRoutes({ stage: 100, fn(routes) {
@@ -23,7 +42,9 @@ module.exports = (api) => {
         routes[id] = { id, absPath, path: absPath.slice(1), redirect: `/docs/spec/${to}${suffix}`, parentId };
       }
     }
-    const inputs = getInputs();
+    // 解析器缓存刷新后，生成路由时需要重新获取当前模块。
+    // eslint-disable-next-line global-require
+    const inputs = require('../scripts/parse-docs').getInputs();
     const iframeFile = path.resolve(api.cwd, 'src/pages/Iframe.tsx').replace(/\\/g, '/');
     for (const doc of inputs) {
       for (const demo of doc.demos) {

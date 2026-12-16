@@ -14,7 +14,7 @@ const compare = (a, b) => a < b ? -1 : Number(a > b);
 const order = (meta) => Number(meta.order) || 0;
 const rank = (list, value) => Math.max(0, list.indexOf(value));
 
-function getInputs({ addDependency = () => {}, addContextDependency = () => {}, addMissingDependency = () => {} } = {}, scanDemos = true) {
+function getInputs({ addDependency = () => {}, addMissingDependency = () => {} } = {}, scanDemos = true) {
   const pages = [];
   function list(dir) {
     const absolute = path.join(root, dir);
@@ -22,7 +22,6 @@ function getInputs({ addDependency = () => {}, addContextDependency = () => {}, 
       addMissingDependency(absolute);
       return [];
     }
-    addContextDependency(absolute);
     return fs.readdirSync(absolute, { withFileTypes: true }).sort((a, b) => compare(a.name, b.name));
   }
   function read(file) {

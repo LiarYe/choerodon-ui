@@ -284,7 +284,7 @@ subtitle: 表格
 
 ### DragRender
 
-Custom drag rendering overrides the defaults. See the [@hello-pangea/dnd documentation](https://github.com/hello-pangea/dnd) for drag-and-drop props. To drag between tables, use the `DragDropContext` exported by `choerodon-ui` and configure `customDragDropContenxt`.
+Custom drag rendering overrides the defaults. See the [@hello-pangea/dnd documentation](https://github.com/hello-pangea/dnd) for drag-and-drop props. To drag between tables, use the `DragDropContext` exported by `choerodon-ui` and configure `customDragDropContenxt`. See the [Table code example](https://github.com/open-hand/choerodon-ui/blob/master/components-pro/table/TableTBody.tsx).
 
 可以注意一下设置
 新增拖拽例的key值 DRAG_KEY = '__drag-column__';

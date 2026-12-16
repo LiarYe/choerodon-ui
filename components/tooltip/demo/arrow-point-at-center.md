@@ -30,7 +30,7 @@ createRoot(document.getElementById('container')).render(
 ````
 
 <style>
-.code-box-demo .c7n-btn {
+#components-tooltip-demo-arrow-point-at-center .code-box-demo .c7n-btn {
   margin-right: 1em;
   margin-bottom: 1em;
 }

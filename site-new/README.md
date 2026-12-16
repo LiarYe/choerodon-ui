@@ -29,7 +29,7 @@ npm --prefix site-new ls react react-dom react-is mobx mobx-react mobx-react-lit
 node -e "const siteRequire = require('module').createRequire(require('path').resolve('site-new/package.json')); console.log(siteRequire.resolve('react'), siteRequire('react').version)"
 ```
 
-当前 `npm ls` 会因 `c7n-react-router-3` 的 React peer 范围不包含 18.3.1 而报 `ELSPROBLEMS`。实际安装树仍有独立的 React 18，迁移计划中的 React 安装去重项仍未通过。`npm run site:new:check` 目前也会在 dumi 版本断言处失败，检查脚本直接比较已安装版本 `2.4.57` 与声明范围 `^2.4.57`。[迁移验收矩阵](./MIGRATION_PLAN.md#102-验收矩阵)
+Breadcrumb 示例与 Dumi 共用 React Router 6。实际安装树仍有独立的 React 18，迁移计划中的 React 安装去重项仍未通过。`npm run site:new:check` 目前也会在 dumi 版本断言处失败，检查脚本直接比较已安装版本 `2.4.57` 与声明范围 `^2.4.57`。[迁移验收矩阵](./MIGRATION_PLAN.md#102-验收矩阵)
 
 默认检查设计用于校验别名路径、React 主版本和 demo 生成结果。修正版本断言后需重新验证这些检查项。开发服务器返回 HTTP 200 可确认路由可访问。浏览器实际加载的 `React.version` 仍需在页面运行时单独确认。
 

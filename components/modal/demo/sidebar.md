@@ -48,6 +48,7 @@ class App extends React.Component {
           Open
         </Button>
         <Sidebar
+          className="modal-demo-sidebar-dialog"
           title="Basic Modal"
           visible={this.state.visible}
           onOk={this.handleOk}
@@ -70,7 +71,7 @@ createRoot(document.getElementById('container')).render(<App />);
 ```
 
 <style>
-.c7n-modal p {
+.modal-demo-sidebar-dialog p {
   margin: 0;
 }
 </style>

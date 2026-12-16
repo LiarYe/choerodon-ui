@@ -4,3 +4,4 @@ import './index.less';
 import '../../radio/style';
 import '../../check-box/style';
 import '../../button/style';
+import '../../text-field/style';

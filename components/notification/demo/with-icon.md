@@ -35,7 +35,7 @@ createRoot(document.getElementById('container')).render(
 ````
 
 <style>
-.code-box-demo .c7n-btn {
+#components-notification-demo-with-icon .code-box-demo .c7n-btn {
   margin-right: 1em;
 }
 </style>

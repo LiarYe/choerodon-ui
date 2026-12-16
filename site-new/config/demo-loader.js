@@ -56,12 +56,12 @@ function transformMount({ source, line }, file) {
     edits.push({ start: rootImport.start, end: rootImport.end, text: '' });
   }
   const styles = new Set([`${file.split('/').slice(0, 2).join('/')}/style`]);
-  const redirects = { 'bisheng/router': 'dumi', 'react-router': 'c7n-react-router-3', 'react-router-dom': 'c7n-react-router-dom-5' };
   for (const node of declarations) {
     const request = node.source.value;
-    const replacement = redirects[request] || (request.startsWith('../../../site/theme/mock/')
-      ? request.replace('../../../site/theme/mock/', '../../../site-new/src/mocks/') : undefined);
-    if (replacement) edits.push({ start: node.source.start, end: node.source.end, text: JSON.stringify(replacement) });
+    if (request.startsWith('../../../site/theme/mock/')) {
+      const replacement = request.replace('../../../site/theme/mock/', '../../../site-new/src/mocks/');
+      edits.push({ start: node.source.start, end: node.source.end, text: JSON.stringify(replacement) });
+    }
     if (request === 'choerodon-ui' || request === 'choerodon-ui/pro') {
       const collection = request.endsWith('/pro') ? 'components-pro' : 'components';
       for (const specifier of node.specifiers) {
@@ -88,13 +88,12 @@ async function compileDemo(markdown, filename, addDependency = () => {}, stylesO
   // eslint-disable-next-line global-require
   const { readMarkdown } = require('../src/adapters/markdown');
   // eslint-disable-next-line global-require
-  const { parseDemo, demoAnchor } = require('../src/adapters/demo');
+  const { parseDemo } = require('../src/adapters/demo');
   const file = path.relative(root, filename).replace(/\\/g, '/');
   const document = readMarkdown(filename, markdown);
   const demo = parseDemo(document, file);
   const { code, imports } = transformMount(demo, file);
   if (stylesOnly) return imports;
-  const scope = `#${demoAnchor(demo)}`;
   const sheets = await Promise.all(demo.styles.map(async ({ lang, source, line }) => {
     try {
       let css = source;
@@ -105,12 +104,9 @@ async function compileDemo(markdown, filename, addDependency = () => {}, stylesO
         result.imports.forEach(addDependency);
         css = result.css;
       }
-      const tree = postcss.parse(css, { from: filename });
-      tree.walkRules((rule) => {
-        if (rule.parent.type === 'atrule' && /keyframes$/i.test(rule.parent.name)) return;
-        rule.selectors = rule.selectors.map((selector) => selector.includes(scope) ? selector : `${scope} ${selector}`);
-      });
-      return tree.toString();
+      // 保留原始选择器：示例的 Portal 可能不在卡片内。
+      postcss.parse(css, { from: filename });
+      return css;
     } catch (error) { throw new Error(`${file}:${line + (error.line || 1) - 1}: ${error.message}`); }
   }));
   const data = { ...demo, meta: document.meta };
@@ -119,11 +115,7 @@ async function compileDemo(markdown, filename, addDependency = () => {}, stylesO
 
 module.exports = function demoLoader(markdown) {
   const done = this.async();
-  this.cacheable(false);
-  for (const file of adapters) {
-    this.addDependency(file);
-    delete require.cache[file];
-  }
+  for (const file of adapters) this.addDependency(file);
   compileDemo(markdown, this.resourcePath, this.addDependency, this.resourceQuery.includes('&styles')).then((code) => done(null, code), done);
 };
 module.exports.compileDemo = compileDemo;

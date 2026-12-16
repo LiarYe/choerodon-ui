@@ -7,7 +7,7 @@ title: Third-Party Libraries
 
 Category | Recommended Components
 ---------|-----------------------
-Router | [react-router](https://github.com/ReactTraining/react-router)
+Router | [React Router 6](https://reactrouter.com/6.30.1/)
 Layout | [react-blocks](http://whoisandy.github.io/react-blocks/) [react-flexbox-grid](https://github.com/roylee0704/react-flexbox-grid)
 Drag and drop | [react-dnd](https://github.com/gaearon/react-dnd)  [react-draggable](https://github.com/mzabriskie/react-draggable)
 Code Editor | [react-codemirror2](https://github.com/scniro/react-codemirror2)

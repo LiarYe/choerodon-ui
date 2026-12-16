@@ -1,59 +1,65 @@
 ---
 order: 2
 iframe: 200
-reactRouter: react-router
 title:
-  zh-CN: react-router
-  en-US: React Router Integration
+  zh-CN: 嵌套路由
+  en-US: Nested Routes
 ---
 
 ## zh-CN
 
-和 `react-router@2` `react-router@3` 进行结合使用。
+使用 React Router 6 的 `matchRoutes` 匹配嵌套路由，将匹配结果和动态参数传给 `Breadcrumb`。示例在 `BrowserRouter` 中使用 URL 片段切换页面。
 
 ## en-US
 
-Used together with `react-router@2` `react-router@3`.
+Use React Router 6's `matchRoutes` to pass nested routes and dynamic parameters to `Breadcrumb`. This example uses the URL fragment inside a `BrowserRouter`.
 
 ````jsx
-import { Router, Route, Link, hashHistory } from 'react-router';
+import { BrowserRouter, Link, matchRoutes, useInRouterContext, useLocation } from 'react-router-dom';
 import { Breadcrumb, Alert } from 'choerodon-ui';
 import { createRoot } from 'react-dom/client';
 
-const Apps = () => (
-  <ul className="app-list">
-    <li>
-      <Link to="/apps/1">Application1</Link>：<Link to="/apps/1/detail">Detail</Link>
-    </li>
-    <li>
-      <Link to="/apps/2">Application2</Link>：<Link to="/apps/2/detail">Detail</Link>
-    </li>
-  </ul>
-);
+const routes = [{
+  path: '/', breadcrumbName: 'Home',
+  children: [{
+    path: 'apps', breadcrumbName: 'Application List',
+    children: [{
+      path: ':id', breadcrumbName: 'Application:id',
+      children: [{ path: 'detail', breadcrumbName: 'Detail' }],
+    }],
+  }],
+}];
 
-const Home = ({ routes, params, children }) => (
-  <div className="demo">
-    <div className="demo-nav">
-      <Link to="/">Home</Link>
-      <Link to="/apps">Application List</Link>
+function Home() {
+  const { hash } = useLocation();
+  const matches = matchRoutes(routes, hash.slice(1) || '/') || [];
+  const current = matches[matches.length - 1];
+  return (
+    <div className="demo">
+      <div className="demo-nav">
+        <Link to="#/">Home</Link>
+        <Link to="#/apps">Application List</Link>
+      </div>
+      {matches.length > 1 ? (
+        <ul className="app-list">
+          {[1, 2].map(id => (
+            <li key={id}>
+              <Link to={`#/apps/${id}`}>Application{id}</Link>：<Link to={`#/apps/${id}/detail`}>Detail</Link>
+            </li>
+          ))}
+        </ul>
+      ) : 'Home Page'}
+      <Alert style={{ margin: '16px 0' }} message="Click the navigation above to switch:" />
+      <Breadcrumb routes={matches.map(match => match.route)} params={current?.params} />
     </div>
-    {children || 'Home Page'}
-    <Alert style={{ margin: '16px 0' }} message="Click the navigation above to switch:" />
-    <Breadcrumb routes={routes} params={params} />
-  </div>
-);
+  );
+}
 
-createRoot(document.getElementById('container')).render(
-  <Router history={hashHistory}>
-    <Route name="home" breadcrumbName="Home" path="/" component={Home}>
-      <Route name="apps" breadcrumbName="Application List" path="apps" component={Apps}>
-        <Route name="app" breadcrumbName="Application:id" path=":id">
-          <Route name="detail" breadcrumbName="Detail" path="detail" />
-        </Route>
-      </Route>
-    </Route>
-  </Router>
-);
+function App() {
+  return useInRouterContext() ? <Home /> : <BrowserRouter><Home /></BrowserRouter>;
+}
+
+createRoot(document.getElementById('container')).render(<App />);
 ````
 
 ````css

@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'dumi';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Icon, message } from 'choerodon-ui';
 import { categories } from 'choerodon-ui-font';
@@ -149,10 +149,10 @@ function ComponentIntro({ doc, ready }: { doc: Document; ready: boolean }) {
 function DocumentPager({ doc }: { doc: Document }) {
   const pages = documents.filter((item) => belongsToSection(doc, item) && item.locale === doc.locale && !item.meta.disabled && !item.meta.link);
   const index = pages.indexOf(doc);
-  if (index < 0) return null;
+  if (index < 0 || pages.length < 2) return null;
   return <footer className="c7n-doc-pager">
-    {pages[index - 1] && <Link to={pages[index - 1].route}>← {title(pages[index - 1])}</Link>}
-    {pages[index + 1] && <Link to={pages[index + 1].route}>{title(pages[index + 1])} →</Link>}
+    {pages[index - 1] && <Link rel="prev" to={pages[index - 1].route}>← {title(pages[index - 1])}</Link>}
+    {pages[index + 1] && <Link rel="next" to={pages[index + 1].route}>{title(pages[index + 1])} →</Link>}
   </footer>;
 }
 
@@ -178,12 +178,90 @@ export function ComponentPage({ doc, ready }: { doc: Document; ready: boolean })
     {demos.length > 0 && <>
       <h2>{cn ? '代码演示' : 'Examples'}</h2>
       <div className={`c7n-demo-grid c7n-demo-grid-${columns}`}>
-        {demos.map((demo) => <DemoCard key={demo.file} demo={demo} route={doc.route} locale={doc.locale} ready={ready} />)}
+        {Array.from({ length: columns }, (_, column) => (
+          <div className="c7n-demo-column" key={column}>
+            {demos.map((demo, index) => index % columns === column && (
+              <DemoCard key={demo.file} demo={demo} route={doc.route} locale={doc.locale} ready={ready} order={index} />
+            ))}
+          </div>
+        ))}
       </div>
     </>}
-    {doc.api && <div className="markdown" dangerouslySetInnerHTML={{ __html: doc.api }} />}
+    {doc.api && <div className="markdown c7n-doc-api" dangerouslySetInnerHTML={{ __html: doc.api }} />}
     <DocumentPager doc={doc} />
   </article>;
+}
+
+function pageToc(doc: Document) {
+  const headings = doc.toc.filter(({ level }) => level <= 3);
+  const demos = visibleDemos(doc.demos).map((demo) => ({
+    id: demoAnchor(demo), text: localized(demo.title, doc.locale),
+  }));
+  const api = doc.api ? headings.findIndex(({ level, text }) => level === 2 && /^API\b/i.test(text)) : -1;
+  return api < 0 ? [...headings, ...demos] : [...headings.slice(0, api), ...demos, ...headings.slice(api)];
+}
+
+function PageToc({ doc, hash }: { doc: Document; hash: string }) {
+  const nav = useRef<HTMLElement>(null);
+  const [active, setActive] = useState('');
+  const items = useMemo(() => pageToc(doc), [doc]);
+
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+      let current = '';
+      let nearest = -Infinity;
+      // 双列示例按实际位置判断；同一行或页尾无法贴顶时优先选中指定锚点。
+      for (const { id } of items) {
+        const target = document.getElementById(id);
+        if (!target) continue;
+        const top = target.getBoundingClientRect().top;
+        if (bottom && top >= 0 && target.matches(':target')) {
+          current = target.id;
+          break;
+        }
+        if ((top <= 1 || bottom) && (top > nearest || (top === nearest && target.matches(':target')))) {
+          nearest = top;
+          current = target.id;
+        }
+      }
+      setActive(current);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    const observer = new ResizeObserver(schedule);
+    observer.observe(document.querySelector('.c7n-doc-main')!);
+    window.addEventListener('scroll', schedule);
+    window.addEventListener('resize', schedule);
+    window.addEventListener('hashchange', schedule);
+    schedule();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      window.removeEventListener('hashchange', schedule);
+      cancelAnimationFrame(frame);
+    };
+  }, [items, hash]);
+
+  useEffect(() => {
+    const menu = nav.current;
+    const link = menu?.querySelector('[aria-current]');
+    if (!menu || !link) return;
+    const { top, bottom } = link.getBoundingClientRect();
+    const bounds = menu.getBoundingClientRect();
+    if (top < bounds.top) menu.scrollTop += top - bounds.top;
+    else if (bottom > bounds.bottom) menu.scrollTop += bottom - bounds.bottom;
+  }, [active]);
+
+  return <nav ref={nav} className="c7n-doc-toc" aria-label={doc.locale === 'zh-CN' ? '本页目录' : 'On this page'}>
+    <ul>{items.map(({ id, text }) => <li key={id}>
+      <a href={`#${id}`} aria-current={active === id ? 'location' : undefined}>{text}</a>
+    </li>)}</ul>
+  </nav>;
 }
 
 export default function Documentation() {
@@ -248,10 +326,7 @@ export default function Documentation() {
         {doc.kind === 'component' ? <DemoEnvironment locale={locale}>{(ready) => <ComponentPage doc={doc} ready={ready} />}</DemoEnvironment> : <ArticlePage doc={doc} />}
         <SiteFooter cn={cn} />
       </div>
-      {doc.meta.toc !== false && <nav className="c7n-doc-toc" aria-label={cn ? '本页目录' : 'On this page'}>
-        <ul>{[...visibleDemos(doc.demos).map((demo) => ({ id: demoAnchor(demo), text: localized(demo.title, locale) })),
-          ...doc.toc.filter(({ level }) => level <= 3)].map(({ id, text }) => <li key={id}><a href={`#${id}`}>{text}</a></li>)}</ul>
-      </nav>}
+      {doc.meta.toc !== false && <PageToc doc={doc} hash={hash} />}
     </main> : <HomePage locale={locale} />}
   </div>;
 }

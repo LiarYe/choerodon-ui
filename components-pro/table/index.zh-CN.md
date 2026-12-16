@@ -286,7 +286,7 @@ subtitle: 表格
 
 ### DragRender
 
-自定义拖拽渲染会覆盖默认值。拖拽属性请参考 [@hello-pangea/dnd 文档](https://github.com/hello-pangea/dnd)。跨表拖拽请使用 `choerodon-ui` 导出的 `DragDropContext`，配置见 `customDragDropContenxt`。
+自定义拖拽渲染会覆盖默认值。拖拽属性请参考 [@hello-pangea/dnd 文档](https://github.com/hello-pangea/dnd)。跨表拖拽请使用 `choerodon-ui` 导出的 `DragDropContext`，配置见 `customDragDropContenxt`。另见 Table [代码示例](https://github.com/open-hand/choerodon-ui/blob/master/components-pro/table/TableTBody.tsx)。
 
 可以注意一下设置
 新增拖拽例的key值 DRAG_KEY = '__drag-column__';

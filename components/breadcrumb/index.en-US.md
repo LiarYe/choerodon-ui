@@ -44,12 +44,12 @@ A breadcrumb displays the current location within a hierarchy. It allows going b
 | listChildren | You can get the display text and render the desired display | `({ listItemName, href }: { listItemName: string, href: string }) => React.ReactNode`|  | - |
 | onClick | Click to trigger the callback function | (e) => {}  |  | - |
 
-### Use with browserHistory
+### Use with BrowserRouter
 
-The link of Breadcrumb item targets `#` by default, you can use `itemRender` to make a `browserHistory` Link.
+Breadcrumb links use `#` by default. Inside React Router 6's `BrowserRouter`, use `itemRender` to render a `Link` without the hash.
 
 ```jsx
-import { Link } from 'react-router';
+import { Link } from 'react-router-dom';
 
 const routes = [{
   path: 'index',
@@ -63,7 +63,7 @@ const routes = [{
 }];
 function itemRender(route, params, routes, paths) {
   const last = routes.indexOf(route) === routes.length - 1;
-  return last ? <span>{route.breadcrumbName}</span> : <Link to={paths.join('/')}>{route.breadcrumbName}</Link>;
+  return last ? <span>{route.breadcrumbName}</span> : <Link to={`/${paths.join('/')}`}>{route.breadcrumbName}</Link>;
 }
 
 return <Breadcrumb itemRender={itemRender} routes={routes} />;

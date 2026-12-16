@@ -333,8 +333,8 @@ export default class Animate extends PureComponent<AnimateProps> {
         }
       };
       if (!isSameChildren(children, currentChildren, hiddenProp)) {
-        if (hiddenProp && cssFinished) {
-          // Commit hidden in the same turn that the CSS leave classes are removed.
+        if (cssFinished) {
+          // 在移除退出动画类的同一轮更新中隐藏或卸载节点，避免闪现。
           flushSync(() => this.setState({ children: currentChildren }, end));
         } else {
           this.setState({ children: currentChildren }, end);

@@ -5,12 +5,13 @@ module.exports = function docsLoader() {
   for (const file of ['scripts/parse-docs.js', 'src/adapters/markdown.js', 'src/adapters/api-links.js', 'src/adapters/demo.js']) {
     const absolute = path.resolve(__dirname, '..', file);
     this.addDependency(absolute);
-    if (this.mode === 'development') delete require.cache[absolute];
   }
   // Webpack tracks these files, but the Node parser runs outside its module graph.
   // eslint-disable-next-line global-require
   const { generateIndex } = require('../scripts/parse-docs');
-  this.cacheable(false);
+  // 文档和示例增删会由 docs-routes 更新路由表；内容变化由具体 Markdown 文件触发。
+  // 避免递归监听组件目录，让无关的 TSX、Less 修改使整个文档索引失效。
+  if (this.mode === 'development') this.addDependency(path.resolve(__dirname, '../.dumi/tmp/core/route.tsx'));
   generateIndex(this.getOptions().base, this).then(({ documents, links, demos }) => {
     if (this.mode === 'production') this.emitFile('doc-links.json', JSON.stringify(links, null, 2));
     const entry = (file, query = '') => `${JSON.stringify(file)}: () => import(${JSON.stringify(`../../../${file}?c7n-demo${query}`)})`;

@@ -1,3 +1,15 @@
+## 2026-12-16
+
+- 修复 React 19 下 Pro TextField 多值标签在退场动画结束时短暂闪现的问题。Animate 在 CSS 退场结束时同步移除节点，补充 DataSet 绑定和非受控多值字段的回归用例。
+- 修复 Pro Radio、CheckBox 的透明输入层遮挡自定义标签内容、导致标签内交互元素无法正常接收鼠标事件的问题。【master 同样存在】
+- 补齐 Pro SelectBox 的 TextField 样式依赖及 Pro IntlField 的 Form 样式依赖，修复按需引入时搜索框和多语言编辑表单缺少样式的问题。【master 同样存在】
+- 新站示例样式保留原始选择器，恢复 Portal 弹层的自定义样式；收窄 Card、Carousel、Collapse 等示例的样式范围，调整弹层示例布局和 CodeArea 跨 iframe 示例高度，并补充样式编译检查。
+- 优化新站示例双列布局、API 表格及代码高亮，统一 iframe 示例的浏览器外框。本页目录按正文顺序排列，随滚动高亮并自动保持当前项可见；单页栏目不再显示空的上下篇导航。
+- Breadcrumb 路由示例统一使用 React Router 6，更新 Pro Table 示例的路由导入及中英文路由推荐，移除新站旧版路由别名依赖。更新 Modal、ModalProvider 文档，说明通过 `useLocation` 传入位置后按 `pathname` 变化关闭弹窗的行为。
+- 修复新站 Markdown 中带中文书名号标题的链接显示，补充 Icon 设计规范、Pro Table 拖拽渲染源码及渐进式展现案例链接。
+- 优化新站开发缓存和监听：启用有界内存缓存，恢复文档及示例 loader 缓存，按文件追踪 Markdown 依赖并按变更刷新解析模块，减少重复目录扫描；开发环境关闭 source map，生成的文档索引跳过 Babel 转译。
+- 新增新站开发进程、内存及编译事件日志和堆溢出识别，支持按需开启堆采样与文件监听追踪，补充排查说明，并修复相关脚本及样式的 lint 问题。
+
 ## 2026-12-14
 
 - 修复 React 19 下悬停 Button 时 Dropdown 菜单不显示的问题，恢复 Input、Avatar、Progress、Slider 和折叠 Menu 菜单项的 Tooltip 定位。
