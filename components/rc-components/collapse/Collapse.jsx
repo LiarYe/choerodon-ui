@@ -37,17 +37,24 @@ export default class Collapse extends Component {
     if ('activeKey' in this.props) {
       currentActiveKey = activeKey;
     }
+    currentActiveKey = toArray(currentActiveKey);
+
+    // `activeKey` 镜像：自动批处理（React 18+ createRoot）下，同一批次内的多次
+    // 状态变更若各自读取 `this.state.activeKey` 会读到过期值并互相覆盖。
+    // 镜像作为同步读取的真源，state 仅用于渲染。
+    this.activeKey = currentActiveKey;
 
     this.state = {
       openAnimation: this.props.openAnimation || openAnimationFactory(this.props.prefixCls),
-      activeKey: toArray(currentActiveKey),
+      activeKey: currentActiveKey,
     };
   }
 
   componentWillReceiveProps(nextProps) {
     if ('activeKey' in nextProps) {
+      this.activeKey = toArray(nextProps.activeKey);
       this.setState({
-        activeKey: toArray(nextProps.activeKey),
+        activeKey: this.activeKey,
       });
     }
     if ('openAnimation' in nextProps) {
@@ -57,8 +64,15 @@ export default class Collapse extends Component {
     }
   }
 
+  getActiveKey() {
+    if ('activeKey' in this.props) {
+      return toArray(this.props.activeKey);
+    }
+    return this.activeKey;
+  }
+
   onClickItem = (key) => {
-    let activeKey = this.state.activeKey;
+    let activeKey = this.getActiveKey();
     if (this.props.accordion) {
       activeKey = activeKey[0] === key ? [] : [key];
     } else {
@@ -73,6 +87,16 @@ export default class Collapse extends Component {
       }
     }
     this.setActiveKey(activeKey);
+  };
+
+  // 幂等展开：仅在未展开时展开，不切换。用于校验上报等外部自动展开场景，
+  // 避免同一批次内重复上报（如 validate 与 validateSelf）触发二次切换把面板又收起。
+  onItemExpand = (key) => {
+    const activeKey = this.getActiveKey();
+    if (activeKey.indexOf(key) > -1) {
+      return;
+    }
+    this.setActiveKey(this.props.accordion ? [key] : [...activeKey, key]);
   };
 
   getItems() {
@@ -106,6 +130,7 @@ export default class Collapse extends Component {
         accordion,
         children: child.props.children,
         onItemClick: disabled ? null : this.onClickItem,
+        onItemExpand: disabled ? null : this.onItemExpand,
         expandIcon,
         expandIconPosition,
         trigger,
@@ -120,6 +145,7 @@ export default class Collapse extends Component {
 
   setActiveKey(activeKey) {
     if (!('activeKey' in this.props)) {
+      this.activeKey = activeKey;
       this.setState({ activeKey });
     }
     this.props.onChange(this.props.accordion ? activeKey[0] : activeKey);

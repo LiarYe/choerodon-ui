@@ -25,7 +25,8 @@ createRoot(document.getElementById('container')).render(<Switch defaultChecked o
 ```
 
 <style>
-.c7n-switch {
+/* 以组件路径限定共享样式，使其只作用于 Switch 的 Demo 容器。 */
+[data-demo-component="/components/switch"] .c7n-switch {
   margin-bottom: 8px;
 }
 </style>

@@ -28,7 +28,9 @@ const assert = require('assert/strict');
 const fs = require('fs');
 const path = require('path');
 const { createRequire } = require('module');
-const { compileDemo } = require('../config/demo-loader');
+const { compileDemo, compileDemoCss } = require('../config/demo-loader');
+const { parseDemo } = require('../src/adapters/demo');
+const { readMarkdown } = require('../src/adapters/markdown');
 const aliases = require('../config/aliases');
 const manifest = require('../package.json');
 const lock = require('../package-lock.json');
@@ -75,11 +77,8 @@ const styleCases = [
 ];
 Promise.all([
   compileDemo(markdown, demo),
-  compileDemo(markdown, demo, undefined, true),
-  ...styleCases.map(([relative]) => {
-    const file = path.join(root, relative);
-    return compileDemo(fs.readFileSync(file, 'utf8'), file);
-  }),
+  compileDemo(markdown, demo, true),
+  ...styleCases.map(([relative]) => compileDemoCss(parseDemo(readMarkdown(path.join(root, relative)), relative))),
 ]).then(([output, styles, ...styleOutputs]) => {
   const [preview, metadata] = output.split('\nexport const demo = ');
   assert.match(preview, /export default function \(\) \{ return \(<Row/);
@@ -91,8 +90,7 @@ Promise.all([
     assert.ok(preview.includes(styleImport), `预览缺少样式入口 ${name}`);
   }
   styleCases.forEach(([relative, selector], index) => {
-    const [, serializedCss] = styleOutputs[index].match(/^export const css = (.+);$/m);
-    assert.match(JSON.parse(serializedCss), selector, `${relative}: demo CSS selector was changed`);
+    assert.match(styleOutputs[index], selector, `${relative}: demo CSS selector was changed`);
   });
   console.log('React 19 demo source, generated preview, component styles and demo CSS selectors OK');
 }).catch((error) => { console.error(error); process.exitCode = 1; });

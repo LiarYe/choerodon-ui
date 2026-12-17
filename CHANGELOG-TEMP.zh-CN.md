@@ -1,5 +1,14 @@
 ## 2026-12-17
 
+- 修复 React 19 自动批处理下 Collapse 绑定 DataSet 校验时多个面板展开状态互相覆盖的问题。将校验触发展开改为幂等操作并维护同步活动面板镜像，兼容受控、非受控及 accordion 模式；补充重复校验、禁用面板和受控场景回归用例。
+- 修复 ImageCrop 非上传模式关闭后再次打开同一图片时裁剪源图未重新准备的问题。为图片加载副作用增加弹窗可见状态约束，并在隐藏弹窗时清理未完成的加载；补充确认、取消、重复打开及上传图片回归用例。
+- 补齐 Avatar、ImageCrop 和 Upload 按需引入时缺失的 Popover、NumberField 和 Trigger 样式依赖，修复头像省略浮层、裁剪比例输入和上传文件浮层样式异常的问题。【master 同样存在】
+- 收窄 Badge、Carousel、Slider 和 Switch 示例的共享样式作用域，使用组件路径限定 Demo 容器，避免组件页多个示例之间的样式污染，并在站点 README 补充约定。
+- 重构新文档站 Demo 样式编译与加载：组件页按普通示例顺序集中加载样式，独立预览复用相同顺序，显式 iframe/across 示例保持样式隔离，并同步调整 Demo loader、类型声明和跨语言路径解析。
+- 扩展新文档站静态验收，覆盖共享样式继承与顺序、普通预览和显式 iframe 隔离、Upload 浮层定位、Avatar 省略浮层交互及 Carousel 样式来源；修复静态检查脚本的顺序依赖和 ESLint 问题。
+
+## 2026-12-17
+
 - 修复 `mobx-react` 9 下 Pro Table 动态筛选条选定字段后打开比较符下拉时报错的问题。将高级筛选 DataSet 显式传给比较符过滤回调，保留原有比较符规则和行级动态字段解析，并补充回归用例。
 - 修复 `mobx-react` 9 下 Pro Table 和 Pro PerformanceTable 的列筛选菜单打开时报错的问题。菜单在列筛选组件自身的渲染中构造，保留首次打开时才创建的行为；补充普通表、性能表 `columns` 配置及 JSX 分组列的显隐回归用例。
 - 提取 Pro Table 和 Pro PerformanceTable 共用的下拉菜单样式，补齐单独按需引入 Pro PerformanceTable 时的列筛选菜单样式。【master 同样存在】

@@ -28,6 +28,7 @@ const CollapsePanel = function CollapsePanel(incomingProps) {
     trigger,
     openAnimation,
     onItemClick,
+    onItemExpand,
     eventKey,
     dataSet,
     hidden,
@@ -54,6 +55,11 @@ const CollapsePanel = function CollapsePanel(incomingProps) {
       onItemClick(eventKey);
     }
   }, [onItemClick, eventKey]);
+  const handleItemExpand = useCallback(() => {
+    if (onItemExpand) {
+      onItemExpand(eventKey);
+    }
+  }, [onItemExpand, eventKey]);
   const handleKeyPress = useCallback((e) => {
     if (e.key === 'Enter' || e.keyCode === 13 || e.which === 13) {
       handleItemClick();
@@ -70,13 +76,13 @@ const CollapsePanel = function CollapsePanel(incomingProps) {
 
   const handleValidationReport = useCallback(({ showInvalid }) => {
     if (showInvalid && !isActive && !disabled) {
-      handleItemClick();
+      handleItemExpand();
       const { current } = wrapRef;
       if (current) {
         current.focus();
       }
     }
-  }, [handleItemClick, isActive, disabled]);
+  }, [handleItemExpand, isActive, disabled]);
   const handleValidate = useCallback(({ valid, dataSet }) => {
     handleValidationReport({
       showInvalid: !valid,

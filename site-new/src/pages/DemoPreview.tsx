@@ -17,8 +17,9 @@ type Localized = string | Partial<Record<Locale, string>>;
 export type DemoData = {
   id: string; file: string; title: Localized; content: Localized; source: string; style?: string;
   language?: string; version: string; iframe?: number | string; across: boolean; only: boolean; preview: boolean; cols?: 1 | 2;
+  css: string;
 };
-type Compiled = { default: ComponentType; css: string };
+type Compiled = { default: ComponentType };
 export const demoAnchor = (demo: DemoData) => demo.file.replace('/demo/', '-demo-').replace(/\//g, '-').slice(0, -3);
 export const localized = (value: Localized, locale: Locale) => typeof value === 'string' ? value : value[locale] || value['en-US'] || value['zh-CN'] || '';
 export const getDemo = (file: string): DemoData => demos[file];
@@ -36,6 +37,16 @@ export const visibleDemos = (refs: { file: string }[]) => {
   const items = refs.map(({ file }) => getDemo(file));
   return items.some(({ only }) => only) ? items.filter(({ only }) => only) : items.filter(({ preview }) => preview);
 };
+
+export function DemoStyles({ demos, standalone }: { demos: DemoData[]; standalone?: DemoData }) {
+  // 样式随页面渲染，示例进入视口后再加载预览内容。普通独立预览沿用组件页的样式顺序。
+  // iframe 和 across 示例的 Markdown 样式只在各自的 iframe 文档中生效。
+  const styles = standalone && (standalone.iframe || standalone.across)
+    ? [standalone] : demos.filter(({ iframe, across }) => !iframe && !across);
+  // 直接打开被 only 或 preview 隐藏的示例时，仍须保留它自身的样式。
+  if (standalone && !styles.includes(standalone)) styles.push(standalone);
+  return <>{styles.map(({ file, css }) => css && <style key={file}>{css}</style>)}</>;
+}
 
 class DemoError extends Component<{ children: ReactNode }, { error?: Error }> {
   state: { error?: Error } = {};
@@ -59,8 +70,8 @@ export function CompiledDemo({ demo, locale }: { demo: DemoData; locale: Locale 
   }, [demo.file, demo.version]);
   if (error) return <pre role="alert">{error.message}</pre>;
   if (!compiled) return <span role="status">{locale === 'zh-CN' ? '加载中…' : 'Loading…'}</span>;
-  const { default: Preview, css } = compiled;
-  return <DemoError><style>{css}</style><Preview /></DemoError>;
+  const { default: Preview } = compiled;
+  return <DemoError><Preview /></DemoError>;
 }
 
 export function IframeDemo({ demo, route, locale, inner, refresh = 0 }: {

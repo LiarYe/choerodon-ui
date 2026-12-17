@@ -30,10 +30,11 @@ createRoot(document.getElementById('container')).render(
 ````
 
 <style>
-.c7n-badge:not(.c7n-badge-status) {
+/* 以组件路径限定共享样式，使其只作用于 Badge 的 Demo 容器。 */
+[data-demo-component="/components/badge"] .c7n-badge:not(.c7n-badge-status) {
   margin-right: 20px;
 }
-.head-example {
+[data-demo-component="/components/badge"] .head-example {
   width: 42px;
   height: 42px;
   border-radius: 4px;

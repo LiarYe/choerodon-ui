@@ -8,7 +8,7 @@ import type { Locale as ProLocale } from 'choerodon-ui/pro/lib/locale-context/lo
 // The site shares the version of the library in this workspace, not an installed distribution.
 // eslint-disable-next-line import/no-relative-packages
 import { version } from '../../../package.json';
-import DemoCard, { EditLink, demoAnchor, localized, visibleDemos } from './DemoPreview';
+import DemoCard, { DemoStyles, EditLink, demoAnchor, localized, visibleDemos } from './DemoPreview';
 import DemoEnvironment from './DemoEnvironment';
 import documentIndex from '../adapters/document-index';
 import logo from '../assets/home/logo-title.svg';
@@ -177,7 +177,8 @@ export function ComponentPage({ doc, ready }: { doc: Document; ready: boolean })
     <ComponentIntro key={doc.file} doc={doc} ready={ready} />
     {demos.length > 0 && <>
       <h2>{cn ? '代码演示' : 'Examples'}</h2>
-      <div className={`c7n-demo-grid c7n-demo-grid-${columns}`}>
+      <div className={`c7n-demo-grid c7n-demo-grid-${columns}`} data-demo-component={doc.name}>
+        <DemoStyles demos={demos} />
         {Array.from({ length: columns }, (_, column) => (
           <div className="c7n-demo-column" key={column}>
             {demos.map((demo, index) => index % columns === column && (

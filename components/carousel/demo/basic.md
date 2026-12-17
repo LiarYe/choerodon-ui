@@ -32,8 +32,8 @@ createRoot(document.getElementById('container')).render(
 ````
 
 ````css
-/* For demo */
-#components-carousel-demo-basic .c7n-slick-slide {
+/* 以组件路径限定共享样式，使其只作用于 Carousel 的 Demo 容器。 */
+[data-demo-component="/components/carousel"] .c7n-slick-slide {
   text-align: center;
   height: 160px;
   line-height: 160px;
@@ -41,7 +41,7 @@ createRoot(document.getElementById('container')).render(
   overflow: hidden;
 }
 
-#components-carousel-demo-basic .c7n-slick-slide h3 {
+[data-demo-component="/components/carousel"] .c7n-slick-slide h3 {
   color: #fff;
 }
 ````

@@ -43,7 +43,8 @@ createRoot(document.getElementById('container')).render(<Demo />);
 ````
 
 <style>
-.code-box-demo .c7n-slider {
+/* 以组件路径限定共享样式，使其只作用于 Slider 的 Demo 容器。 */
+[data-demo-component="/components/slider"] .code-box-demo .c7n-slider {
   margin-bottom: 16px;
 }
 </style>

@@ -6,4 +6,5 @@ import '../../progress/style';
 import '../../tooltip/style';
 import '../../icon/style';
 import '../../popconfirm/style';
+import '../../trigger/style';
 

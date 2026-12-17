@@ -60,6 +60,10 @@ Breadcrumb 示例与 Dumi 共用 React Router 6。实际安装树仍有独立的
 
 在对应组件的 `demo/` 目录编辑 Markdown。用 `## zh-CN` 和 `## en-US` 写双语说明，用 JSX 或 TSX 代码块编写示例。新增示例使用 `react-dom/client` 的 `createRoot`，并在顶层调用 `createRoot(container).render(element)`。可选的 CSS 或 Less 代码块用于预览和源码展示。
 
+如果样式需要在同一组件的多个普通 Demo 间复用，用 `[data-demo-component="/components/badge"] .head-example` 这样的选择器将样式限定在该组件的 Demo 容器内。站点会为组件页的 Demo 容器和独立预览容器设置 `data-demo-component`，属性值为不带 `-cn` 后缀和末尾斜杠的组件路径（`/components/<name>` 或 `/components-pro/<name>`）。
+
+组件页和普通 Demo 的独立预览按相同顺序加载该组件所有可见普通 Demo 的 Markdown 样式。显式设置 `iframe` 或 `across` 的 Demo 在独立文档中加载自身的 Markdown 样式，不继承外层页面的 Demo 样式。
+
 ````markdown
 ---
 title:

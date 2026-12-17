@@ -342,13 +342,11 @@ const ImgCrop = forwardRef(function ImgCrop(props: ImgCropProps, ref) {
   }, [beforeCrop, children]);
 
   /**
-   * Load the `src` image into a canvas outside of the render phase.
-   * Doing it while rendering makes every re-render re-open the modal which was
-   * just closed by `closeModal`.
+   * 关闭弹窗会清空裁剪源图，因此每次打开时都需要重新准备 src 对应的图片。
    */
   const hasModalOk = isFunction(onModalOk);
   useEffect(() => {
-    if (!imageSrc || hasUploadElement || !hasModalOk || typeof window === 'undefined') {
+    if (!modalVisible || !imageSrc || hasUploadElement || !hasModalOk || typeof window === 'undefined') {
       return undefined;
     }
     const newimage = new Image();
@@ -363,7 +361,7 @@ const ImgCrop = forwardRef(function ImgCrop(props: ImgCropProps, ref) {
     return () => {
       newimage.onload = null;
     };
-  }, [imageSrc, hasUploadElement, hasModalOk]);
+  }, [modalVisible, imageSrc, hasUploadElement, hasModalOk]);
 
   /**
    * EasyCrop

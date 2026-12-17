@@ -461,13 +461,22 @@ async function runBrowserChecks(origin, send) {
     await show('独立入口实际渲染', matching(`main.c7n-iframe-content#${id} button.c7n-btn`, 'Rasied'));
   });
 
-  for (const [route, scope] of [
-    ['/components/badge/', preview('components-badge-demo-basic')],
-    ['/iframe/basic/components/badge/', 'main.c7n-iframe-content#components-badge-demo-basic'],
+  // 阻止样式来源示例挂载，验证 Markdown 样式不依赖该示例的预览模块。
+  await send('Page.enable');
+  const { identifier: skipBasicDemo } = await send('Page.addScriptToEvaluateOnNewDocument', { source: `
+    window.IntersectionObserver = class extends window.IntersectionObserver {
+      observe(target) {
+        if (!target.matches('#components-badge-demo-basic, #components-carousel-demo-basic')) super.observe(target);
+      }
+    };
+  ` });
+  for (const [route, id, scope] of [
+    ['/components/badge/', 'components-badge-demo-size', preview('components-badge-demo-size')],
+    ['/iframe/size/components/badge/', 'components-badge-demo-size', 'main.c7n-iframe-content#components-badge-demo-size'],
   ]) {
-    await step(`${route} Badge basic 计算样式`, async () => {
+    await step(`${route} Badge size 继承共享样式`, async () => {
       await navigate(route);
-      if (route.startsWith('/components/')) await reveal('components-badge-demo-basic');
+      if (route.startsWith('/components/')) await reveal(id);
       await expect('两个 Badge 的占位元素为 42×42px，右间距为 20px', `(() => {
         const badges = [...document.querySelectorAll(${quote(`${scope} .c7n-badge:not(.c7n-badge-status)`)})];
         return badges.length === 2 && badges.every((badge) => {
@@ -479,6 +488,109 @@ async function runBrowserChecks(origin, send) {
       })()`);
     });
   }
+
+  const carouselStyles = `[...document.querySelectorAll('[data-demo-component="/components/carousel"] > style')].map((style) => style.textContent)`;
+  const carouselSlideCheck = (scope) => `(() => {
+    const slide = ${query(`${scope} .c7n-slick-slide`)};
+    const title = slide?.querySelector('h3');
+    if (!${visible('slide')} || !title) return false;
+    const { height, backgroundColor } = getComputedStyle(slide);
+    return height === '160px' && backgroundColor === 'rgb(54, 77, 121)' && getComputedStyle(title).color === 'rgb(255, 255, 255)';
+  })()`;
+  let componentStyles;
+  await step('/components/carousel-cn/#components-carousel-demo-autoplay Carousel autoplay 继承共享样式', async () => {
+    await navigate('/components/carousel-cn/#components-carousel-demo-autoplay');
+    await reveal('components-carousel-demo-autoplay');
+    await expect('轮播为 160px 高、蓝色背景、白色标题',
+      carouselSlideCheck(preview('components-carousel-demo-autoplay')));
+    componentStyles = await expect('组件页已加载其他普通示例的样式', `(() => {
+      const styles = ${carouselStyles};
+      return styles.some((css) => css.includes('#components-carousel-demo-vertical')) && JSON.stringify(styles);
+    })()`);
+    if (!await evaluate(`(${query(preview('components-carousel-demo-basic'))})?.childElementCount === 0`)) {
+      throw new Error('样式来源示例应存在但尚未挂载');
+    }
+  });
+  await step('/iframe/autoplay/components/carousel-cn/ Carousel autoplay 继承共享样式', async () => {
+    await navigate('/iframe/autoplay/components/carousel-cn/');
+    await expect('轮播为 160px 高、蓝色背景、白色标题',
+      carouselSlideCheck('main.c7n-iframe-content#components-carousel-demo-autoplay'));
+    if (!componentStyles) throw new Error('未能从组件页取得样式顺序基准');
+    await expect('独立页加载全部普通示例样式，且顺序与组件页一致',
+      `JSON.stringify(${carouselStyles}) === ${quote(componentStyles)}`);
+  });
+
+  await send('Page.removeScriptToEvaluateOnNewDocument', { identifier: skipBasicDemo });
+
+  await step('Breadcrumb 普通预览和显式 iframe 的 Markdown 样式互相隔离', async () => {
+    for (const [route, own, excluded] of [
+      ['/components/breadcrumb/', '.menu-dropdown', '.demo-nav'],
+      ['/iframe/overlay/components/breadcrumb/', '.menu-dropdown', '.demo-nav'],
+      ['/iframe/router/components/breadcrumb/', '.demo-nav', '.menu-dropdown'],
+    ]) {
+      await navigate(route);
+      await expect('只渲染当前文档应有的样式', `(() => {
+        const styles = [...document.querySelectorAll('[data-demo-component="/components/breadcrumb"] > style')];
+        return styles.some((style) => style.textContent.includes(${quote(own)}))
+          && !styles.some((style) => style.textContent.includes(${quote(excluded)}));
+      })()`);
+    }
+  });
+
+  await step('独立 Upload 示例的文件列表定位在上传按钮下方', async () => {
+    const anchor = query('main.c7n-iframe-content .c7n-upload-select');
+    await navigate('/iframe/viewMode/components/upload/');
+    const point = await expect('上传按钮位置', `(() => {
+      const rect = (${anchor})?.getBoundingClientRect();
+      return rect?.width && { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
+    })()`);
+    await send('Input.dispatchMouseEvent', { type: 'mouseMoved', ...point });
+    await expect('文件列表可见且与上传按钮左对齐', `(() => {
+      const popup = ${query('.c7n-upload-popup')};
+      if (!${visible('popup')} || !popup.textContent.includes('document.pdf')) return false;
+      const rect = popup.getBoundingClientRect();
+      const trigger = (${anchor}).getBoundingClientRect();
+      return getComputedStyle(popup).position === 'absolute'
+        && Math.abs(rect.left - trigger.left) < 2 && Math.abs(rect.top - trigger.bottom) < 10;
+    })()`);
+    await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 1, y: 1 });
+    await expect('移开鼠标后上传浮层关闭', `!${visible(query('.c7n-upload-popup'))}`);
+  });
+
+  await step('独立 Avatar 示例的省略头像按悬停和点击展开', async () => {
+    const masks = 'document.querySelectorAll("main.c7n-iframe-content .c7n-avatar-group-popover-mask")';
+    const popup = query('.c7n-avatar-group-popover:not(.c7n-popover-hidden)');
+    await navigate('/iframe/group/components/avatar/');
+    for (const [index, action] of ['悬停', '点击'].entries()) {
+      const anchor = `${masks}[${index}]`;
+      const point = await expect(`${action}触发点`, `(() => {
+        const rect = (${anchor})?.getBoundingClientRect();
+        return rect?.width && { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
+      })()`);
+      if (index === 0) await send('Input.dispatchMouseEvent', { type: 'mouseMoved', ...point });
+      else {
+        for (const type of ['mousePressed', 'mouseReleased']) {
+          await send('Input.dispatchMouseEvent', { type, ...point, button: 'left', clickCount: 1 });
+        }
+      }
+      await expect(`${action}展开两个头像且浮层贴近触发点`, `(() => {
+        const overlay = ${popup};
+        if (!${visible('overlay')} || overlay.querySelectorAll('.c7n-avatar').length !== 2) return false;
+        const rect = overlay.getBoundingClientRect();
+        const trigger = (${anchor}).getBoundingClientRect();
+        return getComputedStyle(overlay).position === 'absolute'
+          && Math.abs(rect.left + rect.width / 2 - trigger.left - trigger.width / 2) < 2
+          && Math.min(Math.abs(rect.bottom - trigger.top), Math.abs(rect.top - trigger.bottom)) < 10;
+      })()`);
+      if (index === 0) await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 1, y: 1 });
+      else {
+        for (const type of ['mousePressed', 'mouseReleased']) {
+          await send('Input.dispatchMouseEvent', { type, x: 1, y: 1, button: 'left', clickCount: 1 });
+        }
+      }
+      await expect(`${action}浮层关闭`, `!${visible(popup)}`);
+    }
+  });
 
   await step('Icon 图标目录没有列表圆点', async () => {
     await navigate('/components/icon-cn/');

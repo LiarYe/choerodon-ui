@@ -84,7 +84,7 @@ function transformMount({ source, line }, file) {
   return { code: `${imports}\n${react}${code}`, imports: `${imports}\n${explicitStyles}` };
 }
 
-async function compileDemo(markdown, filename, addDependency = () => {}, stylesOnly = false) {
+async function compileDemo(markdown, filename, stylesOnly = false) {
   // eslint-disable-next-line global-require
   const { readMarkdown } = require('../src/adapters/markdown');
   // eslint-disable-next-line global-require
@@ -94,6 +94,12 @@ async function compileDemo(markdown, filename, addDependency = () => {}, stylesO
   const demo = parseDemo(document, file);
   const { code, imports } = transformMount(demo, file);
   if (stylesOnly) return imports;
+  return `${code}\nexport const demo = ${JSON.stringify({ ...demo, meta: document.meta })};`;
+}
+
+async function compileDemoCss(demo, addDependency = () => {}) {
+  const { file } = demo;
+  const filename = path.join(root, file);
   const sheets = await Promise.all(demo.styles.map(async ({ lang, source, line }) => {
     try {
       let css = source;
@@ -109,13 +115,13 @@ async function compileDemo(markdown, filename, addDependency = () => {}, stylesO
       return css;
     } catch (error) { throw new Error(`${file}:${line + (error.line || 1) - 1}: ${error.message}`); }
   }));
-  const data = { ...demo, meta: document.meta };
-  return `${code}\nexport const css = ${JSON.stringify(sheets.join('\n'))};\nexport const demo = { ...${JSON.stringify(data)}, css };`;
+  return sheets.join('\n');
 }
 
 module.exports = function demoLoader(markdown) {
   const done = this.async();
   for (const file of adapters) this.addDependency(file);
-  compileDemo(markdown, this.resourcePath, this.addDependency, this.resourceQuery.includes('&styles')).then((code) => done(null, code), done);
+  compileDemo(markdown, this.resourcePath, this.resourceQuery.includes('&styles')).then((code) => done(null, code), done);
 };
 module.exports.compileDemo = compileDemo;
+module.exports.compileDemoCss = compileDemoCss;
