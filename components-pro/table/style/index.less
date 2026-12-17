@@ -4,6 +4,7 @@
 @import '../../trigger-field/style/mixin';
 @import '../../../components/select/style/mixin';
 @import '../../output/style/mixin';
+@import './dropdown-menu';
 
 @table-prefix-cls: ~'@{c7n-pro-prefix}-table';
 @spin-prefix-cls: ~'@{c7n-prefix}-spin';
@@ -1110,11 +1111,7 @@
   }
 
   &-dropdown-menu-item {
-    padding: @table-buttons-more-dropdown-item-padding !important;
-
-    .@{c7n-pro-prefix}-btn .@{c7n-prefix}-ripple {
-      background-color: transparent;
-    }
+    .table-dropdown-menu-item();
   }
 
   &-summary-button-more {
@@ -1392,8 +1389,7 @@
   }
 
   &-dropdown-menu {
-    .dropdown-menu;
-    padding: 0.08rem;
+    .table-dropdown-menu();
   }
 
   &-cached-type {

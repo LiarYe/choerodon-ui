@@ -81,7 +81,7 @@ export default class ColumnFilter extends Component<ColumnFilterProps> {
         <Dropdown
           trigger={[Action.click]}
           placement={Placements.bottomRight}
-          overlay={this.getMenu}
+          overlay={this.hidden && !this.menu ? undefined : this.getMenu()}
           hidden={this.hidden}
           onHiddenChange={this.handleHiddenChange}
         >
@@ -110,7 +110,6 @@ export default class ColumnFilter extends Component<ColumnFilterProps> {
     this.setColumnHidden(value, true);
   }
 
-  @autobind
   getMenu() {
     const { tableStore: { proPrefixCls, originalChildren, originalColumns } } = this.context;
     const selfPrefixCls = `${proPrefixCls}-columns-chooser`;

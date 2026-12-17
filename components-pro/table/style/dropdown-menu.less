@@ -1,0 +1,14 @@
+@import (reference) '../../../components/select/style/mixin';
+
+.table-dropdown-menu() {
+  .dropdown-menu;
+  padding: 0.08rem;
+}
+
+.table-dropdown-menu-item() {
+  padding: @table-buttons-more-dropdown-item-padding !important;
+
+  .@{c7n-pro-prefix}-btn .@{c7n-prefix}-ripple {
+    background-color: transparent;
+  }
+}

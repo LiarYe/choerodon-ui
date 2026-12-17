@@ -23,6 +23,28 @@ function initialize() {
         return { url: `/common/lov/dataset/${code}${code === 'LOV_CODE' && params ? `/${params.pagesize}/${params.page}` : ''}` };
       },
       uploadSecretLevelFlag: false,
+      tooltipTheme(target) {
+        switch (target) {
+          case 'table-cell':
+            return 'dark';
+          case 'output':
+            return 'dark';
+          case 'label':
+            return 'dark';
+          case 'button':
+            return 'dark';
+          case 'select-option':
+            return 'light';
+          case 'validation':
+            return 'light';
+          case 'help':
+            return 'light';
+          case 'text-field-disabled':
+            return 'light';
+          default:
+            return 'light';
+        }
+      },
     });
     ready = import('../mocks').then(({ default: mock }) => mock());
   }

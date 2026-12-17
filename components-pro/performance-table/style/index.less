@@ -1,4 +1,14 @@
 @import '../../../components/style/themes/default';
+@import '../../table/style/dropdown-menu';
+
+.@{c7n-pro-prefix}-table-dropdown-menu {
+  .table-dropdown-menu();
+
+  &-item {
+    .table-dropdown-menu-item();
+  }
+}
+
 @performance-prefix-cls: ~'@{c7n-prefix}-performance';
 
 .@{performance-prefix-cls} {

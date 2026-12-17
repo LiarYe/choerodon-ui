@@ -1262,16 +1262,12 @@ export default class TableDynamicFilterBar extends Component<TableDynamicFilterB
   }
 
   /**
-   * 过滤比较符
-   * @param record 
-   * @param optionRecord 
-   * @returns 
+   * 过滤比较符。Select 在自己的 computed 中执行此回调，mobx-react 9 不允许此时读取本组件的 this.props。
+   * 因此由本组件在渲染时取得 newFilterDataSet，并作为参数传入。
    */
-  optionsFilter(record, optionRecord): boolean {
+  optionsFilter(record, optionRecord, newFilterDataSet: DataSet): boolean {
     if (!record.get(AdvancedFieldSet.fieldName)) return false;
-    const { dataSet } = this.props;
-    const newFilterDataSet = dataSet.getState(NEWFILTERDATASET);
-    const field = newFilterDataSet!.getField(record.get(AdvancedFieldSet.fieldName), record);
+    const field = newFilterDataSet.getField(record.get(AdvancedFieldSet.fieldName))!;
     const type = field.get('type', record);
     const value = OPERATOR[optionRecord.get('value').toUpperCase()];
     if (!OPERATOR_TYPE[type.toUpperCase()]) {
@@ -1571,7 +1567,7 @@ export default class TableDynamicFilterBar extends Component<TableDynamicFilterB
                     optionTooltip={OptionTooltip.overflow}
                     record={record}
                     disabled={!record.get(AdvancedFieldSet.fieldName)}
-                    optionsFilter={(optionRecord) => this.optionsFilter(record, optionRecord)}
+                    optionsFilter={(optionRecord) => this.optionsFilter(record, optionRecord, newFilterDataSet)}
                     trigger={[Action.click, Action.focus]}
                     showValidation={ShowValidation.tooltip}
                   />

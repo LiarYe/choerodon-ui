@@ -87,7 +87,7 @@ export default class ColumnFilter extends Component<ColumnFilterProps> {
       >
         <Dropdown
           placement={Placements.bottomRight}
-          overlay={this.getMenu}
+          overlay={this.hidden && !this.menu ? undefined : this.getMenu()}
           hidden={this.hidden}
           onHiddenChange={this.handleHiddenChange}
         >
@@ -118,7 +118,6 @@ export default class ColumnFilter extends Component<ColumnFilterProps> {
     value.hidden = true;
   }
 
-  @autobind
   getMenu() {
     const { prefixCls } = this.props;
     const selfPrefixCls = this.getPrefixCls();
