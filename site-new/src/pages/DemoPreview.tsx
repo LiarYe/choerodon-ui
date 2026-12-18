@@ -60,18 +60,27 @@ class DemoError extends Component<{ children: ReactNode }, { error?: Error }> {
   }
 }
 
-export function CompiledDemo({ demo, locale }: { demo: DemoData; locale: Locale }) {
+type CompiledDemoProps = { demo: DemoData; locale: Locale; refresh?: number };
+
+export function CompiledDemo({ demo, ...props }: CompiledDemoProps) {
+  return <DemoModule key={`${demo.file}:${demo.version}`} demo={demo} {...props} />;
+}
+
+function DemoModule({ demo, locale, refresh = 0 }: CompiledDemoProps) {
   const [compiled, setCompiled] = useState<Compiled>();
   const [error, setError] = useState<Error>();
   useEffect(() => {
+    if (compiled) return undefined;
+    setError(undefined);
     let active = true;
     loadDemos[demo.file]().then((module: Compiled) => { if (active) setCompiled(module); }, (err: Error) => { if (active) setError(err); });
     return () => { active = false; };
-  }, [demo.file, demo.version]);
+  }, [demo.file, demo.version, refresh, compiled]);
   if (error) return <pre role="alert">{error.message}</pre>;
   if (!compiled) return <span role="status">{locale === 'zh-CN' ? '加载中…' : 'Loading…'}</span>;
   const { default: Preview } = compiled;
-  return <DemoError><Preview /></DemoError>;
+  // 只重挂载示例及其错误边界，刷新时保留已加载的模块，避免加载占位内容使工具栏移位。
+  return <DemoError key={refresh}><Preview /></DemoError>;
 }
 
 export function IframeDemo({ demo, route, locale, inner, refresh = 0 }: {
@@ -128,7 +137,7 @@ export default function DemoCard({ demo, route, locale, ready, order }: { demo: 
         ? <div className="browser-mockup with-url">
           <Frame demo={demo} route={route} locale={locale} inner={demo.across} refresh={refresh} />
         </div>
-        : <CompiledDemo key={`${demo.version}.${refresh}`} demo={demo} locale={locale} />)}
+        : <CompiledDemo demo={demo} locale={locale} refresh={refresh} />)}
     </div>
     <div className="c7n-demo-caption">
       <h3><a href={`#${anchor}`}>{localized(demo.title, locale)}</a></h3>

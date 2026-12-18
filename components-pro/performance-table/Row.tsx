@@ -68,6 +68,7 @@ class Row extends React.PureComponent<RowProps> {
     const classes = classNames(classPrefix, className, {
       [addPrefix('header')]: isHeaderRow,
       [addPrefix('footer')]: isFooterRow,
+      [addPrefix('dragging')]: snapshot?.isDragging,
     });
 
     let styles = {
@@ -86,8 +87,7 @@ class Row extends React.PureComponent<RowProps> {
             const { isDragging } = snapshot;
             const { transform, transition } = provided.draggableProps.style;
             Object.assign(providedProps, provided.draggableProps, provided.dragHandleProps);
-            // DnD assumes rows below the source have already moved up in normal flow.
-            // Remove that slot from their absolute layout before applying DnD's transform.
+            // 仅标准列表需要模拟普通文档流中源行移除后的上移；虚拟列表由 DnD 自己计算位移。
             const lifted = this.context;
             const afterSource = lifted && rest['data-rowindex'] > lifted.index;
             styles = {

@@ -784,7 +784,7 @@ export default class PerformanceTable extends React.Component<TableProps, TableS
     const table = this.tableRef.current;
     const width = getWidth(table);
     const row = table.querySelector(`.${this.addPrefix('row')}:not(.virtualized)`);
-    const contentWidth = row ? getWidth(row) : 0;
+    const contentWidth = row ? Math.max(getWidth(row), this.props.rowDraggable ? this.getCellDescriptor().allColumnsWidth : 0) : 0;
     const length = width - decScrollBarOffset;
     const scrollLength = contentWidth - decScrollBarOffset;
     const scrollBarXHeight = showScrollArrow ? SCROLLBAR_LARGE_WIDTH : SCROLLBAR_WIDTH;
@@ -1064,7 +1064,7 @@ export default class PerformanceTable extends React.Component<TableProps, TableS
     const table = this.tableRef && this.tableRef.current;
     if (table) {
       const row = table.querySelector(`.${this.addPrefix('row')}:not(.virtualized)`);
-      const contentWidth = row ? getWidth(row) : 0;
+      const contentWidth = row ? Math.max(getWidth(row), this.props.rowDraggable ? this.getCellDescriptor().allColumnsWidth : 0) : 0;
 
       if (contentWidth > width && !!this.scrollbarXRef) {
         return showScrollArrow ? SCROLLBAR_LARGE_WIDTH : SCROLLBAR_WIDTH;
@@ -2503,7 +2503,7 @@ export default class PerformanceTable extends React.Component<TableProps, TableS
   calculateTableContentWidth(prevProps: TableProps) {
     const table = this.tableRef && this.tableRef.current;
     const row = table.querySelector(`.${this.addPrefix('row')}:not(.virtualized)`);
-    const contentWidth = row ? getWidth(row) : 0;
+    const contentWidth = row ? Math.max(getWidth(row), this.props.rowDraggable ? this.getCellDescriptor().allColumnsWidth : 0) : 0;
 
     if (this.state.contentWidth !== contentWidth) {
       this.setState({ contentWidth });
@@ -2907,7 +2907,8 @@ export default class PerformanceTable extends React.Component<TableProps, TableS
     const rowStyles: React.CSSProperties = {};
     let rowRight = 0;
 
-    if (this.isRTL() && contentWidth > width) {
+    const isDraggableRow = rowDraggable && !isHeaderRow && !restRowProps.isFooterRow;
+    if (this.isRTL() && contentWidth > width && !isDraggableRow) {
       rowRight = width - contentWidth;
       rowStyles.right = rowRight;
     }
@@ -2976,7 +2977,7 @@ export default class PerformanceTable extends React.Component<TableProps, TableS
         zIndex: 100000 - (rowIndex || 0),
       };
 
-      if (rowDraggable && !isHeaderRow && !restRowProps.isFooterRow) {
+      if (isDraggableRow) {
         return (
           <Draggable
             draggableId={String(rowKey)}
@@ -2989,6 +2990,7 @@ export default class PerformanceTable extends React.Component<TableProps, TableS
             ) => (
               <Row
                 {...restRowProps}
+                width={width}
                 data-depth={depth}
                 style={{ ...style, ...rowStyles }}
                 rowDraggable={rowDraggable}
@@ -3017,6 +3019,7 @@ export default class PerformanceTable extends React.Component<TableProps, TableS
                   provided={provided}
                   snapshot={snapshot}
                   rowDraggable={rowDraggable}
+                  width={restRowProps.width}
                 >
                   {mergeCells(scrollCells)}
                 </CellGroup>
@@ -3079,7 +3082,7 @@ export default class PerformanceTable extends React.Component<TableProps, TableS
       );
     }
 
-    if (rowDraggable && !isHeaderRow && !restRowProps.isFooterRow) {
+    if (isDraggableRow) {
       return (
         <Draggable
           draggableId={String(rowKey)}
@@ -3092,6 +3095,7 @@ export default class PerformanceTable extends React.Component<TableProps, TableS
           ) => (
             <Row
               {...restRowProps}
+              width={width}
               data-depth={depth}
               style={{ ...style, ...rowStyles }}
               rowDraggable={rowDraggable}
@@ -3105,6 +3109,7 @@ export default class PerformanceTable extends React.Component<TableProps, TableS
                 provided={provided}
                 snapshot={snapshot}
                 rowDraggable={rowDraggable}
+                width={restRowProps.width}
               >
                 {mergeCells(cells)}
               </CellGroup>
@@ -3254,7 +3259,7 @@ export default class PerformanceTable extends React.Component<TableProps, TableS
     );
   }
 
-  renderTableBody(bodyCells: any[], rowWidth: number) {
+  renderTableBody(bodyCells: any[], rowWidth: number, lineHeight: React.CSSProperties['lineHeight'], rowStyleClasses: string) {
     const {
       rowExpandedHeight,
       renderRowExpanded,
@@ -3540,6 +3545,7 @@ export default class PerformanceTable extends React.Component<TableProps, TableS
     const wheelStyles: React.CSSProperties = {
       position: 'absolute',
       height: contentHeight,
+      width: rowDraggable ? width : undefined,
       minHeight: height,
       pointerEvents: isScrolling ? 'none' : undefined,
     };
@@ -3616,7 +3622,7 @@ export default class PerformanceTable extends React.Component<TableProps, TableS
           ref={provided.innerRef}
           {...provided.droppableProps}
         >
-          <LiftedRowContext.Provider value={this.getLiftedRow(snapshot.draggingFromThisWith)}>
+          <LiftedRowContext.Provider value={virtualized ? undefined : this.getLiftedRow(snapshot.draggingFromThisWith)}>
             {body}
           </LiftedRowContext.Provider>
           {virtualized && snapshot.isUsingPlaceholder && !snapshot.draggingFromThisWith && snapshot.draggingOverWith && (
@@ -3643,10 +3649,12 @@ export default class PerformanceTable extends React.Component<TableProps, TableS
                   {...provided.draggableProps}
                   {...provided.dragHandleProps}
                   ref={provided.innerRef}
-                  className={this.addPrefix('drag-clone')}
-                  style={{...provided.draggableProps.style, width, overflow: 'hidden'}}
+                  className={classNames(this.addPrefix('drag-clone'), rowStyleClasses)}
+                  style={{ ...provided.draggableProps.style, width, lineHeight, overflow: 'hidden' }}
                 >
-                  {draggingRow}
+                  <div className={this.addPrefix('body-row-wrapper')} style={{ height: '100%' }}>
+                    {draggingRow}
+                  </div>
                 </div>
               );
             }}
@@ -3814,14 +3822,16 @@ export default class PerformanceTable extends React.Component<TableProps, TableS
     const { isColumnResizing, width } = this.state;
     const { headerCells, bodyCells, allColumnsWidth, hasCustomTreeCol } = this.getCellDescriptor();
     const rowWidth = allColumnsWidth > width ? allColumnsWidth : width;
-    const clesses = classNames(classPrefix, className, {
+    const rowStyleClasses = classNames({
       [this.addPrefix('word-wrap')]: wordWrap,
-      [this.addPrefix('head-word-wrap')]: headWordWrap === undefined ? wordWrap : headWordWrap,
-      [this.addPrefix('treetable')]: isTree,
       [this.addPrefix('bordered')]: bordered,
       [this.addPrefix('cell-bordered')]: cellBordered,
-      [this.addPrefix('column-resizing')]: isColumnResizing,
       [this.addPrefix('hover')]: hover,
+    });
+    const clesses = classNames(classPrefix, className, rowStyleClasses, {
+      [this.addPrefix('head-word-wrap')]: headWordWrap === undefined ? wordWrap : headWordWrap,
+      [this.addPrefix('treetable')]: isTree,
+      [this.addPrefix('column-resizing')]: isColumnResizing,
       [this.addPrefix('loading')]: loading,
     });
 
@@ -3841,7 +3851,7 @@ export default class PerformanceTable extends React.Component<TableProps, TableS
     const gridChildren = (
       <>
         {showHeader && this.renderTableHeader(headerCells, rowWidth)}
-        {columns && columns.length ? this.renderTableBody(bodyCells, rowWidth) : children && this.renderTableBody(bodyCells, rowWidth)}
+        {((columns && columns.length) || children) ? this.renderTableBody(bodyCells, rowWidth, styles.lineHeight, rowStyleClasses) : null}
         {showHeader && this.renderMouseArea()}
       </>
     )

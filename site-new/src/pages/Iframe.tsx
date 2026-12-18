@@ -24,7 +24,7 @@ export default function IframePage() {
     <DemoStyles demos={doc ? visibleDemos(doc.demos) : []} standalone={demo} />
     <div className="code-box-demo">
       <DemoEnvironment locale={locale} across={demo.across}>
-        <CompiledDemo key={demo.version} demo={demo} locale={locale} />
+        <CompiledDemo demo={demo} locale={locale} />
       </DemoEnvironment>
     </div>
   </main>;

@@ -36,9 +36,13 @@ export default defineConfig({
   lessLoader: { plugins: [new NpmImportPlugin({ prefix: '~' })] },
   chainWebpack(config) {
     const documentIndex = path.resolve(__dirname, 'src/adapters/document-index.js');
+    // Windows 解析后的资源路径可能使用不同大小写的盘符。
+    const isDocumentIndex = (resource = '') => process.platform === 'win32'
+      ? path.normalize(resource).toLowerCase() === documentIndex.toLowerCase()
+      : resource === documentIndex;
     if (!production) {
       // 索引由 docs-loader 直接生成标准 JS，避免 Babel 再构建整份文档的语法树。
-      config.module.rule('src').exclude.add(documentIndex);
+      config.module.rule('src').exclude.add(isDocumentIndex);
       // 开发时仅复用最近一轮的编译缓存，避免空闲时打包整站持久化缓存。
       config.cache({ type: 'memory', maxGenerations: 1 });
       // 降低开发编译的堆占用，保留生产构建的源码映射配置。
@@ -77,7 +81,7 @@ export default defineConfig({
               modules: stats.compilation.modules.size,
               indexBuilt: stats.compilation.builtModules
                 ? Array.from(stats.compilation.modules).some((mod: any) =>
-                  mod.resource === documentIndex && stats.compilation.builtModules.has(mod))
+                  isDocumentIndex(mod.resource) && stats.compilation.builtModules.has(mod))
                 : null,
               ...process.memoryUsage(),
             });
@@ -98,14 +102,14 @@ export default defineConfig({
           compiler.hooks.done.tap('C7nHmrCheck', (stats) => {
             const heapMiB = Math.round(process.memoryUsage().heapUsed / 1024 / 1024);
             const indexBuilt = Array.from(stats.compilation.modules).some((mod: any) =>
-              mod.resource === documentIndex && stats.compilation.builtModules.has(mod));
+              isDocumentIndex(mod.resource) && stats.compilation.builtModules.has(mod));
             process.stdout.write(`[c7n-hmr] done ${JSON.stringify({ hash: stats.hash, errors: stats.hasErrors(), heapMiB, indexBuilt })}\n`);
           });
         }
       });
     }
     config.module.rule('legacy-docs')
-      .include.add(documentIndex).end()
+      .include.add(isDocumentIndex).end()
       .use('docs').loader(require.resolve('./config/docs-loader')).options({ base: publicPath });
     for (const rule of config.module.rule('less').oneOfs.values()) {
       rule.use('less-loader').tap((options) => ({

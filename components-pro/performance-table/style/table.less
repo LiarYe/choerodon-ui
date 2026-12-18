@@ -19,7 +19,7 @@
     }
   }
 
-  &-bordered {
+  &&-bordered {
     border: 1px solid @border-color-base;
   }
 
@@ -102,7 +102,8 @@
     z-index: 5;
   }
 
-  &-hover &-row:not(&-row-header):hover &-cell {
+  &-hover &-row:not(&-row-header):hover &-cell,
+  &-hover &-row-dragging &-cell {
     background: @table-row-hover-bg;
   }
 

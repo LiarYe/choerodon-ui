@@ -354,6 +354,12 @@ async function runBrowserChecks(origin, send) {
     await click('从介绍切回英文', matching('header nav a', 'English'));
     await expect('切回英文介绍 URL', locationIs('/docs/react/introduce'));
     await show('切回英文介绍正文', matching(`${article}[lang="en-US"] .markdown h2`, 'Installation'));
+    await click('从介绍页进入组件', matching('header nav a', 'Components'));
+    await expect('英文 Button URL', locationIs('/components/button/'));
+    await show('英文 Button 正文', matching(`${article}[lang="en-US"] h1`, 'Button'));
+    await reload();
+    await expect('刷新后仍在英文 Button 页', locationIs('/components/button/'));
+    await show('刷新后的英文 Button 正文', matching(`${article}[lang="en-US"] h1`, 'Button'));
   });
 
   await step('窄屏首页 Logo 与主导航', async () => {
@@ -416,8 +422,30 @@ async function runBrowserChecks(origin, send) {
     await reveal(id);
     await show('实际 Button', button);
     await evaluate(`window.__staticCheckButton = ${button}; true`);
-    await click('刷新示例', action('Refresh demo'));
-    await expect('示例已挂载新的 Button', `${visible(button)} && !window.__staticCheckButton.isConnected`);
+    const refreshPoint = await expect('刷新按钮位置', `(() => {
+      const button = ${action('Refresh demo')};
+      if (!button) return false;
+      button.scrollIntoView({ block: 'center' });
+      const { x, y, width, height } = button.getBoundingClientRect();
+      return { x: x + width / 2, y: y + height / 2 };
+    })()`);
+    await send('Input.dispatchMouseEvent', { type: 'mouseMoved', ...refreshPoint });
+    const tooltip = query('.c7n-tooltip:not(.c7n-tooltip-hidden)');
+    await show('刷新提示可见', tooltip);
+    await evaluate(`window.__staticCheckRefreshTop = (${action('Refresh demo')}).getBoundingClientRect().top; true`);
+    for (let index = 0; index < 3; index += 1) {
+      for (const type of ['mousePressed', 'mouseReleased']) {
+        await send('Input.dispatchMouseEvent', { type, ...refreshPoint, button: 'left', clickCount: 1 });
+      }
+      await expect('示例重新挂载且刷新提示贴近按钮', `(() => {
+        const trigger = (${action('Refresh demo')}).getBoundingClientRect();
+        const overlay = (${tooltip})?.getBoundingClientRect();
+        return ${visible(button)} && !window.__staticCheckButton.isConnected && ${visible(tooltip)}
+          && Math.abs(trigger.top - window.__staticCheckRefreshTop) < 1 && overlay
+          && Math.min(Math.abs(overlay.bottom - trigger.top), Math.abs(overlay.top - trigger.bottom)) < 10;
+      })()`);
+      await evaluate(`window.__staticCheckButton = ${button}; true`);
+    }
     await reload();
     await expect('刷新后 Button URL', locationIs(route));
     await reveal(id);

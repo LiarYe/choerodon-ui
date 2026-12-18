@@ -144,6 +144,8 @@ export default class TableEditor extends Component<TableEditorProps> {
 
   keep?: boolean;
 
+  focusPending = false;
+
   editor: FormField<FormFieldProps> | null;
 
   wrap: HTMLDivElement | null;
@@ -249,6 +251,12 @@ export default class TableEditor extends Component<TableEditorProps> {
   componentDidUpdate(): void {
     this.syncRendered();
     const { editor, cellNode, cellEditor } = this;
+    if (this.focusPending) {
+      this.focusPending = false;
+      if (cellNode && editor && editor.focus) {
+        editor.focus();
+      }
+    }
     const { tableStore, dataSet, rowHeight } = this.context;
     const { aggregation } = tableStore;
     if (editor && cellNode && cellEditor && isTextArea(cellEditor) && !aggregation) {
@@ -508,6 +516,9 @@ export default class TableEditor extends Component<TableEditorProps> {
     const { editor } = this;
     if (editor && editor.focus) {
       editor.focus();
+    } else if (!editor && this.rendered && this.cellNode) {
+      // 编辑器可能还在等待 React 提交，挂载后再交接焦点。
+      this.focusPending = true;
     }
   }
 
@@ -656,6 +667,7 @@ export default class TableEditor extends Component<TableEditorProps> {
     if (keep) {
       this.keep = true;
     }
+    this.focusPending = false;
     if (this.cellNode) {
       const { tableStore } = this.context;
       tableStore.hideEditor();
@@ -680,9 +692,15 @@ export default class TableEditor extends Component<TableEditorProps> {
     if (name) {
       this.blur();
       const { tableStore } = this.context;
+      // 切行可能替换编辑器，等目标记录提交后再聚焦。
+      this.focusPending = !tableStore.inlineEdit;
       if (tableStore.showNextEditor(name, reserve)) {
         this.alignEditor();
-        this.focus();
+        if (tableStore.inlineEdit) {
+          this.focus();
+        }
+      } else {
+        this.focusPending = false;
       }
     }
   }

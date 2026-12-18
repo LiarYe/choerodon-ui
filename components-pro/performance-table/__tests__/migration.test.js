@@ -3,6 +3,7 @@ import { mount } from 'enzyme';
 import { autorun } from 'mobx';
 import { DragDropContext, Droppable } from 'choerodon-ui/lib/drag-drop-context';
 import PerformanceTable from '../Table';
+import { LiftedRowContext } from '../TableContext';
 import ConfigContext from '../../../components/config-provider/ConfigContext';
 
 describe('PerformanceTable migration mounting', () => {
@@ -21,6 +22,34 @@ describe('PerformanceTable migration mounting', () => {
       renderClone(provided, snapshot, { draggableId: '0', source: { index: 0 } });
       expect(renderRow).toHaveBeenCalledWith(records[1], provided, snapshot);
       expect(renderClone(provided, snapshot, { draggableId: 'missing', source: { index: 0 } })).toBeNull();
+    } finally {
+      wrapper.unmount();
+    }
+  });
+
+  it.each([true, false])('preserves the lift layout and clone styles (virtualized: %s)', virtualized => {
+    const data = [{ id: 'A' }, { id: 'B' }];
+    const wrapper = mount(
+      <DragDropContext onDragEnd={() => {}}>
+        <PerformanceTable rowDraggable customDragDropContenxt virtualized={virtualized} wordWrap style={{ lineHeight: '28px' }} rowKey="id" data={data} columns={[{ key: 'id', dataKey: 'id', width: 100 }]} width={500} height={300} queryBar={false} />
+      </DragDropContext>,
+    );
+    try {
+      const lifted = { id: 'A', index: 0, height: 30 };
+      const table = wrapper.find(PerformanceTable).instance();
+      const measure = jest.spyOn(table, 'getLiftedRow').mockReturnValue(lifted);
+      const droppable = wrapper.find(Droppable).first();
+      const provided = { droppableProps: {}, draggableProps: { style: { height: 30 } } };
+      const snapshot = { draggingFromThisWith: 'A' };
+      const body = droppable.prop('children')(provided, snapshot);
+      const liftProvider = body.props.children[0];
+      expect(liftProvider.type).toBe(LiftedRowContext.Provider);
+      expect(liftProvider.props.value).toBe(virtualized ? undefined : lifted);
+      expect(measure).toHaveBeenCalledTimes(virtualized ? 0 : 1);
+      const clone = droppable.prop('renderClone')(provided, snapshot, { draggableId: 'A', source: { index: 0 } });
+      expect(clone.props.style.lineHeight).toBe(table.tableRef.current.style.lineHeight);
+      expect(clone.props.className.split(' ')).toContain('c7n-performance-table-word-wrap');
+      expect(clone.props.children.props.className).toBe('c7n-performance-table-body-row-wrapper');
     } finally {
       wrapper.unmount();
     }
