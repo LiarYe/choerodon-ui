@@ -152,7 +152,7 @@ export default class Lov extends Select<LovProps> {
 
   fetchedReaction?: IReactionDisposer;
 
-  constructor(props, context) {
+  constructor(props: LovProps, context?: any) {
     super(props, context);
     if (!Object.prototype.hasOwnProperty.call(this, 'modal')) this.modal = undefined;
     if (!Object.prototype.hasOwnProperty.call(this, 'searching')) this.searching = undefined;
@@ -1291,6 +1291,7 @@ export default class Lov extends Select<LovProps> {
 
   getOmitPropsKeys(): string[] {
     return super.getOmitPropsKeys().concat([
+      'Modal',
       'modalProps',
       'noCache',
       'tableProps',

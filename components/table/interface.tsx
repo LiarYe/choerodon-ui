@@ -273,7 +273,7 @@ export interface FilterMenuProps<T> {
 
 export interface FilterMenuState {
   selectedKeys: string[];
-  keyPathOfSelectedItem: { [key: string]: string };
+  keyPathOfSelectedItem: Record<string, string[]>;
   visible?: boolean;
 }
 

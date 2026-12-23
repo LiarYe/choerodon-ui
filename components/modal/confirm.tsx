@@ -1,10 +1,10 @@
-import { useCallback, useContext, useLayoutEffect } from 'react';
+import { useCallback, useContext, useLayoutEffect, useSyncExternalStore } from 'react';
 import { createRoot } from 'react-dom/client';
 import classNames from 'classnames';
 import Icon from '../icon';
 import Dialog, { ModalFuncProps } from './Modal';
 import ActionButton, { ActionButtonProps } from './ActionButton';
-import { getRuntimeLocale } from '../locale-provider/utils';
+import { getRuntimeLocale, subscribeRuntimeLocale } from '../locale-provider/utils';
 import ConfigContext from '../config-provider/ConfigContext';
 
 export interface ConfirmProps extends ModalFuncProps {
@@ -52,7 +52,7 @@ const ConfirmDialog = (props: ConfirmDialogProps) => {
   const prefixCls = getPrefixCls('confirm', customizePrefixCls);
   const propWidth = width || 416;
   const propStyle = style || {};
-  const runtimeLocale = getRuntimeLocale().Modal!;
+  const runtimeLocale = useSyncExternalStore(subscribeRuntimeLocale, getRuntimeLocale, getRuntimeLocale).Modal!;
   const propOkText = okText || (okCancel ? runtimeLocale.okText : runtimeLocale.justOkText);
   const propCancelText = cancelText || runtimeLocale.cancelText;
   const classString = classNames(prefixCls, `${prefixCls}-${type}`, className);

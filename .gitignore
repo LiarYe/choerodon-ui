@@ -41,6 +41,14 @@ yarn.lock
 components/**/*.js
 components/**/*.jsx
 components/**/*.d.ts
+!components/rc-components/steps/index.d.ts
+!components/rc-components/switch/index.d.ts
+!components/rc-components/table/index.d.ts
+!components/rc-components/time-picker/index.d.ts
+!components/rc-components/tooltip/index.d.ts
+!components/rc-components/tree-select/index.d.ts
+!components/rc-components/menu/index.d.ts
+!components/rc-components/upload/index.d.ts
 components/style/core/fonts
 components-pro/**/*.js
 !components-pro/select/test-utils/selected-data-cases.js
@@ -74,4 +82,5 @@ components/rc-components/tree/**/*.jsx
 components/rc-components/tree/**/*.js
 components/form/__tests__/type.js
 site/theme/mock/performance-data/*.js
+/site-new/src/pages/**/*.js
 .eslintcache

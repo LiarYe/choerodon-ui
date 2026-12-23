@@ -5,7 +5,7 @@ import isUndefined from 'lodash/isUndefined';
 import autobind from 'choerodon-ui/pro/lib/_util/autobind';
 import Modal from 'choerodon-ui/pro/lib/modal';
 import LocaleReceiver from '../locale-provider/LocaleReceiver';
-import { getRuntimeLocale } from '../locale-provider/utils';
+import { getRuntimeLocale, getRuntimeLocaleDefaults } from '../locale-provider/utils';
 import Dragger from './Dragger';
 import UploadList from './UploadList';
 import { UploadChangeParam, UploadFile, UploadListType, UploadLocale, UploadProps, UploadState, UploadType } from './interface';
@@ -546,7 +546,7 @@ export default class Upload extends Component<UploadProps, UploadState> {
     delete rcUploadProps.viewMode;
 
     const uploadList = showUploadList ? (
-      <LocaleReceiver componentName="Upload" defaultLocale={getRuntimeLocale().Upload || {}}>
+      <LocaleReceiver componentName="Upload" defaultLocale={() => getRuntimeLocaleDefaults().Upload || {}}>
         {this.renderUploadList}
       </LocaleReceiver>
     ) : null;

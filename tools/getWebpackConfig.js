@@ -83,8 +83,8 @@ function getWebpackConfig(modules) {
         '.web.js',
         '.ts',
         '.tsx',
-        '.js',
         '.jsx',
+        '.js',
         '.json',
       ],
       alias: {

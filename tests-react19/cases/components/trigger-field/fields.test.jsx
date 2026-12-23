@@ -1,6 +1,9 @@
 import React, { createRef, forwardRef, memo } from 'react';
-import { act, fireEvent, render } from '@testing-library/react';
-import Lov from 'choerodon-ui/pro/lib/lov/Lov';
+import { act, fireEvent, render, waitFor } from '@testing-library/react';
+import axios from 'axios';
+import Lov from 'choerodon-ui/pro/lib/lov';
+import DataSet from 'choerodon-ui/pro/lib/data-set';
+import Transfer from 'choerodon-ui/pro/lib/transfer';
 import Select from 'choerodon-ui/pro/lib/select/index';
 import YearPicker from 'choerodon-ui/pro/lib/year-picker';
 import Button from 'choerodon-ui/pro/lib/button/Button';
@@ -89,4 +92,59 @@ it('keeps the Lov button instance and renderer refs through replacement and unmo
   expect(object.current).toBeNull();
   expect(field.current).toBeNull();
   expect(lov.getRootDomNode()).toBeNull();
+});
+
+it.each([false, true])('handles background LOV query failure (detail: %s)', async detail => {
+  const field = createRef();
+  const failure = new Error('fixture-rows');
+  const loadFailed = jest.fn();
+  const options = new DataSet({
+    axios: axios.create({ adapter: async () => { throw failure; } }),
+    transport: { read: { url: '/rows' } },
+    feedback: { loadFailed },
+  });
+  render(<Lov ref={field} options={options} mode="button" noCache readOnly={detail}
+    showDetailWhenReadonly={detail} value={detail ? { value: 1, meaning: 'Existing' } : undefined} />);
+  act(() => field.current.afterOpen(options));
+  if (detail) {
+    expect(options.paging).toBe(false);
+  }
+  await waitFor(() => expect(loadFailed).toHaveBeenCalledWith(failure));
+  expect(options.getState('__LOV_QUERY_STATE__')).toBeUndefined();
+  expect(options.paging).toBe(true);
+});
+
+it.each(['blur', 'open'])('handles background LOV request failure on %s', async action => {
+  const field = createRef();
+  const loadFailed = jest.fn();
+  const options = new DataSet({
+    axios: axios.create({ adapter: async () => { throw new Error('fixture-rows'); } }),
+    transport: { read: { url: '/rows' } },
+    feedback: { loadFailed },
+  });
+  const dataSet = new DataSet({ fields: [{ name: 'item', options }], autoCreate: true });
+  render(<Lov ref={field} dataSet={dataSet} name="item" searchAction="blur" autoSelectSingle viewMode="modal" />);
+  act(() => {
+    if (action === 'blur') {
+      field.current.syncValueOnBlur('missing');
+    } else {
+      field.current.handleOpenModal();
+    }
+  });
+  await waitFor(() => expect(loadFailed).toHaveBeenCalledTimes(1));
+});
+
+it('renders custom Transfer children for both lists and still accepts Option children', () => {
+  const renderPane = jest.fn(({ direction }) => <span>{direction} pane</span>);
+  const { getByText, rerender } = render(<Transfer>{renderPane}</Transfer>);
+  expect(getByText('left pane')).toBeTruthy();
+  expect(getByText('right pane')).toBeTruthy();
+  expect(renderPane).toHaveBeenCalledWith(expect.objectContaining({
+    direction: 'left', onItemSelect: expect.any(Function), setTargetOption: undefined,
+  }));
+  expect(renderPane).toHaveBeenCalledWith(expect.objectContaining({
+    direction: 'right', onItemSelect: expect.any(Function), setTargetOption: expect.any(Function),
+  }));
+  rerender(<Transfer key="options"><Transfer.Option value="one">Option one</Transfer.Option></Transfer>);
+  expect(getByText('Option one')).toBeTruthy();
 });

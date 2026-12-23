@@ -10,5 +10,8 @@ module.exports = {
       // Exercise repository sources rather than the published package.
       'import/no-relative-packages': ['error', { ignore: ['^(?:\\.\\./)+components(?:-pro|-shared|-dataset)?/'] }],
     },
+  }, {
+    files: ['cases/published-api.tsx'],
+    parserOptions: { project: false },
   }],
 };

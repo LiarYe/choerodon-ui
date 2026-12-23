@@ -23,12 +23,12 @@
   },
   {
     "name": "components",
-    "passed": false,
-    "exitCode": 1,
+    "passed": true,
+    "exitCode": 0,
     "complete": true,
     "suites": 7,
-    "tests": 58,
-    "passedTests": 58,
+    "tests": 88,
+    "passedTests": 88,
     "failedTests": 0,
     "skippedTests": 0
   },

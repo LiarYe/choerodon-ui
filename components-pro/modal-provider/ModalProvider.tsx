@@ -88,17 +88,26 @@ export const useModal = (): ModalContextValue => {
   return useContext(ModalContext);
 };
 
-export const injectModal = Target => {
-  const Hoc = React.forwardRef((props, ref) => {
+type InjectedModalProps<Target extends React.ComponentType<any>> = Omit<React.ComponentPropsWithRef<Target>, 'Modal'>;
+
+export type InjectedModal<Target extends React.ComponentType<any>> = React.ForwardRefExoticComponent<
+  React.PropsWithoutRef<InjectedModalProps<Target>> & React.RefAttributes<React.ComponentRef<Target>>
+> & Omit<Target, never> & (Target extends React.ComponentClass<any>
+  ? (new (props: InjectedModalProps<Target>) => { props: Readonly<InjectedModalProps<Target>> }) & Target
+  : unknown);
+
+export const injectModal = <Target extends React.ComponentType<any>>(Target: Target): InjectedModal<Target> => {
+  type Props = React.ComponentPropsWithRef<Target>;
+  const Component: React.ComponentType<Props & { Modal: ModalContextValue }> = Target;
+  const Hoc = React.forwardRef<React.ComponentRef<Target>, Omit<Props, 'Modal'>>((props, ref) => {
     const modal = useModal();
-    return <Target ref={ref} {...props} Modal={modal} />;
+    return <Component {...({ ref, ...props, Modal: modal } as Props & { Modal: ModalContextValue })} />;
   });
 
   Hoc.displayName = `${Target.displayName || Target.name || 'Anonymous'}-with-inject-modal`;
 
-  Object.assign(Hoc, Target);
-
-  return Hoc as any;
+  // Legacy TypeScript decorators require the replacement to retain the class signature.
+  return Object.assign(Hoc, Target) as InjectedModal<Target>;
 };
 
 ModalProvider.displayName = 'ModalProvider';

@@ -1,8 +1,7 @@
 import { Component, ReactNode } from 'react';
-import moment from 'moment';
 import { getContext, Symbols } from 'choerodon-ui/shared';
-import { LocaleReceiverContext } from './LocaleReceiver';
-import { changeRuntimeLocale } from './utils';
+import type { LocaleReceiverContext } from './LocaleReceiver';
+import { removeProviderLocale, setProviderLocale } from './utils';
 
 export interface Locale {
   locale: string;
@@ -18,6 +17,7 @@ export interface Locale {
   Select?: Record<string, any>;
   Upload?: Record<string, any>;
   imageCrop?: imageCrop;
+  PerformanceTable?: PerformanceTable;
   performanceTable?: PerformanceTable;
   Notification?: NoticeLocale;
   Collapse?: Record<string, any>;
@@ -68,14 +68,6 @@ export interface LocaleProviderProps {
 
 export const LocaleContext = getContext<LocaleReceiverContext>(Symbols.LocaleContext, {});
 
-function setMomentLocale(locale: Locale) {
-  if (locale && locale.locale) {
-    moment.locale(locale.locale);
-  } else {
-    moment.locale('en');
-  }
-}
-
 export default class LocaleProvider extends Component<LocaleProviderProps, any> {
   static defaultProps = {
     locale: {},
@@ -91,27 +83,20 @@ export default class LocaleProvider extends Component<LocaleProviderProps, any> 
     };
   }
 
-  componentWillMount() {
+  componentDidMount() {
     const { locale } = this.props;
-    setMomentLocale(locale);
-    this.componentDidUpdate();
+    setProviderLocale(this, locale);
   }
 
-  componentWillReceiveProps(nextProps: LocaleProviderProps) {
+  componentDidUpdate(prevProps: LocaleProviderProps) {
     const { locale } = this.props;
-    const nextLocale = nextProps.locale;
-    if (locale !== nextLocale) {
-      setMomentLocale(nextProps.locale);
+    if (locale !== prevProps.locale) {
+      setProviderLocale(this, locale);
     }
   }
 
-  componentDidUpdate() {
-    const { locale } = this.props;
-    changeRuntimeLocale(locale);
-  }
-
   componentWillUnmount() {
-    changeRuntimeLocale();
+    removeProviderLocale(this);
   }
 
   render() {

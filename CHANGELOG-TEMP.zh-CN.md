@@ -1,3 +1,17 @@
+## 2026-12-23
+
+- 修复 LocaleProvider 运行时语言切换未通知已挂载组件的问题：LocaleReceiver、命令式 Modal.confirm 和 Notification 改用可订阅的运行时 locale，Provider 在提交后注册并在卸载时移除，切换语言时重新基于默认语言合并，避免多 Provider 和旧语言字段互相污染。
+- 修复 Calendar、DatePicker 渲染时原地修改调用方 Moment 实例的问题，改为克隆后设置 locale；修复 ImageCrop、AvatarUpload 等组件缓存模块级语言导致的多实例和运行时切换文案不一致问题。【master 同样存在】
+- 补齐 LocaleProvider 的语言包字段和类型：新增 PerformanceTable 语言入口，补齐 en_GB、ja_JP 的 Cascader、Select、Upload、ImageCrop 及日文 Calendar 文案，要求自定义语言包与默认结构保持完整。【master 同样存在】
+- 修正 Pro Modal 注入、ModalManager、Attachment、Lov、Upload、Select、Transfer、Tree 等公开类型，支持 Transfer 函数式 children，补充 `ref`、泛型和事件节点类型，避免 React 19 类型检查下的 `any`、错误透传和类型不一致。
+- 移除 TableRow 对 `findDOMNode` 的回退，改用显式 DOM ref；清理旧 ContainerRender 工具，并更新 Tree、Menu 的 ref、事件节点和虚拟列表类型，适配 React 19。
+- 将 RC 组件依赖从 `rc-motion`、`rc-virtual-list` 迁移到 `@rc-component/motion`、`@rc-component/virtual-list`；RC 编译仅处理 JSX，排除由 TypeScript 编译的 Dialog、Tree，并将 steps、switch、table、time-picker、tooltip、tree-select、menu、upload 的手写声明纳入 lib/es 产物，避免旧 JS/JSX 覆盖编译结果。【master 同样存在】
+- 调整 Webpack 扩展名解析顺序：同名 `.jsx` 和 `.js` 并存时优先解析 `.jsx`，避免源码目录中残留的 `.js` 被误打入 dist。【master 同样存在】
+- 将包版本更新为 `2.0.0-alpha.1`，同步锁文件；`npm run tsc` 恢复默认输出行为，仅检查类型时可运行 `npm run tsc -- --noEmit`。
+- 补充 Pro Lov 后台查询失败路径、Transfer 自定义 children 与 Option children 的回归覆盖；修正 Lov 注入属性透传并完善相关公开类型，同时补充发布类型、RC 编译、ReactDOM 旧 API、Dialog 退场标记和 Source Map 的构建契约检查。
+- 补充 React 19 独立测试工程的 DOM polyfill、公开 API 类型检查、locale/provider、LOV 失败路径和 Transfer children 回归用例；更新 MobX source gate 报告，components 套件由 58 项扩展至 88 项并通过。
+- 新增新文档站 DemoEnvironment、DemoPreview、Documentation、Iframe 及 Button smoke 页面，补充基础库/Pro Provider、语言切换、Demo 预览和跨层弹窗验证；性能表示例 Mock 仅做格式整理。
+
 ## 2026-12-18
 
 - 修复 React 19 下 Pro Table 浮层编辑器首次点击单元格未聚焦的问题。等待目标编辑器挂载后再聚焦，补充首次进入及 Enter、Shift+Enter 切行时复用和重建编辑器的回归用例。

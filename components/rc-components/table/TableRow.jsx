@@ -1,5 +1,4 @@
 import React, { Component } from 'react';
-import ReactDOM from 'react-dom';
 import { connect } from 'mini-store';
 import ResizeObserver from 'resize-observer-polyfill';
 import acceptsHostRef from '../../_util/acceptsHostRef';
@@ -51,17 +50,9 @@ class TableRow extends Component {
     };
   }
 
-  componentDidMount() {
-    this.syncLegacyRow();
-  }
-
   shouldComponentUpdate(nextProps) {
     const { visible } = this.props;
     return !!(visible || nextProps.visible);
-  }
-
-  componentDidUpdate() {
-    this.syncLegacyRow();
   }
 
   componentWillUnmount() {
@@ -148,14 +139,8 @@ class TableRow extends Component {
     return this.style;
   }
 
-  syncLegacyRow() {
-    // Opaque React 16 rows predate the explicit rowNodeRef contract.
-    if (!this.explicitNode && ReactDOM.findDOMNode) this.setRowNode(ReactDOM.findDOMNode(this));
-  }
-
   registerRow = node => {
-    this.explicitNode = node && node.nodeType === 1 ? node : null;
-    this.setRowNode(this.explicitNode);
+    this.setRowNode(node && node.nodeType === 1 ? node : null);
   };
 
   setRowNode(node) {

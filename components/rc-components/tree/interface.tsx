@@ -1,8 +1,12 @@
 import React from 'react';
-import type { ListRef } from 'rc-virtual-list';
 import { TreeNodeProps } from './TreeNode';
 
-export type ScrollTo = ListRef['scrollTo'];
+type ScrollTarget = ({ index: number } | { key: React.Key }) & {
+  align?: 'top' | 'bottom' | 'auto';
+  offset?: number;
+};
+
+export type ScrollTo = (arg?: number | ScrollTarget | { left?: number; top?: number } | null) => void;
 
 export interface DataNode {
   checkable?: boolean;
@@ -22,6 +26,7 @@ export interface DataNode {
 }
 
 export interface EventDataNode extends DataNode {
+  eventKey?: Key;
   expanded: boolean;
   selected: boolean;
   checked: boolean;

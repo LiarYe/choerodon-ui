@@ -2,7 +2,9 @@
 import classNames from 'classnames';
 import Dialog, { ModalFuncProps } from './Modal';
 import Button from '../button';
-import { getRuntimeLocale } from '../locale-provider/utils';
+import type { ModalLocale } from '../locale-provider';
+import LocaleReceiver from '../locale-provider/LocaleReceiver';
+import { getRuntimeLocaleDefaults } from '../locale-provider/utils';
 import ConfigContext, { ConfigContextValue } from '../config-provider/ConfigContext';
 
 export interface SidebarState {
@@ -71,14 +73,13 @@ export default class Sidebar extends Component<SidebarProps, {}> {
     }
   };
 
-  renderFooter = () => {
+  renderFooter = (locale: ModalLocale) => {
     const props = this.props;
     const { onCancel, onOk, okType, funcType, confirmLoading, alwaysCanCancel } = props;
     const prefixCls = this.getPrefixCls();
     const okCancel = 'okCancel' in props ? props.okCancel! : true;
-    const runtimeLocale = getRuntimeLocale().Modal!;
-    const okText = props.okText || (okCancel ? runtimeLocale.okText : runtimeLocale.justOkText);
-    const cancelText = props.cancelText || runtimeLocale.cancelText;
+    const okText = props.okText || (okCancel ? locale.okText : locale.justOkText);
+    const cancelText = props.cancelText || locale.cancelText;
 
     const cancalBtn = okCancel ? (
       <Button
@@ -121,7 +122,11 @@ export default class Sidebar extends Component<SidebarProps, {}> {
 
   render() {
     const { props } = this;
-    const { footer = this.renderFooter(), width, className } = props;
+    const { footer = (
+      <LocaleReceiver componentName="Modal" defaultLocale={() => getRuntimeLocaleDefaults().Modal || {}}>
+        {this.renderFooter}
+      </LocaleReceiver>
+    ), width, className } = props;
     const prefixCls = this.getPrefixCls();
     const { open } = this.state;
     const fixedWidth = isFixedWidth(width);

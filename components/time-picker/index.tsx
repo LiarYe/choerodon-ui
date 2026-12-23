@@ -1,8 +1,9 @@
-﻿import { Component, CSSProperties, ReactElement } from 'react';
+﻿import { Component, CSSProperties } from 'react';
 import { Moment, isMoment } from 'moment';
 import classNames from 'classnames';
+import omit from 'lodash/omit';
 import LocaleReceiver from '../locale-provider/LocaleReceiver';
-import { getRuntimeLocale } from '../locale-provider/utils';
+import { getRuntimeLocaleDefaults } from '../locale-provider/utils';
 import RcTimePicker from '../rc-components/time-picker';
 import { Size } from '../_util/enum';
 import ConfigContext, { ConfigContextValue } from '../config-provider/ConfigContext';
@@ -136,19 +137,16 @@ export default class TimePicker extends Component<TimePickerProps, any> {
   }
 
   renderTimePicker = (locale: TimePickerLocale) => {
-    const props: TimePickerProps & { children?: any } = {
-      ...this.props,
-    };
+    const props = omit(this.props, 'defaultValue');
     const { value } = this.state;
     const { getPrefixCls } = this.context;
-    delete props.defaultValue;
     const prefixCls = getPrefixCls('time-picker', props.prefixCls);
     const format = this.getDefaultFormat();
     const className = classNames(props.className, {
       [`${prefixCls}-${props.size}`]: !!props.size,
     });
 
-    const addon = (panel: ReactElement<any>) =>
+    const addon: NonNullable<RcTimePicker['props']['addon']> = (panel) =>
       props.addon ? <div className={`${prefixCls}-panel-addon`}>{props.addon(panel)}</div> : null;
 
     return (
@@ -171,7 +169,7 @@ export default class TimePicker extends Component<TimePickerProps, any> {
 
   render() {
     return (
-      <LocaleReceiver componentName="TimePicker" defaultLocale={getRuntimeLocale().TimePicker || {}}>
+      <LocaleReceiver componentName="TimePicker" defaultLocale={() => getRuntimeLocaleDefaults().TimePicker || {}}>
         {this.renderTimePicker}
       </LocaleReceiver>
     );

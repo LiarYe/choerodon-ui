@@ -1,5 +1,6 @@
 import defaults from 'choerodon-ui/lib/configure/default';
 import configure from 'choerodon-ui/dataset/configure';
+import ResizeObserver from 'resize-observer-polyfill';
 
 configure(defaults);
 
@@ -11,6 +12,7 @@ if (typeof window !== 'undefined') {
     global.window.dispatchEvent(new Event('resize'));
   };
   global.window.scrollTo = () => {};
+  global.ResizeObserver = ResizeObserver;
 }
 
 // The built-in requestAnimationFrame and cancelAnimationFrame not working with jest.runFakeTimes()

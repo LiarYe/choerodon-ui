@@ -8,7 +8,7 @@ import Checkbox from '../checkbox';
 import Radio from '../radio';
 import FilterDropdownMenuWrapper from './FilterDropdownMenuWrapper';
 import { ColumnFilterItem, ColumnProps, FilterMenuProps, FilterMenuState } from './interface';
-import Menu, { Item as MenuItem, SubMenu } from '../rc-components/menu';
+import Menu, { Item as MenuItem, MenuItemInfo, SubMenu } from '../rc-components/menu';
 
 export default class FilterMenu<T> extends Component<FilterMenuProps<T>, FilterMenuState> {
   static defaultProps = {
@@ -161,7 +161,7 @@ export default class FilterMenu<T> extends Component<FilterMenuProps<T>, FilterM
     e.preventDefault();
   };
 
-  handleMenuItemClick = (info: { keyPath: string; key: string }) => {
+  handleMenuItemClick = (info: MenuItemInfo) => {
     if (!info.keyPath || info.keyPath.length <= 1) {
       return;
     }

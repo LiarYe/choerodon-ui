@@ -1,7 +1,9 @@
 import Attachment from './Attachment';
 import Dragger from './Dragger';
 import ModalProvider from '../modal-provider';
+import type { InjectedModal } from '../modal-provider/ModalProvider';
 
 Attachment.Dragger = Dragger;
 
-export default ModalProvider.injectModal(Attachment);
+const InjectedAttachment: InjectedModal<typeof Attachment> = ModalProvider.injectModal(Attachment);
+export default InjectedAttachment;

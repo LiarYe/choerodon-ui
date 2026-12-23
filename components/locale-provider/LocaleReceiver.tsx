@@ -1,5 +1,6 @@
-﻿import { Component, ReactNode } from 'react';
+﻿import { Component, ReactNode, useSyncExternalStore } from 'react';
 import { LocaleContext } from './index';
+import { getRuntimeLocaleCode, getRuntimeLocaleDefaults, subscribeRuntimeLocale } from './utils';
 
 export interface LocaleReceiverProps {
   componentName: string;
@@ -9,6 +10,11 @@ export interface LocaleReceiverProps {
 
 export interface LocaleReceiverContext {
   c7nLocale?: { [key: string]: any };
+}
+
+function RuntimeLocaleReceiver({ renderLocale }: { renderLocale: () => ReactNode }) {
+  useSyncExternalStore(subscribeRuntimeLocale, getRuntimeLocaleDefaults, getRuntimeLocaleDefaults);
+  return renderLocale();
 }
 
 export default class LocaleReceiver extends Component<LocaleReceiverProps> {
@@ -35,11 +41,15 @@ export default class LocaleReceiver extends Component<LocaleReceiverProps> {
     if (c7nLocale && c7nLocale.exist && !localeCode) {
       return 'en-us';
     }
-    return localeCode;
+    return localeCode || getRuntimeLocaleCode();
   }
 
-  render() {
+  renderLocale = () => {
     const { children } = this.props;
     return children(this.getLocale(), this.getLocaleCode());
+  };
+
+  render() {
+    return <RuntimeLocaleReceiver renderLocale={this.renderLocale} />;
   }
 }

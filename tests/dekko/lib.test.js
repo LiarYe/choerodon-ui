@@ -1,3 +1,5 @@
+const assert = require('assert');
+const { readFileSync } = require('fs');
 const $ = require('dekko');
 const chalk = require('chalk');
 
@@ -42,3 +44,10 @@ check('dataset', true);
 check('shared', true);
 check('lib');
 check('pro/lib');
+
+for (const dir of ['lib', 'es']) {
+  const file = `${dir}/rc-components/dialog/Dialog.js`;
+  const source = readFileSync(file, 'utf8');
+  assert(source.includes('data-dialog-leaving'), `${file} must include the compiled Dialog leave state`);
+  assert(source.includes('data-mask-leaving'), `${file} must include the compiled mask leave state`);
+}

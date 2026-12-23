@@ -4,7 +4,7 @@
 
 import * as React from 'react';
 import omit from 'lodash/omit';
-import VirtualList from 'rc-virtual-list';
+import VirtualList from '@rc-component/virtual-list';
 import { DataEntity, DataNode, FlattenNode, Key, ScrollTo } from './interface';
 import MotionTreeNode, { MotionTreeNodeProps } from './MotionTreeNode';
 import { findExpandedKeys, getExpandRange } from './utils/diffUtil';

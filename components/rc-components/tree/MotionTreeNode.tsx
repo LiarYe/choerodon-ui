@@ -1,7 +1,8 @@
 import React, { useEffect } from 'react';
 import classNames from 'classnames';
 import omit from 'lodash/omit';
-import CSSMotion from 'rc-motion';
+import CSSMotion from '@rc-component/motion';
+import { mergeRefs } from '../../_util/useMergedRef';
 import TreeNode, { TreeNodeProps } from './TreeNode';
 import { FlattenNode } from './interface';
 import { getTreeNodeProps, TreeNodeRequiredProps } from './utils/treeUtil';
@@ -70,7 +71,6 @@ const MotionTreeNode: React.ForwardRefRenderFunction<HTMLDivElement, MotionTreeN
 
     return (
       <CSSMotion
-        ref={ref}
         visible={visible}
         {...motion}
         motionAppear={motionType === 'show'}
@@ -85,7 +85,7 @@ const MotionTreeNode: React.ForwardRefRenderFunction<HTMLDivElement, MotionTreeN
       >
         {({ className: motionClassName, style: motionStyle }, motionRef) => (
           <div
-            ref={motionRef}
+            ref={mergeRefs<HTMLDivElement>(motionRef, ref)}
             className={classNames(`${prefixCls}-treenode-motion`, motionClassName)}
             style={motionStyle}
           >

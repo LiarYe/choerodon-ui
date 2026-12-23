@@ -1514,7 +1514,7 @@ export default class TableDynamicFilterBar extends Component<TableDynamicFilterB
             })}
             showIcon
             icon={(props) => {
-              return <Tag className={`${prefixCls}-new-filter-popover-item-tag`}>{Number(props.pos.split('0-')[1]) + 1}</Tag>;
+              return <Tag className={`${prefixCls}-new-filter-popover-item-tag`}>{Number(props.pos?.split('0-')[1]) + 1}</Tag>;
             }}
             renderer={({ record }) => {
               if (!record) return null;

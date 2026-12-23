@@ -258,8 +258,17 @@ function babelify(js, modules) {
 }
 
 function compileRc(modules) {
-  const source = ['components/rc-components/**/*.jsx', 'components/rc-components/**/*.js'];
-  return babelify(gulp.src(source), modules);
+  // Dialog and Tree are compiled from TypeScript; ignore old in-place JavaScript emits.
+  const source = [
+    'components/rc-components/**/*.jsx',
+    '!components/rc-components/dialog/**/*.jsx',
+    '!components/rc-components/tree/**/*.jsx',
+  ];
+  const declarations = gulp.src(
+    'components/rc-components/{steps,switch,table,time-picker,tooltip,tree-select,menu,upload}/index.d.ts',
+    { base: 'components/rc-components', allowEmpty: true },
+  );
+  return merge2(babelify(gulp.src(source), modules), declarations, { pipeError: true });
 }
 
 function compileShared() {

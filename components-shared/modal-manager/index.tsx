@@ -7,15 +7,15 @@ import { getMousePosition, transformZoomData } from '../util';
 
 export type MousePosition = { x: number; y: number; vw: number; vh: number };
 
-export interface ModalContainerState {
-  modals: ModalProps[];
+export interface ModalContainerState<Props = ModalProps> {
+  modals: Props[];
   mount?: HTMLElement;
 }
 
 export type DrawerOffsets = { 'slide-up': number[]; 'slide-right': number[]; 'slide-down': number[]; 'slide-left': number[] };
 
-export interface IModalContainer {
-  context: ConfigContextValue;
+export interface IModalContainer<Props = ModalProps, Context = ConfigContextValue> {
+  context: Context;
 
   maskHidden: boolean;
 
@@ -29,23 +29,23 @@ export interface IModalContainer {
 
   getOffsetContainer(): HTMLElement | null;
 
-  mergeModals(modals: ModalProps[]);
+  mergeModals(modals: Props[]);
 
-  state: ModalContainerState;
+  state: ModalContainerState<Props>;
 
-  open(props: ModalProps);
+  open(props: Props);
 
-  close(props: ModalProps);
+  close(props: Props);
 
-  update(props: ModalProps);
+  update(props: Props);
 
   isUnMount: boolean;
 }
 
-export type ModalManagerType = {
-  containerInstances: IModalContainer[];
-  addInstance: (instance: IModalContainer) => void;
-  removeInstance: (instance: IModalContainer) => void;
+export type ModalManagerType<Props = ModalProps, Context = ConfigContextValue> = {
+  containerInstances: IModalContainer<Props, Context>[];
+  addInstance: (instance: IModalContainer<Props, Context>) => void;
+  removeInstance: (instance: IModalContainer<Props, Context>) => void;
   getKey: () => string;
   clear: (closeByLocationChange?: boolean) => void;
   registerMousePosition: () => void;

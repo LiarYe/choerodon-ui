@@ -1,4 +1,4 @@
-import { CSSProperties, Key, PureComponent, ReactNode } from 'react';
+import { CSSProperties, Key, PureComponent, ReactNode, useContext, useSyncExternalStore } from 'react';
 import { createRoot } from 'react-dom/client';
 import classNames from 'classnames';
 import { NotificationManager } from 'choerodon-ui/shared';
@@ -8,7 +8,8 @@ import scrollIntoView from 'scroll-into-view-if-needed';
 import { NotificationInterface } from 'choerodon-ui/shared/notification-manager';
 import Animate from '../animate';
 import Notice, { NoticeProps } from './Notice';
-import { getRuntimeLocale } from '../locale-provider/utils';
+import { LocaleContext } from '../locale-provider';
+import { getRuntimeLocale, getRuntimeLocaleDefaults, subscribeRuntimeLocale } from '../locale-provider/utils';
 import EventManager from '../_util/EventManager';
 import { getStyle } from '../rc-components/util/Dom/css';
 
@@ -82,6 +83,19 @@ export interface NotificationState {
   scrollHeight: string | number;
   totalHeight: number;
   offset: number;
+}
+
+function NotificationAlert({ prefixCls, count, onClose }: { prefixCls?: string; count: number; onClose: () => void }) {
+  const { c7nLocale } = useContext(LocaleContext);
+  const getLocale = c7nLocale ? getRuntimeLocaleDefaults : getRuntimeLocale;
+  const runtimeLocale = useSyncExternalStore(subscribeRuntimeLocale, getLocale, getLocale);
+  const locale = { ...runtimeLocale.Notification, ...c7nLocale?.Notification };
+  return (
+    <div className={`${prefixCls}-alert`}>
+      <div className={`${prefixCls}-alert-message`}>{`${locale.total} ${count} ${locale.message}`}</div>
+      <div className={`${prefixCls}-alert-close`} onClick={onClose}>{`${locale.closeAll}`}</div>
+    </div>
+  );
 }
 
 export default class Notification extends PureComponent<NotificationProps, NotificationState> {
@@ -259,8 +273,6 @@ export default class Notification extends PureComponent<NotificationProps, Notif
       [`${prefixCls}-scroll`]: !!foldCount && scrollHeight !== 'auto',
     });
 
-    const runtimeLocale = getRuntimeLocale().Notification!;
-
     return (
       <div className={cls} style={style}>
         <div
@@ -276,10 +288,7 @@ export default class Notification extends PureComponent<NotificationProps, Notif
         </div>
 
         {foldCount && notices.length > foldCount && (
-          <div className={`${prefixCls}-alert`}>
-            <div className={`${prefixCls}-alert-message`}>{`${runtimeLocale.total} ${notices.length} ${runtimeLocale.message}`}</div>
-            <div className={`${prefixCls}-alert-close`} onClick={this.clearNotices}>{`${runtimeLocale.closeAll}`}</div>
-          </div>
+          <NotificationAlert prefixCls={prefixCls} count={notices.length} onClose={this.clearNotices} />
         )}
       </div>
     );

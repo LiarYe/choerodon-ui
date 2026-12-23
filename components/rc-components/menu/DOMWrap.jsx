@@ -1,7 +1,7 @@
 import React, { cloneElement, Component } from 'react';
 import ResizeObserver from 'resize-observer-polyfill';
 import scrollIntoView from 'dom-scroll-into-view';
-import List from 'rc-virtual-list';
+import List from '@rc-component/virtual-list';
 import useMergedRef from '../../_util/useMergedRef';
 import SubMenu from './SubMenu';
 import { getWidth, menuAllProps, setStyle } from './util';

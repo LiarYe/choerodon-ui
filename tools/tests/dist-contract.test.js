@@ -54,6 +54,31 @@ files.filter(file => /\.(js|css)$/.test(file)).forEach(file => {
 });
 assert(!SideEffectsFlagPlugin.moduleHasSideEffects('es/button/index.js', manifest.sideEffects, new Map()));
 
+const removedReactDomMember = /(?:\.\s*(?:findDOMNode|unmountComponentAtNode|unstable_renderSubtreeIntoContainer)\b|\[\s*['"](?:findDOMNode|unmountComponentAtNode|unstable_renderSubtreeIntoContainer)['"]\s*\]|\b(?:ReactDOM|_?reactDom\d*)\s*(?:\.\s*default\s*)?(?:\.\s*render\b|\[\s*['"]render['"]\s*\]))/i;
+const removedReactDomImport = /import\s*\{[^}]*\b(?:findDOMNode|unmountComponentAtNode|unstable_renderSubtreeIntoContainer|render)\b[^}]*\}\s*from\s*['"]react-dom['"]/;
+
+['dist', 'lib', 'es', 'pro/lib', 'pro/es', 'dataset', 'shared'].forEach(output => {
+  const directoryPath = path.join(root, output);
+  const artifacts = fs.readdirSync(directoryPath, { recursive: true }).filter(file => /\.js(?:\.map)?$/.test(file));
+  assert(artifacts.some(file => file.endsWith('.js')) && artifacts.some(file => file.endsWith('.js.map')),
+    `${output}: missing compiled JavaScript or source maps`);
+  artifacts.concat(output === 'pro/lib' ? [path.join('..', 'index.js')] : []).forEach(file => {
+    const filename = path.join(output, file);
+    const source = fs.readFileSync(path.join(root, filename), 'utf8');
+    if (file.endsWith('.map')) {
+      const map = JSON.parse(source);
+      (map.sourcesContent || []).forEach((content, index) => {
+        if (!content) return;
+        assert(!removedReactDomMember.test(content) && !removedReactDomImport.test(content),
+          `${filename}: removed React DOM API in ${map.sources[index]}`);
+      });
+    } else {
+      assert(!removedReactDomMember.test(source) && !removedReactDomImport.test(source),
+        `${filename}: removed React DOM API`);
+    }
+  });
+});
+
 const dependencies = {
   mobx: 'mobx/dist/mobx.umd.production.min.js',
   moment: 'moment/min/moment.min.js',

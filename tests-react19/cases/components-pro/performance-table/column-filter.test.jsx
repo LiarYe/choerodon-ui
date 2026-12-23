@@ -50,10 +50,12 @@ async function checkColumnFilter(element) {
 
 async function checkReplacement({ rerender, table }, replacement) {
   rerender(replacement);
-  const country = await screen.findByRole('menuitem', { name: 'Country' });
-  expect(screen.queryByRole('menuitem', { name: 'City' })).toBeNull();
-  expect(within(country).getByRole('checkbox').checked).toBe(true);
-  expect(table.getByText('France')).toBeTruthy();
+  await waitFor(() => {
+    const country = screen.getByRole('menuitem', { name: 'Country' });
+    expect(screen.queryByRole('menuitem', { name: 'City' })).toBeNull();
+    expect(within(country).getByRole('checkbox').checked).toBe(true);
+    expect(table.getByText('France')).toBeTruthy();
+  });
 }
 
 it('toggles a PerformanceTable column from the columns prop', async () => {

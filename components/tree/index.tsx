@@ -19,25 +19,7 @@ export { EventDataNode, DataNode, TreeNodeProps };
 
 export { ExpandAction as DirectoryTreeExpandAction, DirectoryTreeProps } from './DirectoryTree';
 
-export interface C7ndTreeNodeAttribute {
-  eventKey: string;
-  prefixCls: string;
-  className: string;
-  expanded: boolean;
-  selected: boolean;
-  checked: boolean;
-  halfChecked: boolean;
-  children: ReactNode;
-  title: ReactNode;
-  pos: string;
-  dragOver: boolean;
-  dragOverGapTop: boolean;
-  dragOverGapBottom: boolean;
-  isLeaf: boolean;
-  selectable: boolean;
-  disabled: boolean;
-  disableCheckbox: boolean;
-}
+export type C7ndTreeNodeAttribute = TreeNodeProps;
 
 export interface C7nTreeNodeProps {
   className?: string;
@@ -45,8 +27,8 @@ export interface C7nTreeNodeProps {
   disabled?: boolean;
   disableCheckbox?: boolean;
   title?: string | ReactNode;
-  key?: string;
-  eventKey?: string;
+  key?: Key;
+  eventKey?: Key;
   isLeaf?: boolean;
   checked?: boolean;
   expanded?: boolean;
@@ -103,7 +85,7 @@ export interface C7nTreeNodeDropEvent {
 // [Legacy] Compatible for v3
 export type TreeNodeNormal = DataNode;
 
-export interface TreeProps extends Omit<RcTreeProps, 'prefixCls' | 'showLine'> {
+export interface TreeProps extends Omit<RcTreeProps, 'prefixCls' | 'showLine' | 'icon'> {
   showLine?: boolean | { showLeafIcon: boolean };
   className?: string;
   /** 是否支持多选 */

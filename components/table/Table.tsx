@@ -11,7 +11,7 @@ import Pagination, { PaginationProps } from '../pagination';
 import Icon from '../icon';
 import Spin, { SpinProps } from '../spin';
 import LocaleReceiver from '../locale-provider/LocaleReceiver';
-import { getRuntimeLocale } from '../locale-provider/utils';
+import { getRuntimeLocaleDefaults } from '../locale-provider/utils';
 import warning from '../_util/warning';
 import FilterDropdown from './filterDropdown';
 import createStore, { Store } from './createStore';
@@ -236,7 +236,7 @@ export default class Table<T> extends Component<TableProps<T>, TableState<T>> {
     });
   }
 
-  setElementRef = (node: RcTable) => {
+  setElementRef = (node: RcTable<T> | null) => {
     if (node && node.tableContent) {
       this.element = node.tableContent;
     }
@@ -1570,7 +1570,7 @@ export default class Table<T> extends Component<TableProps<T>, TableState<T>> {
         className={classString}
         expandIconColumnIndex={expandIconColumnIndex}
         expandIconAsCell={expandIconAsCell}
-        emptyText={!loading.spinning && (empty || locale.emptyText)}
+        emptyText={!loading.spinning && (empty as (() => ReactNode) | undefined || locale.emptyText)}
       />
     );
   };
@@ -1676,7 +1676,7 @@ export default class Table<T> extends Component<TableProps<T>, TableState<T>> {
     }
 
     const table = (
-      <LocaleReceiver componentName="Table" defaultLocale={getRuntimeLocale().Table || {}}>
+      <LocaleReceiver componentName="Table" defaultLocale={() => getRuntimeLocaleDefaults().Table || {}}>
         {locale => this.renderTable(locale, loading)}
       </LocaleReceiver>
     );

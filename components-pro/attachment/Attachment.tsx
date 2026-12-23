@@ -159,7 +159,7 @@ export default class Attachment extends FormField<AttachmentProps> {
     uploadImmediately: true,
   };
 
-  constructor(props, context) {
+  constructor(props: AttachmentProps, context?: any) {
     super(props, context);
     if (!Object.prototype.hasOwnProperty.call(this, 'sort')) this.sort = undefined;
     if (!Object.prototype.hasOwnProperty.call(this, 'popup')) this.popup = undefined;

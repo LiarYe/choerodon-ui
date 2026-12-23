@@ -76,7 +76,7 @@ export default class Menu extends PureComponent<MenuProps, MenuState> {
 
   static SubMenu = SubMenu;
 
-  static ItemGroup = ItemGroup;
+  static ItemGroup: typeof ItemGroup = ItemGroup;
 
   static defaultProps = {
     className: '',

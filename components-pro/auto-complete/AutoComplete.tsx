@@ -20,7 +20,7 @@ export default class AutoComplete<T extends AutoCompleteProps> extends Select<T>
 
   static displayName = 'AutoComplete';
 
-  declare menu?: Menu | null;
+  declare menu?: Menu<Record> | null;
 
   isChoose?: boolean = false;
 
@@ -154,7 +154,7 @@ export default class AutoComplete<T extends AutoCompleteProps> extends Select<T>
     }
     const menuPrefix = this.getMenuPrefixCls();
     return (
-      <Menu
+      <Menu<Record>
         ref={this.saveMenu}
         disabled={menuDisabled}
         defaultActiveFirst

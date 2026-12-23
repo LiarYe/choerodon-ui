@@ -12,7 +12,7 @@ import Modal, { ModalProps } from '../modal';
 import message from '../message';
 import Upload, { UploadProps } from '../upload';
 import LocaleReceiver from '../locale-provider/LocaleReceiver';
-import { getRuntimeLocale } from '../locale-provider/utils';
+import { getRuntimeLocaleDefaults } from '../locale-provider/utils';
 import { imageCrop } from '../locale-provider';
 import ConfigContext, { ConfigContextValue } from '../config-provider/ConfigContext';
 import { MAX_ZOOM, MIN_ZOOM, ZOOM_STEP } from '.';
@@ -62,8 +62,6 @@ export interface AvatarUploadProps {
   axiosConfig?: AxiosRequestConfig;
   prefixCls?: string; // 自定义样式前缀
 }
-
-let Avatarlocale = getRuntimeLocale().imageCrop!;
 
 export default class AvatarUploader extends Component<AvatarUploadProps, any> {
   static get contextType(): typeof ConfigContext {
@@ -128,7 +126,7 @@ export default class AvatarUploader extends Component<AvatarUploadProps, any> {
     }
   };
 
-  handleOk = () => {
+  handleOk = (locale: imageCrop) => {
     const { x, y, size, rotate, file, imageStyle: { width, height }, img: { naturalWidth } } = this.state;
     const { uploadUrl, uploadFaild, uploadError, handleUpload, axiosConfig } = this.props;
     const flag = rotateFlag(rotate);
@@ -156,7 +154,7 @@ export default class AvatarUploader extends Component<AvatarUploadProps, any> {
           if (res.success) {
             this.uploadOk(res);
           } else {
-            message.error(Avatarlocale.avatarUploadError);
+            message.error(locale.avatarUploadError);
             this.setState({ submitting: false });
             if (uploadFaild) {
               uploadFaild();
@@ -164,7 +162,7 @@ export default class AvatarUploader extends Component<AvatarUploadProps, any> {
           }
         })
         .catch((error) => {
-          message.error(`${Avatarlocale.avatarServerError}${error}`);
+          message.error(`${locale.avatarServerError}${error}`);
           this.setState({ submitting: false });
           if (uploadError) {
             uploadError(error);
@@ -342,9 +340,8 @@ export default class AvatarUploader extends Component<AvatarUploadProps, any> {
     };
 
     return (
-      <LocaleReceiver componentName="imageCrop" defaultLocale={getRuntimeLocale().imageCrop || {}}>
-        {(localeProp: object) => {
-          const locale: imageCrop = localeProp as imageCrop;
+      <LocaleReceiver componentName="imageCrop" defaultLocale={() => getRuntimeLocaleDefaults().imageCrop || {}}>
+        {(locale: imageCrop) => {
           return (
             <div>
               <div className={`${prefixCls}-wraper`}>
@@ -403,7 +400,7 @@ export default class AvatarUploader extends Component<AvatarUploadProps, any> {
                 </Tooltip>
                 <Upload {...props}>
                   <Button funcType="raised" icon="file_upload">
-                    <span>{reloadTitle || Avatarlocale.reUpload}</span>
+                    <span>{reloadTitle || locale.reUpload}</span>
                   </Button>
                 </Upload>
               </div>
@@ -414,7 +411,7 @@ export default class AvatarUploader extends Component<AvatarUploadProps, any> {
     );
   }
 
-  getUploadProps(): UploadProps {
+  getUploadProps(locale: imageCrop): UploadProps {
     const { limit: { size: limitSize, type }, uploadProps } = this.props;
     const typeLimit = type.split(',').map((item) => `image/${item}`).join(',');
     return {
@@ -429,7 +426,7 @@ export default class AvatarUploader extends Component<AvatarUploadProps, any> {
       beforeUpload: (file) => {
         const { size } = file;
         if (size > limitSize * 1024) {
-          message.warning(Avatarlocale.imageTooLarge);
+          message.warning(locale.imageTooLarge);
           return false;
         }
         this.setState({ file });
@@ -445,28 +442,28 @@ export default class AvatarUploader extends Component<AvatarUploadProps, any> {
         if (status === 'done') {
           this.loadImage(response);
         } else if (status === 'error') {
-          message.error(Avatarlocale.imageUploadError);
+          message.error(locale.imageUploadError);
         }
       },
     };
   }
 
-  renderContainer() {
+  renderContainer(locale: imageCrop) {
     const { prefixCls: customizePrefixCls, limit: { size: limitSize, type } } = this.props;
     const { img } = this.state;
     const { getPrefixCls } = this.context;
     const prefixCls = getPrefixCls('avatar-crop', customizePrefixCls);
-    const props = this.getUploadProps();
+    const props = this.getUploadProps(locale);
     return img ? (
       this.renderEditor(props)
     ) : (
       <Dragger className={`${prefixCls}-dragger`} {...props}>
         <Icon type="inbox" />
         <h3 className={`${prefixCls}-dragger-text`}>
-          <span>{Avatarlocale.imageDragHere}</span>
+          <span>{locale.imageDragHere}</span>
         </h3>
         <h4 className={`${prefixCls}-dragger-hint`}>
-          <span>{`${Avatarlocale.pleaseUpload}${limitSize / 1024}M,${Avatarlocale.uploadType}${type}${Avatarlocale.picture}`}</span>
+          <span>{`${locale.pleaseUpload}${limitSize / 1024}M,${locale.uploadType}${type}${locale.picture}`}</span>
         </h4>
       </Dragger>
     );
@@ -478,24 +475,23 @@ export default class AvatarUploader extends Component<AvatarUploadProps, any> {
     const cancelButtonProps: ButtonProps = { disabled: submitting, funcType: 'raised' };
     const okButtonProps: ButtonProps = { funcType: 'raised', type: 'primary', disabled: !img, loading: submitting };
     return (
-      <LocaleReceiver componentName="imageCrop" defaultLocale={getRuntimeLocale().imageCrop || {}}>
+      <LocaleReceiver componentName="imageCrop" defaultLocale={() => getRuntimeLocaleDefaults().imageCrop || {}}>
         {(locale: imageCrop) => {
-          Avatarlocale = locale || getRuntimeLocale().imageCrop;
           return (
             <Modal
-              title={title || <span>{Avatarlocale.changeAvatar}</span>}
+              title={title || <span>{locale.changeAvatar}</span>}
               className="avatar-modal"
               visible={visible}
               width={600}
               closable
               maskClosable={false}
-              onOk={this.handleOk}
+              onOk={() => this.handleOk(locale)}
               onCancel={this.handleCancel}
               okButtonProps={okButtonProps}
               cancelButtonProps={cancelButtonProps}
               {...modalProps}
             >
-              {this.renderContainer()}
+              {this.renderContainer(locale)}
             </Modal>
           );
         }}

@@ -7,14 +7,14 @@ import isString from 'lodash/isString';
 import { Select, SelectProps } from '../select/Select';
 import Option from '../option/Option';
 import OptGroup from '../option/OptGroup';
-import TransferList from './TransferList';
+import TransferList, { TransferRenderer } from './TransferList';
 import TransferOperation from './TransferOperation';
 import TransferSort from './TransferSort';
 import autobind from '../_util/autobind';
 import Record from '../data-set/Record';
 import isSameLike from '../_util/isSameLike';
 
-export interface TransferProps extends SelectProps {
+export interface TransferProps extends SelectProps<ReactNode | TransferRenderer> {
   titles?: [ReactNode, ReactNode];
   footer?: (props: any) => ReactNode;
   operations?: string[] | ReactNode[];

@@ -58,9 +58,9 @@ interface SelectMenu {
   getStore(): { getState(): MenuState; setState(state: MenuState): void };
   getEventKey(): string;
   scrollToKey?(key: string): void;
-  onKeyDown?(event: React.KeyboardEvent): boolean;
-  getFlatInstanceArray(): MenuOption[];
-  step(direction: number): MenuOption | undefined;
+  onKeyDown?(event: React.KeyboardEvent): boolean | 1 | undefined;
+  getFlatInstanceArray(): (MenuOption | null | undefined)[];
+  step(direction: number): MenuOption | null | undefined;
 }
 
 function updateActiveKey(menu: SelectMenu, activeKey: string) {
@@ -165,7 +165,7 @@ export interface SelectPopupContentProps extends TriggerFieldPopupContentProps {
   content: ReactNode;
 }
 
-export interface SelectProps extends TriggerFieldProps<SelectPopupContentProps> {
+export interface SelectProps<Children = ReactNode> extends TriggerFieldProps<SelectPopupContentProps> {
   /**
    * 复合输入值
    * @default false
@@ -300,7 +300,7 @@ export interface SelectProps extends TriggerFieldProps<SelectPopupContentProps> 
    * @default true
    */
   defaultActiveFirstOption?: boolean;
-  children?: ReactNode;
+  children?: Children;
   /**
    * 是否开启选项滚动加载
    */
@@ -338,7 +338,7 @@ export interface SelectProps extends TriggerFieldProps<SelectPopupContentProps> 
   duplicateKey?: DuplicateKeyConfig;
 }
 
-export class Select<T extends SelectProps = SelectProps> extends TypedTriggerField<SelectPopupContentProps, T> {
+export class Select<T extends SelectProps<unknown> = SelectProps> extends TypedTriggerField<SelectPopupContentProps, T> {
   constructor(props, context) {
     super(props, context);
     if (!Object.prototype.hasOwnProperty.call(this, 'comboOptions')) this.comboOptions = undefined;
@@ -535,7 +535,7 @@ export class Select<T extends SelectProps = SelectProps> extends TypedTriggerFie
     return (
       options ||
       (field && field.getOptions(this.record)) ||
-      normalizeOptions({ textField, valueField, disabledField: DISABLED_FIELD, multiple, children, getConfig: this.getContextConfig })
+      normalizeOptions({ textField, valueField, disabledField: DISABLED_FIELD, multiple, children: typeof children === 'function' ? undefined : children, getConfig: this.getContextConfig })
     );
   }
 
@@ -1755,7 +1755,7 @@ export class Select<T extends SelectProps = SelectProps> extends TypedTriggerFie
 
   createComboOption(value): void {
     const { textField, valueField, menu } = this;
-    const comboOptions = getIf<Select, DataSet>(this, 'comboOptions', () => new DataSet(undefined, { getConfig: this.getContextConfig as any }));
+    const comboOptions = getIf<Select<T>, DataSet>(this, 'comboOptions', () => new DataSet(undefined, { getConfig: this.getContextConfig as any }));
     const initData = !this.primitive && isObservableObject(value) ? value : {
       [textField]: value,
       [valueField]: value,

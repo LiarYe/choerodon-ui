@@ -2,6 +2,7 @@ import Pagination from '../rc-components/pagination/locale/en_GB';
 import DatePicker from '../date-picker/locale/en_GB';
 import TimePicker from '../time-picker/locale/en_GB';
 import Calendar from '../calendar/locale/en_GB';
+import Cascader from '../rc-components/cascader/locale/en_US';
 
 export default {
   locale: 'en-gb',
@@ -9,6 +10,7 @@ export default {
   DatePicker,
   TimePicker,
   Calendar,
+  Cascader,
   Table: {
     filterTitle: 'Filter menu',
     filterConfirm: 'OK',
@@ -46,6 +48,8 @@ export default {
     confirmRemove: 'Are you sure to delete the file?',
     confirmReUpload: 'Are you sure to reupload?',
     reUpload: 'Upload again',
+    batchMaxFileCount: 'You selected {count} files, exceeding the maximum limit of {max} files per upload. We recommend compressing them or uploading in batches. If you continue, only the first {max} files will be uploaded.',
+    fileTypeMismatch: 'File type mismatch. Accepted file types: {accept}',
   },
   Collapse: {
     fold: 'Fold',
@@ -64,7 +68,7 @@ export default {
     imageDragHere: 'Please drag the picture here',
     pleaseUpload: 'Please upload, less than',
     uploadType: `and the type of picture is `,
-    picture: '',
+    picture: ' images',
     cancelButton: 'Cancel',
     saveButton: 'Save',
     changeAvatar: 'Modify avatar',

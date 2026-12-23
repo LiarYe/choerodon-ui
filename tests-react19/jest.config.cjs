@@ -2,7 +2,7 @@ module.exports = {
   roots: ['<rootDir>/cases', '<rootDir>/shared/rich-text'],
   testMatch: ['**/*.test.[jt]s?(x)'],
   testEnvironment: 'jsdom',
-  setupFiles: ['<rootDir>/../components/configure/index.tsx'],
+  setupFiles: ['<rootDir>/setup-dom.cjs', '<rootDir>/../components/configure/index.tsx'],
   moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'json', 'node'],
   transformIgnorePatterns: ['[/\\\\]node_modules[/\\\\](?!(?:yet-another-react-lightbox|react-quill-new|quill|parchment|lodash-es)[/\\\\])'],
   moduleNameMapper: {

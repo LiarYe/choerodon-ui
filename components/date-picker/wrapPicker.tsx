@@ -2,7 +2,7 @@
 import classNames from 'classnames';
 import LocaleReceiver from '../locale-provider/LocaleReceiver';
 import { generateShowHourMinuteSecond } from '../time-picker';
-import { getRuntimeLocale } from '../locale-provider/utils';
+import { getRuntimeLocaleDefaults } from '../locale-provider/utils';
 import TimePickerPanel from '../rc-components/time-picker/Panel';
 import { Size } from '../_util/enum';
 import ConfigContext, { ConfigContextValue } from '../config-provider/ConfigContext';
@@ -91,15 +91,12 @@ export default function wrapPicker(Picker: ComponentClass<any>, defaultFormat?: 
 
     getDefaultLocale = () => {
       const { locale } = this.props;
-      const result = {
-        ...getRuntimeLocale().DatePicker,
+      const runtimeLocale = getRuntimeLocaleDefaults().DatePicker;
+      return {
+        ...runtimeLocale,
         ...locale,
+        lang: { ...runtimeLocale?.lang, ...locale?.lang },
       };
-      result.lang = {
-        ...result.lang,
-        ...(locale || {}).lang,
-      };
-      return result;
     };
 
     renderPicker = (locale: any, localeCode: string) => {

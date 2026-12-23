@@ -6,7 +6,7 @@ import Menu from '../menu';
 import { getSelectKeys, preventDefaultEvent, saveRef } from './util';
 import FilterInput from './FilterInput';
 import LocaleReceiver from '../../locale-provider/LocaleReceiver';
-import { getRuntimeLocale } from '../../locale-provider/utils';
+import { getRuntimeLocaleDefaults } from '../../locale-provider/utils';
 
 export default class DropdownMenu extends Component {
   static defaultProps = {
@@ -197,7 +197,7 @@ export default class DropdownMenu extends Component {
       selectOpt = (
         <LocaleReceiver
           componentName="Select"
-          defaultLocale={getRuntimeLocale().Select || {}}
+          defaultLocale={() => getRuntimeLocaleDefaults().Select || {}}
         >
           {this.renderCheckLabel}
         </LocaleReceiver>

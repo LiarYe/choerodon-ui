@@ -13,13 +13,13 @@ import { stopPropagation } from '../_util/EventManager';
 import ViewComponent from '../core/ViewComponent';
 import CustomArea from './CustomArea';
 
-type TransferRenderer = (props: Pick<TransferListProps, 'direction' | 'targetOption' | 'setTargetOption'> & { onItemSelect: TransferListProps['onSelectAll'] }) => ReactNode;
+export type TransferRenderer = (props: Pick<TransferListProps, 'direction' | 'targetOption' | 'setTargetOption'> & { onItemSelect: TransferListProps['onSelectAll'] }) => ReactNode;
 
 function isTransferRenderer(child: unknown): child is TransferRenderer {
   return typeof child === 'function';
 }
 
-export interface TransferListProps extends SelectProps {
+export interface TransferListProps extends SelectProps<ReactNode | TransferRenderer> {
   header?: ReactNode;
   selected: Record[];
   currentIndex?: number;
@@ -93,7 +93,7 @@ export default class TransferList extends Select<TransferListProps> {
   getOmitPropsKeys(): string[] {
     return super
       .getOmitPropsKeys()
-      .concat(['autoComplete', 'footer', 'header', 'selected', 'onSelect', 'onSelectAll']);
+      .concat(['autoComplete', 'footer', 'header', 'selected', 'onSelect', 'onSelectAll', 'setTargetOption']);
   }
 
   getOtherProps() {

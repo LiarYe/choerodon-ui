@@ -100,7 +100,20 @@ function checkOutputs() {
     });
   });
   ['lib', 'es'].forEach(output => {
-    checkScript(`${output}/rc-components/contract/index.js`, output === 'es');
+    const legacy = `${output}/rc-components/contract/index.js`;
+    checkScript(legacy, output === 'es');
+    assert(!read(legacy).includes('stale-js'), legacy);
+    ['steps', 'switch', 'table', 'time-picker', 'tooltip', 'tree-select', 'menu', 'upload'].forEach(component => {
+      const entry = `rc-components/${component}/index`;
+      checkScript(`${output}/${entry}.js`, output === 'es');
+      assert.strictEqual(read(`${output}/${entry}.d.ts`), read(`components/${entry}.d.ts`));
+    });
+    ['dialog', 'tree'].forEach(component => {
+      const migrated = `${output}/rc-components/${component}/index.js`;
+      assert(read(migrated).includes('typescript-source'), migrated);
+      assert(JSON.parse(read(`${migrated}.map`)).sourcesContent.some(source => source.includes('typescript-source')), migrated);
+      assert(!fs.existsSync(path.join(directory, output, `rc-components/${component}/orphan.js`)), output);
+    });
   });
   assert.strictEqual(read('dataset/axios/_helpers/contract.js'), read('components-dataset/axios/_helpers/contract.js'));
 }
@@ -236,7 +249,20 @@ try {
     write(`${source}/assets/image.png`, Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aN1sAAAAASUVORK5CYII=', 'base64'));
     write(`${source}/assets/image.svg`, '<svg xmlns="http://www.w3.org/2000/svg"><text>资源</text></svg>');
   });
-  write('components/rc-components/contract/index.js', 'export const answer = 42;');
+  write('components/rc-components/contract/index.jsx', 'export const answer = 42;');
+  write('components/rc-components/contract/index.js', 'export const answer = "stale-js";');
+  ['steps', 'switch', 'table', 'time-picker', 'tooltip', 'tree-select', 'menu', 'upload'].forEach(component => {
+    const dir = `components/rc-components/${component}`;
+    write(`${dir}/index.jsx`, 'export const answer = "legacy-rc";');
+    write(`${dir}/index.d.ts`, 'export declare const answer: string;');
+  });
+  ['dialog', 'tree'].forEach(component => {
+    const dir = `components/rc-components/${component}`;
+    write(`${dir}/index.tsx`, 'export const answer = "typescript-source";');
+    write(`${dir}/index.js`, 'export const answer = "stale-js";');
+    write(`${dir}/index.jsx`, 'export const answer = "stale-jsx";');
+    write(`${dir}/orphan.js`, 'export const answer = "stale-orphan";');
+  });
   write('components-dataset/axios/_helpers/contract.js', 'module.exports = 42;');
   for (let iteration = 0; iteration < 2; iteration += 1) {
     outputs.forEach(output => write(`${output}/stale.js`, 'stale'));

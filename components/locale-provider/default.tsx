@@ -69,7 +69,7 @@ export default {
     imageDragHere:'Please drag the picture here',
     pleaseUpload: 'Please upload, less than',
     uploadType:`and the type of picture is `,
-    picture: '',
+    picture: ' images',
     cancelButton:'Cancel',
     saveButton:'Save',
     changeAvatar:'Modify avatar',

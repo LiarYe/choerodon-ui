@@ -138,9 +138,11 @@ export default function createPicker(TheCalendar: ComponentClass): any {
     }
 
     render() {
-      const { value, showDate, focused } = this.state;
+      const { value: stateValue, showDate: stateShowDate, focused } = this.state;
       const props = omit(this.props, ['onChange']);
       const { label, disabled, pickerInputClass, locale, localeCode } = props;
+      const value = stateValue && localeCode ? stateValue.clone().locale(localeCode) : stateValue;
+      const showDate = stateShowDate && localeCode ? stateShowDate.clone().locale(localeCode) : stateShowDate;
       const prefixCls = this.getPrefixCls();
       const placeholder = 'placeholder' in props ? props.placeholder : locale.lang.placeholder;
 
@@ -150,10 +152,6 @@ export default function createPicker(TheCalendar: ComponentClass): any {
         [`${prefixCls}-time`]: props.showTime,
         [`${prefixCls}-month`]: MonthCalendar === TheCalendar,
       });
-
-      if (value && localeCode) {
-        value.locale(localeCode);
-      }
 
       let pickerProps: Record<string, any> = {};
       let calendarProps: any = {};

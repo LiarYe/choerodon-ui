@@ -2,7 +2,7 @@
 import moment, { Moment, isMoment } from 'moment';
 import noop from 'lodash/noop';
 import LocaleReceiver from '../locale-provider/LocaleReceiver';
-import { getRuntimeLocale } from '../locale-provider/utils';
+import { getRuntimeLocaleDefaults } from '../locale-provider/utils';
 import Header from './Header';
 import FullCalendar from '../rc-components/calendar/FullCalendar';
 import ConfigContext, { ConfigContextValue } from '../config-provider/ConfigContext';
@@ -185,10 +185,8 @@ export default class Calendar extends Component<CalendarProps, CalendarState> {
 
   renderCalendar = (locale: any, localeCode: string) => {
     const { state, props } = this;
-    const { value, mode } = state;
-    if (value && localeCode) {
-      value.locale(localeCode);
-    }
+    const { value: stateValue, mode } = state;
+    const value = stateValue && localeCode ? stateValue.clone().locale(localeCode) : stateValue;
     const { style, className, fullscreen, dateFullCellRender, monthFullCellRender, headerRender } = props;
     const prefixCls = this.getPrefixCls();
     const type = mode === 'year' ? 'month' : 'date';
@@ -250,7 +248,7 @@ export default class Calendar extends Component<CalendarProps, CalendarState> {
 
   render() {
     return (
-      <LocaleReceiver componentName="Calendar" defaultLocale={getRuntimeLocale().DatePicker || {}}>
+      <LocaleReceiver componentName="Calendar" defaultLocale={() => getRuntimeLocaleDefaults().DatePicker || {}}>
         {this.renderCalendar}
       </LocaleReceiver>
     );

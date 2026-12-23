@@ -1,4 +1,6 @@
 import Lov from './Lov';
 import ModalProvider from '../modal-provider';
+import type { InjectedModal } from '../modal-provider/ModalProvider';
 
-export default ModalProvider.injectModal(Lov);
+const InjectedLov: InjectedModal<typeof Lov> = ModalProvider.injectModal(Lov);
+export default InjectedLov;

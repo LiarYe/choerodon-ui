@@ -8,8 +8,6 @@ declare module 'array-tree-filter';
 
 declare module 'dom-closest';
 
-declare module 'rc-motion';
-
 declare module 'shallowequal' {
   export default function (obj1: object | null | undefined, obj2: object | null | undefined): boolean;
 }

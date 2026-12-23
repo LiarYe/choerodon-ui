@@ -244,7 +244,7 @@ export default class Upload extends FormField<UploadProps> {
 
   secretLevelDataSet?: DataSet;
 
-  constructor(props, context) {
+  constructor(props: UploadProps, context?: any) {
     super(props, context);
     if (!Object.prototype.hasOwnProperty.call(this, 'fileList')) Object.assign(this, { fileList: undefined });
     makeObservable(this, {

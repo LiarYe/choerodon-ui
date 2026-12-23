@@ -18,6 +18,7 @@ components-shared/**/*.jsx
 !components-pro/*/demo/*
 components/form/__tests__/type.js
 site/theme/mock/performance-data/*.js
+site-new/src/pages/**/*.js
 !.*.js
 tests/jest/*
 gulpfile.js

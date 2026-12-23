@@ -5,6 +5,7 @@ export default {
   ok: '決定',
   timeSelect: '時間を選択',
   dateSelect: '日時を選択',
+  weekSelect: '週を選択',
   clear: 'クリア',
   month: '月',
   year: '年',

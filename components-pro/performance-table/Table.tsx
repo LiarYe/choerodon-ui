@@ -39,7 +39,7 @@ import ConfigContext, { ConfigContextValue } from 'choerodon-ui/lib/config-provi
 import { pxToRem, toPx } from 'choerodon-ui/lib/_util/UnitConvertor';
 import LocaleReceiver from 'choerodon-ui/lib/locale-provider/LocaleReceiver';
 import { PerformanceTable as PerformanceTableLocal } from 'choerodon-ui/lib/locale-provider';
-import { getRuntimeLocale } from 'choerodon-ui/lib/locale-provider/utils';
+import { getRuntimeLocaleDefaults } from 'choerodon-ui/lib/locale-provider/utils';
 import warning from 'choerodon-ui/lib/_util/warning';
 import { RadioChangeEvent } from 'choerodon-ui/lib/radio';
 import { CheckboxChangeEvent } from 'choerodon-ui/lib/checkbox';
@@ -3571,7 +3571,7 @@ export default class PerformanceTable extends React.Component<TableProps, TableS
     })
     
     const body = (
-    <LocaleReceiver componentName="PerformanceTable" defaultLocale={getRuntimeLocale().PerformanceTable || {}}>
+      <LocaleReceiver componentName="PerformanceTable" defaultLocale={() => getRuntimeLocaleDefaults().PerformanceTable || {}}>
         {(locale: PerformanceTableLocal) => {
           const rowWrapperChildren = (
             <>

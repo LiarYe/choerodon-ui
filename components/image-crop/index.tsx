@@ -5,7 +5,7 @@ import ObserverNumberField from 'choerodon-ui/pro/lib/number-field/NumberField';
 import LocaleReceiver from '../locale-provider/LocaleReceiver';
 import Modal, { ModalProps } from '../modal';
 import { UploadFile, UploadProps } from '../upload/interface';
-import { getRuntimeLocale } from '../locale-provider/utils';
+import { getRuntimeLocaleDefaults } from '../locale-provider/utils';
 import Button, { ButtonProps } from '../button';
 import ButtonGroup from '../button/ButtonGroup';
 import Upload from '../upload';
@@ -518,7 +518,7 @@ const ImgCrop = forwardRef(function ImgCrop(props: ImgCropProps, ref) {
   const cancelButtonProps: ButtonProps = { funcType: 'raised' };
   const okButtonProps: ButtonProps = { funcType: 'raised', type: 'primary' };
   return (
-    <LocaleReceiver componentName="imageCrop" defaultLocale={getRuntimeLocale().imageCrop || {}}>
+    <LocaleReceiver componentName="imageCrop" defaultLocale={() => getRuntimeLocaleDefaults().imageCrop || {}}>
       {(localeProp: object) => {
         const locale: imageCrop = localeProp as imageCrop;
         return (

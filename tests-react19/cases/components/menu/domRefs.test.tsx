@@ -1,9 +1,9 @@
 import React from 'react';
 import { act, render } from '@testing-library/react';
 import scrollIntoView from 'dom-scroll-into-view';
-import Menu from '../../../../components/menu';
-import DOMWrap from '../../../../components/rc-components/menu/DOMWrap';
-import { MenuItem } from '../../../../components/rc-components/menu/MenuItem';
+import Menu from 'choerodon-ui/lib/menu';
+import DOMWrap from 'choerodon-ui/lib/rc-components/menu/DOMWrap';
+import { MenuItem } from 'choerodon-ui/lib/rc-components/menu/MenuItem';
 
 jest.mock('dom-scroll-into-view', () => jest.fn());
 

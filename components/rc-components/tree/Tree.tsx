@@ -105,7 +105,7 @@ export interface TreeProps {
       event: 'select';
       selected: boolean;
       node: EventDataNode;
-      selectedNodes: (DataNode | null)[];
+      selectedNodes: DataNode[];
       nativeEvent: MouseEvent;
     },
   ) => void;
@@ -894,7 +894,7 @@ class Tree extends React.Component<TreeProps, TreeState> {
 
         return entity.node;
       })
-      .filter(node => node);
+      .filter((node): node is DataNode => node != null);
 
     this.setUncontrolledState({ selectedKeys });
 
