@@ -83,4 +83,5 @@ components/rc-components/tree/**/*.js
 components/form/__tests__/type.js
 site/theme/mock/performance-data/*.js
 /site-new/src/pages/**/*.js
+/site-new/src/mocks/performance-data/*.js
 .eslintcache

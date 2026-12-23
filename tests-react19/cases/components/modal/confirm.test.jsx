@@ -72,6 +72,32 @@ describe('confirm root lifecycle', () => {
     }
   });
 
+  it.each(['close', 'unmount'])('releases the scroll lock on %s after reopening during leave', async finish => {
+    const root = createRoot(document.createElement('div'));
+    const render = visible => act(async () => { root.render(<Modal visible={visible} />); });
+    let mounted = true;
+    try {
+      await render(true);
+      await finishAnimation();
+      await render(false);
+      expect(document.body.style.overflow).toBe('hidden');
+      await render(true);
+      await finishAnimation();
+      expect(document.body.style.overflow).toBe('hidden');
+
+      if (finish === 'close') {
+        await render(false);
+        await finishAnimation();
+      } else {
+        await act(async () => root.unmount());
+        mounted = false;
+      }
+      expect(document.body.style.overflow).toBe('');
+    } finally {
+      if (mounted) await act(async () => root.unmount());
+    }
+  });
+
   it('destroys twice before the first commit without mounting content', async () => {
     const mount = jest.fn();
     const onCancel = jest.fn();

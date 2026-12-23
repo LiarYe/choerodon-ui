@@ -79,6 +79,7 @@ function checkOutputs() {
     checkScript(`${output}/index.js`, output === 'es' || output === 'pro/es');
     assert(read(`${output}/index.d.ts`).includes('answer'), output);
     assert(!fs.existsSync(path.join(directory, output, 'stale.js')), output);
+    assert(!fs.existsSync(path.join(directory, output, '__tests__')), output);
   });
   ['lib', 'es', 'pro/lib', 'pro/es'].forEach(output => {
     const source = output.startsWith('pro/') ? 'components-pro' : 'components';
@@ -103,14 +104,15 @@ function checkOutputs() {
     const legacy = `${output}/rc-components/contract/index.js`;
     checkScript(legacy, output === 'es');
     assert(!read(legacy).includes('stale-js'), legacy);
-    ['steps', 'switch', 'table', 'time-picker', 'tooltip', 'tree-select', 'menu', 'upload'].forEach(component => {
+    ['steps', 'switch', 'table', 'time-picker', 'tooltip', 'tree-select', 'menu'].forEach(component => {
       const entry = `rc-components/${component}/index`;
       checkScript(`${output}/${entry}.js`, output === 'es');
       assert.strictEqual(read(`${output}/${entry}.d.ts`), read(`components/${entry}.d.ts`));
     });
-    ['dialog', 'tree'].forEach(component => {
+    ['dialog', 'tree', 'migrated', 'upload'].forEach(component => {
       const migrated = `${output}/rc-components/${component}/index.js`;
       assert(read(migrated).includes('typescript-source'), migrated);
+      assert(read(`${output}/rc-components/${component}/index.d.ts`).includes('typescript-source'), migrated);
       assert(JSON.parse(read(`${migrated}.map`)).sourcesContent.some(source => source.includes('typescript-source')), migrated);
       assert(!fs.existsSync(path.join(directory, output, `rc-components/${component}/orphan.js`)), output);
     });
@@ -240,6 +242,7 @@ try {
   } }));
   ['components', 'components-pro', 'components-dataset', 'components-shared'].forEach(source => {
     write(`${source}/index.tsx`, 'export const answer: number = 42;');
+    write(`${source}/__tests__/type.tsx`, 'export const fixture = true;');
   });
   ['components', 'components-pro'].forEach(source => {
     write(`${source}/style/index.ts`, "import './index.less';");
@@ -256,7 +259,8 @@ try {
     write(`${dir}/index.jsx`, 'export const answer = "legacy-rc";');
     write(`${dir}/index.d.ts`, 'export declare const answer: string;');
   });
-  ['dialog', 'tree'].forEach(component => {
+  write('components/rc-components/upload/index.d.ts', 'export declare const answer: "stale-declaration";');
+  ['dialog', 'tree', 'migrated', 'upload'].forEach(component => {
     const dir = `components/rc-components/${component}`;
     write(`${dir}/index.tsx`, 'export const answer = "typescript-source";');
     write(`${dir}/index.js`, 'export const answer = "stale-js";');

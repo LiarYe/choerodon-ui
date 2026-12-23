@@ -43,11 +43,21 @@ function check(dir, onlyRoot) {
 check('dataset', true);
 check('shared', true);
 check('lib');
+check('es');
 check('pro/lib');
+check('pro/es');
 
 for (const dir of ['lib', 'es']) {
   const file = `${dir}/rc-components/dialog/Dialog.js`;
   const source = readFileSync(file, 'utf8');
+  assert(source.includes('getHostNode') && !source.includes('findDOMNode'), `${file} must use the Dialog host ref`);
   assert(source.includes('data-dialog-leaving'), `${file} must include the compiled Dialog leave state`);
   assert(source.includes('data-mask-leaving'), `${file} must include the compiled mask leave state`);
+  for (const component of ['dialog', 'tree', 'steps', 'switch', 'table', 'time-picker', 'tooltip', 'tree-select', 'menu', 'upload']) {
+    const entry = `${dir}/rc-components/${component}/index`;
+    for (const extension of ['.js', '.d.ts']) {
+      const filename = `${entry}${extension}`;
+      assert(readFileSync(filename, 'utf8').trim(), `${filename} must be included in the build`);
+    }
+  }
 }

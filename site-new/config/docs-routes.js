@@ -1,4 +1,70 @@
 const path = require('path');
+const { chokidar } = require('@umijs/utils');
+
+function watchDocs(api) {
+  const root = path.dirname(api.cwd);
+  const directories = ['components', 'components-pro', 'docs/react', 'docs/spec'];
+  const isDoc = (file) => /^(?:components|components-pro)\/[^/]+\/(?:index\.(?:en-US|zh-CN)\.md|demo\/[^/]+\.md)$/.test(file)
+    || /^docs\/(?:react|spec)\/[^/]+\.(?:en-US|zh-CN)\.md$/.test(file)
+    || /^CHANGELOG\.(?:en-US|zh-CN)\.md$/.test(file);
+  const relative = (file) => path.relative(root, file).replace(/\\/g, '/');
+  let watcher;
+  let timer;
+  let generating = false;
+  const pending = new Map();
+
+  async function regenerate() {
+    timer = undefined;
+    if (generating || !pending.size) return;
+    generating = true;
+    const files = [...pending.values()];
+    pending.clear();
+    try {
+      await api.applyPlugins({ key: 'onGenerateFiles', args: { files, isFirstTime: false } });
+    } catch (error) {
+      api.logger.error(error);
+    } finally {
+      generating = false;
+      if (watcher && pending.size && !timer) timer = setTimeout(regenerate, 300);
+    }
+  }
+
+  api.onGenerateFiles(({ isFirstTime }) => {
+    if (!isFirstTime || watcher) return;
+    // 不使用 glob，让 Chokidar 对同一目录的重复扫描限流；进入子树前就排除非文档路径。
+    const sources = [...directories, 'CHANGELOG.en-US.md', 'CHANGELOG.zh-CN.md'];
+    watcher = chokidar.watch(sources.map((file) => path.join(root, file)), {
+      disableGlobbing: true,
+      followSymlinks: false,
+      ignoreInitial: true,
+      ignored(file, stats) {
+        const name = relative(file);
+        if (isDoc(name)) return Boolean(stats?.isDirectory());
+        const isDirectory = !name || name === 'docs' || directories.includes(name)
+          || /^(?:components|components-pro)\/[^/]+(?:\/demo)?$/.test(name);
+        return !isDirectory || Boolean(stats && !stats.isDirectory());
+      },
+    });
+    watcher.on('all', (event, file) => {
+      if ((event !== 'add' && event !== 'unlink') || !isDoc(relative(file))) return;
+      pending.set(file, { event, path: file.replace(/\\/g, '/') });
+      clearTimeout(timer);
+      timer = setTimeout(regenerate, 300);
+    });
+    watcher.on('error', (error) => api.logger.error(error));
+  });
+
+  api.register({
+    key: 'onExit',
+    async fn() {
+      clearTimeout(timer);
+      pending.clear();
+      const active = watcher;
+      watcher = undefined;
+      await active?.close();
+    },
+  });
+}
 
 const parserFiles = ['scripts/parse-docs.js', 'src/adapters/markdown.js', 'src/adapters/api-links.js', 'src/adapters/demo.js']
   .map((file) => path.resolve(__dirname, '..', file));
@@ -21,11 +87,7 @@ module.exports = (api) => {
       }
     });
   });
-  api.addTmpGenerateWatcherPaths(() => [
-    '../components/*/{index.{en-US,zh-CN}.md,demo/*.md}',
-    '../components-pro/*/{index.{en-US,zh-CN}.md,demo/*.md}',
-    '../docs/{react,spec}/*.{en-US,zh-CN}.md', '../CHANGELOG.{en-US,zh-CN}.md',
-  ].map((pattern) => ({ path: path.resolve(api.cwd, pattern).replace(/\\/g, '/'), events: ['add', 'unlink'] })));
+  if (api.name === 'dev') watchDocs(api);
 
   api.modifyRoutes({ stage: 100, fn(routes) {
     const pageFile = path.resolve(api.cwd, 'src/pages/Documentation.tsx').replace(/\\/g, '/');

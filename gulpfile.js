@@ -257,28 +257,41 @@ function babelify(js, modules) {
   return stream;
 }
 
+function withoutTypeScriptImplementation(stream, extension) {
+  return pipeStreams(stream, through2.obj((file, encoding, next) => {
+    const stem = file.path.slice(0, -extension.length);
+    const hasTypeScript = ['.ts', '.tsx'].some(ext => fs.existsSync(`${stem}${ext}`));
+    next(null, hasTypeScript ? undefined : file);
+  }));
+}
+
 function compileRc(modules) {
   // Dialog and Tree are compiled from TypeScript; ignore old in-place JavaScript emits.
+  const base = 'components/rc-components';
   const source = [
-    'components/rc-components/**/*.jsx',
-    '!components/rc-components/dialog/**/*.jsx',
-    '!components/rc-components/tree/**/*.jsx',
+    `${base}/**/*.jsx`,
+    `!${base}/dialog/**/*.jsx`,
+    `!${base}/tree/**/*.jsx`,
+    `!${base}/**/__tests__/**`,
   ];
-  const declarations = gulp.src(
-    'components/rc-components/{steps,switch,table,time-picker,tooltip,tree-select,menu,upload}/index.d.ts',
-    { base: 'components/rc-components', allowEmpty: true },
+  const js = withoutTypeScriptImplementation(gulp.src(source, { base }), '.jsx');
+  const declarations = withoutTypeScriptImplementation(
+    gulp.src(`${base}/{steps,switch,table,time-picker,tooltip,tree-select,menu,upload}/index.d.ts`, { base }),
+    '.d.ts',
   );
-  return merge2(babelify(gulp.src(source), modules), declarations, { pipeError: true });
+  return merge2(babelify(js, modules), declarations, { pipeError: true });
+}
+
+function getTypeScriptSources(dir) {
+  return [`${dir}/**/*.tsx`, `${dir}/**/*.ts`, `!${dir}/**/__tests__/**`, 'typings/**/*.d.ts'];
 }
 
 function compileShared() {
-  const source = ['components-shared/**/*.tsx', 'components-shared/**/*.ts', 'typings/**/*.d.ts'];
-  return compileTypescript(source);
+  return compileTypescript(getTypeScriptSources('components-shared'));
 }
 
 function compileDataset() {
-  const source = ['components-dataset/**/*.tsx', 'components-dataset/**/*.ts', 'typings/**/*.d.ts'];
-  return compileTypescript(source);
+  return compileTypescript(getTypeScriptSources('components-dataset'));
 }
 
 function compilePro(modules) {
@@ -314,8 +327,7 @@ function compilePro(modules) {
     }),
   );
   const assets = gulp.src(['components-pro/**/*.@(png|svg)'], { encoding: false });
-  const source = ['components-pro/**/*.tsx', 'components-pro/**/*.ts', 'typings/**/*.d.ts'];
-  return compileTypescript(source, modules, [less, assets]);
+  return compileTypescript(getTypeScriptSources('components-pro'), modules, [less, assets]);
 }
 
 function compile(modules) {
@@ -341,8 +353,7 @@ function compile(modules) {
     }),
   );
   const assets = gulp.src(['components/**/*.@(png|svg)'], { encoding: false });
-  const source = ['components/**/*.tsx', 'components/**/*.ts', 'typings/**/*.d.ts'];
-  return compileTypescript(source, modules, [less, assets]);
+  return compileTypescript(getTypeScriptSources('components'), modules, [less, assets]);
 }
 
 function publish(tagString, done) {

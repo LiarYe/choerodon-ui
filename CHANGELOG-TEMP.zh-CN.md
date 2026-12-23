@@ -1,5 +1,13 @@
 ## 2026-12-23
 
+- 修复基础 Modal 在退场动画期间重新打开时重复计算滚动锁，导致最终关闭或卸载后页面仍无法滚动的问题；按 Dialog 实例管理滚动锁，移除旧的 `componentWillMount` 初始化，并补充关闭和卸载回归用例。【master 同样存在】
+- 修复 Gulp 发布构建中同名 RC JSX 或手写声明覆盖 TypeScript 产物、以及测试代码被编入发布目录的问题；优先保留 TypeScript 实现及声明，保留纯 JSX 组件的手写声明，排除 `__tests__`。【master 同样存在】
+- 扩展 lib/es、Pro 和 dist 产物检查，验证 RC 入口及声明、各版 UMD 的 Dialog 退场标记和 Source Map，确保产物使用基于 DOM ref 的 TypeScript 实现。
+- 优化新文档站开发模式下的文档监听：改用 Chokidar 监听目标 Markdown 的新增和删除，合并变更后更新文档索引，并在退出时清理监听。
+- 移除新文档站误提交的性能表示例 Mock 生成文件，并将对应 JavaScript 文件加入 Git 和 ESLint 忽略规则。
+
+## 2026-12-23
+
 - 修复 LocaleProvider 运行时语言切换未通知已挂载组件的问题：LocaleReceiver、命令式 Modal.confirm 和 Notification 改用可订阅的运行时 locale，Provider 在提交后注册并在卸载时移除，切换语言时重新基于默认语言合并，避免多 Provider 和旧语言字段互相污染。
 - 修复 Calendar、DatePicker 渲染时原地修改调用方 Moment 实例的问题，改为克隆后设置 locale；修复 ImageCrop、AvatarUpload 等组件缓存模块级语言导致的多实例和运行时切换文案不一致问题。【master 同样存在】
 - 补齐 LocaleProvider 的语言包字段和类型：新增 PerformanceTable 语言入口，补齐 en_GB、ja_JP 的 Cascader、Select、Upload、ImageCrop 及日文 Calendar 文案，要求自定义语言包与默认结构保持完整。【master 同样存在】

@@ -79,9 +79,9 @@ export default class Dialog extends Component<IDialogPropTypes, any> {
     center: false,
   };
 
-  private inTransition: boolean;
+  private scrollLocked = false;
 
-  private titleId: string;
+  private titleId = `rcDialogTitle${uuid++}`;
 
   private openTime: number;
 
@@ -104,11 +104,6 @@ export default class Dialog extends Component<IDialogPropTypes, any> {
   private resizeEvent?: EventManager;
 
   private moveEvent?: EventManager;
-
-  componentWillMount() {
-    this.inTransition = false;
-    this.titleId = `rcDialogTitle${uuid++}`;
-  }
 
   componentDidMount() {
     const { center } = this.props;
@@ -145,7 +140,6 @@ export default class Dialog extends Component<IDialogPropTypes, any> {
         }
       }
     } else if (prevProps.visible) {
-      this.inTransition = true;
       if (mask && this.lastOutSideFocusNode) {
         try {
           this.lastOutSideFocusNode.focus();
@@ -163,10 +157,7 @@ export default class Dialog extends Component<IDialogPropTypes, any> {
   }
 
   componentWillUnmount() {
-    const { visible } = this.props;
-    if (visible || this.inTransition) {
-      this.removeScrollingEffect();
-    }
+    this.removeScrollingEffect();
     this.removeEventListener();
   }
 
@@ -210,7 +201,6 @@ export default class Dialog extends Component<IDialogPropTypes, any> {
     if (this.wrap) {
       this.wrap.style.display = 'none';
     }
-    this.inTransition = false;
     this.removeScrollingEffect();
     if (afterClose) {
       afterClose();
@@ -482,6 +472,11 @@ export default class Dialog extends Component<IDialogPropTypes, any> {
   };
 
   addScrollingEffect = () => {
+    // Reopening during the leave animation keeps the existing lock.
+    if (this.scrollLocked) {
+      return;
+    }
+    this.scrollLocked = true;
     openCount++;
     if (openCount !== 1) {
       return;
@@ -493,6 +488,10 @@ export default class Dialog extends Component<IDialogPropTypes, any> {
   };
 
   removeScrollingEffect = () => {
+    if (!this.scrollLocked) {
+      return;
+    }
+    this.scrollLocked = false;
     openCount--;
     if (openCount !== 0) {
       return;
