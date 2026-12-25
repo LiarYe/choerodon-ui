@@ -1,73 +1,56 @@
-import React from 'react';
-import { mount } from 'enzyme';
-import { act } from 'react-dom/test-utils';
+import { act } from '../../../tests/helpers/test-utils';
+import { editInput, field, openColorPicker } from './test-palette';
 import { configure } from 'mobx';
-import ColorPicker from '..';
 import { parseColor, parseGradient } from '../../../components-dataset/utils/color';
 import localeContext from '../../locale-context/LocaleContext';
 import zh from '../../locale-context/zh_CN';
 
 describe('ColorPicker actual Alpha input drafts', () => {
-  let wrapper;
-  let container;
-
   beforeAll(() => configure({ enforceActions: 'always' }));
 
   beforeEach(() => {
     localeContext.setLocale(zh);
-    container = document.createElement('div');
-    document.body.appendChild(container);
+    jest.useFakeTimers();
   });
 
   afterEach(() => {
-    wrapper.unmount();
-    container.remove();
+    jest.useRealTimers();
     localStorage.clear();
   });
 
   afterAll(() => configure({ enforceActions: 'never' }));
 
   function open(props = {}) {
-    wrapper = mount(<ColorPicker preset={false} defaultValue="rgba(18, 52, 86, 0.5)" {...props} />, { attachTo: container });
-    const picker = wrapper.instance();
-    act(() => picker.setPopup(true));
-    wrapper.update();
-    return picker;
+    return openColorPicker({ preset: false, defaultValue: 'rgba(18, 52, 86, 0.5)', ...props }).picker;
   }
 
   function input(selector, value, expected = value) {
-    const node = wrapper.find(selector).getDOMNode();
-    act(() => {
-      node.focus();
-      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(node, value);
-      node.dispatchEvent(new Event('input', { bubbles: true }));
-    });
-    wrapper.update();
-    expect(wrapper.find(selector).getDOMNode().value).toBe(expected);
+    const node = field(selector);
+    act(() => node.focus());
+    editInput(node, value);
+    expect(field(selector).value).toBe(expected);
   }
 
   function blur(selector) {
-    act(() => wrapper.find(selector).getDOMNode().blur());
-    wrapper.update();
+    act(() => field(selector).blur());
   }
 
   it.each(['#123456', 'rgba(18, 52, 86, 0.5)'])('updates HEX immediately after Alpha edits from %s without refocusing', defaultValue => {
     const picker = open({ defaultValue });
     [['0.5', '12345680'], ['0', '12345600'], ['1', '123456']].forEach(([alpha, hex]) => {
       input('input[name="a"]', alpha);
-      expect(wrapper.find('input[name="Hex"]').getDOMNode().value).toBe(hex);
-      expect(document.activeElement).toBe(wrapper.find('input[name="a"]').getDOMNode());
+      expect(field('input[name="Hex"]').value).toBe(hex);
+      expect(document.activeElement).toBe(field('input[name="a"]'));
       expect(picker.footerHex).toBeUndefined();
       expect(picker.footerHexOriginal).toBeUndefined();
     });
     blur('input[name="a"]');
-    expect(wrapper.find('input[name="Hex"]').getDOMNode().value).toBe('123456');
+    expect(field('input[name="Hex"]').value).toBe('123456');
     act(() => {
       picker.setPopup(false);
       picker.setPopup(true);
     });
-    wrapper.update();
-    expect(wrapper.find('input[name="Hex"]').getDOMNode().value).toBe('123456');
+    expect(field('input[name="Hex"]').value).toBe('123456');
   });
 
   it.each(['single', 'gradient'])('keeps footer deletion and decimal drafts in %s mode despite HEX quantization', mode => {
@@ -85,20 +68,20 @@ describe('ColorPicker actual Alpha input drafts', () => {
     expect(parseColor(mode === 'gradient' ? picker.currentStopColor : picker.getValue()).a).toBe(1);
     input(selector, '0.5');
     expect(picker.RGBA.a).toBe(0.5);
-    expect(wrapper.find('input[name="Hex"]').getDOMNode().value).toBe('12345680');
+    expect(field('input[name="Hex"]').value).toBe('12345680');
     expect(parseColor(mode === 'gradient' ? picker.currentStopColor : picker.getValue()).a).toBe(128 / 255);
     blur(selector);
-    expect(wrapper.find(selector).getDOMNode().value).toBe('0.5');
+    expect(field(selector).value).toBe('0.5');
     input(selector, '0.10');
     blur(selector);
-    expect(wrapper.find(selector).getDOMNode().value).toBe('0.1');
+    expect(field(selector).value).toBe('0.1');
     const committed = picker.getValue();
     input(selector, '');
     expect(picker.getValue()).toBe(committed);
     blur(selector);
-    expect(wrapper.find(selector).getDOMNode().value).toBe('1');
+    expect(field(selector).value).toBe('1');
     expect(parseColor(mode === 'gradient' ? picker.currentStopColor : picker.getValue()).a).toBe(1);
-    expect(wrapper.find('input[name="Hex"]').getDOMNode().value).toBe('123456');
+    expect(field('input[name="Hex"]').value).toBe('123456');
   });
 
   it.each([false, true])('keeps independent stop drafts and normalizes on blur with preset %s', preset => {
@@ -118,15 +101,15 @@ describe('ColorPicker actual Alpha input drafts', () => {
     expect(parseColor(picker.sortedStops[0].color).a).toBe(1);
     input(first, '0.10');
     input(second, '0.');
-    expect(wrapper.find(first).getDOMNode().value).toBe('0.1');
+    expect(field(first).value).toBe('0.1');
     input(second, '0.2');
     blur(second);
-    expect(wrapper.find(second).getDOMNode().value).toBe('0.2');
+    expect(field(second).value).toBe('0.2');
     const committed = picker.getValue();
     input(first, '');
     expect(picker.getValue()).toBe(committed);
     blur(first);
-    expect(wrapper.find(first).getDOMNode().value).toBe('1');
+    expect(field(first).value).toBe('1');
     expect(parseColor(parseGradient(picker.getValue()).stops[0].color).a).toBe(1);
     expect(parseColor(picker.sortedStops[1].color).a).toBe(0.2);
   });
@@ -144,22 +127,22 @@ describe('ColorPicker actual Alpha input drafts', () => {
       defaultValue: gradient ? 'linear-gradient(90deg, rgba(18, 52, 86, 0.123456) 0%, #fff 100%)' : 'rgba(18, 52, 86, 0.123456)',
       onChange,
     });
-    expect(wrapper.find(selector).getDOMNode().value).toBe('0.12');
-    act(() => wrapper.find(selector).getDOMNode().focus());
+    expect(field(selector).value).toBe('0.12');
+    act(() => field(selector).focus());
     blur(selector);
-    expect(wrapper.find(selector).getDOMNode().value).toBe('0.12');
+    expect(field(selector).value).toBe('0.12');
     expect(parseColor(gradient ? picker.currentStopColor : picker.getValue()).a).toBe(0.123456);
     expect(onChange).not.toHaveBeenCalled();
     input(selector, '0.375', '0.38');
     const committed = picker.getValue();
     const changes = onChange.mock.calls.length;
     blur(selector);
-    expect(wrapper.find(selector).getDOMNode().value).toBe('0.38');
+    expect(field(selector).value).toBe('0.38');
     expect(picker.getValue()).toBe(committed);
     expect(onChange).toHaveBeenCalledTimes(changes);
     input(selector, '0.5');
     blur(selector);
-    expect(wrapper.find(selector).getDOMNode().value).toBe('0.5');
+    expect(field(selector).value).toBe('0.5');
   });
 
   it.each(['single', 'gradient'])('keeps preset opacity numeric semantics and empty drafts in %s mode', mode => {
@@ -172,7 +155,7 @@ describe('ColorPicker actual Alpha input drafts', () => {
     input(selector, '');
     expect(picker.getValue()).toBe(committed);
     blur(selector);
-    expect(wrapper.find(selector).getDOMNode().value).toBe('1');
+    expect(field(selector).value).toBe('1');
     expect(parseColor(mode === 'gradient' ? picker.currentStopColor : picker.getValue()).a).toBe(1);
     if (mode === 'gradient') {
       expect(picker.sortedStops.map(stop => parseColor(stop.color).a)).toEqual([1, 1]);
@@ -199,14 +182,14 @@ describe('ColorPicker actual Alpha input drafts', () => {
     expect(picker.getValue()).toBe(committed);
     expect(onChange).not.toHaveBeenCalled();
     blur(selector);
-    expect(wrapper.find(selector).getDOMNode().value).toBe('1');
+    expect(field(selector).value).toBe('1');
     expect(parseColor(gradient ? picker.currentStopColor : picker.getValue()).a).toBe(1);
     expect(onChange).toHaveBeenCalledTimes(1);
     input(selector, '0');
     const zero = picker.getValue();
     const changes = onChange.mock.calls.length;
     blur(selector);
-    expect(wrapper.find(selector).getDOMNode().value).toBe('0');
+    expect(field(selector).value).toBe('0');
     expect(parseColor(gradient ? picker.currentStopColor : picker.getValue()).a).toBe(0);
     expect(picker.getValue()).toBe(zero);
     expect(onChange).toHaveBeenCalledTimes(changes);
@@ -231,14 +214,13 @@ describe('ColorPicker actual Alpha input drafts', () => {
       onChange,
     });
     act(() => picker.clear());
-    wrapper.update();
     onChange.mockClear();
     ['', '0', '0.5', ''].forEach(value => {
       input(selector, value, selector.includes('Opacity') ? '' : value);
       expect(picker.getValue()).toBeUndefined();
     });
     blur(selector);
-    expect(wrapper.find(selector).getDOMNode().value).toBe('');
+    expect(field(selector).value).toBe('');
     expect(picker.getValue()).toBeUndefined();
     expect(picker.sortedStops.map(stop => stop.color)).toEqual(['', '']);
     expect(onChange).not.toHaveBeenCalled();

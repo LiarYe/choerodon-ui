@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
-exports[`TimePicker renders addon correctly 1`] = `
+exports[`TimePicker renders a usable addon in the open panel 1`] = `
 <div
   class="c7n-time-picker-panel-addon"
 >

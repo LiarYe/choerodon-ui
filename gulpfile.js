@@ -159,7 +159,17 @@ function runCompile(stream, destination, done) {
   destination.once('error', complete);
   destination.once('finish', () => complete());
   destination.once('close', () => complete(new Error('Stream closed before completion')));
-  pipeStreams(stream, destination).resume();
+  const written = new Set();
+  const uniqueFiles = through2.obj((file, encoding, next) => {
+    const key = path.normalize(file.relative).toLowerCase();
+    if (written.has(key)) {
+      next(new Error(`Build inputs collide at ${file.relative}`));
+      return;
+    }
+    written.add(key);
+    next(null, file);
+  });
+  pipeStreams(stream, uniqueFiles, destination).resume();
 }
 
 function cleanCompileDirs(done) {
@@ -269,10 +279,9 @@ function compileRc(modules) {
   // Dialog and Tree are compiled from TypeScript; ignore old in-place JavaScript emits.
   const base = 'components/rc-components';
   const source = [
-    `${base}/**/*.jsx`,
+    ...publishSources(base, '*.jsx'),
     `!${base}/dialog/**/*.jsx`,
     `!${base}/tree/**/*.jsx`,
-    `!${base}/**/__tests__/**`,
   ];
   const js = withoutTypeScriptImplementation(gulp.src(source, { base }), '.jsx');
   const declarations = withoutTypeScriptImplementation(
@@ -283,7 +292,15 @@ function compileRc(modules) {
 }
 
 function getTypeScriptSources(dir) {
-  return [`${dir}/**/*.tsx`, `${dir}/**/*.ts`, `!${dir}/**/__tests__/**`, 'typings/**/*.d.ts'];
+  return [...publishSources(dir, '*.{ts,tsx}'), 'typings/**/*.d.ts'];
+}
+
+function publishSources(dir, pattern) {
+  return [
+    `${dir}/**/${pattern}`,
+    `!${dir}/**/{__tests__,__mocks__,__snapshots__,test-utils,demo}/**`,
+    `!${dir}/**/*.{test,spec}.{js,jsx,ts,tsx}`,
+  ];
 }
 
 function compileShared() {
@@ -297,7 +314,7 @@ function compileDataset() {
 function compilePro(modules) {
   const dir = modules === false ? 'es' : 'lib';
   const less = pipeStreams(
-    gulp.src(['components-pro/**/*.less']),
+    gulp.src(publishSources('components-pro', '*.less')),
     through2.obj(function (file, encoding, next) {
       const content = file.contents.toString(encoding);
       if (content.match(lessLibName)) {
@@ -326,13 +343,13 @@ function compilePro(modules) {
       }
     }),
   );
-  const assets = gulp.src(['components-pro/**/*.@(png|svg)'], { encoding: false });
+  const assets = gulp.src(publishSources('components-pro', '*.{png,svg}'), { encoding: false });
   return compileTypescript(getTypeScriptSources('components-pro'), modules, [less, assets]);
 }
 
 function compile(modules) {
   const less = pipeStreams(
-    gulp.src(['components/**/*.less']),
+    gulp.src(publishSources('components', '*.less')),
     through2.obj(function (file, encoding, next) {
       this.push(file.clone());
       if (
@@ -352,7 +369,7 @@ function compile(modules) {
       }
     }),
   );
-  const assets = gulp.src(['components/**/*.@(png|svg)'], { encoding: false });
+  const assets = gulp.src(publishSources('components', '*.{png,svg}'), { encoding: false });
   return compileTypescript(getTypeScriptSources('components'), modules, [less, assets]);
 }
 
@@ -472,7 +489,15 @@ gulp.task('compile-with-dataset-compile', done => {
   runCompile(compileDataset(), gulp.dest(datasetDir), done);
 });
 gulp.task('compile-with-dataset-move-js', done => {
-  runCompile(gulp.src(['components-dataset/axios/_helpers/*.js']), gulp.dest(datasetAxiosHelpersDir), done);
+  const helpers = ['bind', 'buildURL', 'utils'].map(name => `components-dataset/axios/_helpers/${name}.js`);
+  const source = pipeStreams(gulp.src(helpers), through2.obj((file, encoding, next) => {
+    if (fs.existsSync(path.join(datasetAxiosHelpersDir, file.relative))) {
+      next(new Error(`Dataset helper would overwrite the compiled ${file.relative}`));
+      return;
+    }
+    next(null, file);
+  }));
+  runCompile(source, gulp.dest(datasetAxiosHelpersDir), done);
 });
 gulp.task('compile-with-dataset', gulp.series('compile-with-dataset-compile', 'compile-with-dataset-move-js'));
 

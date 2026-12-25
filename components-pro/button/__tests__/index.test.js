@@ -1,70 +1,50 @@
 import React from 'react';
-import { render, mount } from 'enzyme';
+import { render, screen } from '../../../tests/helpers/test-utils';
+import ConfigProvider from '../../../components/config-provider';
 import Button from '..';
 import Icon from '../../icon';
 
-describe('Button', () => {
-  it('renders components-pro correctly', () => {
-    const wrapper = render(<Button> Button-Pro </Button>);
-    expect(wrapper).toMatchSnapshot();
+describe('Pro Button', () => {
+  it('renders a native button and exposes the type marker', () => {
+    render(<Button>Button-Pro</Button>);
+    expect(screen.getByRole('button', { name: 'Button-Pro' })).toHaveAttribute('type', 'button');
+    expect(Button.__PRO_BUTTON).toBe(true);
   });
 
-  it('have static property for components-pro type detecting', () => {
-    const wrapper = mount(<Button>Button-Pro Text</Button>);
-    // eslint-disable-next-line
-    expect(wrapper.type().__PRO_BUTTON).toBe(true);
+  it('spaces two Chinese characters on a raised button and leaves icon labels intact', () => {
+    const { rerender } = render(<Button funcType="raised">按钮</Button>);
+    const button = () => screen.getByRole('button');
+    expect(button()).toHaveTextContent('按钮');
+    expect(button()).not.toHaveClass('c7n-pro-btn-two-chinese-chars');
+    const withSpacing = children => <ConfigProvider autoInsertSpaceInButton>{children}</ConfigProvider>;
+    rerender(withSpacing(<Button funcType="raised">按钮</Button>));
+    expect(button()).toHaveTextContent('按 钮');
+    rerender(withSpacing(<Button funcType="raised" icon="search">按钮</Button>));
+    expect(button()).toHaveTextContent('按钮');
+    expect(button()).not.toHaveClass('c7n-pro-btn-two-chinese-chars');
+    expect(button().querySelector('.icon-search')).toBeInTheDocument();
+    rerender(withSpacing(<Button funcType="raised"><Icon type="search" />按钮</Button>));
+    expect(button()).toHaveTextContent('按钮');
+    expect(button()).not.toHaveClass('c7n-pro-btn-two-chinese-chars');
+    expect(button().querySelector('.icon-search')).toBeInTheDocument();
   });
 
-  it('renders Chinese characters correctly', () => {
-    const wrapper = render(<Button>按钮</Button>);
-    expect(wrapper).toMatchSnapshot();
-    // should not insert space when there is icon
-    const wrapper1 = render(<Button icon="search">按钮</Button>);
-    expect(wrapper1).toMatchSnapshot();
-    // should not insert space when there is icon
-    const wrapper2 = render(
-      <Button>
-        <Icon type="search" />
-        按钮
-      </Button>,
-    );
-    expect(wrapper2).toMatchSnapshot();
+  it('reflects default, primary and custom colors and the flat variant in its classes', () => {
+    const { rerender } = render(<Button>Action</Button>);
+    const button = () => screen.getByRole('button', { name: 'Action' });
+    expect(button()).toHaveClass('c7n-pro-btn-default');
+    rerender(<Button color="default">Action</Button>);
+    expect(button()).toHaveClass('c7n-pro-btn-default');
+    rerender(<Button color="primary" funcType="flat">Action</Button>);
+    expect(button()).toHaveClass('c7n-pro-btn-primary', 'c7n-pro-btn-flat');
+    rerender(<Button color="red">Action</Button>);
+    expect(button()).toHaveClass('c7n-pro-btn-red');
   });
 
-  it('renders color correctly', () => {
-    const wrapper = mount(<Button>按钮</Button>);
-    expect(wrapper.props().color).toEqual(undefined);
-    expect(wrapper.find('button.c7n-pro-btn-default')).toHaveLength(1);
-    
-    wrapper.setProps({ color: 'default', children: 'default' });
-    wrapper.update();
-    expect(wrapper.props().color).toEqual('default');
-    expect(wrapper.find('button.c7n-pro-btn-default')).toHaveLength(1);
-
-    wrapper.setProps({ color: 'primary', children: 'primary' });
-    wrapper.update();
-    expect(wrapper.props().color).toEqual('primary');
-    expect(wrapper.find('button.c7n-pro-btn-primary')).toHaveLength(1);
-  });
-
-  it('renders funcType of button color and background correctly', () => {
-    const wrapper = mount(<Button color="red">Red</Button>);
-    expect(wrapper.props().color).toEqual('red');
-
-    const wrapper1 = mount(
-      <Button funcType="flat" color="primary">
-        Blue
-      </Button>,
-    );
-    expect(wrapper1.props().funcType).toEqual('flat');
-  });
-
-  it('button-pro should support link button', () => {
-    const wrapper = mount(
-      <Button target="_blank" href="https://choerodon.github.io/choerodon-ui/">
-        button-pro link
-      </Button>,
-    );
-    expect(wrapper.render()).toMatchSnapshot();
+  it('uses a link when given an href', () => {
+    render(<Button target="_blank" href="https://choerodon.github.io/choerodon-ui/">Project</Button>);
+    const link = screen.getByRole('link', { name: 'Project' });
+    expect(link).toHaveAttribute('href', 'https://choerodon.github.io/choerodon-ui/');
+    expect(link).toHaveAttribute('target', '_blank');
   });
 });

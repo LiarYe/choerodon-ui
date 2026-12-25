@@ -1,492 +1,266 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components/time-picker/demo/12hours.md correctly 1`] = `
-<div>
-  <span
-    class="c7n-time-picker "
-  >
+<DocumentFragment>
+  <div>
     <span
-      class="c7n-input-wrapper c7n-input-has-suffix c7n-input-has-border"
+      class="c7n-time-picker "
     >
-      <div
-        class="c7n-input-content"
+      <span
+        class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-suffix"
       >
-        <div
-          class="c7n-input-rendered-wrapper"
+        <input
+          class="c7n-input c7n-time-picker-input"
+          id=""
+          placeholder="Select time"
+          type="text"
+          value=""
+        />
+        <span
+          class="c7n-input-suffix"
         >
-          <div
-            class="c7n-input-rendered"
-          >
-            <input
-              class="c7n-input c7n-time-picker-input"
-              id=""
-              readonly=""
-              type="text"
-              value=""
-            />
-            <div
-              class="c7n-input-label-wrapper"
-            >
-              <div
-                class="c7n-input-label"
-              >
-                Select time
-              </div>
-            </div>
-          </div>
-          <span
-            class="c7n-input-suffix"
-          >
-            <i
-              class="icon icon-av_timer c7n-time-picker-icon"
-            />
-          </span>
-        </div>
-      </div>
+          <i
+            class="icon icon-av_timer c7n-time-picker-icon"
+          />
+        </span>
+      </span>
+      <span
+        class="c7n-time-picker-icon"
+      />
     </span>
-  </span>
-  <span
-    class="c7n-time-picker "
-  >
     <span
-      class="c7n-input-wrapper c7n-input-has-suffix c7n-input-has-border"
+      class="c7n-time-picker "
     >
-      <div
-        class="c7n-input-content"
+      <span
+        class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-suffix"
       >
-        <div
-          class="c7n-input-rendered-wrapper"
+        <input
+          class="c7n-input c7n-time-picker-input"
+          id=""
+          placeholder="Select time"
+          type="text"
+          value=""
+        />
+        <span
+          class="c7n-input-suffix"
         >
-          <div
-            class="c7n-input-rendered"
-          >
-            <input
-              class="c7n-input c7n-time-picker-input"
-              id=""
-              readonly=""
-              type="text"
-              value=""
-            />
-            <div
-              class="c7n-input-label-wrapper"
-            >
-              <div
-                class="c7n-input-label"
-              >
-                Select time
-              </div>
-            </div>
-          </div>
-          <span
-            class="c7n-input-suffix"
-          >
-            <i
-              class="icon icon-av_timer c7n-time-picker-icon"
-            />
-          </span>
-        </div>
-      </div>
+          <i
+            class="icon icon-av_timer c7n-time-picker-icon"
+          />
+        </span>
+      </span>
+      <span
+        class="c7n-time-picker-icon"
+      />
     </span>
-  </span>
-  <span
-    class="c7n-time-picker "
-  >
     <span
-      class="c7n-input-wrapper c7n-input-has-suffix c7n-input-has-border"
+      class="c7n-time-picker "
     >
-      <div
-        class="c7n-input-content"
+      <span
+        class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-suffix"
       >
-        <div
-          class="c7n-input-rendered-wrapper"
+        <input
+          class="c7n-input c7n-time-picker-input"
+          id=""
+          placeholder="Select time"
+          type="text"
+          value=""
+        />
+        <span
+          class="c7n-input-suffix"
         >
-          <div
-            class="c7n-input-rendered"
-          >
-            <input
-              class="c7n-input c7n-time-picker-input"
-              id=""
-              readonly=""
-              type="text"
-              value=""
-            />
-            <div
-              class="c7n-input-label-wrapper"
-            >
-              <div
-                class="c7n-input-label"
-              >
-                Select time
-              </div>
-            </div>
-          </div>
-          <span
-            class="c7n-input-suffix"
-          >
-            <i
-              class="icon icon-av_timer c7n-time-picker-icon"
-            />
-          </span>
-        </div>
-      </div>
+          <i
+            class="icon icon-av_timer c7n-time-picker-icon"
+          />
+        </span>
+      </span>
+      <span
+        class="c7n-time-picker-icon"
+      />
     </span>
-  </span>
-</div>
+  </div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/time-picker/demo/addon.md correctly 1`] = `
-<span
-  class="c7n-time-picker "
->
-  <span
-    class="c7n-input-wrapper c7n-input-has-suffix c7n-input-has-border"
-  >
-    <div
-      class="c7n-input-content"
-    >
-      <div
-        class="c7n-input-rendered-wrapper"
-      >
-        <div
-          class="c7n-input-rendered"
-        >
-          <input
-            class="c7n-input c7n-time-picker-input"
-            id=""
-            readonly=""
-            type="text"
-            value=""
-          />
-          <div
-            class="c7n-input-label-wrapper"
-          >
-            <div
-              class="c7n-input-label"
-            >
-              Select time
-            </div>
-          </div>
-        </div>
-        <span
-          class="c7n-input-suffix"
-        >
-          <i
-            class="icon icon-av_timer c7n-time-picker-icon"
-          />
-        </span>
-      </div>
-    </div>
-  </span>
-</span>
-`;
-
-exports[`renders ./components/time-picker/demo/basic.md correctly 1`] = `
-<span
-  class="c7n-time-picker "
->
-  <span
-    class="c7n-input-wrapper c7n-input-has-label c7n-input-has-suffix c7n-input-has-border"
-  >
-    <div
-      class="c7n-input-content"
-    >
-      <div
-        class="c7n-input-rendered-wrapper"
-      >
-        <div
-          class="c7n-input-rendered"
-        >
-          <input
-            class="c7n-input c7n-time-picker-input"
-            id=""
-            readonly=""
-            type="text"
-            value=""
-          />
-          <div
-            class="c7n-input-label-wrapper"
-          >
-            <div
-              class="c7n-input-label"
-            >
-              Select time
-            </div>
-          </div>
-        </div>
-        <span
-          class="c7n-input-suffix"
-        >
-          <i
-            class="icon icon-av_timer c7n-time-picker-icon"
-          />
-        </span>
-      </div>
-    </div>
-  </span>
-</span>
-`;
-
-exports[`renders ./components/time-picker/demo/disabled.md correctly 1`] = `
-<span
-  class="c7n-time-picker "
->
-  <span
-    class="c7n-input-wrapper c7n-input-has-value c7n-input-disabled c7n-input-has-suffix c7n-input-has-border"
-  >
-    <div
-      class="c7n-input-content"
-    >
-      <div
-        class="c7n-input-rendered-wrapper"
-      >
-        <div
-          class="c7n-input-rendered"
-        >
-          <input
-            class="c7n-input c7n-time-picker-input"
-            disabled=""
-            id=""
-            readonly=""
-            type="text"
-            value="12:08:23"
-          />
-        </div>
-        <span
-          class="c7n-input-suffix"
-        >
-          <i
-            class="icon icon-av_timer c7n-time-picker-icon"
-          />
-        </span>
-      </div>
-    </div>
-  </span>
-</span>
-`;
-
-exports[`renders ./components/time-picker/demo/hide-column.md correctly 1`] = `
-<span
-  class="c7n-time-picker "
->
-  <span
-    class="c7n-input-wrapper c7n-input-has-value c7n-input-has-suffix c7n-input-has-border"
-  >
-    <div
-      class="c7n-input-content"
-    >
-      <div
-        class="c7n-input-rendered-wrapper"
-      >
-        <div
-          class="c7n-input-rendered"
-        >
-          <input
-            class="c7n-input c7n-time-picker-input"
-            id=""
-            readonly=""
-            type="text"
-            value="12:08"
-          />
-        </div>
-        <span
-          class="c7n-input-suffix"
-        >
-          <i
-            class="icon icon-av_timer c7n-time-picker-icon"
-          />
-        </span>
-      </div>
-    </div>
-  </span>
-</span>
-`;
-
-exports[`renders ./components/time-picker/demo/interval-options.md correctly 1`] = `
-<span
-  class="c7n-time-picker "
->
-  <span
-    class="c7n-input-wrapper c7n-input-has-suffix c7n-input-has-border"
-  >
-    <div
-      class="c7n-input-content"
-    >
-      <div
-        class="c7n-input-rendered-wrapper"
-      >
-        <div
-          class="c7n-input-rendered"
-        >
-          <input
-            class="c7n-input c7n-time-picker-input"
-            id=""
-            readonly=""
-            type="text"
-            value=""
-          />
-          <div
-            class="c7n-input-label-wrapper"
-          >
-            <div
-              class="c7n-input-label"
-            >
-              Select time
-            </div>
-          </div>
-        </div>
-        <span
-          class="c7n-input-suffix"
-        >
-          <i
-            class="icon icon-av_timer c7n-time-picker-icon"
-          />
-        </span>
-      </div>
-    </div>
-  </span>
-</span>
-`;
-
-exports[`renders ./components/time-picker/demo/size.md correctly 1`] = `
-<div>
-  <span
-    class="c7n-time-picker c7n-time-picker-large"
-  >
-    <span
-      class="c7n-input-wrapper c7n-input-has-value c7n-input-has-suffix c7n-input-has-border"
-    >
-      <div
-        class="c7n-input-content"
-      >
-        <div
-          class="c7n-input-rendered-wrapper"
-        >
-          <div
-            class="c7n-input-rendered"
-          >
-            <input
-              class="c7n-input c7n-time-picker-input"
-              id=""
-              readonly=""
-              type="text"
-              value="12:08:23"
-            />
-          </div>
-          <span
-            class="c7n-input-suffix"
-          >
-            <i
-              class="icon icon-av_timer c7n-time-picker-icon"
-            />
-          </span>
-        </div>
-      </div>
-    </span>
-  </span>
+<DocumentFragment>
   <span
     class="c7n-time-picker "
   >
     <span
-      class="c7n-input-wrapper c7n-input-has-value c7n-input-has-suffix c7n-input-has-border"
+      class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-suffix"
     >
-      <div
-        class="c7n-input-content"
+      <input
+        class="c7n-input c7n-time-picker-input"
+        id=""
+        placeholder="Select time"
+        type="text"
+        value=""
+      />
+      <span
+        class="c7n-input-suffix"
       >
-        <div
-          class="c7n-input-rendered-wrapper"
-        >
-          <div
-            class="c7n-input-rendered"
-          >
-            <input
-              class="c7n-input c7n-time-picker-input"
-              id=""
-              readonly=""
-              type="text"
-              value="12:08:23"
-            />
-          </div>
-          <span
-            class="c7n-input-suffix"
-          >
-            <i
-              class="icon icon-av_timer c7n-time-picker-icon"
-            />
-          </span>
-        </div>
-      </div>
+        <i
+          class="icon icon-av_timer c7n-time-picker-icon"
+        />
+      </span>
     </span>
-  </span>
-  <span
-    class="c7n-time-picker c7n-time-picker-small"
-  >
     <span
-      class="c7n-input-wrapper c7n-input-has-value c7n-input-has-suffix c7n-input-has-border"
-    >
-      <div
-        class="c7n-input-content"
-      >
-        <div
-          class="c7n-input-rendered-wrapper"
-        >
-          <div
-            class="c7n-input-rendered"
-          >
-            <input
-              class="c7n-input c7n-time-picker-input"
-              id=""
-              readonly=""
-              type="text"
-              value="12:08:23"
-            />
-          </div>
-          <span
-            class="c7n-input-suffix"
-          >
-            <i
-              class="icon icon-av_timer c7n-time-picker-icon"
-            />
-          </span>
-        </div>
-      </div>
-    </span>
+      class="c7n-time-picker-icon"
+    />
   </span>
-</div>
+</DocumentFragment>
 `;
 
-exports[`renders ./components/time-picker/demo/value.md correctly 1`] = `
-<span
-  class="c7n-time-picker "
->
+exports[`renders ./components/time-picker/demo/basic.md correctly 1`] = `
+<DocumentFragment>
   <span
-    class="c7n-input-wrapper c7n-input-has-suffix c7n-input-has-border"
+    class="c7n-time-picker "
   >
-    <div
-      class="c7n-input-content"
+    <span
+      class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-label c7n-input-has-suffix"
     >
       <div
-        class="c7n-input-rendered-wrapper"
+        class="c7n-input-rendered"
       >
+        <input
+          class="c7n-input c7n-time-picker-input"
+          id=""
+          type="text"
+          value=""
+        />
         <div
-          class="c7n-input-rendered"
+          class="c7n-input-label-wrapper"
         >
-          <input
-            class="c7n-input c7n-time-picker-input"
-            id=""
-            readonly=""
-            type="text"
-            value=""
-          />
           <div
-            class="c7n-input-label-wrapper"
+            class="c7n-input-label"
           >
-            <div
-              class="c7n-input-label"
-            >
-              Select time
-            </div>
+            时间选择框
           </div>
         </div>
+      </div>
+      <span
+        class="c7n-input-suffix"
+      >
+        <i
+          class="icon icon-av_timer c7n-time-picker-icon"
+        />
+      </span>
+    </span>
+    <span
+      class="c7n-time-picker-icon"
+    />
+  </span>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/time-picker/demo/disabled.md correctly 1`] = `
+<DocumentFragment>
+  <span
+    class="c7n-time-picker "
+  >
+    <span
+      class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-value c7n-input-disabled c7n-input-has-suffix"
+    >
+      <input
+        class="c7n-input c7n-input-disabled c7n-time-picker-input"
+        disabled=""
+        id=""
+        placeholder="Select time"
+        type="text"
+        value="12:08:23"
+      />
+      <span
+        class="c7n-input-suffix"
+      >
+        <i
+          class="icon icon-av_timer c7n-time-picker-icon"
+        />
+      </span>
+    </span>
+    <span
+      class="c7n-time-picker-icon"
+    />
+  </span>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/time-picker/demo/hide-column.md correctly 1`] = `
+<DocumentFragment>
+  <span
+    class="c7n-time-picker "
+  >
+    <span
+      class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-value c7n-input-has-suffix"
+    >
+      <input
+        class="c7n-input c7n-time-picker-input"
+        id=""
+        placeholder="Select time"
+        type="text"
+        value="12:08"
+      />
+      <span
+        class="c7n-input-suffix"
+      >
+        <i
+          class="icon icon-av_timer c7n-time-picker-icon"
+        />
+      </span>
+    </span>
+    <span
+      class="c7n-time-picker-icon"
+    />
+  </span>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/time-picker/demo/interval-options.md correctly 1`] = `
+<DocumentFragment>
+  <span
+    class="c7n-time-picker "
+  >
+    <span
+      class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-suffix"
+    >
+      <input
+        class="c7n-input c7n-time-picker-input"
+        id=""
+        placeholder="Select time"
+        type="text"
+        value=""
+      />
+      <span
+        class="c7n-input-suffix"
+      >
+        <i
+          class="icon icon-av_timer c7n-time-picker-icon"
+        />
+      </span>
+    </span>
+    <span
+      class="c7n-time-picker-icon"
+    />
+  </span>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/time-picker/demo/size.md correctly 1`] = `
+<DocumentFragment>
+  <div>
+    <span
+      class="c7n-time-picker c7n-time-picker-large"
+    >
+      <span
+        class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-value c7n-input-has-suffix"
+      >
+        <input
+          class="c7n-input c7n-time-picker-input"
+          id=""
+          placeholder="Select time"
+          type="text"
+          value="12:08:23"
+        />
         <span
           class="c7n-input-suffix"
         >
@@ -494,8 +268,91 @@ exports[`renders ./components/time-picker/demo/value.md correctly 1`] = `
             class="icon icon-av_timer c7n-time-picker-icon"
           />
         </span>
-      </div>
-    </div>
+      </span>
+      <span
+        class="c7n-time-picker-icon"
+      />
+    </span>
+    <span
+      class="c7n-time-picker "
+    >
+      <span
+        class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-value c7n-input-has-suffix"
+      >
+        <input
+          class="c7n-input c7n-time-picker-input"
+          id=""
+          placeholder="Select time"
+          type="text"
+          value="12:08:23"
+        />
+        <span
+          class="c7n-input-suffix"
+        >
+          <i
+            class="icon icon-av_timer c7n-time-picker-icon"
+          />
+        </span>
+      </span>
+      <span
+        class="c7n-time-picker-icon"
+      />
+    </span>
+    <span
+      class="c7n-time-picker c7n-time-picker-small"
+    >
+      <span
+        class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-value c7n-input-has-suffix"
+      >
+        <input
+          class="c7n-input c7n-time-picker-input"
+          id=""
+          placeholder="Select time"
+          type="text"
+          value="12:08:23"
+        />
+        <span
+          class="c7n-input-suffix"
+        >
+          <i
+            class="icon icon-av_timer c7n-time-picker-icon"
+          />
+        </span>
+      </span>
+      <span
+        class="c7n-time-picker-icon"
+      />
+    </span>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/time-picker/demo/value.md correctly 1`] = `
+<DocumentFragment>
+  <span
+    class="c7n-time-picker "
+  >
+    <span
+      class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-suffix"
+    >
+      <input
+        class="c7n-input c7n-time-picker-input"
+        id=""
+        placeholder="Select time"
+        type="text"
+        value=""
+      />
+      <span
+        class="c7n-input-suffix"
+      >
+        <i
+          class="icon icon-av_timer c7n-time-picker-icon"
+        />
+      </span>
+    </span>
+    <span
+      class="c7n-time-picker-icon"
+    />
   </span>
-</span>
+</DocumentFragment>
 `;

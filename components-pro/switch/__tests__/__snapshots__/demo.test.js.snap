@@ -1,9 +1,9 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components-pro/switch/demo/basic.md correctly 1`] = `
-Array [
+<DocumentFragment>
   <label
-    class="c7n-pro-switch-wrapper"
+    class="c7n-pro-switch-wrapper c7n-pro-switch-checked"
   >
     <input
       checked=""
@@ -14,112 +14,190 @@ Array [
     <span
       class="c7n-pro-switch-label"
     />
-  </label>,
-  <span />,
-]
+  </label>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/switch/demo/controlled.md correctly 1`] = `
-<div>
-  <label
-    class="c7n-pro-switch-wrapper"
-  >
-    <input
-      checked=""
-      class="c7n-pro-switch"
-      name="controlled"
-      type="checkbox"
-      value="A"
-    />
-    <span
-      class="c7n-pro-switch-label"
-    />
-  </label>
-  <span />
-  <br />
-  <label
-    class="c7n-pro-switch-wrapper"
-  >
-    <input
-      class="c7n-pro-switch"
-      name="controlled"
-      type="checkbox"
-      value="B"
-    />
-    <span
-      class="c7n-pro-switch-label"
-    />
-  </label>
-  <span />
-  <br />
-  <label
-    class="c7n-pro-switch-wrapper"
-  >
-    <input
-      class="c7n-pro-switch"
-      name="controlled"
-      type="checkbox"
-      value="C"
-    />
-    <span
-      class="c7n-pro-switch-label"
-    />
-  </label>
-  <span />
-</div>
+<DocumentFragment>
+  <div>
+    <label
+      class="c7n-pro-switch-wrapper c7n-pro-switch-checked"
+    >
+      <input
+        checked=""
+        class="c7n-pro-switch"
+        name="controlled"
+        type="checkbox"
+        value="A"
+      />
+      <span
+        class="c7n-pro-switch-label"
+      />
+    </label>
+    <br />
+    <label
+      class="c7n-pro-switch-wrapper"
+    >
+      <input
+        class="c7n-pro-switch"
+        name="controlled"
+        type="checkbox"
+        value="B"
+      />
+      <span
+        class="c7n-pro-switch-label"
+      />
+    </label>
+    <br />
+    <label
+      class="c7n-pro-switch-wrapper"
+    >
+      <input
+        class="c7n-pro-switch"
+        name="controlled"
+        type="checkbox"
+        value="C"
+      />
+      <span
+        class="c7n-pro-switch-label"
+      />
+    </label>
+  </div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/switch/demo/dataset.md correctly 1`] = `
-<div>
+<DocumentFragment>
+  <div>
+    <label
+      class="c7n-pro-switch-wrapper c7n-pro-switch-checked"
+    >
+      <input
+        checked=""
+        class="c7n-pro-switch"
+        name="bind"
+        type="checkbox"
+        value="A"
+      />
+      <span
+        class="c7n-pro-switch-label"
+      />
+    </label>
+    <label
+      class="c7n-pro-switch-wrapper"
+    >
+      <input
+        class="c7n-pro-switch"
+        name="bind"
+        type="checkbox"
+        value="B"
+      />
+      <span
+        class="c7n-pro-switch-label"
+      />
+    </label>
+    <label
+      class="c7n-pro-switch-wrapper"
+    >
+      <input
+        class="c7n-pro-switch"
+        name="bind"
+        type="checkbox"
+        value="C"
+      />
+      <span
+        class="c7n-pro-switch-label"
+      />
+    </label>
+    <label
+      class="c7n-pro-switch-wrapper c7n-pro-switch-empty"
+    >
+      <input
+        class="c7n-pro-switch"
+        name="bind2"
+        type="checkbox"
+        value="true"
+      />
+      <span
+        class="c7n-pro-switch-label"
+      />
+    </label>
+    <label
+      class="c7n-pro-switch-wrapper c7n-pro-switch-empty"
+    >
+      <input
+        class="c7n-pro-switch"
+        name="bind3"
+        type="checkbox"
+        value="Y,true,1"
+      />
+      <span
+        class="c7n-pro-switch-label"
+      />
+    </label>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/switch/demo/loading.md correctly 1`] = `
+<DocumentFragment>
+  <p>
+    <span>
+      loading：
+    </span>
+    <span
+      class="c7n-pro-select-box-wrapper c7n-pro-select-box-suffix-button c7n-pro-select-box-border c7n-pro-select-box-not-editable"
+    />
+  </p>
+  <form
+    class="c7n-pro-select-box"
+  >
+    <label
+      class="c7n-pro-radio-wrapper c7n-pro-radio-button"
+    >
+      <input
+        class="c7n-pro-radio"
+        novalidate=""
+        type="radio"
+        value="true"
+      />
+      <span
+        class="c7n-pro-radio-inner"
+      />
+      <span
+        class="c7n-pro-radio-label"
+      >
+        true
+      </span>
+    </label>
+    <label
+      class="c7n-pro-radio-wrapper c7n-pro-radio-button c7n-pro-radio-checked"
+    >
+      <input
+        checked=""
+        class="c7n-pro-radio"
+        novalidate=""
+        type="radio"
+        value="false"
+      />
+      <span
+        class="c7n-pro-radio-inner"
+      />
+      <span
+        class="c7n-pro-radio-label"
+      >
+        false
+      </span>
+    </label>
+  </form>
+  <p />
   <label
-    class="c7n-pro-switch-wrapper"
+    class="c7n-pro-switch-wrapper c7n-pro-switch-sm c7n-pro-switch-checked"
   >
     <input
       checked=""
       class="c7n-pro-switch"
-      name="bind"
-      type="checkbox"
-      value="A"
-    />
-    <span
-      class="c7n-pro-switch-label"
-    />
-  </label>
-  <span />
-  <label
-    class="c7n-pro-switch-wrapper"
-  >
-    <input
-      class="c7n-pro-switch"
-      name="bind"
-      type="checkbox"
-      value="B"
-    />
-    <span
-      class="c7n-pro-switch-label"
-    />
-  </label>
-  <span />
-  <label
-    class="c7n-pro-switch-wrapper"
-  >
-    <input
-      class="c7n-pro-switch"
-      name="bind"
-      type="checkbox"
-      value="C"
-    />
-    <span
-      class="c7n-pro-switch-label"
-    />
-  </label>
-  <span />
-  <label
-    class="c7n-pro-switch-wrapper"
-  >
-    <input
-      class="c7n-pro-switch"
-      name="bind2"
       type="checkbox"
       value="true"
     />
@@ -127,175 +205,241 @@ exports[`renders ./components-pro/switch/demo/dataset.md correctly 1`] = `
       class="c7n-pro-switch-label"
     />
   </label>
-  <span />
   <label
-    class="c7n-pro-switch-wrapper"
+    class="c7n-pro-switch-wrapper c7n-pro-switch-lg c7n-pro-switch-checked"
   >
     <input
+      checked=""
       class="c7n-pro-switch"
-      name="bind3"
       type="checkbox"
-      value="Y"
+      value="true"
     />
     <span
       class="c7n-pro-switch-label"
     />
   </label>
-  <span />
-</div>
+  <label
+    class="c7n-pro-switch-wrapper c7n-pro-switch-checked"
+  >
+    <input
+      checked=""
+      class="c7n-pro-switch"
+      type="checkbox"
+      value="true"
+    />
+    <span
+      class="c7n-pro-switch-label"
+    />
+  </label>
+  <label
+    class="c7n-pro-switch-wrapper c7n-pro-switch-disabled c7n-pro-switch-checked"
+  >
+    <input
+      checked=""
+      class="c7n-pro-switch"
+      disabled=""
+      type="checkbox"
+      value="true"
+    />
+    <span
+      class="c7n-pro-switch-label"
+    />
+  </label>
+  <label
+    class="c7n-pro-switch-wrapper c7n-pro-switch-readonly c7n-pro-switch-checked"
+  >
+    <input
+      checked=""
+      class="c7n-pro-switch"
+      type="checkbox"
+      value="true"
+    />
+    <span
+      class="c7n-pro-switch-label"
+    />
+  </label>
+  <label
+    class="c7n-pro-switch-wrapper c7n-pro-switch-checked"
+  >
+    <input
+      checked=""
+      class="c7n-pro-switch"
+      type="checkbox"
+      value="true"
+    />
+    <span
+      class="c7n-pro-switch-label"
+    >
+      <span
+        class="c7n-pro-switch-label-content"
+      >
+        开开开开
+      </span>
+    </span>
+  </label>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/switch/demo/readonly.md correctly 1`] = `
-<div>
-  <label
-    class="c7n-pro-switch-wrapper c7n-pro-switch-disabled"
-  >
-    <input
-      class="c7n-pro-switch"
-      disabled=""
-      name="rd"
-      type="checkbox"
-      value="true"
-    />
-    <span
-      class="c7n-pro-switch-label"
-    />
-  </label>
-  <span />
-  <br />
-  <label
-    class="c7n-pro-switch-wrapper c7n-pro-switch-readonly"
-  >
-    <input
-      class="c7n-pro-switch"
-      name="rd"
-      type="checkbox"
-      value="true"
-    />
-    <span
-      class="c7n-pro-switch-label"
-    />
-  </label>
-  <span />
-  <br />
-  <label
-    class="c7n-pro-switch-wrapper c7n-pro-switch-readonly"
-  >
-    <input
-      checked=""
-      class="c7n-pro-switch"
-      name="rd"
-      type="checkbox"
-      value="C"
-    />
-    <span
-      class="c7n-pro-switch-label"
-    />
-  </label>
-  <span />
-</div>
+<DocumentFragment>
+  <div>
+    <label
+      class="c7n-pro-switch-wrapper c7n-pro-switch-disabled"
+    >
+      <input
+        class="c7n-pro-switch"
+        disabled=""
+        name="rd"
+        type="checkbox"
+        value="true"
+      />
+      <span
+        class="c7n-pro-switch-label"
+      />
+    </label>
+    <br />
+    <label
+      class="c7n-pro-switch-wrapper c7n-pro-switch-readonly"
+    >
+      <input
+        class="c7n-pro-switch"
+        name="rd"
+        type="checkbox"
+        value="true"
+      />
+      <span
+        class="c7n-pro-switch-label"
+      />
+    </label>
+    <br />
+    <label
+      class="c7n-pro-switch-wrapper c7n-pro-switch-readonly c7n-pro-switch-checked"
+    >
+      <input
+        checked=""
+        class="c7n-pro-switch"
+        name="rd"
+        type="checkbox"
+        value="C"
+      />
+      <span
+        class="c7n-pro-switch-label"
+      />
+    </label>
+  </div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/switch/demo/size.md correctly 1`] = `
-<div>
-  <label
-    class="c7n-pro-switch-wrapper c7n-pro-switch-lg"
-  >
-    <input
-      checked=""
-      class="c7n-pro-switch"
-      type="checkbox"
-      value="true"
-    />
-    <span
-      class="c7n-pro-switch-label"
-    />
-  </label>
-  <span />
-  <br />
-  <label
-    class="c7n-pro-switch-wrapper"
-  >
-    <input
-      checked=""
-      class="c7n-pro-switch"
-      type="checkbox"
-      value="true"
-    />
-    <span
-      class="c7n-pro-switch-label"
-    />
-  </label>
-  <span />
-  <br />
-  <label
-    class="c7n-pro-switch-wrapper c7n-pro-switch-sm"
-  >
-    <input
-      checked=""
-      class="c7n-pro-switch"
-      type="checkbox"
-      value="true"
-    />
-    <span
-      class="c7n-pro-switch-label"
-    />
-  </label>
-  <span />
-</div>
+<DocumentFragment>
+  <div>
+    <label
+      class="c7n-pro-switch-wrapper c7n-pro-switch-lg c7n-pro-switch-checked"
+    >
+      <input
+        checked=""
+        class="c7n-pro-switch"
+        type="checkbox"
+        value="true"
+      />
+      <span
+        class="c7n-pro-switch-label"
+      />
+    </label>
+    <br />
+    <label
+      class="c7n-pro-switch-wrapper c7n-pro-switch-checked"
+    >
+      <input
+        checked=""
+        class="c7n-pro-switch"
+        type="checkbox"
+        value="true"
+      />
+      <span
+        class="c7n-pro-switch-label"
+      />
+    </label>
+    <br />
+    <label
+      class="c7n-pro-switch-wrapper c7n-pro-switch-sm c7n-pro-switch-checked"
+    >
+      <input
+        checked=""
+        class="c7n-pro-switch"
+        type="checkbox"
+        value="true"
+      />
+      <span
+        class="c7n-pro-switch-label"
+      />
+    </label>
+  </div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/switch/demo/text.md correctly 1`] = `
-<div>
-  <label
-    class="c7n-pro-switch-wrapper"
-  >
-    <input
-      checked=""
-      class="c7n-pro-switch"
-      type="checkbox"
-      value="true"
-    />
-    <span
-      class="c7n-pro-switch-label"
+<DocumentFragment>
+  <div>
+    <label
+      class="c7n-pro-switch-wrapper c7n-pro-switch-checked"
     >
-      开
-    </span>
-  </label>
-  <span />
-  <br />
-  <label
-    class="c7n-pro-switch-wrapper"
-  >
-    <input
-      class="c7n-pro-switch"
-      type="checkbox"
-      value="true"
-    />
-    <span
-      class="c7n-pro-switch-label"
-    >
-      0
-    </span>
-  </label>
-  <span />
-  <br />
-  <label
-    class="c7n-pro-switch-wrapper"
-  >
-    <input
-      class="c7n-pro-switch"
-      type="checkbox"
-      value="true"
-    />
-    <span
-      class="c7n-pro-switch-label"
-    >
-      <i
-        class="icon icon-close"
+      <input
+        checked=""
+        class="c7n-pro-switch"
+        type="checkbox"
+        value="true"
       />
-    </span>
-  </label>
-  <span />
-</div>
+      <span
+        class="c7n-pro-switch-label"
+      >
+        <span
+          class="c7n-pro-switch-label-content"
+        >
+          开
+        </span>
+      </span>
+    </label>
+    <br />
+    <label
+      class="c7n-pro-switch-wrapper"
+    >
+      <input
+        class="c7n-pro-switch"
+        type="checkbox"
+        value="true"
+      />
+      <span
+        class="c7n-pro-switch-label"
+      >
+        <span
+          class="c7n-pro-switch-label-content"
+        >
+          0
+        </span>
+      </span>
+    </label>
+    <br />
+    <label
+      class="c7n-pro-switch-wrapper"
+    >
+      <input
+        class="c7n-pro-switch"
+        type="checkbox"
+        value="true"
+      />
+      <span
+        class="c7n-pro-switch-label"
+      >
+        <span
+          class="c7n-pro-switch-label-content"
+        >
+          <i
+            class="icon icon-close"
+          />
+        </span>
+      </span>
+    </label>
+  </div>
+</DocumentFragment>
 `;

@@ -1,30 +1,35 @@
-import React from 'react';
-import { mount } from 'enzyme';
-import { act } from 'react-dom/test-utils';
+import React, { createRef } from 'react';
+import { act, render } from '../../../tests/helpers/test-utils';
 import DatePicker from '../DatePicker';
 import Form from '../../form';
 
-it('unregisters from its Form and cancels inherited work on unmount', () => {
+it('unregisters from its Form and cancels scheduled work when removed', () => {
   jest.useFakeTimers();
-  const wrapper = mount(<Form><DatePicker name="date" wait={100} waitType="debounce" /></Form>);
-  const form = wrapper.instance();
-  const instance = wrapper.find(DatePicker).instance();
-  const cancelChange = jest.spyOn(instance.handleChangeWait, 'cancel');
-  const cancelWarning = jest.spyOn(instance.showLengthExceedWarningDeb, 'cancel');
-  const dispose = jest.spyOn(instance, 'disposer');
+  const formRef = createRef();
+  const pickerRef = createRef();
+  const { rerender, unmount } = render(
+    <Form ref={formRef}><DatePicker ref={pickerRef} name="date" wait={100} waitType="debounce" /></Form>,
+  );
+  const picker = pickerRef.current;
+  // These disposers own debounce and MobX work that may outlive the DOM.
+  const cancelChange = jest.spyOn(picker.handleChangeWait, 'cancel');
+  const cancelWarning = jest.spyOn(picker.showLengthExceedWarningDeb, 'cancel');
+  const dispose = jest.spyOn(picker, 'disposer');
   const cursorTimeout = jest.fn();
-  instance.timeID = setTimeout(cursorTimeout, 200);
-  expect(form.getFields()).toContain(instance);
+  picker.timeID = window.setTimeout(cursorTimeout, 200);
   try {
-    act(() => { wrapper.setProps({ children: null }); });
-    expect(form.getFields()).not.toContain(instance);
+    expect(formRef.current.getFields()).toContain(picker);
+    rerender(<Form ref={formRef} />);
+    expect(pickerRef.current).toBeNull();
+    expect(formRef.current.getFields()).not.toContain(picker);
     expect(cancelChange).toHaveBeenCalledTimes(1);
     expect(cancelWarning).toHaveBeenCalledTimes(1);
     expect(dispose).toHaveBeenCalledTimes(1);
-    act(() => { jest.runOnlyPendingTimers(); });
+    act(() => jest.advanceTimersByTime(200));
     expect(cursorTimeout).not.toHaveBeenCalled();
   } finally {
-    wrapper.unmount();
+    unmount();
+    jest.restoreAllMocks();
     jest.useRealTimers();
   }
 });

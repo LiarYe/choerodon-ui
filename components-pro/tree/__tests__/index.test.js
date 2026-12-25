@@ -1,37 +1,27 @@
 import React from 'react';
-import { mount } from 'enzyme';
+import { fireEvent, render, screen } from '../../../tests/helpers/test-utils';
 import TreeTest from './TreeTest';
 
-const setupByMount = () => {
-  const wrapper = mount(<TreeTest />);
-  return {
-    wrapper,
-  };
-};
-
 describe('Tree-pro', () => {
-  beforeEach(() => {
-    jest.useFakeTimers();
+  it('renders the selection count and root checkbox', () => {
+    render(<TreeTest />);
+    expect(screen.getByDisplayValue('0')).toBeInTheDocument();
+    expect(document.querySelector('.c7n-tree-checkbox')).toBeInTheDocument();
   });
 
-  afterEach(() => {
-    jest.useRealTimers();
+  it('updates the visible count when the root node is selected', () => {
+    render(<TreeTest />);
+    fireEvent.click(screen.getByText('组织架构'));
+    expect(screen.getByDisplayValue('1')).toBeInTheDocument();
   });
 
-  it('should have a input', () => {
-    const { wrapper } = setupByMount();
-    expect(wrapper.find('input').length).toBe(2);
-  });
-
-  it('should input value is equal to one', () => {
-    const { wrapper } = setupByMount();
-    wrapper.find('.c7n-tree-node-content-wrapper').simulate('click');
-    expect(wrapper.find('NumberField').prop('value')).toBe(1);
-  });
-
-  it('tree expand the treeNode', () => {
-    const { wrapper } = setupByMount();
-    wrapper.find('Icon').simulate('click');
-    expect(wrapper.find('TreeNode').length).toBe(4);
+  it('reveals all three descendants when the root is expanded', async () => {
+    render(<TreeTest />);
+    const root = screen.getByText('组织架构').closest('.c7n-tree-treenode');
+    expect(root).toHaveClass('c7n-tree-treenode-switcher-close');
+    fireEvent.click(root.querySelector('.c7n-tree-switcher'));
+    expect(await screen.findByText('员工管理(react)')).toBeVisible();
+    expect(screen.getByText('组织管理')).toBeVisible();
+    expect(screen.getByText('公司管理(react)')).toBeVisible();
   });
 });

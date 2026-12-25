@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`Statistic support negetive number 1`] = `
 <div
@@ -18,7 +18,8 @@ exports[`Statistic support negetive number 1`] = `
       <span
         class="c7n-statistic-content-value-int"
       >
-        -112,893
+        -
+        112,893
       </span>
       <span
         class="c7n-statistic-content-value-decimal"

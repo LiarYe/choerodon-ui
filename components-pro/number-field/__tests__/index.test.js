@@ -1,248 +1,112 @@
 import React from 'react';
-import { mount } from 'enzyme';
+import { fireEvent, render, screen } from '../../../tests/helpers/test-utils';
 import NumberField from '..';
-import NumberDataTest from './numberData';
-import focusTest from '../../../tests/shared/focusTest';
-import mountTest from '../../../tests/shared/mountTest';
+import DataSet from '../../data-set';
+import focusTest from '../../../tests/helpers/focusTest';
+import mountTest from '../../../tests/helpers/mountTest';
 
 mountTest(NumberField);
 focusTest(NumberField);
 
-describe('NumberField-pro', () => {
-  beforeEach(() => {
-    jest.useFakeTimers();
+const editor = () => screen.getByRole('textbox');
+const stepButton = (container, direction) => container.querySelector('.c7n-pro-input-number-' + direction);
+function step(container, direction) {
+  const button = stepButton(container, direction);
+  fireEvent.mouseDown(button);
+  fireEvent.mouseUp(button);
+}
+
+describe('Pro NumberField', () => {
+  it('renders an editor and toggles its step controls when step changes', () => {
+    const { container, rerender } = render(<NumberField />);
+    expect(editor()).toHaveValue('');
+    expect(stepButton(container, 'plus')).not.toBeInTheDocument();
+    rerender(<NumberField step={0.1} min={0.1} />);
+    expect(stepButton(container, 'plus')).toBeVisible();
+    rerender(<NumberField step={0.01} min={-1} />);
+    rerender(<NumberField step={1.1} min={null} />);
+    expect(stepButton(container, 'minus')).toBeVisible();
+    rerender(<NumberField step={null} min={null} />);
+    expect(stepButton(container, 'plus')).not.toBeInTheDocument();
+    rerender(<NumberField step={20} min={20} />);
+    step(container, 'plus');
+    expect(editor()).toHaveValue('20');
   });
 
-  afterEach(() => {
-    jest.useRealTimers();
+  it('reflects controlled numbers, numeric strings and an empty value', () => {
+    const { rerender } = render(<NumberField value={18} />);
+    expect(editor()).toHaveValue('18');
+    ['198', '-1', '1', '12', null].forEach(value => {
+      rerender(<NumberField value={value} />);
+      expect(editor()).toHaveValue(value ?? '');
+    });
   });
 
-  it('renders NumberField correctly', () => {
-    const wrapper = mount(<NumberField />);
-    expect(wrapper).toMatchSnapshot();
+  it('renders multiple values with a bounded editing input', () => {
+    const { container } = render(<NumberField multiple defaultValue={[5, 8]} step={1} min={5} max={10} />);
+    expect(screen.getByText('5')).toBeVisible();
+    expect(screen.getByText('8')).toBeVisible();
+    expect(container.querySelector('input.c7n-pro-input-number-multiple-input')).toBeInTheDocument();
   });
 
-  it('step renders correctly', () => {
-    const wrapper = mount(<NumberField />);
-    expect(wrapper.find('.c7n-pro-input-number-inner-button')).toHaveLength(0);
-    wrapper.setProps({ step: 1 });
-    wrapper.update();
-    expect(wrapper.find('.c7n-pro-input-number-inner-button')).toHaveLength(1);
+  it('renders both endpoints of a named range', () => {
+    const { container } = render(<NumberField range={['start', 'end']} defaultValue={{ start: 0, end: 4 }} />);
+    expect(container.querySelector('.c7n-pro-input-number-range-start')).toHaveValue('0');
+    expect(container.querySelector('.c7n-pro-input-number-range-end')).toHaveValue('4');
   });
 
-  it('step should have different value', () => {
-    const wrapper = mount(<NumberField step={0.1} min={0.1} />);
-    wrapper.setProps({ step: 0.01 });
-    wrapper.update();
-    wrapper.setProps({ min: -1 });
-    wrapper.update();
-    wrapper.setProps({ step: 1.1 });
-    wrapper.update();
-    wrapper.setProps({ min: null });
-    wrapper.update();
-    expect(wrapper).toMatchSnapshot();
+  it('updates the native readonly state', () => {
+    const { rerender } = render(<NumberField />);
+    expect(editor()).not.toHaveAttribute('readonly');
+    rerender(<NumberField readOnly />);
+    expect(editor()).toHaveAttribute('readonly');
   });
 
-  it('{step,min} null renders correctly', () => {
-    const wrapper = mount(<NumberField step={null} min={null} />);
-    expect(wrapper).toMatchSnapshot();
-    wrapper.setProps({ step: 20 });
-    wrapper.update();
-    wrapper.setProps({ min: 20 });
-    wrapper.update();
-    expect(wrapper).toMatchSnapshot();
+  it.each([
+    ['plus', { min: 0, max: 10, defaultValue: 5, step: 1 }, '6'],
+    ['minus', { min: -10, max: 0, defaultValue: -5, step: 1 }, '-6'],
+    ['plus', { step: 3, nonStrictStep: true, defaultValue: 5 }, '8'],
+    ['plus', { step: 3, defaultValue: 5 }, '6'],
+    ['minus', { min: -0.3, step: 1.1 }, '-0.3'],
+  ])('applies its step and limits to the %s control', (direction, props, expected) => {
+    const { container } = render(<NumberField {...props} />);
+    step(container, direction);
+    expect(editor()).toHaveValue(expected);
   });
 
-  it('step icon click renders correctly', () => {
-    const wrapper = mount(<NumberField value={18} />);
-    expect(
-      wrapper
-        .find('input')
-        .at(0)
-        .prop('value'),
-    ).toBe('18');
-    wrapper.setProps({ value: '198' });
-    wrapper.update();
-    expect(
-      wrapper
-        .find('input')
-        .at(0)
-        .prop('value'),
-    ).toBe('198');
-    wrapper.setProps({ value: '-1' });
-    wrapper.update();
-    expect(
-      wrapper
-        .find('input')
-        .at(0)
-        .prop('value'),
-    ).toBe('-1');
-    wrapper.setProps({ value: '1' });
-    wrapper.update();
-    expect(
-      wrapper
-        .find('input')
-        .at(0)
-        .prop('value'),
-    ).toBe('1');
-    wrapper.setProps({ value: '12' });
-    wrapper.update();
-    expect(
-      wrapper
-        .find('input')
-        .at(0)
-        .prop('value'),
-    ).toBe('12');
-    wrapper.setProps({ value: null });
-    wrapper.update();
-    expect(
-      wrapper
-        .find('input')
-        .at(0)
-        .prop('value'),
-    ).toBe('');
+  it.each([
+    [{ step: 1, defaultValue: 5000, formatter: value => value }, '5000'],
+    [{ step: 1, defaultValue: 5000 }, '5,000'],
+    [{ step: 0.1, defaultValue: 5000.3, formatterOptions: { options: { useGrouping: false } } }, '5000.3'],
+  ])('applies the numeric display formatter', (props, expected) => {
+    render(<NumberField {...props} />);
+    expect(editor()).toHaveValue(expected);
   });
 
-  it('step multiple renders correctly', () => {
-    const handleChange = jest.fn();
-    const wrapper = mount(
-      <NumberField onChange={handleChange} step={1} multiple max={10} min={5} />,
-    );
-    expect(wrapper).toMatchSnapshot();
+  it('filters letters from typed numbers', () => {
+    render(<NumberField step={1.1} min={0.3} max={9} />);
+    fireEvent.focus(editor());
+    fireEvent.change(editor(), { target: { value: 'a8' } });
+    fireEvent.blur(editor());
+    expect(editor()).toHaveValue('8');
   });
 
-  it('the range value should render correctly', () => {
-    const handleChange = jest.fn();
-    const wrapper = mount(
-      <NumberField
-        range={['start', 'end']}
-        defaultValue={{ start: 0, end: 4 }}
-        placeholder={['Range Start', 'Range End']}
-        onChange={handleChange}
-      />,
-    );
-    // expect(wrapper).toMatchSnapshot();
-    expect(
-      wrapper
-        .find('.c7n-pro-input-number-range-start')
-        .at(0)
-        .prop('value'),
-    ).toBe('0');
-    expect(
-      wrapper
-        .find('.c7n-pro-input-number-range-end')
-        .at(0)
-        .prop('value'),
-    ).toBe('4');
+  it('steps with the arrow keys and retains its value after Enter', () => {
+    render(<NumberField step={1} defaultValue={3} />);
+    fireEvent.keyDown(editor(), { key: 'ArrowUp', keyCode: 38 });
+    fireEvent.keyUp(editor(), { key: 'ArrowUp', keyCode: 38 });
+    expect(editor()).toHaveValue('4');
+    fireEvent.keyDown(editor(), { key: 'ArrowDown', keyCode: 40 });
+    fireEvent.keyUp(editor(), { key: 'ArrowDown', keyCode: 40 });
+    expect(editor()).toHaveValue('3');
+    fireEvent.keyDown(editor(), { key: 'Enter', keyCode: 13 });
+    expect(editor()).toHaveValue('3');
   });
 
-  it('input should render readOnly correctly', () => {
-    const wrapper = mount(<NumberField />);
-    expect(wrapper.prop('readOnly')).toBe(false);
-    wrapper.setProps({ readOnly: true });
-    wrapper.update();
-    expect(wrapper.prop('readOnly')).toBe(true);
-  });
-
-  it('the input number should add when the {plus} icon clicked', () => {
-    const wrapper = mount(<NumberField step={1} min={0} max={10} />);
-    wrapper
-      .find('.c7n-pro-input-number-plus')
-      .at(0)
-      .simulate('mousedown');
-    jest.runOnlyPendingTimers();
-    wrapper.update();
-    expect(wrapper).toMatchSnapshot();
-  });
-
-  it('the input number should reduce when the {minus} icon clicked', () => {
-    const wrapper = mount(<NumberField step={1} min={-10} max={0} />);
-    wrapper
-      .find('.c7n-pro-input-number-minus')
-      .at(0)
-      .simulate('mousedown');
-    jest.runOnlyPendingTimers();
-    wrapper.update();
-    expect(wrapper).toMatchSnapshot();
-  });
-
-
-  it('the input number should correctly add when the {plus} icon clicked and nonStrictStep', () => {
-    const wrapper = mount(<NumberField step={3} nonStrictStep defaultValue={5} />);
-    wrapper
-      .find('.c7n-pro-input-number-plus')
-      .at(0)
-      .simulate('mousedown');
-    jest.runOnlyPendingTimers();
-    wrapper.update();
-    expect(wrapper.find('.c7n-pro-input-number').prop('value')).toBe('8');
-  });
-
-  it('the input number should correctly add when the {plus} icon clicked and no nonStrictStep', () => {
-    const wrapper = mount(<NumberField step={3} defaultValue={5} />);
-    wrapper
-      .find('.c7n-pro-input-number-plus')
-      .at(0)
-      .simulate('mousedown');
-    jest.runOnlyPendingTimers();
-    wrapper.update();
-    expect(wrapper.find('.c7n-pro-input-number').prop('value')).toBe('6');
-  });
-
-  it('the input number should show correctly when set formatter ', () => {
-    const wrapper = mount(<NumberField step={1} defaultValue={5000} formatter={(value)=>value} />);
-    const noFormatterWrapper = mount(<NumberField step={1} defaultValue={5000} />);
-
-    expect(wrapper.find('.c7n-pro-input-number').prop('value')).toBe('5000');
-    expect(noFormatterWrapper.find('.c7n-pro-input-number').prop('value')).toBe('5,000');
-
-  });
-
-  it('the input number should show correctly when set formatterOptions ', () => {
-    const wrapper = mount(<NumberField step={0.1} defaultValue={5000.3} formatterOptions={{options:{useGrouping:false}}}  />);
-    expect(wrapper.find('.c7n-pro-input-number').prop('value')).toBe('5000.3');
-  });
-
-
-  it('{min,step} should control the input value', () => {
-    const wrapper = mount(<NumberField step={1.1} min={-0.3} />);
-    expect(wrapper.find('.c7n-pro-input-number').prop('value')).toBe('');
-    wrapper
-      .find('.c7n-pro-input-number-minus')
-      .at(0)
-      .simulate('mousedown');
-    jest.runOnlyPendingTimers();
-    wrapper.update();
-    expect(wrapper.find('.c7n-pro-input-number').prop('value')).toBe('-0.3');
-  });
-  it('the restrictInput method render correctly', () => {
-    const wrapper = mount(<NumberField step={1.1} min={0.3} max={9} />);
-    wrapper.instance().restrictInput('8');
-    jest.runOnlyPendingTimers();
-    wrapper.update();
-    expect(wrapper.find('.c7n-pro-input-number').prop('value')).toBe('');
-    wrapper.instance().step(true);
-    jest.runOnlyPendingTimers();
-    wrapper.update();
-  });
-
-  it('the keydown event should render keyCode { up, down } correctly', () => {
-    const wrapper = mount(<NumberField step={1} />);
-    wrapper.find('input').simulate('keydown', { keyCode: 38 });
-    jest.runOnlyPendingTimers();
-    wrapper.find('input').simulate('keydown', { keyCode: 40 });
-    jest.runOnlyPendingTimers();
-    wrapper.update();
-    wrapper.find('input').simulate('keydown', { keyCode: 13 });
-    jest.runOnlyPendingTimers();
-    wrapper.update();
-    expect(wrapper).toMatchSnapshot();
-  });
-
-  it('the dataset value should render correctly', () => {
-    const wrapper = mount(<NumberDataTest />);
-    expect(wrapper.find('NumberField').props().name).toEqual('age');
-    expect(wrapper.find('input').props().value).toEqual('10,000,000');
-    expect(wrapper).toMatchSnapshot();
+  it('formats the value of the bound DataSet field', () => {
+    const dataSet = new DataSet({ autoCreate: true, fields: [{ name: 'age', type: 'number', defaultValue: 10000000, required: true }] });
+    render(<NumberField dataSet={dataSet} name="age" />);
+    expect(editor()).toHaveAttribute('name', 'age');
+    expect(editor()).toHaveValue('10,000,000');
   });
 });

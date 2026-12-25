@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, shallow, mount } from 'enzyme';
+import { act, render, screen, within } from '../../../tests/helpers/test-utils';
 import Table from '..';
 
 const { Column, ColumnGroup } = Table;
@@ -21,7 +21,7 @@ describe('Table', () => {
       },
     ];
 
-    const wrapper = render(
+    render(
       <Table dataSource={data} pagination={false}>
         <ColumnGroup title="Name">
           <Column title="First Name" dataIndex="firstName" key="firstName" />
@@ -31,7 +31,9 @@ describe('Table', () => {
       </Table>,
     );
 
-    expect(wrapper).toMatchSnapshot();
+    expect(screen.getByRole('columnheader', { name: 'Name' })).toHaveAttribute('colspan', '2');
+    expect(within(screen.getByRole('row', { name: 'John Brown 32' })).getAllByRole('cell')).toHaveLength(3);
+    expect(screen.getByRole('row', { name: 'Jim Green 42' })).toBeVisible();
   });
 
   it('updates columns when receiving props', () => {
@@ -42,7 +44,8 @@ describe('Table', () => {
         dataIndex: 'name',
       },
     ];
-    const wrapper = shallow(<Table columns={columns} />);
+    const { rerender } = render(<Table columns={columns} />);
+    expect(screen.getByRole('columnheader', { name: 'Name' })).toBeVisible();
     const newColumns = [
       {
         title: 'Title',
@@ -50,28 +53,24 @@ describe('Table', () => {
         dataIndex: 'title',
       },
     ];
-    wrapper.setProps({ columns: newColumns });
-
-    expect(wrapper.instance().columns).toBe(newColumns);
+    rerender(<Table columns={newColumns} />);
+    expect(screen.getByRole('columnheader', { name: 'Title' })).toBeVisible();
+    expect(screen.queryByRole('columnheader', { name: 'Name' })).not.toBeInTheDocument();
   });
 
-  it('loading with Spin', async () => {
-    const loading = {
-      spinning: false,
-      delay: 500,
-    };
-    const wrapper = mount(<Table loading={loading} />);
-    expect(wrapper.find('.c7n-spin')).toHaveLength(0);
-    expect(wrapper.find('.c7n-table-placeholder').text()).not.toEqual('');
-
-    loading.spinning = true;
-    wrapper.setProps({ loading });
-    expect(wrapper.find('.c7n-spin')).toHaveLength(0);
-
-    await new Promise(resolve => {
-      setTimeout(resolve, 500);
-    });
-    wrapper.update();
-    expect(wrapper.find('.c7n-spin')).toHaveLength(1);
+  it('shows the spinner after its configured delay', () => {
+    jest.useFakeTimers();
+    try {
+      const { container, rerender } = render(<Table loading={{ spinning: false, delay: 500 }} />);
+      expect(container.querySelector('.c7n-spin')).not.toBeInTheDocument();
+      expect(container.querySelector('.c7n-table-placeholder')).toBeVisible();
+      rerender(<Table loading={{ spinning: true, delay: 500 }} />);
+      act(() => jest.advanceTimersByTime(499));
+      expect(container.querySelector('.c7n-spin')).not.toBeInTheDocument();
+      act(() => jest.advanceTimersByTime(1));
+      expect(container.querySelector('.c7n-spin')).toBeVisible();
+    } finally {
+      jest.useRealTimers();
+    }
   });
 });

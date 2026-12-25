@@ -1,10 +1,10 @@
 import React from 'react';
-import { mount, render } from 'enzyme';
 import moment from 'moment';
+import { act, fireEvent, render, screen } from '../../../tests/helpers/test-utils';
 import DatePicker from '..';
-import { setMockDate, resetMockDate } from '../../../tests/utils';
-import { selectDate } from './utils';
-import focusTest from '../../../tests/shared/focusTest';
+import { setMockDate, resetMockDate } from '../../../tests/helpers/utils';
+import { clearInput, openPanel, selectDate } from './utils';
+import focusTest from '../../../tests/helpers/focusTest';
 
 const { RangePicker } = DatePicker;
 
@@ -19,258 +19,130 @@ describe('RangePicker', () => {
     resetMockDate();
   });
 
-  it('show month panel according to value', () => {
-    const birthday = moment('2000-01-01', 'YYYY-MM-DD').locale('zh-cn');
-    const wrapper = mount(
-      <RangePicker getCalendarContainer={trigger => trigger} format="YYYY/MM/DD" showTime open />,
-    );
-
-    wrapper.setProps({ value: [birthday, birthday] });
-    expect(
-      render(
-        wrapper
-          .find('Trigger')
-          .instance()
-          .getComponent(),
-      ),
-    ).toMatchSnapshot();
+  it('shows the month panel for a new controlled value', () => {
+    const birthday = moment('2000-01-01');
+    const { rerender } = render(<RangePicker format="YYYY/MM/DD" showTime open />);
+    rerender(<RangePicker format="YYYY/MM/DD" showTime open value={[birthday, birthday]} />);
+    expect(screen.getAllByDisplayValue('2000/01/01').length).toBeGreaterThan(0);
+    expect(document.querySelector('.c7n-calendar-range-part .c7n-calendar-year-select')).toHaveTextContent('2000');
   });
 
-  it('switch to corresponding month panel when click presetted ranges', () => {
-    const birthday = moment('2000-01-01', 'YYYY-MM-DD').locale('zh-cn');
-    const wrapper = mount(
-      <RangePicker
-        ranges={{
-          'My Birthday': [birthday, birthday],
-        }}
-        getCalendarContainer={trigger => trigger}
-        format="YYYY/MM/DD"
-        showTime
-        open
-      />,
-    );
-
-    const rangeCalendarWrapper = mount(
-      wrapper
-        .find('Trigger')
-        .instance()
-        .getComponent(),
-    );
-    rangeCalendarWrapper.find('.c7n-calendar-range-quick-selector a').simulate('click');
-    expect(
-      render(
-        wrapper
-          .find('Trigger')
-          .instance()
-          .getComponent(),
-      ),
-    ).toMatchSnapshot();
+  it('switches to the month for the selected preset', () => {
+    const birthday = moment('2000-01-01');
+    render(<RangePicker ranges={{ Birthday: [birthday, birthday] }} format="YYYY/MM/DD" showTime open />);
+    fireEvent.click(screen.getByText('Birthday'));
+    expect(document.querySelector('.c7n-calendar-range-part .c7n-calendar-year-select')).toHaveTextContent('2000');
   });
 
-  it('highlight range when hover presetted range', () => {
-    const wrapper = mount(
-      <RangePicker
-        ranges={{
-          'This Month': [moment().startOf('month'), moment().endOf('month')],
-        }}
-        getCalendarContainer={trigger => trigger}
-        format="YYYY/MM/DD"
-        open
-      />,
-    );
-
-    let rangeCalendarWrapper = mount(
-      wrapper
-        .find('Trigger')
-        .instance()
-        .getComponent(),
-    );
-    rangeCalendarWrapper.find('.c7n-calendar-range-quick-selector a').simulate('mouseEnter');
-    rangeCalendarWrapper = mount(
-      wrapper
-        .find('Trigger')
-        .instance()
-        .getComponent(),
-    );
-    expect(rangeCalendarWrapper.find('.c7n-calendar-selected-day').length).toBe(2);
+  it('highlights the preset range on hover', () => {
+    const range = [moment().startOf('month'), moment().endOf('month')];
+    render(<RangePicker ranges={{ 'This Month': range }} open />);
+    fireEvent.mouseEnter(screen.getByText('This Month'));
+    expect(document.querySelectorAll('.c7n-calendar-selected-day')).toHaveLength(2);
   });
 
-  it('should trigger onCalendarChange when change value', () => {
-    const onCalendarChangeFn = jest.fn();
-    const wrapper = mount(
-      <RangePicker
-        getCalendarContainer={trigger => trigger}
-        onCalendarChange={onCalendarChangeFn}
-        open
-      />,
-    );
-    const rangeCalendarWrapper = mount(
-      wrapper
-        .find('Trigger')
-        .instance()
-        .getComponent(),
-    );
-    rangeCalendarWrapper
-      .find('.c7n-calendar-cell')
-      .at(15)
-      .simulate('click');
-    expect(onCalendarChangeFn).toHaveBeenCalled();
+  it('reports the initial selection during range editing', () => {
+    const onCalendarChange = jest.fn();
+    render(<RangePicker onCalendarChange={onCalendarChange} open />);
+    selectDate(moment('2017-09-18'), 0);
+    expect(onCalendarChange).toHaveBeenCalled();
   });
 
-  it('should not throw error when value is reset to `[]`', () => {
-    const birthday = moment('2000-01-01', 'YYYY-MM-DD');
-    const wrapper = mount(
-      <RangePicker getCalendarContainer={trigger => trigger} value={[birthday, birthday]} open />,
-    );
-    wrapper.setProps({ value: [] });
-    const rangeCalendarWrapper = mount(
-      wrapper
-        .find('Trigger')
-        .instance()
-        .getComponent(),
-    );
-    expect(() =>
-      rangeCalendarWrapper
-        .find('.c7n-calendar-cell')
-        .at(15)
-        .simulate('click')
-        .simulate('click'),
-    ).not.toThrow();
+  it('accepts a new selection after resetting the controlled value to an empty array', () => {
+    const birthday = moment('2000-01-01');
+    const onCalendarChange = jest.fn();
+    const { rerender } = render(<RangePicker open value={[birthday, birthday]} onCalendarChange={onCalendarChange} />);
+    rerender(<RangePicker open value={[]} onCalendarChange={onCalendarChange} />);
+    fireEvent.click(document.querySelectorAll('.c7n-calendar-cell')[15]);
+    expect(onCalendarChange).toHaveBeenCalled();
   });
 
-  it('should not throw error when select after clear', () => {
-    const wrapper = mount(<RangePicker getCalendarContainer={trigger => trigger} open />);
-    let rangeCalendarWrapper = mount(
-      wrapper
-        .find('Trigger')
-        .instance()
-        .getComponent(),
-    );
-    rangeCalendarWrapper
-      .find('.c7n-calendar-cell')
-      .at(15)
-      .simulate('click')
-      .simulate('click');
-    wrapper.update();
-    wrapper
-      .find('.c7n-calendar-picker-clear')
-      .hostNodes()
-      .simulate('click');
-    wrapper.find('.c7n-calendar-picker-input').simulate('click');
-    rangeCalendarWrapper = mount(
-      wrapper
-        .find('Trigger')
-        .instance()
-        .getComponent(),
-    );
-    expect(() =>
-      rangeCalendarWrapper
-        .find('.c7n-calendar-cell')
-        .at(15)
-        .simulate('click')
-        .simulate('click'),
-    ).not.toThrow();
+  it('can select a new range after clearing the input', () => {
+    const onChange = jest.fn();
+    const { container } = render(<RangePicker open onChange={onChange} />);
+    selectDate(moment('2017-09-18'), 0);
+    selectDate(moment('2017-09-19'), 0);
+    clearInput(container);
+    selectDate(moment('2017-09-20'), 0);
+    selectDate(moment('2017-09-21'), 0);
+    expect(onChange.mock.lastCall[1]).toEqual(['2017-09-20', '2017-09-21']);
   });
 
-  it('clear hover value after panel close', () => {
+  it('restores the committed range after closing a pending hover selection', () => {
     jest.useFakeTimers();
-    const wrapper = mount(
-      <div>
-        <RangePicker value={[moment(), moment().add(2, 'day')]} />
-      </div>,
-    );
-    wrapper.find('.c7n-calendar-picker-input').simulate('click');
-    wrapper
-      .find('.c7n-calendar-cell')
-      .at(25)
-      .simulate('click');
-    wrapper
-      .find('.c7n-calendar-cell')
-      .at(27)
-      .simulate('mouseEnter');
-    document.dispatchEvent(new MouseEvent('mousedown'));
-    jest.runAllTimers();
-    wrapper.find('.c7n-calendar-picker-input').simulate('click');
-    expect(
-      wrapper
-        .find('.c7n-calendar-cell')
-        .at(23)
-        .hasClass('c7n-calendar-in-range-cell'),
-    ).toBe(true);
+    try {
+      const start = moment('2017-09-18');
+      const end = moment('2017-09-20');
+      const { container } = render(<RangePicker value={[start, end]} />);
+      openPanel(container);
+      selectDate(moment('2017-09-23'), 0);
+      fireEvent.mouseEnter(screen.getByTitle('September 25, 2017'));
+      fireEvent.mouseDown(document.body);
+      act(() => jest.runOnlyPendingTimers());
+      openPanel(container);
+      expect(screen.getByTitle('September 19, 2017')).toHaveClass('c7n-calendar-in-range-cell');
+    } finally {
+      jest.useRealTimers();
+    }
   });
 
   describe('preset range', () => {
     it('static range', () => {
       const range = [moment().subtract(2, 'd'), moment()];
       const format = 'YYYY-MM-DD HH:mm:ss';
-      const wrapper = mount(<RangePicker ranges={{ 'recent two days': range }} format={format} />);
-      wrapper.find('.c7n-calendar-picker-input').simulate('click');
-      wrapper.find('.c7n-calendar-range-quick-selector a').simulate('click');
+      const { container } = render(<RangePicker ranges={{ 'recent two days': range }} format={format} />);
+      openPanel(container);
+      fireEvent.click(screen.getByText('recent two days'));
       expect(
-        wrapper
-          .find('.c7n-calendar-range-picker-input')
-          .first()
-          .getDOMNode().value,
+        container.querySelectorAll('.c7n-calendar-range-picker-input')[0].value,
       ).toBe(range[0].format(format));
       expect(
-        wrapper
-          .find('.c7n-calendar-range-picker-input')
-          .last()
-          .getDOMNode().value,
+        container.querySelectorAll('.c7n-calendar-range-picker-input')[1].value,
       ).toBe(range[1].format(format));
     });
 
     it('function range', () => {
       const range = [moment().subtract(2, 'd'), moment()];
       const format = 'YYYY-MM-DD HH:mm:ss';
-      const wrapper = mount(
+      const { container } = render(
         <RangePicker ranges={{ 'recent two days': () => range }} format={format} />,
       );
-      wrapper.find('.c7n-calendar-picker-input').simulate('click');
-      wrapper.find('.c7n-calendar-range-quick-selector a').simulate('click');
+      openPanel(container);
+      fireEvent.click(screen.getByText('recent two days'));
       expect(
-        wrapper
-          .find('.c7n-calendar-range-picker-input')
-          .first()
-          .getDOMNode().value,
+        container.querySelectorAll('.c7n-calendar-range-picker-input')[0].value,
       ).toBe(range[0].format(format));
       expect(
-        wrapper
-          .find('.c7n-calendar-range-picker-input')
-          .last()
-          .getDOMNode().value,
+        container.querySelectorAll('.c7n-calendar-range-picker-input')[1].value,
       ).toBe(range[1].format(format));
     });
   });
 
   it('input date manually', () => {
-    const wrapper = mount(<RangePicker open />);
+    render(<RangePicker open />);
     const dateString = '2008-12-31';
-    const input = wrapper.find('.c7n-calendar-input').first();
-    input.simulate('change', { target: { value: dateString } });
-    expect(input.getDOMNode().value).toBe(dateString);
+    const input = document.querySelector('.c7n-calendar-input');
+    fireEvent.change(input, { target: { value: dateString } });
+    expect(input).toHaveValue(dateString);
   });
 
   it('triggers onOk when click on preset range', () => {
     const handleOk = jest.fn();
     const range = [moment().subtract(2, 'd'), moment()];
-    const wrapper = mount(<RangePicker ranges={{ 'recent two days': range }} onOk={handleOk} />);
-    wrapper.find('.c7n-calendar-picker-input').simulate('click');
-    wrapper.find('.c7n-calendar-range-quick-selector a').simulate('click');
+    const { container } = render(<RangePicker ranges={{ 'recent two days': range }} onOk={handleOk} />);
+    openPanel(container);
+    fireEvent.click(screen.getByText('recent two days'));
     expect(handleOk).toHaveBeenCalledWith(range);
   });
 
   it('invali end date not throw error', () => {
-    const wrapper = mount(<RangePicker />);
-    wrapper.find('.c7n-calendar-picker-input').simulate('click');
-    selectDate(wrapper, moment('2017-09-18'), 0);
-    selectDate(wrapper, moment('2017-10-18'), 1);
-    wrapper.find('.c7n-calendar-picker-input').simulate('click');
-    expect(() =>
-      wrapper
-        .find('.c7n-calendar-input')
-        .at(1)
-        .simulate('change', { target: { value: '2016-01-01' } }),
-    ).not.toThrow();
+    const { container } = render(<RangePicker />);
+    openPanel(container);
+    selectDate(moment('2017-09-18'), 0);
+    selectDate(moment('2017-10-18'), 1);
+    openPanel(container);
+    const input = document.querySelectorAll('.c7n-calendar-input')[1];
+    fireEvent.change(input, { target: { value: '2016-01-01' } });
+    expect(input).toBeInTheDocument();
   });
 });

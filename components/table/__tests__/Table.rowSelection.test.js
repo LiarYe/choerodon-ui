@@ -1,5 +1,5 @@
 import React from 'react';
-import { mount, render } from 'enzyme';
+import { fireEvent, render, screen, waitFor, within } from '../../../tests/helpers/test-utils';
 import Table from '..';
 
 describe('Table.rowSelection', () => {
@@ -22,50 +22,40 @@ describe('Table.rowSelection', () => {
   }
 
   function renderedNames(wrapper) {
-    return wrapper.find('TableRow').map(row => row.props().record.name);
+    return Array.from(wrapper.container.querySelectorAll('tbody tr[data-row-key]'), row => row.cells[row.cells.length - 1].textContent);
   }
 
+  const boxes = () => screen.getAllByRole('checkbox');
+  const selected = () => boxes().slice(1).map(box => box.checked);
+  const openSelections = async view => {
+    fireEvent.mouseEnter(view.container.querySelector('.c7n-table-selection-down'));
+    await waitFor(() => expect(document.querySelector('.c7n-table-selection-menu')).toBeVisible());
+    return within(document.querySelector('.c7n-table-selection-menu'));
+  };
+
   it('select by checkbox', () => {
-    const wrapper = mount(createTable());
-    const checkboxes = wrapper.find('.c7n-checkbox-input');
-    const checkboxAll = checkboxes.first();
-
-    checkboxAll.simulate('change', { target: { checked: true } });
-    expect(wrapper.instance().store.getState()).toEqual({
-      selectedRowKeys: [0, 1, 2, 3],
-      selectionDirty: true,
-    });
-
-    checkboxes.at(1).simulate('change', { target: { checked: false } });
-    expect(wrapper.instance().store.getState()).toEqual({
-      selectedRowKeys: [1, 2, 3],
-      selectionDirty: true,
-    });
-
-    checkboxes.at(1).simulate('change', { target: { checked: true } });
-    expect(wrapper.instance().store.getState()).toEqual({
-      selectedRowKeys: [1, 2, 3, 0],
-      selectionDirty: true,
-    });
+    const onChange = jest.fn();
+    render(createTable({ rowSelection: { onChange } }));
+    fireEvent.click(boxes()[0]);
+    expect(selected()).toEqual([true, true, true, true]);
+    fireEvent.click(boxes()[1]);
+    expect(selected()).toEqual([false, true, true, true]);
+    fireEvent.click(boxes()[1]);
+    expect(selected()).toEqual([true, true, true, true]);
+    expect(onChange.mock.calls.map(([keys]) => keys)).toEqual([[0, 1, 2, 3], [1, 2, 3], [1, 2, 3, 0]]);
   });
 
   it('select by radio', () => {
-    const wrapper = mount(createTable({ rowSelection: { type: 'radio' } }));
-    const radios = wrapper.find('.c7n-radio-input');
-
-    expect(radios.length).toBe(4);
-
-    radios.first().simulate('change', { target: { checked: true } });
-    expect(wrapper.instance().store.getState()).toEqual({
-      selectedRowKeys: [0],
-      selectionDirty: true,
-    });
-
-    radios.last().simulate('change', { target: { checked: true } });
-    expect(wrapper.instance().store.getState()).toEqual({
-      selectedRowKeys: [3],
-      selectionDirty: true,
-    });
+    const onChange = jest.fn();
+    render(createTable({ rowSelection: { type: 'radio', onChange } }));
+    const radios = screen.getAllByRole('radio');
+    expect(radios).toHaveLength(4);
+    fireEvent.click(radios[0]);
+    expect(radios[0]).toBeChecked();
+    fireEvent.click(radios[3]);
+    expect(radios[0]).not.toBeChecked();
+    expect(radios[3]).toBeChecked();
+    expect(onChange.mock.calls.map(([keys]) => keys)).toEqual([[0], [3]]);
   });
 
   it('pass getCheckboxProps to checkbox', () => {
@@ -76,28 +66,24 @@ describe('Table.rowSelection', () => {
       }),
     };
 
-    const wrapper = mount(createTable({ rowSelection }));
-    const checkboxes = wrapper.find('.c7n-checkbox-input');
+    render(createTable({ rowSelection }));
 
-    expect(checkboxes.at(1).props().disabled).toBe(false);
-    expect(checkboxes.at(1).props().name).toEqual(data[0].name);
-    expect(checkboxes.at(2).props().disabled).toBe(true);
-    expect(checkboxes.at(2).props().name).toEqual(data[1].name);
+    const checkboxes = boxes();
+
+    expect(checkboxes.at(1).disabled).toBe(false);
+    expect(checkboxes.at(1).name).toEqual(data[0].name);
+    expect(checkboxes.at(2).disabled).toBe(true);
+    expect(checkboxes.at(2).name).toEqual(data[1].name);
   });
 
   it('works with pagination', () => {
-    const wrapper = mount(createTable({ pagination: { pageSize: 2 } }));
-
-    const checkboxAll = wrapper.find('SelectionCheckboxAll');
-
-    checkboxAll.find('input').simulate('change', { target: { checked: true } });
-    expect(checkboxAll.instance().state).toEqual({ checked: true, indeterminate: false });
-
-    wrapper.find('.c7n-pagination-next').simulate('click');
-    expect(checkboxAll.instance().state).toEqual({ checked: false, indeterminate: false });
-
-    wrapper.find('.c7n-pagination-prev').simulate('click');
-    expect(checkboxAll.instance().state).toEqual({ checked: true, indeterminate: false });
+    const { container } = render(createTable({ pagination: { pageSize: 2 } }));
+    fireEvent.click(boxes()[0]);
+    expect(boxes()[0]).toBeChecked();
+    fireEvent.click(container.querySelector('.c7n-pagination-next'));
+    expect(boxes()[0]).not.toBeChecked();
+    fireEvent.click(container.querySelector('.c7n-pagination-prev'));
+    expect(boxes()[0]).toBeChecked();
   });
 
   it('handles defaultChecked', () => {
@@ -107,32 +93,22 @@ describe('Table.rowSelection', () => {
       }),
     };
 
-    const wrapper = mount(createTable({ rowSelection }));
+    render(createTable({ rowSelection }));
 
-    let checkboxs = wrapper.find('.c7n-checkbox-input');
-    expect(checkboxs.at(1).props().checked).toBe(true);
-    expect(checkboxs.at(2).props().checked).toBe(false);
+    const checkboxs = boxes();
+    expect(checkboxs.at(1).checked).toBe(true);
+    expect(checkboxs.at(2).checked).toBe(false);
 
-    checkboxs.at(2).simulate('change', { target: { checked: true } });
-    checkboxs = wrapper.find('.c7n-checkbox-input');
-    expect(checkboxs.at(1).props().checked).toBe(true);
-    expect(checkboxs.at(2).props().checked).toBe(true);
+    fireEvent.click(checkboxs.at(2));
+    expect(checkboxs.at(1).checked).toBe(true);
+    expect(checkboxs.at(2).checked).toBe(true);
   });
 
   it('can be controlled', () => {
-    const wrapper = mount(createTable({ rowSelection: { selectedRowKeys: [0] } }));
-
-    expect(wrapper.instance().store.getState()).toEqual({
-      selectedRowKeys: [0],
-      selectionDirty: false,
-    });
-
-    wrapper.setProps({ rowSelection: { selectedRowKeys: [1] } });
-
-    expect(wrapper.instance().store.getState()).toEqual({
-      selectedRowKeys: [1],
-      selectionDirty: false,
-    });
+    const { rerender } = render(createTable({ rowSelection: { selectedRowKeys: [0] } }));
+    expect(selected()).toEqual([true, false, false, false]);
+    rerender(createTable({ rowSelection: { selectedRowKeys: [1] } }));
+    expect(selected()).toEqual([false, true, false, false]);
   });
 
   it('fires change & select events', () => {
@@ -142,19 +118,18 @@ describe('Table.rowSelection', () => {
       onChange: handleChange,
       onSelect: handleSelect,
     };
-    const wrapper = mount(createTable({ rowSelection }));
+    render(createTable({ rowSelection }));
 
-    wrapper
-      .find('input')
-      .last()
-      .simulate('change', { target: { checked: true } });
+    fireEvent.click(boxes().at(-1));
 
     expect(handleChange).toHaveBeenCalledWith([3], [{ key: 3, name: 'Jerry' }]);
     expect(handleSelect.mock.calls.length).toBe(1);
     expect(handleSelect.mock.calls[0][0]).toEqual({ key: 3, name: 'Jerry' });
     expect(handleSelect.mock.calls[0][1]).toEqual(true);
     expect(handleSelect.mock.calls[0][2]).toEqual([{ key: 3, name: 'Jerry' }]);
-    expect(handleSelect.mock.calls[0][3].type).toBe('change');
+    const event = handleSelect.mock.calls[0][3];
+    expect(event.type).toBe('click');
+    expect(event.target === boxes().at(-1)).toBe(true);
   });
 
   it('fires selectAll event', () => {
@@ -162,85 +137,53 @@ describe('Table.rowSelection', () => {
     const rowSelection = {
       onSelectAll: handleSelectAll,
     };
-    const wrapper = mount(createTable({ rowSelection }));
+    render(createTable({ rowSelection }));
 
-    wrapper
-      .find('.c7n-checkbox-input')
-      .first()
-      .simulate('change', { target: { checked: true } });
+    fireEvent.click(boxes()[0]);
     expect(handleSelectAll).toHaveBeenCalledWith(true, data, data);
 
-    wrapper
-      .find('.c7n-checkbox-input')
-      .first()
-      .simulate('change', { target: { checked: false } });
+    fireEvent.click(boxes()[0]);
     expect(handleSelectAll).toHaveBeenCalledWith(false, [], data);
   });
 
-  it('render with default selection correctly', () => {
+  it('render with default selection correctly', async () => {
     const rowSelection = {
       selections: true,
     };
-    const wrapper = mount(createTable({ rowSelection }));
-    const dropdownWrapper = render(
-      wrapper
-        .find('Trigger')
-        .at(2)
-        .instance()
-        .getComponent(),
-    );
-    expect(dropdownWrapper).toMatchSnapshot();
+    const wrapper = render(createTable({ rowSelection }));
+    const popup = await openSelections(wrapper);
+    expect(popup.getAllByRole('menuitem')).toHaveLength(2);
   });
 
-  it('click select all selection', () => {
+  it('click select all selection', async () => {
     const handleSelectAll = jest.fn();
     const rowSelection = {
       onSelectAll: handleSelectAll,
       selections: true,
     };
-    const wrapper = mount(createTable({ rowSelection }));
+    const wrapper = render(createTable({ rowSelection }));
 
-    const dropdownWrapper = mount(
-      wrapper
-        .find('Trigger')
-        .at(2)
-        .instance()
-        .getComponent(),
-    );
-    dropdownWrapper
-      .find('.c7n-dropdown-menu-item > div')
-      .first()
-      .simulate('click');
+    const popup = await openSelections(wrapper);
+    fireEvent.click(popup.getAllByRole('menuitem')[0].firstElementChild);
 
     expect(handleSelectAll).toHaveBeenCalledWith(true, data, data);
   });
 
-  it('fires selectInvert event', () => {
+  it('fires selectInvert event', async () => {
     const handleSelectInvert = jest.fn();
     const rowSelection = {
       onSelectInvert: handleSelectInvert,
       selections: true,
     };
-    const wrapper = mount(createTable({ rowSelection }));
-    const checkboxes = wrapper.find('.c7n-checkbox-input');
-
-    checkboxes.at(1).simulate('change', { target: { checked: true } });
-    const dropdownWrapper = mount(
-      wrapper
-        .find('Trigger')
-        .at(2)
-        .instance()
-        .getComponent(),
-    );
-    dropdownWrapper
-      .find('.c7n-dropdown-menu-item > div')
-      .at(1)
-      .simulate('click');
+    const wrapper = render(createTable({ rowSelection }));
+    fireEvent.click(boxes()[1]);
+    const popup = await openSelections(wrapper);
+    fireEvent.click(popup.getAllByRole('menuitem')[1].firstElementChild);
 
     expect(handleSelectInvert).toHaveBeenCalledWith([1, 2, 3]);
   });
 
-  it('fires selection event', () => {
+  it('fires selection event', async () => {
     const handleSelectOdd = jest.fn();
     const handleSelectEven = jest.fn();
     const rowSelection = {
@@ -257,31 +200,19 @@ describe('Table.rowSelection', () => {
         },
       ],
     };
-    const wrapper = mount(createTable({ rowSelection }));
+    const wrapper = render(createTable({ rowSelection }));
 
-    const dropdownWrapper = mount(
-      wrapper
-        .find('Trigger')
-        .at(2)
-        .instance()
-        .getComponent(),
-    );
-    expect(dropdownWrapper.find('.c7n-dropdown-menu-item').length).toBe(4);
+    const popup = await openSelections(wrapper);
+    expect(popup.getAllByRole('menuitem').length).toBe(4);
 
-    dropdownWrapper
-      .find('.c7n-dropdown-menu-item > div')
-      .at(2)
-      .simulate('click');
+    fireEvent.click(popup.getAllByRole('menuitem')[2].firstElementChild);
     expect(handleSelectOdd).toHaveBeenCalledWith([0, 1, 2, 3]);
 
-    dropdownWrapper
-      .find('.c7n-dropdown-menu-item > div')
-      .at(3)
-      .simulate('click');
+    fireEvent.click(popup.getAllByRole('menuitem')[3].firstElementChild);
     expect(handleSelectEven).toHaveBeenCalledWith([0, 1, 2, 3]);
   });
 
-  it('could hide default selection options', () => {
+  it('could hide default selection options', async () => {
     const rowSelection = {
       hideDefaultSelections: true,
       selections: [
@@ -295,18 +226,12 @@ describe('Table.rowSelection', () => {
         },
       ],
     };
-    const wrapper = mount(createTable({ rowSelection }));
-    const dropdownWrapper = mount(
-      wrapper
-        .find('Trigger')
-        .at(2)
-        .instance()
-        .getComponent(),
-    );
-    expect(dropdownWrapper.find('.c7n-dropdown-menu-item').length).toBe(2);
+    const wrapper = render(createTable({ rowSelection }));
+    const popup = await openSelections(wrapper);
+    expect(popup.getAllByRole('menuitem').length).toBe(2);
   });
 
-  it('handle custom selection onSelect correctly when hide default selection options', () => {
+  it('handle custom selection onSelect correctly when hide default selection options', async () => {
     const handleSelectOdd = jest.fn();
     const handleSelectEven = jest.fn();
     const rowSelection = {
@@ -324,27 +249,15 @@ describe('Table.rowSelection', () => {
         },
       ],
     };
-    const wrapper = mount(createTable({ rowSelection }));
+    const wrapper = render(createTable({ rowSelection }));
 
-    const dropdownWrapper = mount(
-      wrapper
-        .find('Trigger')
-        .at(2)
-        .instance()
-        .getComponent(),
-    );
-    expect(dropdownWrapper.find('.c7n-dropdown-menu-item').length).toBe(2);
+    const popup = await openSelections(wrapper);
+    expect(popup.getAllByRole('menuitem').length).toBe(2);
 
-    dropdownWrapper
-      .find('.c7n-dropdown-menu-item > div')
-      .at(0)
-      .simulate('click');
+    fireEvent.click(popup.getAllByRole('menuitem')[0].firstElementChild);
     expect(handleSelectOdd).toHaveBeenCalledWith([0, 1, 2, 3]);
 
-    dropdownWrapper
-      .find('.c7n-dropdown-menu-item > div')
-      .at(1)
-      .simulate('click');
+    fireEvent.click(popup.getAllByRole('menuitem')[1].firstElementChild);
     expect(handleSelectEven).toHaveBeenCalledWith([0, 1, 2, 3]);
   });
 
@@ -352,14 +265,14 @@ describe('Table.rowSelection', () => {
     const rowSelection = {
       getCheckboxProps: record => ({ disabled: record.disabled }),
     };
-    const wrapper = mount(createTable({ rowSelection }));
+    const wrapper = render(createTable({ rowSelection }));
     const newData = [
       { key: 0, name: 'Jack', disabled: true },
       { key: 1, name: 'Lucy', disabled: true },
     ];
-    wrapper.setProps({ dataSource: newData });
-    wrapper.find('.c7n-checkbox-input').forEach(checkbox => {
-      expect(checkbox.props().disabled).toBe(true);
+    wrapper.rerender(createTable({ rowSelection, dataSource: newData }));
+    boxes().forEach(checkbox => {
+      expect(checkbox.disabled).toBe(true);
     });
   });
 
@@ -371,18 +284,14 @@ describe('Table.rowSelection', () => {
         name: i.toString(),
       });
     }
-    const wrapper = mount(
+    const wrapper = render(
       createTable({
         rowSelection: {},
         dataSource: newData,
       }),
     );
-    wrapper.find('.c7n-pagination-next').simulate('click'); // switch to second page
-    wrapper
-      .find('input')
-      .first()
-      .simulate('change', { target: { checked: true } });
-    wrapper.update();
+    fireEvent.click(wrapper.container.querySelector('.c7n-pagination-next')); // switch to second page
+    fireEvent.click(boxes()[0]);
     expect(renderedNames(wrapper)).toEqual([
       '10',
       '11',
@@ -398,17 +307,9 @@ describe('Table.rowSelection', () => {
   });
 
   it('highlight selected row', () => {
-    const wrapper = mount(createTable());
-    wrapper
-      .find('input')
-      .at(1)
-      .simulate('change', { target: { checked: true } });
-    expect(
-      wrapper
-        .find('tbody tr')
-        .at(0)
-        .hasClass('c7n-table-row-selected'),
-    ).toBe(true);
+    const wrapper = render(createTable());
+    fireEvent.click(boxes()[1]);
+    expect(wrapper.getByRole('row', { name: 'Jack' })).toHaveClass('c7n-table-row-selected');
   });
 
   it('fix selection column on the left', () => {
@@ -418,6 +319,8 @@ describe('Table.rowSelection', () => {
       }),
     );
 
-    expect(wrapper).toMatchSnapshot();
+    const sticky = wrapper.container.querySelector('th.c7n-table-selection-column.c7n-table-sticky-column');
+    const fixed = wrapper.container.querySelector('.c7n-table-fixed-left th.c7n-table-selection-column');
+    expect(sticky || fixed).toBeInTheDocument();
   });
 });

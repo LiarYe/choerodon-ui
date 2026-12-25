@@ -1,52 +1,29 @@
 import React from 'react';
-import { mount } from 'enzyme';
+import { render, screen, within } from '../../../tests/helpers/test-utils';
 import Modal from '..';
 
-jest.mock('../../rc-components/util/Portal');
-
-class ModalTester extends React.Component {
-  constructor(props) {
-    super(props);
-    this.state = { visible: false };
-  }
-
-  componentDidMount() {
-    this.setState({ visible: true }); // eslint-disable-line react/no-did-mount-set-state
-  }
-
-  saveContainer = (container) => {
-    this.container = container;
-  }
-
-  getContainer = () => {
-    return this.container;
-  }
-
-  render() {
-    const { visible } = this.state;
-    return (
-      <div>
-        <div ref={this.saveContainer} />
-        <Modal
-          {...this.props}
-          visible={visible}
-          getContainer={this.getContainer}
-        >
-          Here is content of Modal
-        </Modal>
-      </div>
-    );
-  }
-}
-
 describe('Modal', () => {
-  it('render correctly', () => {
-    const wrapper = mount(<ModalTester />);
-    expect(wrapper.render()).toMatchSnapshot();
+  it('renders its content and default footer in the specified portal', async () => {
+    const portal = document.body.appendChild(document.createElement('div'));
+    const getContainer = () => portal;
+    const { rerender, unmount } = render(<Modal visible={false} title="Settings" getContainer={getContainer}>Modal content</Modal>);
+    try {
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+      rerender(<Modal visible title="Settings" getContainer={getContainer}>Modal content</Modal>);
+      const dialog = await within(portal).findByRole('dialog');
+      expect(within(dialog).getByText('Modal content')).toBeVisible();
+      expect(within(dialog).getByRole('button', { name: /^(ok|确定)$/i })).toBeVisible();
+      expect(within(dialog).getByRole('button', { name: /cancel|取消/i })).toBeVisible();
+    } finally {
+      unmount();
+      portal.remove();
+    }
   });
 
-  it('render without footer', () => {
-    const wrapper = mount(<ModalTester footer={null} />);
-    expect(wrapper.render()).toMatchSnapshot();
+  it('omits the footer when it is set to null', () => {
+    render(<Modal visible title="Settings" footer={null}>Modal content</Modal>);
+    const dialog = screen.getByRole('dialog');
+    expect(within(dialog).getByText('Modal content')).toBeVisible();
+    expect(dialog.querySelector('.c7n-modal-footer')).not.toBeInTheDocument();
   });
 });

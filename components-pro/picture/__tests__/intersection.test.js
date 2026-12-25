@@ -1,6 +1,7 @@
 import React from 'react';
 import Picture from '../Picture';
-import intersectionHarness, { act } from '../../table/__tests__/intersectionHarness';
+import intersectionHarness from '../../../tests/helpers/intersectionHarness';
+import { act } from '../../../tests/helpers/test-utils';
 
 jest.mock('../../icon', () => () => null);
 jest.mock('../../spin', () => () => null);

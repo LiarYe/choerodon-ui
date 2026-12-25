@@ -1,37 +1,36 @@
 import React from 'react';
-import { shallow } from 'enzyme';
+import { fireEvent, render, screen, waitFor } from '../../../tests/helpers/test-utils';
 import Dropdown from '..';
 import Menu from '../../menu';
 
+const overlay = <Menu><Menu.Item key="action">First action</Menu.Item></Menu>;
+
+function menuButton() {
+  return screen.getByRole('button', { name: '' });
+}
+
 describe('DropdownButton', () => {
-  it('pass appropriate props to Dropdown', () => {
-    const props = {
-      align: {
-        offset: [10, 20],
-      },
-      overlay: (
-        <Menu>
-          <Menu.Item>foo</Menu.Item>
-        </Menu>
-      ),
-      disabled: false,
-      trigger: ['hover'],
-      visible: true,
-      onVisibleChange: () => {},
-    };
-
-    const wrapper = shallow(<Dropdown.Button {...props} />);
-    const dropdownProps = wrapper.find(Dropdown).props();
-
-    Object.keys(props).forEach((key) => {
-      expect(dropdownProps[key]).toBe(props[key]); // eslint-disable-line
-    });
+  it('supports a controlled menu and reports hover dismissal', async () => {
+    const onVisibleChange = jest.fn();
+    const offset = jest.fn(() => [10, 20]);
+    const props = { overlay, trigger: ['hover'], disabled: false, onVisibleChange, align: { get offset() { return offset(); } } };
+    const { rerender } = render(<Dropdown.Button {...props} visible>Actions</Dropdown.Button>);
+    expect(await screen.findByRole('menuitem', { name: 'First action' })).toBeVisible();
+    await waitFor(() => expect(offset).toHaveBeenCalled());
+    fireEvent.mouseLeave(menuButton());
+    await waitFor(() => expect(onVisibleChange).toHaveBeenLastCalledWith(false));
+    expect(screen.getByRole('menuitem', { name: 'First action' })).toBeVisible();
+    rerender(<Dropdown.Button {...props} visible={false}>Actions</Dropdown.Button>);
+    const popup = screen.getByRole('menuitem', { name: 'First action' }).closest('.c7n-dropdown');
+    await waitFor(() => expect(popup).toHaveClass('c7n-dropdown-hidden'));
   });
 
-  it('don\'t pass visible to Dropdown if it\'s not exits', () => {
-    const wrapper = shallow(<Dropdown.Button />);
-    const dropdownProps = wrapper.find(Dropdown).props();
-
-    expect('visible' in dropdownProps).toBe(false);
+  it('manages visibility internally when visible is omitted', async () => {
+    const onVisibleChange = jest.fn();
+    render(<Dropdown.Button overlay={overlay} trigger={['click']} onVisibleChange={onVisibleChange}>Actions</Dropdown.Button>);
+    expect(screen.queryByRole('menuitem', { name: 'First action' })).not.toBeInTheDocument();
+    fireEvent.click(menuButton());
+    expect(await screen.findByRole('menuitem', { name: 'First action' })).toBeVisible();
+    expect(onVisibleChange).toHaveBeenLastCalledWith(true);
   });
 });

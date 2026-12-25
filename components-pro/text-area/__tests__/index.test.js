@@ -1,96 +1,74 @@
 import React from 'react';
-import { mount } from 'enzyme';
+import { act, fireEvent, render, screen, userEvent } from '../../../tests/helpers/test-utils';
+import DataSet from '../../data-set';
 import TextArea from '..';
-import TextAreaTest from './textAreaTest';
 
 describe('TextArea-pro', () => {
-  beforeEach(() => {
-    jest.useFakeTimers();
-  });
+  const input = () => screen.getByRole('textbox');
 
-  afterEach(() => {
-    jest.useRealTimers();
-  });
-
-  it('renders TextArea-pro correctly', () => {
-    const wrapper = mount(<TextArea />);
-    expect(wrapper).toMatchSnapshot();
-  });
-
-  it('TextArea should have the default resize and rows', () => {
-    const wrapper = mount(<TextArea />);
-    expect(wrapper.find('textarea').prop('style').resize).toBe('none');
-    expect(wrapper.find('textarea').prop('rows')).toBe(4);
-    wrapper.unmount();
+  it('renders a native textarea with default rows and resize', () => {
+    render(<TextArea />);
+    expect(input().tagName).toBe('TEXTAREA');
+    expect(input()).toHaveAttribute('rows', '4');
+    expect(input()).toHaveStyle({ resize: 'none' });
   });
 
   it('updates rows and resize and restores defaults when props are removed', () => {
-    const wrapper = mount(<TextArea rows={7} resize="vertical" />);
-    expect(wrapper.find('textarea').prop('rows')).toBe(7);
-    expect(wrapper.find('textarea').prop('style').resize).toBe('vertical');
-    wrapper.setProps({ rows: 2, resize: 'horizontal' });
-    expect(wrapper.find('textarea').prop('rows')).toBe(2);
-    expect(wrapper.find('textarea').prop('style').resize).toBe('horizontal');
-    wrapper.setProps({ rows: undefined, resize: undefined });
-    expect(wrapper.find('textarea').prop('rows')).toBe(4);
-    expect(wrapper.find('textarea').prop('style').resize).toBe('none');
-    wrapper.unmount();
+    const { rerender } = render(<TextArea rows={7} resize="vertical" />);
+    expect(input()).toHaveAttribute('rows', '7');
+    expect(input()).toHaveStyle({ resize: 'vertical' });
+    rerender(<TextArea rows={2} resize="horizontal" />);
+    expect(input()).toHaveAttribute('rows', '2');
+    expect(input()).toHaveStyle({ resize: 'horizontal' });
+    rerender(<TextArea />);
+    expect(input()).toHaveAttribute('rows', '4');
+    expect(input()).toHaveStyle({ resize: 'none' });
   });
 
   it('uses autoSize minRows and disables resize for a fixed row range', () => {
-    const wrapper = mount(<TextArea autoSize={{ minRows: 3, maxRows: 3 }} resize="both" />);
-    expect(wrapper.find('textarea').prop('rows')).toBe(3);
-    expect(wrapper.find('textarea').prop('style').resize).toBe('none');
-    wrapper.setProps({ autoSize: false, resize: 'vertical' });
-    expect(wrapper.find('textarea').prop('rows')).toBe(4);
-    expect(wrapper.find('textarea').prop('style').resize).toBe('vertical');
-    wrapper.unmount();
+    const { rerender } = render(<TextArea autoSize={{ minRows: 3, maxRows: 3 }} resize="both" />);
+    expect(input()).toHaveAttribute('rows', '3');
+    expect(input()).toHaveStyle({ resize: 'none' });
+    rerender(<TextArea autoSize={false} resize="vertical" />);
+    expect(input()).toHaveAttribute('rows', '4');
+    expect(input()).toHaveStyle({ resize: 'vertical' });
   });
 
-  it('TextArea have the disabled property and default false', () => {
-    const wrapper = mount(<TextArea />);
-    expect(wrapper.find('.c7n-pro-textarea-disabled')).toHaveLength(0);
-    wrapper.setProps({ disabled: true });
-    wrapper.update();
-    expect(wrapper.find('.c7n-pro-textarea-disabled')).toHaveLength(1);
+  it('updates the disabled state', () => {
+    const { rerender } = render(<TextArea />);
+    expect(input()).toBeEnabled();
+    rerender(<TextArea disabled />);
+    expect(input()).toBeDisabled();
   });
 
-  it('can not click or input when the readOnly true and default false', () => {
-    const handleChange = jest.fn();
-    const wrapper = mount(<TextArea onChange={handleChange} />);
-    expect(wrapper.prop('readOnly')).toBe(false);
-    wrapper.setProps({ readOnly: true });
-    wrapper.update();
-    expect(wrapper.prop('readOnly')).toBe(true);
-
-    wrapper.find('textarea').simulate('change');
-    jest.runAllTimers();
-    wrapper.update();
-    expect(handleChange).not.toHaveBeenCalled();
+  it('does not edit a readonly textarea', async () => {
+    const user = userEvent.setup();
+    const onChange = jest.fn();
+    const { rerender } = render(<TextArea onChange={onChange} />);
+    expect(input()).not.toHaveAttribute('readonly');
+    rerender(<TextArea readOnly onChange={onChange} />);
+    expect(input()).toHaveAttribute('readonly');
+    await user.type(input(), 'Ignored');
+    expect(input()).toHaveValue('');
+    expect(onChange).not.toHaveBeenCalled();
   });
 
-  it('the value will be controlled and the change event trigger when the value change', () => {
-    const handleChange = jest.fn();
-    const wrapper = mount(<TextArea value="text" onChange={handleChange} />);
-    expect(
-      wrapper
-        .find('textarea')
-        .at(0)
-        .prop('value'),
-    ).toBe('text');
-    wrapper.setProps({ value: 'text-area' });
-    wrapper.update();
-    expect(
-      wrapper
-        .find('textarea')
-        .at(0)
-        .prop('value'),
-    ).toBe('text-area');
+  it('reflects the controlled value when it changes', () => {
+    const onChange = jest.fn();
+    const { rerender } = render(<TextArea value="text" onChange={onChange} />);
+    expect(input()).toHaveValue('text');
+    rerender(<TextArea value="text-area" onChange={onChange} />);
+    expect(input()).toHaveValue('text-area');
   });
 
-  it('the dataSet should renders correctly', () => {
-    const wrapper = mount(<TextAreaTest />);
-    expect(wrapper.find('TextArea').props().name).toEqual('content');
-    expect(wrapper).toMatchSnapshot();
+  it('reads and writes the bound DataSet field', () => {
+    const dataSet = new DataSet({ data: [{ content: 'textarea' }] });
+    render(<TextArea dataSet={dataSet} name="content" resize="both" />);
+    expect(input()).toHaveValue('textarea');
+    act(() => dataSet.current.set('content', 'external'));
+    expect(input()).toHaveValue('external');
+    fireEvent.change(input(), { target: { value: 'updated' } });
+    fireEvent.blur(input());
+    expect(dataSet.current.get('content')).toBe('updated');
   });
 });

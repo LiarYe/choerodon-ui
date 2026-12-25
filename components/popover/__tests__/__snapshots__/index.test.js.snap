@@ -1,5 +1,3 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
-exports[`Popover should show overlay when trigger is clicked 1`] = `"<div class=\\"c7n-popover-content\\"><div class=\\"c7n-popover-arrow\\"></div><div class=\\"c7n-popover-inner\\"><div><div class=\\"c7n-popover-title\\">code</div><div class=\\"c7n-popover-inner-content\\">console.log('hello world')</div></div></div></div>"`;
-
-exports[`Popover should show overlay when trigger is clicked 2`] = `"<div class=\\"c7n-popover-content\\"><div class=\\"c7n-popover-arrow\\"></div><div class=\\"c7n-popover-inner\\"><div><div class=\\"c7n-popover-title\\">code</div><div class=\\"c7n-popover-inner-content\\">console.log('hello world')</div></div></div></div>"`;
+exports[`Popover should show overlay when trigger is clicked 1`] = `"<div class="c7n-popover-content"><div class="c7n-popover-arrow c7n-popover-arrow-dark"></div><div class="c7n-popover-inner c7n-popover-inner-dark"><div><div class="c7n-popover-title">code</div><div class="c7n-popover-inner-content">console.log('hello world')</div></div></div></div>"`;

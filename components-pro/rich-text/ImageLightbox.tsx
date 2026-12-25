@@ -1,5 +1,9 @@
 import React, { lazy } from 'react';
-import 'yet-another-react-lightbox/styles.css';
+
+if (typeof document !== 'undefined') {
+  // eslint-disable-next-line global-require, @typescript-eslint/no-var-requires
+  require('yet-another-react-lightbox/styles.css');
+}
 
 interface ImageLightboxProps {
   slides: { src: string }[];

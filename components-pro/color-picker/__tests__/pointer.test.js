@@ -1,17 +1,14 @@
-import React from 'react';
-import { mount } from 'enzyme';
-import { act } from 'react-dom/test-utils';
+import { act } from '../../../tests/helpers/test-utils';
+import { renderColorPicker } from './test-palette';
 import { configure } from 'mobx';
-import ColorPicker from '..';
 import observeAction from './observeAction';
 
 describe('ColorPicker measured pointer synchronization', () => {
-  let wrapper;
+  let view;
   let rect;
   let measurable;
   let frame;
   let cancelFrame;
-  let container;
   let frames;
   let nextFrame;
 
@@ -19,8 +16,6 @@ describe('ColorPicker measured pointer synchronization', () => {
 
   beforeEach(() => {
     jest.useFakeTimers();
-    container = document.createElement('div');
-    document.body.appendChild(container);
     frames = new Map();
     nextFrame = 0;
     frame = jest.spyOn(window, 'requestAnimationFrame').mockImplementation(callback => {
@@ -55,8 +50,7 @@ describe('ColorPicker measured pointer synchronization', () => {
   });
 
   afterEach(() => {
-    if (wrapper) wrapper.unmount();
-    container.remove();
+    if (view) view.unmount();
     rect.mockRestore();
     frame.mockRestore();
     cancelFrame.mockRestore();
@@ -67,12 +61,11 @@ describe('ColorPicker measured pointer synchronization', () => {
   afterAll(() => configure({ enforceActions: 'never' }));
 
   function open(props = {}) {
-    wrapper = mount(<ColorPicker preset gradientMode={['single', 'gradient']} {...props} />, { attachTo: container });
-    const picker = wrapper.instance();
+    view = renderColorPicker({ preset: true, gradientMode: ['single', 'gradient'], ...props });
+    const { picker } = view;
     act(() => {
       picker.setPopup(true);
     });
-    wrapper.update();
     return picker;
   }
 
@@ -80,7 +73,6 @@ describe('ColorPicker measured pointer synchronization', () => {
     const pending = Array.from(frames.values());
     frames.clear();
     act(() => pending.forEach(callback => callback()));
-    wrapper.update();
   }
 
   function expectPointers(picker, color) {
@@ -108,7 +100,6 @@ describe('ColorPicker measured pointer synchronization', () => {
     onChange.mockClear();
     measurable = false;
     act(() => picker.onExpandChange({ stopPropagation: jest.fn() }));
-    wrapper.update();
     expect(picker.selectPointer.style.left).toBe('');
     measurable = true;
     flush();
@@ -177,8 +168,8 @@ describe('ColorPicker measured pointer synchronization', () => {
     expect(sync).not.toHaveBeenCalled();
     act(() => picker.setPopup(true));
     expect(picker.pointerSyncFrame).toBeDefined();
-    wrapper.unmount();
-    wrapper = undefined;
+    view.unmount();
+    view = undefined;
     expect(picker.pointerSyncFrame).toBeUndefined();
     sync.mockRestore();
   });

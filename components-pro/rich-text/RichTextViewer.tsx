@@ -2,9 +2,14 @@ import React, { Component } from 'react';
 import omit from 'lodash/omit';
 import { toJS } from 'mobx';
 import classNames from 'classnames';
-import 'react-quill-new/dist/quill.snow.css';
 import { delta2Html } from './utils';
 import ImagePreview from './ImagePreview';
+
+// The viewer is also used by BaseEditor. Browser bundles include its shared stylesheet.
+if (typeof document !== 'undefined') {
+  // eslint-disable-next-line global-require, @typescript-eslint/no-var-requires
+  require('react-quill-new/dist/quill.snow.css');
+}
 
 export interface RichTextViewerProps {
   deltaOps?: any;

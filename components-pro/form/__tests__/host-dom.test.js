@@ -1,5 +1,5 @@
 import React from 'react';
-import { mount } from 'enzyme';
+import { render } from '../../../tests/helpers/test-utils';
 import Form from '..';
 import DataSet from '../../data-set';
 import TextField from '../../text-field';
@@ -8,18 +8,6 @@ import Password from '../../password';
 import EmailField from '../../email-field';
 
 describe('Form host DOM', () => {
-  let wrapper;
-
-  beforeEach(() => {
-    jest.useFakeTimers();
-  });
-
-  afterEach(() => {
-    if (wrapper) wrapper.unmount();
-    jest.clearAllTimers();
-    jest.useRealTimers();
-  });
-
   it('preserves field values and toggles disabled and colon state on host elements', () => {
     const dataSet = new DataSet({
       data: [{ phone: '1800000000', age: 18, email: 'xxx@choerodon.io' }],
@@ -32,16 +20,16 @@ describe('Form host DOM', () => {
     });
     const record = dataSet.current;
     const original = record.toData();
-    wrapper = mount(
-      <Form dataSet={dataSet} disabled useColon>
+    const form = props => (
+      <Form dataSet={dataSet} {...props}>
         <TextField name="phone" />
         <Password name="password" />
         <NumberField name="age" />
         <EmailField name="email" />
-      </Form>,
+      </Form>
     );
-    jest.runAllTimers();
-    const host = wrapper.getDOMNode();
+    const { container, rerender } = render(form({ disabled: true, useColon: true }));
+    const host = container.querySelector('form');
     const inputs = () => Array.from(host.querySelectorAll('input[name]:not([type="hidden"])'));
     expect(host.querySelectorAll('input')).toHaveLength(5);
     expect(host.querySelectorAll('input.c7n-pro-password-fix-autofill')).toHaveLength(1);
@@ -49,10 +37,10 @@ describe('Form host DOM', () => {
     expect(inputs().map(input => input.value)).toEqual(['1800000000', '', '18', 'xxx@choerodon.io']);
     expect(inputs().every(input => input.disabled)).toBe(true);
     expect(host.querySelectorAll('td.c7n-pro-field-label-useColon')).toHaveLength(4);
-    wrapper.setProps({ disabled: false, useColon: false });
+    rerender(form({ disabled: false, useColon: false }));
     expect(inputs().every(input => !input.disabled)).toBe(true);
     expect(host.querySelectorAll('.c7n-pro-field-label-useColon')).toHaveLength(0);
-    wrapper.setProps({ disabled: true, useColon: true });
+    rerender(form({ disabled: true, useColon: true }));
     expect(inputs().every(input => input.disabled)).toBe(true);
     expect(host.querySelectorAll('td.c7n-pro-field-label-useColon')).toHaveLength(4);
     expect(dataSet.current).toBe(record);

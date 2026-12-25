@@ -1,51 +1,289 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components/select/demo/automatic-tokenization.md correctly 1`] = `
-<div
-  class="c7n-select c7n-select-enabled c7n-select-tags c7n-select-has-border"
-  style="width:100%"
->
+<DocumentFragment>
   <div
-    aria-autocomplete="list"
-    aria-expanded="false"
-    aria-haspopup="true"
-    class="c7n-select-selection
-            c7n-select-selection--multiple"
-    role="combobox"
+    class="c7n-select c7n-select-enabled c7n-select-tags c7n-select-has-border"
+    style="width:100%"
   >
     <div
-      class="c7n-select-selection__rendered"
+      aria-autocomplete="list"
+      aria-expanded="false"
+      aria-haspopup="true"
+      class="c7n-select-selection
+            c7n-select-selection--multiple"
+      role="combobox"
     >
-      <ul>
-        <li
-          class="c7n-select-search c7n-select-search--inline"
-        >
-          <div
-            class="c7n-select-search__field__wrap"
+      <div
+        class="c7n-select-selection__rendered"
+      >
+        <ul>
+          <li
+            class="c7n-select-search c7n-select-search--inline"
           >
-            <input
-              autocomplete="off"
-              class="c7n-select-search__field"
-              value=""
-            />
-            <span
-              class="c7n-select-search__field__mirror"
+            <div
+              class="c7n-select-search__field__wrap"
             >
-               
-            </span>
-          </div>
-        </li>
-      </ul>
+              <input
+                autocomplete="off"
+                class="c7n-select-search__field"
+                value=""
+              />
+              <span
+                class="c7n-select-search__field__mirror"
+              >
+                 
+              </span>
+            </div>
+          </li>
+        </ul>
+      </div>
     </div>
   </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/select/demo/basic.md correctly 1`] = `
-<div>
+<DocumentFragment>
+  <div>
+    <div
+      class="c7n-select c7n-select-has-label c7n-select-enabled c7n-select-allow-clear c7n-select-has-border"
+      style="width:200px"
+    >
+      <div
+        aria-autocomplete="list"
+        aria-expanded="false"
+        aria-haspopup="true"
+        class="c7n-select-selection
+            c7n-select-selection--single"
+        role="combobox"
+        tabindex="0"
+      >
+        <div
+          class="c7n-select-selection__rendered"
+        >
+          <div
+            class="c7n-select-selection-selected-value"
+          />
+          <span
+            class="c7n-select-arrow"
+            style="user-select:none;-webkit-user-select:none"
+            unselectable="on"
+          >
+            <i
+              class="icon icon-arrow_drop_down"
+            />
+            <b />
+          </span>
+        </div>
+        <div
+          class="c7n-select-label-wrapper"
+        >
+          <div
+            class="c7n-select-label"
+          >
+            Select
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-select c7n-select-has-value c7n-select-disabled c7n-select-allow-clear c7n-select-has-border"
+      style="width:200px"
+    >
+      <div
+        aria-autocomplete="list"
+        aria-expanded="false"
+        aria-haspopup="true"
+        class="c7n-select-selection
+            c7n-select-selection--single"
+        role="combobox"
+        tabindex="-1"
+      >
+        <div
+          class="c7n-select-selection__rendered"
+        >
+          <div
+            class="c7n-select-selection-selected-value"
+            style="display:block;opacity:1"
+            title="Lucy"
+          >
+            Lucy
+          </div>
+          <button
+            class="c7n-btn c7n-select-clear c7n-btn-circle c7n-btn-sm c7n-btn-icon-only c7n-btn-flat"
+            style="user-select:none;-webkit-user-select:none"
+            type="button"
+            unselectable="on"
+          >
+            <i
+              class="icon icon-close"
+            />
+            <div
+              class="c7n-ripple-wrapper"
+            />
+          </button>
+          <span
+            class="c7n-select-arrow"
+            style="user-select:none;-webkit-user-select:none"
+            unselectable="on"
+          >
+            <i
+              class="icon icon-arrow_drop_down"
+            />
+            <b />
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/select/demo/combobox.md correctly 1`] = `
+<DocumentFragment>
   <div
-    class="c7n-select c7n-select-has-label c7n-select-enabled c7n-select-allow-clear c7n-select-has-border"
+    class="c7n-select c7n-select-combobox c7n-select-enabled c7n-select-has-border"
     style="width:200px"
+  >
+    <div
+      aria-autocomplete="list"
+      aria-expanded="false"
+      aria-haspopup="true"
+      class="c7n-select-selection
+            c7n-select-selection--single"
+      role="combobox"
+    >
+      <div
+        class="c7n-select-selection__rendered"
+      >
+        <div
+          class="c7n-select-selection__placeholder"
+          style="display:block;user-select:none;-webkit-user-select:none"
+          unselectable="on"
+        >
+          Enter the account name
+        </div>
+        <ul>
+          <li
+            class="c7n-select-search c7n-select-search--inline"
+          >
+            <div
+              class="c7n-select-search__field__wrap"
+            >
+              <input
+                autocomplete="off"
+                class="c7n-select-search__field"
+                value=""
+              />
+              <span
+                class="c7n-select-search__field__mirror"
+              >
+                 
+              </span>
+            </div>
+          </li>
+        </ul>
+        <span
+          class="c7n-select-arrow"
+          style="user-select:none;-webkit-user-select:none"
+          unselectable="on"
+        >
+          <i
+            class="icon icon-arrow_drop_down"
+          />
+          <b />
+        </span>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/select/demo/coordinate.md correctly 1`] = `
+<DocumentFragment>
+  <div>
+    <div
+      class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
+      style="width:90px"
+    >
+      <div
+        aria-autocomplete="list"
+        aria-expanded="false"
+        aria-haspopup="true"
+        class="c7n-select-selection
+            c7n-select-selection--single"
+        role="combobox"
+        tabindex="0"
+      >
+        <div
+          class="c7n-select-selection__rendered"
+        >
+          <div
+            class="c7n-select-selection-selected-value"
+            style="display:block;opacity:1"
+            title="Zhejiang"
+          >
+            Zhejiang
+          </div>
+          <span
+            class="c7n-select-arrow"
+            style="user-select:none;-webkit-user-select:none"
+            unselectable="on"
+          >
+            <i
+              class="icon icon-arrow_drop_down"
+            />
+            <b />
+          </span>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
+      style="width:90px"
+    >
+      <div
+        aria-autocomplete="list"
+        aria-expanded="false"
+        aria-haspopup="true"
+        class="c7n-select-selection
+            c7n-select-selection--single"
+        role="combobox"
+        tabindex="0"
+      >
+        <div
+          class="c7n-select-selection__rendered"
+        >
+          <div
+            class="c7n-select-selection-selected-value"
+            style="display:block;opacity:1"
+            title="Hangzhou"
+          >
+            Hangzhou
+          </div>
+          <span
+            class="c7n-select-arrow"
+            style="user-select:none;-webkit-user-select:none"
+            unselectable="on"
+          >
+            <i
+              class="icon icon-arrow_drop_down"
+            />
+            <b />
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/select/demo/iconselect.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="c7n-icon-select c7n-select c7n-select-has-value c7n-select-enabled c7n-select-no-arrow c7n-select-has-border"
+    style="width:300px"
   >
     <div
       aria-autocomplete="list"
@@ -61,12 +299,104 @@ exports[`renders ./components/select/demo/basic.md correctly 1`] = `
       >
         <div
           class="c7n-select-selection-selected-value"
-          style="opacity:1"
-        />
+          style="display:block;opacity:1"
+          title="root"
+        >
+          <span>
+            <i
+              class="icon icon-root"
+            />
+             root
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/select/demo/label-in-value.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
+    style="width:120px"
+  >
+    <div
+      aria-autocomplete="list"
+      aria-expanded="false"
+      aria-haspopup="true"
+      class="c7n-select-selection
+            c7n-select-selection--single"
+      role="combobox"
+      tabindex="0"
+    >
+      <div
+        class="c7n-select-selection__rendered"
+      >
+        <div
+          class="c7n-select-selection-selected-value"
+          style="display:block;opacity:1"
+          title="Lucy (101)"
+        >
+          Lucy (101)
+        </div>
         <span
           class="c7n-select-arrow"
           style="user-select:none;-webkit-user-select:none"
-          unselectable="unselectable"
+          unselectable="on"
+        >
+          <i
+            class="icon icon-arrow_drop_down"
+          />
+          <b />
+        </span>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/select/demo/multiple.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="c7n-select c7n-select-has-label c7n-select-enabled c7n-select-allow-clear c7n-select-multiple c7n-select-has-border"
+    style="width:100%"
+  >
+    <div
+      aria-autocomplete="list"
+      aria-expanded="false"
+      aria-haspopup="true"
+      class="c7n-select-selection
+            c7n-select-selection--multiple"
+      role="combobox"
+    >
+      <div
+        class="c7n-select-selection__rendered"
+      >
+        <ul>
+          <li
+            class="c7n-select-search c7n-select-search--inline"
+          >
+            <div
+              class="c7n-select-search__field__wrap"
+            >
+              <input
+                autocomplete="off"
+                class="c7n-select-search__field"
+                value=""
+              />
+              <span
+                class="c7n-select-search__field__mirror"
+              >
+                 
+              </span>
+            </div>
+          </li>
+        </ul>
+        <span
+          class="c7n-select-arrow"
+          style="user-select:none;-webkit-user-select:none"
+          unselectable="on"
         >
           <i
             class="icon icon-arrow_drop_down"
@@ -80,13 +410,18 @@ exports[`renders ./components/select/demo/basic.md correctly 1`] = `
         <div
           class="c7n-select-label"
         >
-          Please Select
+          多选用例
         </div>
       </div>
     </div>
   </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/select/demo/optgroup.md correctly 1`] = `
+<DocumentFragment>
   <div
-    class="c7n-select c7n-select-has-value c7n-select-disabled c7n-select-allow-clear c7n-select-has-border"
+    class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
     style="width:200px"
   >
     <div
@@ -96,35 +431,22 @@ exports[`renders ./components/select/demo/basic.md correctly 1`] = `
       class="c7n-select-selection
             c7n-select-selection--single"
       role="combobox"
-      tabindex="-1"
+      tabindex="0"
     >
       <div
         class="c7n-select-selection__rendered"
       >
         <div
           class="c7n-select-selection-selected-value"
-          style="opacity:1"
+          style="display:block;opacity:1"
           title="Lucy"
         >
           Lucy
         </div>
-        <button
-          class="c7n-btn c7n-select-clear c7n-btn-circle c7n-btn-sm c7n-btn-icon-only c7n-btn-flat"
-          style="user-select:none;-webkit-user-select:none"
-          type="button"
-          unselectable="unselectable"
-        >
-          <i
-            class="icon icon-close"
-          />
-          <div
-            class="c7n-ripple-wrapper"
-          />
-        </button>
         <span
           class="c7n-select-arrow"
           style="user-select:none;-webkit-user-select:none"
-          unselectable="unselectable"
+          unselectable="on"
         >
           <i
             class="icon icon-arrow_drop_down"
@@ -134,418 +456,108 @@ exports[`renders ./components/select/demo/basic.md correctly 1`] = `
       </div>
     </div>
   </div>
-</div>
-`;
-
-exports[`renders ./components/select/demo/combobox.md correctly 1`] = `
-<div
-  class="c7n-select c7n-select-combobox c7n-select-enabled c7n-select-has-border"
-  style="width:200px"
->
-  <div
-    aria-autocomplete="list"
-    aria-expanded="false"
-    aria-haspopup="true"
-    class="c7n-select-selection
-            c7n-select-selection--single"
-    role="combobox"
-  >
-    <div
-      class="c7n-select-selection__rendered"
-    >
-      <div
-        class="c7n-select-search c7n-select-search--inline"
-        style="display:inline-block"
-      >
-        <div
-          class="c7n-select-search__field__wrap"
-        >
-          <input
-            autocomplete="off"
-            class="c7n-select-search__field"
-            value=""
-          />
-          <span
-            class="c7n-select-search__field__mirror"
-          >
-             
-          </span>
-        </div>
-      </div>
-      <span
-        class="c7n-select-arrow"
-        style="user-select:none;-webkit-user-select:none"
-        unselectable="unselectable"
-      >
-        <i
-          class="icon icon-arrow_drop_down"
-        />
-        <b />
-      </span>
-    </div>
-    <div
-      class="c7n-select-label-wrapper"
-    >
-      <div
-        class="c7n-select-label"
-      >
-        Enter the account name
-      </div>
-    </div>
-  </div>
-</div>
-`;
-
-exports[`renders ./components/select/demo/coordinate.md correctly 1`] = `
-<div>
-  <div
-    class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
-    style="width:90px"
-  >
-    <div
-      aria-autocomplete="list"
-      aria-expanded="false"
-      aria-haspopup="true"
-      class="c7n-select-selection
-            c7n-select-selection--single"
-      role="combobox"
-      tabindex="0"
-    >
-      <div
-        class="c7n-select-selection__rendered"
-      >
-        <div
-          class="c7n-select-selection-selected-value"
-          style="opacity:1"
-          title="Zhejiang"
-        >
-          Zhejiang
-        </div>
-        <span
-          class="c7n-select-arrow"
-          style="user-select:none;-webkit-user-select:none"
-          unselectable="unselectable"
-        >
-          <i
-            class="icon icon-arrow_drop_down"
-          />
-          <b />
-        </span>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
-    style="width:90px"
-  >
-    <div
-      aria-autocomplete="list"
-      aria-expanded="false"
-      aria-haspopup="true"
-      class="c7n-select-selection
-            c7n-select-selection--single"
-      role="combobox"
-      tabindex="0"
-    >
-      <div
-        class="c7n-select-selection__rendered"
-      >
-        <div
-          class="c7n-select-selection-selected-value"
-          style="opacity:1"
-          title="Hangzhou"
-        >
-          Hangzhou
-        </div>
-        <span
-          class="c7n-select-arrow"
-          style="user-select:none;-webkit-user-select:none"
-          unselectable="unselectable"
-        >
-          <i
-            class="icon icon-arrow_drop_down"
-          />
-          <b />
-        </span>
-      </div>
-    </div>
-  </div>
-</div>
-`;
-
-exports[`renders ./components/select/demo/iconselect.md correctly 1`] = `
-<div
-  class="c7n-icon-select c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
-  style="width:300px"
->
-  <div
-    aria-autocomplete="list"
-    aria-expanded="false"
-    aria-haspopup="true"
-    class="c7n-select-selection
-            c7n-select-selection--single"
-    role="combobox"
-    tabindex="0"
-  >
-    <div
-      class="c7n-select-selection__rendered"
-    >
-      <div
-        class="c7n-select-selection-selected-value"
-        style="opacity:1"
-        title="root"
-      >
-        <span>
-          <i
-            class="icon icon-root"
-          />
-           root
-        </span>
-      </div>
-    </div>
-  </div>
-</div>
-`;
-
-exports[`renders ./components/select/demo/label-in-value.md correctly 1`] = `
-<div
-  class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
-  style="width:120px"
->
-  <div
-    aria-autocomplete="list"
-    aria-expanded="false"
-    aria-haspopup="true"
-    class="c7n-select-selection
-            c7n-select-selection--single"
-    role="combobox"
-    tabindex="0"
-  >
-    <div
-      class="c7n-select-selection__rendered"
-    >
-      <div
-        class="c7n-select-selection-selected-value"
-        style="opacity:1"
-        title="Lucy (101)"
-      >
-        Lucy (101)
-      </div>
-      <span
-        class="c7n-select-arrow"
-        style="user-select:none;-webkit-user-select:none"
-        unselectable="unselectable"
-      >
-        <i
-          class="icon icon-arrow_drop_down"
-        />
-        <b />
-      </span>
-    </div>
-  </div>
-</div>
-`;
-
-exports[`renders ./components/select/demo/multiple.md correctly 1`] = `
-<div
-  class="c7n-select c7n-select-has-label c7n-select-enabled c7n-select-allow-clear c7n-select-multiple c7n-select-has-border"
-  style="width:100%"
->
-  <div
-    aria-autocomplete="list"
-    aria-expanded="false"
-    aria-haspopup="true"
-    class="c7n-select-selection
-            c7n-select-selection--multiple"
-    role="combobox"
-  >
-    <div
-      class="c7n-select-selection__rendered"
-    >
-      <ul>
-        <li
-          class="c7n-select-search c7n-select-search--inline"
-        >
-          <div
-            class="c7n-select-search__field__wrap"
-          >
-            <input
-              autocomplete="off"
-              class="c7n-select-search__field"
-              value=""
-            />
-            <span
-              class="c7n-select-search__field__mirror"
-            >
-               
-            </span>
-          </div>
-        </li>
-      </ul>
-      <span
-        class="c7n-select-arrow"
-        style="user-select:none;-webkit-user-select:none"
-        unselectable="unselectable"
-      >
-        <i
-          class="icon icon-arrow_drop_down"
-        />
-        <b />
-      </span>
-    </div>
-    <div
-      class="c7n-select-label-wrapper"
-    >
-      <div
-        class="c7n-select-label"
-      >
-        多选用例
-      </div>
-    </div>
-  </div>
-</div>
-`;
-
-exports[`renders ./components/select/demo/optgroup.md correctly 1`] = `
-<div
-  class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
-  style="width:200px"
->
-  <div
-    aria-autocomplete="list"
-    aria-expanded="false"
-    aria-haspopup="true"
-    class="c7n-select-selection
-            c7n-select-selection--single"
-    role="combobox"
-    tabindex="0"
-  >
-    <div
-      class="c7n-select-selection__rendered"
-    >
-      <div
-        class="c7n-select-selection-selected-value"
-        style="opacity:1"
-        title="Lucy"
-      >
-        Lucy
-      </div>
-      <span
-        class="c7n-select-arrow"
-        style="user-select:none;-webkit-user-select:none"
-        unselectable="unselectable"
-      >
-        <i
-          class="icon icon-arrow_drop_down"
-        />
-        <b />
-      </span>
-    </div>
-  </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/select/demo/search.md correctly 1`] = `
-<div
-  class="c7n-select c7n-select-enabled c7n-select-has-border"
-  style="width:300px"
->
+<DocumentFragment>
   <div
-    aria-autocomplete="list"
-    aria-expanded="false"
-    aria-haspopup="true"
-    class="c7n-select-selection
-            c7n-select-selection--single"
-    role="combobox"
-    tabindex="0"
+    class="c7n-select c7n-select-enabled c7n-select-has-border"
+    style="width:300px"
   >
     <div
-      class="c7n-select-selection__rendered"
+      aria-autocomplete="list"
+      aria-expanded="false"
+      aria-haspopup="true"
+      class="c7n-select-selection
+            c7n-select-selection--single"
+      role="combobox"
+      tabindex="0"
     >
       <div
-        class="c7n-select-selection-selected-value"
-        style="opacity:1"
-      />
-      <span
-        class="c7n-select-arrow"
-        style="user-select:none;-webkit-user-select:none"
-        unselectable="unselectable"
+        class="c7n-select-selection__rendered"
       >
-        <i
-          class="icon icon-arrow_drop_down"
+        <div
+          class="c7n-select-selection__placeholder"
+          style="display:block;user-select:none;-webkit-user-select:none"
+          unselectable="on"
+        >
+          Select a person
+        </div>
+        <div
+          class="c7n-select-selection-selected-value"
         />
-        <b />
-      </span>
-    </div>
-    <div
-      class="c7n-select-label-wrapper"
-    >
-      <div
-        class="c7n-select-label"
-      >
-        Select a person
+        <span
+          class="c7n-select-arrow"
+          style="user-select:none;-webkit-user-select:none"
+          unselectable="on"
+        >
+          <i
+            class="icon icon-arrow_drop_down"
+          />
+          <b />
+        </span>
       </div>
     </div>
   </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/select/demo/search-box.md correctly 1`] = `
-<div
-  class="c7n-select c7n-select-combobox c7n-select-enabled c7n-select-has-border"
-  style="width:200px"
->
+<DocumentFragment>
   <div
-    aria-autocomplete="list"
-    aria-expanded="false"
-    aria-haspopup="true"
-    class="c7n-select-selection
-            c7n-select-selection--single"
-    role="combobox"
+    class="c7n-select c7n-select-combobox c7n-select-enabled c7n-select-no-arrow c7n-select-has-border"
+    style="width:200px"
   >
     <div
-      class="c7n-select-selection__rendered"
+      aria-autocomplete="list"
+      aria-expanded="false"
+      aria-haspopup="true"
+      class="c7n-select-selection
+            c7n-select-selection--single"
+      role="combobox"
     >
       <div
-        class="c7n-select-search c7n-select-search--inline"
-        style="display:inline-block"
+        class="c7n-select-selection__rendered"
       >
         <div
-          class="c7n-select-search__field__wrap"
+          class="c7n-select-selection__placeholder"
+          style="display:block;user-select:none;-webkit-user-select:none"
+          unselectable="on"
         >
-          <input
-            autocomplete="off"
-            class="c7n-select-search__field"
-            value=""
-          />
-          <span
-            class="c7n-select-search__field__mirror"
-          >
-             
-          </span>
+          input search text
         </div>
-      </div>
-    </div>
-    <div
-      class="c7n-select-label-wrapper"
-    >
-      <div
-        class="c7n-select-label"
-      >
-        input search text
+        <ul>
+          <li
+            class="c7n-select-search c7n-select-search--inline"
+          >
+            <div
+              class="c7n-select-search__field__wrap"
+            >
+              <input
+                autocomplete="off"
+                class="c7n-select-search__field"
+                value=""
+              />
+              <span
+                class="c7n-select-search__field__mirror"
+              >
+                 
+              </span>
+            </div>
+          </li>
+        </ul>
       </div>
     </div>
   </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/select/demo/size.md correctly 1`] = `
-<div>
-  <div
-    class="c7n-radio-group-wrapper"
-  >
+<DocumentFragment>
+  <div>
     <div
-      class="c7n-radio-group"
+      class="c7n-radio-group c7n-radio-group-outline"
     >
       <label
         class="c7n-radio-button-wrapper"
@@ -606,314 +618,335 @@ exports[`renders ./components/select/demo/size.md correctly 1`] = `
         </span>
       </label>
     </div>
-  </div>
-  <br />
-  <br />
-  <div
-    class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
-    style="width:200px"
-  >
+    <br />
+    <br />
     <div
-      aria-autocomplete="list"
-      aria-expanded="false"
-      aria-haspopup="true"
-      class="c7n-select-selection
-            c7n-select-selection--single"
-      role="combobox"
-      tabindex="0"
+      class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
+      style="width:200px"
     >
       <div
-        class="c7n-select-selection__rendered"
-      >
-        <div
-          class="c7n-select-selection-selected-value"
-          style="opacity:1"
-          title="a1"
-        >
-          a1
-        </div>
-        <span
-          class="c7n-select-arrow"
-          style="user-select:none;-webkit-user-select:none"
-          unselectable="unselectable"
-        >
-          <i
-            class="icon icon-arrow_drop_down"
-          />
-          <b />
-        </span>
-      </div>
-    </div>
-  </div>
-  <br />
-  <div
-    class="c7n-select c7n-select-has-value c7n-select-combobox c7n-select-enabled c7n-select-has-border"
-    style="width:200px"
-  >
-    <div
-      aria-autocomplete="list"
-      aria-expanded="false"
-      aria-haspopup="true"
-      class="c7n-select-selection
+        aria-autocomplete="list"
+        aria-expanded="false"
+        aria-haspopup="true"
+        class="c7n-select-selection
             c7n-select-selection--single"
-      role="combobox"
-    >
-      <div
-        class="c7n-select-selection__rendered"
+        role="combobox"
+        tabindex="0"
       >
         <div
-          class="c7n-select-search c7n-select-search--inline"
-          style="display:inline-block"
+          class="c7n-select-selection__rendered"
         >
           <div
-            class="c7n-select-search__field__wrap"
+            class="c7n-select-selection-selected-value"
+            style="display:block;opacity:1"
+            title="a1"
           >
-            <input
-              autocomplete="off"
-              class="c7n-select-search__field"
-              value="a1"
-            />
-            <span
-              class="c7n-select-search__field__mirror"
-            >
-              a1 
-            </span>
+            a1
           </div>
+          <span
+            class="c7n-select-arrow"
+            style="user-select:none;-webkit-user-select:none"
+            unselectable="on"
+          >
+            <i
+              class="icon icon-arrow_drop_down"
+            />
+            <b />
+          </span>
         </div>
-        <span
-          class="c7n-select-arrow"
-          style="user-select:none;-webkit-user-select:none"
-          unselectable="unselectable"
-        >
-          <i
-            class="icon icon-arrow_drop_down"
-          />
-          <b />
-        </span>
       </div>
     </div>
-  </div>
-  <br />
-  <div
-    class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-multiple c7n-select-has-border"
-    style="width:100%"
-  >
+    <br />
     <div
-      aria-autocomplete="list"
-      aria-expanded="false"
-      aria-haspopup="true"
-      class="c7n-select-selection
-            c7n-select-selection--multiple"
-      role="combobox"
+      class="c7n-select c7n-select-has-value c7n-select-combobox c7n-select-enabled c7n-select-has-border"
+      style="width:200px"
     >
       <div
-        class="c7n-select-selection__rendered"
+        aria-autocomplete="list"
+        aria-expanded="false"
+        aria-haspopup="true"
+        class="c7n-select-selection
+            c7n-select-selection--single"
+        role="combobox"
       >
-        <ul>
-          <li
-            class="c7n-select-selection__choice"
-            style="user-select:none;-webkit-user-select:none"
-            unselectable="unselectable"
-          >
-            <div
-              class="c7n-select-selection__choice__content"
-            >
-              a10
-            </div>
-            <span
-              class="c7n-select-selection__choice__remove"
-            >
-              <i
-                class="icon icon-cancel"
-              />
-            </span>
-            <div
-              class="c7n-ripple-wrapper"
-            />
-          </li>
-          <li
-            class="c7n-select-selection__choice"
-            style="user-select:none;-webkit-user-select:none"
-            unselectable="unselectable"
-          >
-            <div
-              class="c7n-select-selection__choice__content"
-            >
-              c12
-            </div>
-            <span
-              class="c7n-select-selection__choice__remove"
-            >
-              <i
-                class="icon icon-cancel"
-              />
-            </span>
-            <div
-              class="c7n-ripple-wrapper"
-            />
-          </li>
-          <li
-            class="c7n-select-search c7n-select-search--inline"
-          >
-            <div
-              class="c7n-select-search__field__wrap"
-            >
-              <input
-                autocomplete="off"
-                class="c7n-select-search__field"
-                value=""
-              />
-              <span
-                class="c7n-select-search__field__mirror"
-              >
-                 
-              </span>
-            </div>
-          </li>
-        </ul>
-        <span
-          class="c7n-select-arrow"
-          style="user-select:none;-webkit-user-select:none"
-          unselectable="unselectable"
+        <div
+          class="c7n-select-selection__rendered"
         >
-          <i
-            class="icon icon-arrow_drop_down"
-          />
-          <b />
-        </span>
+          <ul>
+            <li
+              class="c7n-select-search c7n-select-search--inline"
+            >
+              <div
+                class="c7n-select-search__field__wrap"
+              >
+                <input
+                  autocomplete="off"
+                  class="c7n-select-search__field"
+                  value="a1"
+                />
+                <span
+                  class="c7n-select-search__field__mirror"
+                >
+                  a1 
+                </span>
+              </div>
+            </li>
+          </ul>
+          <span
+            class="c7n-select-arrow"
+            style="user-select:none;-webkit-user-select:none"
+            unselectable="on"
+          >
+            <i
+              class="icon icon-arrow_drop_down"
+            />
+            <b />
+          </span>
+        </div>
       </div>
     </div>
-  </div>
-  <br />
-  <div
-    class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-tags c7n-select-has-border"
-    style="width:100%"
-  >
+    <br />
     <div
-      aria-autocomplete="list"
-      aria-expanded="false"
-      aria-haspopup="true"
-      class="c7n-select-selection
-            c7n-select-selection--multiple"
-      role="combobox"
+      class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-multiple c7n-select-has-border"
+      style="width:100%"
     >
       <div
-        class="c7n-select-selection__rendered"
+        aria-autocomplete="list"
+        aria-expanded="false"
+        aria-haspopup="true"
+        class="c7n-select-selection
+            c7n-select-selection--multiple"
+        role="combobox"
       >
-        <ul>
-          <li
-            class="c7n-select-selection__choice"
-            style="user-select:none;-webkit-user-select:none"
-            unselectable="unselectable"
+        <div
+          class="c7n-select-selection__rendered"
+        >
+          <div
+            class="c7n-select-selection__placeholder"
+            style="display:none;user-select:none;-webkit-user-select:none"
+            unselectable="on"
           >
-            <div
-              class="c7n-select-selection__choice__content"
+            Please select
+          </div>
+          <ul>
+            <li
+              class="c7n-select-selection__choice"
+              style="user-select:none;-webkit-user-select:none"
+              title="a10"
+              unselectable="on"
             >
-              a10
-            </div>
-            <span
-              class="c7n-select-selection__choice__remove"
-            >
-              <i
-                class="icon icon-cancel"
-              />
-            </span>
-            <div
-              class="c7n-ripple-wrapper"
-            />
-          </li>
-          <li
-            class="c7n-select-selection__choice"
-            style="user-select:none;-webkit-user-select:none"
-            unselectable="unselectable"
-          >
-            <div
-              class="c7n-select-selection__choice__content"
-            >
-              c12
-            </div>
-            <span
-              class="c7n-select-selection__choice__remove"
-            >
-              <i
-                class="icon icon-cancel"
-              />
-            </span>
-            <div
-              class="c7n-ripple-wrapper"
-            />
-          </li>
-          <li
-            class="c7n-select-search c7n-select-search--inline"
-          >
-            <div
-              class="c7n-select-search__field__wrap"
-            >
-              <input
-                autocomplete="off"
-                class="c7n-select-search__field"
-                value=""
-              />
-              <span
-                class="c7n-select-search__field__mirror"
+              <div
+                class="c7n-select-selection__choice__content"
               >
-                 
+                a10
+              </div>
+              <span
+                class="c7n-select-selection__choice__remove"
+              >
+                <i
+                  class="icon icon-cancel"
+                />
               </span>
-            </div>
-          </li>
-        </ul>
+              <div
+                class="c7n-ripple-wrapper"
+              />
+            </li>
+            <li
+              class="c7n-select-selection__choice"
+              style="user-select:none;-webkit-user-select:none"
+              title="c12"
+              unselectable="on"
+            >
+              <div
+                class="c7n-select-selection__choice__content"
+              >
+                c12
+              </div>
+              <span
+                class="c7n-select-selection__choice__remove"
+              >
+                <i
+                  class="icon icon-cancel"
+                />
+              </span>
+              <div
+                class="c7n-ripple-wrapper"
+              />
+            </li>
+            <li
+              class="c7n-select-search c7n-select-search--inline"
+            >
+              <div
+                class="c7n-select-search__field__wrap"
+              >
+                <input
+                  autocomplete="off"
+                  class="c7n-select-search__field"
+                  value=""
+                />
+                <span
+                  class="c7n-select-search__field__mirror"
+                >
+                   
+                </span>
+              </div>
+            </li>
+          </ul>
+          <span
+            class="c7n-select-arrow"
+            style="user-select:none;-webkit-user-select:none"
+            unselectable="on"
+          >
+            <i
+              class="icon icon-arrow_drop_down"
+            />
+            <b />
+          </span>
+        </div>
+      </div>
+    </div>
+    <br />
+    <div
+      class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-tags c7n-select-has-border"
+      style="width:100%"
+    >
+      <div
+        aria-autocomplete="list"
+        aria-expanded="false"
+        aria-haspopup="true"
+        class="c7n-select-selection
+            c7n-select-selection--multiple"
+        role="combobox"
+      >
+        <div
+          class="c7n-select-selection__rendered"
+        >
+          <div
+            class="c7n-select-selection__placeholder"
+            style="display:none;user-select:none;-webkit-user-select:none"
+            unselectable="on"
+          >
+            Please select
+          </div>
+          <ul>
+            <li
+              class="c7n-select-selection__choice"
+              style="user-select:none;-webkit-user-select:none"
+              title="a10"
+              unselectable="on"
+            >
+              <div
+                class="c7n-select-selection__choice__content"
+              >
+                a10
+              </div>
+              <span
+                class="c7n-select-selection__choice__remove"
+              >
+                <i
+                  class="icon icon-cancel"
+                />
+              </span>
+              <div
+                class="c7n-ripple-wrapper"
+              />
+            </li>
+            <li
+              class="c7n-select-selection__choice"
+              style="user-select:none;-webkit-user-select:none"
+              title="c12"
+              unselectable="on"
+            >
+              <div
+                class="c7n-select-selection__choice__content"
+              >
+                c12
+              </div>
+              <span
+                class="c7n-select-selection__choice__remove"
+              >
+                <i
+                  class="icon icon-cancel"
+                />
+              </span>
+              <div
+                class="c7n-ripple-wrapper"
+              />
+            </li>
+            <li
+              class="c7n-select-search c7n-select-search--inline"
+            >
+              <div
+                class="c7n-select-search__field__wrap"
+              >
+                <input
+                  autocomplete="off"
+                  class="c7n-select-search__field"
+                  value=""
+                />
+                <span
+                  class="c7n-select-search__field__mirror"
+                >
+                   
+                </span>
+              </div>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/select/demo/tags.md correctly 1`] = `
-<div
-  class="c7n-select c7n-select-has-label c7n-select-enabled c7n-select-allow-clear c7n-select-tags c7n-select-has-border"
-  style="width:100%"
->
+<DocumentFragment>
   <div
-    aria-autocomplete="list"
-    aria-expanded="false"
-    aria-haspopup="true"
-    class="c7n-select-selection
-            c7n-select-selection--multiple"
-    role="combobox"
+    class="c7n-select c7n-select-has-label c7n-select-enabled c7n-select-allow-clear c7n-select-tags c7n-select-has-border"
+    style="width:100%"
   >
     <div
-      class="c7n-select-selection__rendered"
-    >
-      <ul>
-        <li
-          class="c7n-select-search c7n-select-search--inline"
-        >
-          <div
-            class="c7n-select-search__field__wrap"
-          >
-            <input
-              autocomplete="off"
-              class="c7n-select-search__field"
-              value=""
-            />
-            <span
-              class="c7n-select-search__field__mirror"
-            >
-               
-            </span>
-          </div>
-        </li>
-      </ul>
-    </div>
-    <div
-      class="c7n-select-label-wrapper"
+      aria-autocomplete="list"
+      aria-expanded="false"
+      aria-haspopup="true"
+      class="c7n-select-selection
+            c7n-select-selection--multiple"
+      role="combobox"
     >
       <div
-        class="c7n-select-label"
+        class="c7n-select-selection__rendered"
       >
-        tags
+        <ul>
+          <li
+            class="c7n-select-search c7n-select-search--inline"
+          >
+            <div
+              class="c7n-select-search__field__wrap"
+            >
+              <input
+                autocomplete="off"
+                class="c7n-select-search__field"
+                value=""
+              />
+              <span
+                class="c7n-select-search__field__mirror"
+              >
+                 
+              </span>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div
+        class="c7n-select-label-wrapper"
+      >
+        <div
+          class="c7n-select-label"
+        >
+          标签用例
+        </div>
       </div>
     </div>
   </div>
-</div>
+</DocumentFragment>
 `;

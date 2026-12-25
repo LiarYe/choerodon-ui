@@ -1,6 +1,6 @@
 import React from 'react';
-import { mount, render } from 'enzyme';
 import noop from 'lodash/noop';
+import { fireEvent, render } from '../../../tests/helpers/test-utils';
 import Table from '..';
 
 describe('Table.pagination', () => {
@@ -24,56 +24,66 @@ describe('Table.pagination', () => {
     return <Table columns={columns} dataSource={data} pagination={pagination} {...props} />;
   }
 
+  function setup(initial = {}) {
+    let props = initial;
+    const view = render(createTable(props));
+    return { ...view, update: patch => {
+      props = { ...props, ...patch };
+      view.rerender(createTable(props));
+    } };
+  }
+
   function renderedNames(wrapper) {
-    return wrapper.find('TableRow').map(row => row.props().record.name);
+    return Array.from(wrapper.container.querySelectorAll('tbody tr[data-row-key]'), row => row.cells[0].textContent);
   }
 
   it('renders pagination correctly', () => {
     const wrapper = render(createTable());
-    expect(wrapper).toMatchSnapshot();
+    expect(wrapper.container.querySelector('.c7n-pagination-total-text')).toHaveTextContent('1 - 2 / 4');
+    expect(renderedNames(wrapper)).toEqual(['Jack', 'Lucy']);
   });
 
   it('should not show pager if pagination.hideOnSinglePage is true and only 1 page', () => {
-    const wrapper = mount(createTable({ pagination: { pageSize: 3, hideOnSinglePage: true } }));
-    expect(wrapper.find('.c7n-pagination')).toHaveLength(1);
-    wrapper.setProps({ pagination: { pageSize: 3, hideOnSinglePage: false } });
-    expect(wrapper.find('.c7n-pagination')).toHaveLength(1);
-    wrapper.setProps({ pagination: { pageSize: 4, hideOnSinglePage: true } });
-    expect(wrapper.find('.c7n-pagination')).toHaveLength(0);
-    wrapper.setProps({ pagination: { pageSize: 4, hideOnSinglePage: false } });
-    expect(wrapper.find('.c7n-pagination')).toHaveLength(1);
-    wrapper.setProps({ pagination: { pageSize: 5, hideOnSinglePage: true } });
-    expect(wrapper.find('.c7n-pagination')).toHaveLength(0);
-    wrapper.setProps({ pagination: { pageSize: 5, hideOnSinglePage: false } });
-    expect(wrapper.find('.c7n-pagination')).toHaveLength(1);
+    const wrapper = setup({ pagination: { pageSize: 3, hideOnSinglePage: true } });
+    expect(wrapper.container.querySelectorAll('.c7n-pagination')).toHaveLength(1);
+    wrapper.update({ pagination: { pageSize: 3, hideOnSinglePage: false } });
+    expect(wrapper.container.querySelectorAll('.c7n-pagination')).toHaveLength(1);
+    wrapper.update({ pagination: { pageSize: 4, hideOnSinglePage: true } });
+    expect(wrapper.container.querySelectorAll('.c7n-pagination')).toHaveLength(0);
+    wrapper.update({ pagination: { pageSize: 4, hideOnSinglePage: false } });
+    expect(wrapper.container.querySelectorAll('.c7n-pagination')).toHaveLength(1);
+    wrapper.update({ pagination: { pageSize: 5, hideOnSinglePage: true } });
+    expect(wrapper.container.querySelectorAll('.c7n-pagination')).toHaveLength(0);
+    wrapper.update({ pagination: { pageSize: 5, hideOnSinglePage: false } });
+    expect(wrapper.container.querySelectorAll('.c7n-pagination')).toHaveLength(1);
   });
 
   it('paginate data', () => {
-    const wrapper = mount(createTable());
+    const wrapper = setup();
 
     expect(renderedNames(wrapper)).toEqual(['Jack', 'Lucy']);
-    wrapper.find('.c7n-pagination-next').simulate('click');
+    fireEvent.click(wrapper.container.querySelector('.c7n-pagination-next'));
     expect(renderedNames(wrapper)).toEqual(['Tom', 'Jerry']);
   });
 
   it('repaginates when pageSize change', () => {
-    const wrapper = mount(createTable());
+    const wrapper = setup();
 
-    wrapper.setProps({ pagination: { pageSize: 1 } });
+    wrapper.update({ pagination: { pageSize: 1 } });
     expect(renderedNames(wrapper)).toEqual(['Jack']);
   });
 
   it('fires change event', () => {
     const handleChange = jest.fn();
     const handlePaginationChange = jest.fn();
-    const wrapper = mount(
+    const wrapper = render(
       createTable({
         pagination: { ...pagination, onChange: handlePaginationChange, onShowSizeChange: noop },
         onChange: handleChange,
       }),
     );
 
-    wrapper.find('.c7n-pagination-next').simulate('click');
+    fireEvent.click(wrapper.container.querySelector('.c7n-pagination-next'));
 
     expect(handleChange).toHaveBeenCalledWith(
       {
@@ -92,96 +102,49 @@ describe('Table.pagination', () => {
 
   // https://codepen.io/afc163/pen/dVeNoP?editors=001
   it('should have pager when change pagination from false to undefined', () => {
-    const wrapper = mount(createTable({ pagination: false }));
-    expect(wrapper.find('.c7n-pagination')).toHaveLength(0);
-    wrapper.setProps({ pagination: undefined });
-    expect(wrapper.find('.c7n-pagination')).toHaveLength(1);
-    expect(
-      wrapper
-        .find('.c7n-pagination-total-text')
-        .at(0)
-        .text(),
-    ).toEqual('1 - 4 / 4');
+    const wrapper = setup({ pagination: false });
+    expect(wrapper.container.querySelectorAll('.c7n-pagination')).toHaveLength(0);
+    wrapper.update({ pagination: undefined });
+    expect(wrapper.container.querySelectorAll('.c7n-pagination')).toHaveLength(1);
+    expect(wrapper.container.querySelector('.c7n-pagination-total-text')).toHaveTextContent('1 - 4 / 4');
   });
 
   // https://codepen.io/afc163/pen/pWVRJV?editors=001
   it('should display pagination as prop pagination change between true and false', () => {
-    const wrapper = mount(createTable());
-    expect(wrapper.find('.c7n-pagination')).toHaveLength(1);
-    expect(
-      wrapper
-        .find('.c7n-pagination-total-text')
-        .at(0)
-        .text(),
-    ).toEqual('1 - 2 / 4');
-    wrapper.setProps({ pagination: false });
-    expect(wrapper.find('.c7n-pagination')).toHaveLength(0);
-    wrapper.setProps({ pagination });
-    wrapper.update();
-    expect(wrapper.find('.c7n-pagination')).toHaveLength(1);
-    expect(
-      wrapper
-        .find('.c7n-pagination-total-text')
-        .at(0)
-        .text(),
-    ).toEqual('1 - 2 / 4');
-    wrapper.find('.c7n-pagination-next').simulate('click');
+    const wrapper = setup();
+    expect(wrapper.container.querySelectorAll('.c7n-pagination')).toHaveLength(1);
+    expect(wrapper.container.querySelector('.c7n-pagination-total-text')).toHaveTextContent('1 - 2 / 4');
+    wrapper.update({ pagination: false });
+    expect(wrapper.container.querySelectorAll('.c7n-pagination')).toHaveLength(0);
+    wrapper.update({ pagination });
+    expect(wrapper.container.querySelectorAll('.c7n-pagination')).toHaveLength(1);
+    expect(wrapper.container.querySelector('.c7n-pagination-total-text')).toHaveTextContent('1 - 2 / 4');
+    fireEvent.click(wrapper.container.querySelector('.c7n-pagination-next'));
     expect(renderedNames(wrapper)).toEqual(['Tom', 'Jerry']);
-    wrapper.setProps({ pagination: false });
-    expect(wrapper.find('.c7n-pagination')).toHaveLength(0);
-    wrapper.setProps({ pagination: true });
-    expect(wrapper.find('.c7n-pagination')).toHaveLength(1);
-    expect(
-      wrapper
-        .find('.c7n-pagination-total-text')
-        .at(0)
-        .text(),
-    ).toEqual('1 - 4 / 4'); // pageSize will be 10
+    wrapper.update({ pagination: false });
+    expect(wrapper.container.querySelectorAll('.c7n-pagination')).toHaveLength(0);
+    wrapper.update({ pagination: true });
+    expect(wrapper.container.querySelectorAll('.c7n-pagination')).toHaveLength(1);
+    expect(wrapper.container.querySelector('.c7n-pagination-total-text')).toHaveTextContent('1 - 4 / 4'); // pageSize will be 10
     expect(renderedNames(wrapper)).toEqual(['Jack', 'Lucy', 'Tom', 'Jerry']);
   });
 
   it('change to correct page when data source changes', () => {
-    const wrapper = mount(createTable({ pagination: { pageSize: 1 } }));
-    wrapper.find('.c7n-pagination-next').simulate('click');
-    wrapper.setProps({ dataSource: [data[0]] });
-    expect(
-      wrapper
-        .find('.c7n-pagination-total-text')
-        .at(0)
-        .text(),
-    ).toEqual('1 - 1 / 1');
+    const wrapper = setup({ pagination: { pageSize: 1 } });
+    fireEvent.click(wrapper.container.querySelector('.c7n-pagination-next'));
+    wrapper.update({ dataSource: [data[0]] });
+    expect(wrapper.container.querySelector('.c7n-pagination-total-text')).toHaveTextContent('1 - 1 / 1');
   });
 
   it('specify the position of pagination', () => {
-    const wrapper = mount(createTable({ pagination: { position: 'top' } }));
-    expect(wrapper.find('.c7n-spin-container').children()).toHaveLength(2);
-    expect(
-      wrapper
-        .find('.c7n-spin-container')
-        .childAt(0)
-        .find('.c7n-pagination'),
-    ).toHaveLength(1);
-    wrapper.setProps({ pagination: { position: 'bottom' } });
-    expect(wrapper.find('.c7n-spin-container').children()).toHaveLength(2);
-    expect(
-      wrapper
-        .find('.c7n-spin-container')
-        .childAt(1)
-        .find('.c7n-pagination'),
-    ).toHaveLength(1);
-    wrapper.setProps({ pagination: { position: 'both' } });
-    expect(wrapper.find('.c7n-spin-container').children()).toHaveLength(3);
-    expect(
-      wrapper
-        .find('.c7n-spin-container')
-        .childAt(0)
-        .find('.c7n-pagination'),
-    ).toHaveLength(1);
-    expect(
-      wrapper
-        .find('.c7n-spin-container')
-        .childAt(2)
-        .find('.c7n-pagination'),
-    ).toHaveLength(1);
+    const wrapper = setup({ pagination: { position: 'top' } });
+    const layout = () => Array.from(wrapper.container.querySelector('.c7n-spin-container').children)
+      .filter(child => child.matches('.c7n-pagination, .c7n-table'))
+      .map(child => child.matches('.c7n-pagination') ? 'pager' : 'table');
+    expect(layout()).toEqual(['pager', 'table']);
+    wrapper.update({ pagination: { position: 'bottom' } });
+    expect(layout()).toEqual(['table', 'pager']);
+    wrapper.update({ pagination: { position: 'both' } });
+    expect(layout()).toEqual(['pager', 'table', 'pager']);
   });
 });

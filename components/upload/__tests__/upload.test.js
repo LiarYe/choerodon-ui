@@ -1,104 +1,62 @@
-/* eslint-disable react/no-string-refs, react/prefer-es6-class */
-import React from 'react';
-import { mount } from 'enzyme';
+import React, { createRef } from 'react';
+import { act, fireEvent, render, screen, userEvent, waitFor } from '../../../tests/helpers/test-utils';
 import Upload from '..';
 
+const pickFile = container => fireEvent.change(container.querySelector('input[type="file"]'), {
+  target: { files: [new File(['content'], 'foo.png', { type: 'image/png' })] },
+});
+
 describe('Upload', () => {
-  // https://github.com/react-component/upload/issues/36
-  it('should get refs inside Upload in componentDidMount', () => {
-    let ref;
+  it('resolves refs inside Upload when the parent mounts', () => {
+    const ref = createRef();
+    const handleMount = jest.fn();
     class App extends React.Component {
       componentDidMount() {
-        ref = this.refs.input;
+        handleMount(ref.current);
       }
 
       render() {
-        return (
-          <Upload supportServerRender={false}>
-            <input ref="input" />
-          </Upload>
-        );
+        return <Upload supportServerRender={false}><input ref={ref} aria-label="Child input" /></Upload>;
       }
     }
-    mount(<App />);
-    expect(ref).toBeDefined();
+    render(<App />);
+    expect(handleMount).toHaveBeenCalledWith(screen.getByRole('textbox', { name: 'Child input' }));
   });
 
-  it('return promise in beforeUpload', () => {
-    const data = jest.fn();
-    const props = {
-      action: 'http://upload.com',
-      beforeUpload: () => new Promise(resolve => {
-        setTimeout(() => resolve('success'), 100);
-      }),
-      data,
-      onChange: ({ file }) => {
-        if (file.status !== 'uploading') {
-          expect(data).toHaveBeenCalled();
-        }
-      },
-    };
-
-    const wrapper = mount(
-      <Upload {...props}>
-        <button type="button">upload</button>
-      </Upload>,
-    );
-
-    wrapper.find('input').simulate('change', {
-      target: {
-        files: [{ filename: 'foo.png' }],
-      },
-    });
+  it('waits for beforeUpload before collecting upload data and starting a request', async () => {
+    let allowUpload;
+    const beforeUpload = jest.fn(() => new Promise(resolve => { allowUpload = resolve; }));
+    const data = jest.fn(() => ({ category: 'test' }));
+    const customRequest = jest.fn();
+    const { container } = render(<Upload beforeUpload={beforeUpload} action="/upload" data={data} customRequest={customRequest}><button type="button">Upload</button></Upload>);
+    pickFile(container);
+    await waitFor(() => expect(beforeUpload).toHaveBeenCalledWith(expect.objectContaining({ name: 'foo.png' }), expect.any(Array)));
+    expect(data).not.toHaveBeenCalled();
+    expect(customRequest).not.toHaveBeenCalled();
+    await act(async () => { allowUpload(true); });
+    await waitFor(() => expect(customRequest).toHaveBeenCalledWith(expect.objectContaining({
+      action: '/upload', data: { category: 'test' }, file: expect.objectContaining({ name: 'foo.png' }),
+    })));
   });
 
-  it('should not stop upload when return value of beforeUpload is false', done => {
+  it('keeps the selected file in the list when beforeUpload returns false without starting a request', async () => {
+    const customRequest = jest.fn();
     const data = jest.fn();
-    const props = {
-      action: 'http://upload.com',
-      beforeUpload: () => false,
-      data,
-      onChange: () => {
-        expect(data).not.toHaveBeenCalled();
-        done();
-      },
-    };
-
-    const wrapper = mount(
-      <Upload {...props}>
-        <button type="button">upload</button>
-      </Upload>,
-    );
-
-    wrapper.find('input').simulate('change', {
-      target: {
-        files: [{ filename: 'foo.png' }],
-      },
-    });
+    const onChange = jest.fn();
+    const { container } = render(<Upload data={data} onChange={onChange} beforeUpload={() => false} customRequest={customRequest}><button type="button">Upload</button></Upload>);
+    await userEvent.upload(container.querySelector('input[type="file"]'), new File(['content'], 'foo.png'));
+    expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ fileList: [expect.objectContaining({ name: 'foo.png' })] }));
+    expect(screen.getByText('foo.png')).toBeVisible();
+    expect(data).not.toHaveBeenCalled();
+    expect(customRequest).not.toHaveBeenCalled();
   });
 
-  it('should not stop upload when return value of beforeUpload is not false', done => {
+  it('uploads when beforeUpload returns undefined', async () => {
     const data = jest.fn();
-    const props = {
-      action: 'http://upload.com',
-      beforeUpload() {},
-      data,
-      onChange: () => {
-        expect(data).toHaveBeenCalled();
-        done();
-      },
-    };
-
-    const wrapper = mount(
-      <Upload {...props}>
-        <button type="button">upload</button>
-      </Upload>,
-    );
-
-    wrapper.find('input').simulate('change', {
-      target: {
-        files: [{ filename: 'foo.png' }],
-      },
-    });
+    const customRequest = jest.fn();
+    const { container } = render(<Upload action="/upload" beforeUpload={() => undefined} data={data} customRequest={customRequest}><button type="button">Upload</button></Upload>);
+    pickFile(container);
+    await waitFor(() => expect(customRequest).toHaveBeenCalledTimes(1));
+    expect(data).toHaveBeenCalledWith(expect.objectContaining({ name: 'foo.png' }));
   });
 });

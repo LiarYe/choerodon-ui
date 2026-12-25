@@ -1,7 +1,209 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components-pro/currency/demo/basic.md correctly 1`] = `
-<div>
+<DocumentFragment>
+  <div>
+    <div
+      class="c7n-row"
+      style="margin-left:-5px;margin-right:-5px"
+    >
+      <div
+        class="c7n-col-8"
+        style="padding-left:5px;padding-right:5px"
+      >
+        <span
+          class="c7n-pro-input-number-wrapper c7n-pro-input-number-border"
+        >
+          <label>
+            <input
+              autocomplete="off"
+              class="c7n-pro-input-number"
+              max="Infinity"
+              min="-Infinity"
+              type="text"
+              value="123,456.79"
+            />
+          </label>
+        </span>
+      </div>
+      <div
+        class="c7n-col-8"
+        style="padding-left:5px;padding-right:5px"
+      >
+        <span
+          class="c7n-pro-input-number-wrapper c7n-pro-input-number-border"
+        >
+          <label>
+            <input
+              autocomplete="off"
+              class="c7n-pro-input-number"
+              currency="CNY"
+              max="Infinity"
+              min="-Infinity"
+              type="text"
+              value="¥123,456.789"
+            />
+          </label>
+        </span>
+      </div>
+      <div
+        class="c7n-col-8"
+        style="padding-left:5px;padding-right:5px"
+      >
+        <span
+          class="c7n-pro-input-number-wrapper c7n-pro-input-number-border"
+        >
+          <label>
+            <input
+              autocomplete="off"
+              class="c7n-pro-input-number"
+              currency="EUR"
+              lang="de-de"
+              max="Infinity"
+              min="-Infinity"
+              type="text"
+              value="123.456,79 €"
+            />
+          </label>
+        </span>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/currency/demo/big-number.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="c7n-row"
+    style="margin-left:-8px;margin-right:-8px"
+  >
+    <div
+      class="c7n-col-24"
+      style="padding-left:8px;padding-right:8px"
+    >
+      <span
+        class="c7n-pro-input-number-wrapper c7n-pro-input-number-required c7n-pro-input-number-required-colors c7n-pro-input-number-border"
+      >
+        <label>
+          <input
+            autocomplete="off"
+            class="c7n-pro-input-number"
+            max="12345678901234567890123456"
+            min="-12345678901234567890123456"
+            name="age"
+            type="text"
+            value="US$123,456,789,012,345,678"
+          />
+          <div
+            class="c7n-pro-input-number-inner-button"
+          >
+            <div>
+              <div
+                class="c7n-pro-input-number-plus"
+              >
+                <i
+                  class="icon icon-keyboard_arrow_up"
+                />
+              </div>
+              <div
+                class="c7n-pro-input-number-minus"
+              >
+                <i
+                  class="icon icon-keyboard_arrow_down"
+                />
+              </div>
+            </div>
+          </div>
+        </label>
+      </span>
+    </div>
+    <div
+      class="c7n-col-24"
+      style="padding-left:8px;padding-right:8px"
+    >
+      <span
+        class="c7n-pro-input-number-wrapper c7n-pro-input-number-border"
+      >
+        <label>
+          <input
+            autocomplete="off"
+            class="c7n-pro-input-number"
+            currency="CNY"
+            max="1234567890"
+            min="-1234567890"
+            step="0.0000000001"
+            type="text"
+            value="¥10,000,000.0000000001"
+          />
+          <div
+            class="c7n-pro-input-number-inner-button"
+          >
+            <div>
+              <div
+                class="c7n-pro-input-number-plus"
+              >
+                <i
+                  class="icon icon-keyboard_arrow_up"
+                />
+              </div>
+              <div
+                class="c7n-pro-input-number-minus"
+              >
+                <i
+                  class="icon icon-keyboard_arrow_down"
+                />
+              </div>
+            </div>
+          </div>
+        </label>
+      </span>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/currency/demo/controlled.md correctly 1`] = `
+<DocumentFragment>
+  <span
+    class="c7n-pro-input-number-wrapper c7n-pro-input-number-border"
+  >
+    <label>
+      <input
+        autocomplete="off"
+        class="c7n-pro-input-number"
+        max="Infinity"
+        min="-Infinity"
+        type="text"
+        value="100.00"
+      />
+    </label>
+  </span>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/currency/demo/dataset.md correctly 1`] = `
+<DocumentFragment>
+  <span
+    class="c7n-pro-input-number-wrapper c7n-pro-input-number-required c7n-pro-input-number-required-colors c7n-pro-input-number-border"
+  >
+    <label>
+      <input
+        autocomplete="off"
+        class="c7n-pro-input-number"
+        max="Infinity"
+        min="-Infinity"
+        name="money"
+        type="text"
+        value="US$100,000,000,000,000.00"
+      />
+    </label>
+  </span>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/currency/demo/precision.md correctly 1`] = `
+<DocumentFragment>
   <div
     class="c7n-row"
     style="margin-left:-5px;margin-right:-5px"
@@ -11,122 +213,41 @@ exports[`renders ./components-pro/currency/demo/basic.md correctly 1`] = `
       style="padding-left:5px;padding-right:5px"
     >
       <span
-        class="c7n-pro-input-number-wrapper"
+        class="c7n-pro-input-number-wrapper c7n-pro-input-number-border"
       >
         <label>
           <input
             autocomplete="off"
             class="c7n-pro-input-number"
+            max="100"
+            min="0"
+            name="precision"
             type="text"
-            value="10,000.00"
+            value="4"
           />
         </label>
       </span>
-      <span />
     </div>
     <div
       class="c7n-col-12"
       style="padding-left:5px;padding-right:5px"
     >
       <span
-        class="c7n-pro-input-number-wrapper"
+        class="c7n-pro-input-number-wrapper c7n-pro-input-number-required c7n-pro-input-number-required-colors c7n-pro-input-number-border"
       >
         <label>
           <input
             autocomplete="off"
             class="c7n-pro-input-number"
-            currency="CNY"
+            max="Infinity"
+            min="-Infinity"
+            name="money"
             type="text"
-            value="CN¥10,000.00"
+            value="1000000.1230"
           />
         </label>
       </span>
-      <span />
     </div>
   </div>
-</div>
-`;
-
-exports[`renders ./components-pro/currency/demo/controlled.md correctly 1`] = `
-Array [
-  <span
-    class="c7n-pro-input-number-wrapper"
-  >
-    <label>
-      <input
-        autocomplete="off"
-        class="c7n-pro-input-number"
-        type="text"
-        value="100.00"
-      />
-    </label>
-  </span>,
-  <span />,
-]
-`;
-
-exports[`renders ./components-pro/currency/demo/dataset.md correctly 1`] = `
-Array [
-  <span
-    class="c7n-pro-input-number-wrapper c7n-pro-input-number-required"
-  >
-    <label>
-      <input
-        autocomplete="off"
-        class="c7n-pro-input-number"
-        name="money"
-        type="text"
-        value="$100,000,000,000,000.00"
-      />
-    </label>
-  </span>,
-  <span />,
-]
-`;
-
-exports[`renders ./components-pro/currency/demo/precision.md correctly 1`] = `
-<div
-  class="c7n-row"
-  style="margin-left:-5px;margin-right:-5px"
->
-  <div
-    class="c7n-col-12"
-    style="padding-left:5px;padding-right:5px"
-  >
-    <span
-      class="c7n-pro-input-number-wrapper"
-    >
-      <label>
-        <input
-          autocomplete="off"
-          class="c7n-pro-input-number"
-          name="precision"
-          placeholder="精度"
-          type="text"
-          value="4"
-        />
-      </label>
-    </span>
-    <span />
-  </div>
-  <div
-    class="c7n-col-12"
-    style="padding-left:5px;padding-right:5px"
-  >
-    <span
-      class="c7n-pro-input-number-wrapper c7n-pro-input-number-required"
-    >
-      <label>
-        <input
-          autocomplete="off"
-          class="c7n-pro-input-number"
-          name="money"
-          type="text"
-          value="1000000.1230"
-        />
-      </label>
-    </span>
-    <span />
-  </div>
-</div>
+</DocumentFragment>
 `;

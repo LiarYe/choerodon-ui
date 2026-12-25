@@ -1,14 +1,20 @@
 import React from 'react';
-import { mount } from 'enzyme';
+import { render } from '../../../tests/helpers/test-utils';
 import Badge from '../index';
 
 describe('Badge', () => {
-  test('badge dot not scaling count > 9', () => {
-    const badge = mount(<Badge count={10} dot />);
-    expect(badge.find('.c7n-card-multiple-words').length).toBe(0);
+  test('renders a dot instead of an overflow count', () => {
+    const { container } = render(<Badge count={10} dot />);
+
+    expect(container.querySelector('.c7n-badge-dot')).toBeInTheDocument();
+    expect(container.querySelector('.c7n-badge-multiple-words')).not.toBeInTheDocument();
+    expect(container).not.toHaveTextContent('10');
   });
-  test('badge dot not showing count == 0', () => {
-    const badge = mount(<Badge count={0} dot />);
-    expect(badge.find('.c7n-badge-dot').length).toBe(0);
+
+  test('does not show a dot when the count is zero', () => {
+    const { container } = render(<Badge count={0} dot />);
+
+    expect(container.querySelector('.c7n-badge-dot')).not.toBeInTheDocument();
+    expect(container).not.toHaveTextContent('0');
   });
 });

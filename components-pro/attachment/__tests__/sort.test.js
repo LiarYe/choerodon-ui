@@ -1,8 +1,7 @@
-import React from 'react';
-import { mount } from 'enzyme';
+import React, { createRef } from 'react';
+import { act, render } from '../../../tests/helpers/test-utils';
 import { computed, observable, observe, runInAction } from 'mobx';
 import Attachment from '../Attachment';
-import AttachmentList from '../AttachmentList';
 import AttachmentFile from '../../data-set/AttachmentFile';
 import { sortAttachments } from '../utils';
 
@@ -67,25 +66,26 @@ describe('Attachment derived sorting', () => {
   it('renders and updates observable attachments without reordering their source', () => {
     const files = createFiles();
     const onAttachmentsChange = jest.fn();
-    const wrapper = mount(<Attachment value="files" attachments={files} readOnly sortable={false} onAttachmentsChange={onAttachmentsChange} />);
-    try {
-      const instance = wrapper.instance();
+    const ref = createRef();
+    const { container } = render(<Attachment ref={ref} value="files" attachments={files} readOnly sortable={false} showSize={false} onAttachmentsChange={onAttachmentsChange} />);
+    const fileNames = () => Array.from(container.querySelectorAll('[data-rfd-draggable-id] [class$="-title"]'), title => title.textContent);
+    const instance = ref.current;
+    act(() => {
       instance.attachments = observable.array(files);
-      onAttachmentsChange.mockClear();
-      const source = instance.attachments;
-      instance.handleSort({ type: 'name', order: 'asc' });
-      wrapper.update();
-      expect(wrapper.find(AttachmentList).prop('attachments').map(file => file.uid)).toEqual(['a', 'b', 'c']);
-      expect(instance.attachments).toBe(source);
-      expect(source.slice()).toEqual(files);
-      runInAction(() => { files[0].name = 'z.txt'; });
-      wrapper.update();
-      expect(wrapper.find(AttachmentList).prop('attachments').map(file => file.uid)).toEqual(['a', 'c', 'b']);
-      expect(instance.attachments).toBe(source);
-      expect(source.slice()).toEqual(files);
-      expect(onAttachmentsChange).not.toHaveBeenCalled();
-    } finally {
-      wrapper.unmount();
-    }
+    });
+    onAttachmentsChange.mockClear();
+    const source = instance.attachments;
+    act(() => instance.handleSort({ type: 'name', order: 'asc' }));
+    expect(fileNames()).toEqual(['a.txt', 'b.txt', 'c.txt']);
+    expect(instance.attachments).toBe(source);
+    expect(source.slice()).toEqual(files);
+    act(() => runInAction(() => {
+      files[0].name = 'z.txt';
+      files[0].filename = 'z';
+    }));
+    expect(fileNames()).toEqual(['a.txt', 'c.txt', 'z.txt']);
+    expect(instance.attachments).toBe(source);
+    expect(source.slice()).toEqual(files);
+    expect(onAttachmentsChange).not.toHaveBeenCalled();
   });
 });

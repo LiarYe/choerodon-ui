@@ -1,456 +1,713 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components/collapse/demo/accordion.md correctly 1`] = `
-<div
-  class="c7n-collapse c7n-collapse-trigger c7n-collapse-icon-position-left"
-  role="tablist"
->
+<DocumentFragment>
   <div
-    class="c7n-collapse-item"
+    class="c7n-collapse c7n-collapse-trigger c7n-collapse-icon-position-left"
+    role="tablist"
   >
     <div
-      aria-expanded="false"
-      class="c7n-collapse-header"
-      role="button"
-      tabindex="0"
+      class="c7n-collapse-item"
+      tabindex="-1"
     >
-      <i
-        class="c7n-collapse-expand-icon c7n-collapse-collapsed"
-      />
-      This is panel header 1
+      <div
+        aria-expanded="false"
+        class="c7n-collapse-header"
+        role="tab"
+        tabindex="0"
+      >
+        <span
+          class="c7n-collapse-expand-icon-wrapper"
+        >
+          <i
+            class="c7n-collapse-expand-icon c7n-collapse-collapsed"
+          />
+        </span>
+        This is panel header 1
+      </div>
     </div>
-  </div>
-  <div
-    class="c7n-collapse-item"
-  >
     <div
-      aria-expanded="false"
-      class="c7n-collapse-header"
-      role="button"
-      tabindex="0"
+      class="c7n-collapse-item"
+      tabindex="-1"
     >
-      <i
-        class="c7n-collapse-expand-icon c7n-collapse-collapsed"
-      />
-      This is panel header 2
+      <div
+        aria-expanded="false"
+        class="c7n-collapse-header"
+        role="tab"
+        tabindex="0"
+      >
+        <span
+          class="c7n-collapse-expand-icon-wrapper"
+        >
+          <i
+            class="c7n-collapse-expand-icon c7n-collapse-collapsed"
+          />
+        </span>
+        This is panel header 2
+      </div>
     </div>
-  </div>
-  <div
-    class="c7n-collapse-item"
-  >
     <div
-      aria-expanded="false"
-      class="c7n-collapse-header"
-      role="button"
-      tabindex="0"
+      class="c7n-collapse-item"
+      tabindex="-1"
     >
-      <i
-        class="c7n-collapse-expand-icon c7n-collapse-collapsed"
-      />
-      This is panel header 3
+      <div
+        aria-expanded="false"
+        class="c7n-collapse-header"
+        role="tab"
+        tabindex="0"
+      >
+        <span
+          class="c7n-collapse-expand-icon-wrapper"
+        >
+          <i
+            class="c7n-collapse-expand-icon c7n-collapse-collapsed"
+          />
+        </span>
+        This is panel header 3
+      </div>
     </div>
   </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/collapse/demo/basic.md correctly 1`] = `
-<div
-  class="c7n-collapse c7n-collapse-trigger c7n-collapse-icon-position-left"
->
+<DocumentFragment>
   <div
-    class="c7n-collapse-item c7n-collapse-item-active"
+    class="c7n-collapse c7n-collapse-trigger c7n-collapse-icon-position-left"
   >
     <div
-      aria-expanded="true"
-      class="c7n-collapse-header"
-      role="button"
-      tabindex="0"
-    >
-      <i
-        class="c7n-collapse-expand-icon c7n-collapse-expanded"
-      />
-      This is panel header 1
-    </div>
-    <div
-      class="c7n-collapse-content c7n-collapse-content-active"
-      role="tabpanel"
+      class="c7n-collapse-item c7n-collapse-item-active"
+      tabindex="-1"
     >
       <div
-        class="c7n-collapse-content-box"
+        aria-expanded="true"
+        class="c7n-collapse-header"
+        role="button"
+        tabindex="0"
       >
-        <p>
-          
+        <span
+          class="c7n-collapse-expand-icon-wrapper"
+        >
+          <i
+            class="c7n-collapse-expand-icon c7n-collapse-expanded"
+          />
+        </span>
+        This is panel header 1
+      </div>
+      <div
+        class="c7n-collapse-content c7n-collapse-content-active"
+      >
+        <div
+          class="c7n-collapse-content-box"
+        >
+          <p>
+            
   A dog is a type of domesticated animal.
   Known for its loyalty and faithfulness,
   it can be found as a welcome guest in many households across the world.
 
-        </p>
+          </p>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-collapse-item"
+      tabindex="-1"
+    >
+      <div
+        aria-expanded="false"
+        class="c7n-collapse-header"
+        role="button"
+        tabindex="0"
+      >
+        <span
+          class="c7n-collapse-expand-icon-wrapper"
+        >
+          <i
+            class="c7n-collapse-expand-icon c7n-collapse-collapsed"
+          />
+        </span>
+        This is panel header 2
+      </div>
+    </div>
+    <div
+      class="c7n-collapse-item c7n-collapse-item-disabled"
+      tabindex="-1"
+    >
+      <div
+        aria-expanded="false"
+        class="c7n-collapse-header"
+        role="button"
+        tabindex="-1"
+      >
+        <span
+          class="c7n-collapse-expand-icon-wrapper"
+        >
+          <i
+            class="c7n-collapse-expand-icon c7n-collapse-collapsed"
+          />
+        </span>
+        This is panel header 3
       </div>
     </div>
   </div>
-  <div
-    class="c7n-collapse-item"
-  >
-    <div
-      aria-expanded="false"
-      class="c7n-collapse-header"
-      role="button"
-      tabindex="0"
-    >
-      <i
-        class="c7n-collapse-expand-icon c7n-collapse-collapsed"
-      />
-      This is panel header 2
-    </div>
-  </div>
-  <div
-    class="c7n-collapse-item c7n-collapse-item-disabled"
-  >
-    <div
-      aria-expanded="false"
-      class="c7n-collapse-header"
-      role="button"
-      tabindex="-1"
-    >
-      <i
-        class="c7n-collapse-expand-icon c7n-collapse-collapsed"
-      />
-      This is panel header 3
-    </div>
-  </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/collapse/demo/borderless.md correctly 1`] = `
-<div
-  class="c7n-collapse c7n-collapse-borderless c7n-collapse-trigger c7n-collapse-icon-position-left"
->
+<DocumentFragment>
   <div
-    class="c7n-collapse-item c7n-collapse-item-active"
+    class="c7n-collapse c7n-collapse-borderless c7n-collapse-trigger c7n-collapse-icon-position-left"
   >
     <div
-      aria-expanded="true"
-      class="c7n-collapse-header"
-      role="button"
-      tabindex="0"
-    >
-      <i
-        class="c7n-collapse-expand-icon c7n-collapse-expanded"
-      />
-      This is panel header 1
-    </div>
-    <div
-      class="c7n-collapse-content c7n-collapse-content-active"
-      role="tabpanel"
+      class="c7n-collapse-item c7n-collapse-item-active"
+      tabindex="-1"
     >
       <div
-        class="c7n-collapse-content-box"
+        aria-expanded="true"
+        class="c7n-collapse-header"
+        role="button"
+        tabindex="0"
       >
-        <p
-          style="padding-left:24px"
+        <span
+          class="c7n-collapse-expand-icon-wrapper"
         >
-          A dog is a type of domesticated animal. Known for its loyalty and faithfulness, it can be found as a welcome guest in many households across the world.
-        </p>
+          <i
+            class="c7n-collapse-expand-icon c7n-collapse-expanded"
+          />
+        </span>
+        This is panel header 1
+      </div>
+      <div
+        class="c7n-collapse-content c7n-collapse-content-active"
+      >
+        <div
+          class="c7n-collapse-content-box"
+        >
+          <p
+            style="padding-left:24px"
+          >
+            A dog is a type of domesticated animal. Known for its loyalty and faithfulness, it can be found as a welcome guest in many households across the world.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-collapse-item"
+      tabindex="-1"
+    >
+      <div
+        aria-expanded="false"
+        class="c7n-collapse-header"
+        role="button"
+        tabindex="0"
+      >
+        <span
+          class="c7n-collapse-expand-icon-wrapper"
+        >
+          <i
+            class="c7n-collapse-expand-icon c7n-collapse-collapsed"
+          />
+        </span>
+        This is panel header 2
+      </div>
+    </div>
+    <div
+      class="c7n-collapse-item"
+      tabindex="-1"
+    >
+      <div
+        aria-expanded="false"
+        class="c7n-collapse-header"
+        role="button"
+        tabindex="0"
+      >
+        <span
+          class="c7n-collapse-expand-icon-wrapper"
+        >
+          <i
+            class="c7n-collapse-expand-icon c7n-collapse-collapsed"
+          />
+        </span>
+        This is panel header 3
       </div>
     </div>
   </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/collapse/demo/collapsible.md correctly 1`] = `
+<DocumentFragment>
   <div
-    class="c7n-collapse-item"
+    class="c7n-collapse c7n-collapse-trigger c7n-collapse-icon-position-left"
   >
     <div
-      aria-expanded="false"
-      class="c7n-collapse-header"
-      role="button"
-      tabindex="0"
+      class="c7n-collapse-item"
+      tabindex="-1"
     >
-      <i
-        class="c7n-collapse-expand-icon c7n-collapse-collapsed"
-      />
-      This is panel header 2
+      <div
+        aria-expanded="false"
+        class="c7n-collapse-header"
+        role="button"
+        tabindex="0"
+      >
+        <span
+          class="c7n-collapse-expand-icon-wrapper"
+        >
+          <i
+            class="c7n-collapse-expand-icon c7n-collapse-collapsed"
+          />
+        </span>
+        This panel can't be collapsed
+      </div>
     </div>
   </div>
+  <br />
   <div
-    class="c7n-collapse-item"
+    class="c7n-collapse c7n-collapse-trigger c7n-collapse-icon-position-left"
   >
     <div
-      aria-expanded="false"
-      class="c7n-collapse-header"
-      role="button"
-      tabindex="0"
+      class="c7n-collapse-item c7n-collapse-item-disabled"
+      tabindex="-1"
     >
-      <i
-        class="c7n-collapse-expand-icon c7n-collapse-collapsed"
-      />
-      This is panel header 3
+      <div
+        aria-expanded="false"
+        class="c7n-collapse-header"
+        role="button"
+        tabindex="-1"
+      >
+        <span
+          class="c7n-collapse-expand-icon-wrapper"
+        >
+          <i
+            class="c7n-collapse-expand-icon c7n-collapse-collapsed"
+          />
+        </span>
+        This panel can't be collapsed
+      </div>
     </div>
   </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/collapse/demo/custom.md correctly 1`] = `
-<div
-  class="c7n-collapse c7n-collapse-borderless c7n-collapse-trigger c7n-collapse-icon-position-left"
->
+<DocumentFragment>
   <div
-    class="c7n-collapse-item c7n-collapse-item-active"
-    style="background:#f7f7f7;border-radius:4px;margin-bottom:24px;border:0;overflow:hidden"
+    class="c7n-collapse c7n-collapse-borderless c7n-collapse-trigger c7n-collapse-icon-position-left"
   >
     <div
-      aria-expanded="true"
-      class="c7n-collapse-header"
-      role="button"
-      tabindex="0"
-    >
-      <i
-        class="c7n-collapse-expand-icon c7n-collapse-expanded"
-      />
-      This is panel header 1
-    </div>
-    <div
-      class="c7n-collapse-content c7n-collapse-content-active"
-      role="tabpanel"
+      class="c7n-collapse-item c7n-collapse-item-active"
+      style="background:#f7f7f7;border-radius:4px;margin-bottom:24px;border:0;overflow:hidden"
+      tabindex="-1"
     >
       <div
-        class="c7n-collapse-content-box"
+        aria-expanded="true"
+        class="c7n-collapse-header"
+        role="button"
+        tabindex="0"
       >
-        <p>
-          
+        <span
+          class="c7n-collapse-expand-icon-wrapper"
+        >
+          <i
+            class="c7n-collapse-expand-icon c7n-collapse-expanded"
+          />
+        </span>
+        This is panel header 1
+      </div>
+      <div
+        class="c7n-collapse-content c7n-collapse-content-active"
+      >
+        <div
+          class="c7n-collapse-content-box"
+        >
+          <p>
+            
   A dog is a type of domesticated animal.
   Known for its loyalty and faithfulness,
   it can be found as a welcome guest in many households across the world.
 
-        </p>
+          </p>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-collapse-item"
+      style="background:#f7f7f7;border-radius:4px;margin-bottom:24px;border:0;overflow:hidden"
+      tabindex="-1"
+    >
+      <div
+        aria-expanded="false"
+        class="c7n-collapse-header"
+        role="button"
+        tabindex="0"
+      >
+        <span
+          class="c7n-collapse-expand-icon-wrapper"
+        >
+          <i
+            class="c7n-collapse-expand-icon c7n-collapse-collapsed"
+          />
+        </span>
+        This is panel header 2
+      </div>
+    </div>
+    <div
+      class="c7n-collapse-item"
+      style="background:#f7f7f7;border-radius:4px;margin-bottom:24px;border:0;overflow:hidden"
+      tabindex="-1"
+    >
+      <div
+        aria-expanded="false"
+        class="c7n-collapse-header"
+        role="button"
+        tabindex="0"
+      >
+        <span
+          class="c7n-collapse-expand-icon-wrapper"
+        >
+          <i
+            class="c7n-collapse-expand-icon c7n-collapse-collapsed"
+          />
+        </span>
+        This is panel header 3
       </div>
     </div>
   </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/collapse/demo/dataset.md correctly 1`] = `
+<DocumentFragment>
+  <button
+    class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
+    type="button"
+  >
+    <span>
+      <span>
+        validate
+      </span>
+    </span>
+    <div
+      class="c7n-ripple-wrapper"
+    />
+  </button>
   <div
-    class="c7n-collapse-item"
-    style="background:#f7f7f7;border-radius:4px;margin-bottom:24px;border:0;overflow:hidden"
+    class="c7n-collapse c7n-collapse-trigger c7n-collapse-icon-position-left"
   >
     <div
-      aria-expanded="false"
-      class="c7n-collapse-header"
-      role="button"
-      tabindex="0"
+      class="c7n-collapse-item"
+      tabindex="-1"
     >
-      <i
-        class="c7n-collapse-expand-icon c7n-collapse-collapsed"
-      />
-      This is panel header 2
+      <div
+        aria-expanded="false"
+        class="c7n-collapse-header"
+        role="button"
+        tabindex="0"
+      >
+        <span
+          class="c7n-collapse-expand-icon-wrapper"
+        >
+          <i
+            class="c7n-collapse-expand-icon c7n-collapse-collapsed"
+          />
+        </span>
+        Auto expand by dataSet
+      </div>
     </div>
-  </div>
-  <div
-    class="c7n-collapse-item"
-    style="background:#f7f7f7;border-radius:4px;margin-bottom:24px;border:0;overflow:hidden"
-  >
     <div
-      aria-expanded="false"
-      class="c7n-collapse-header"
-      role="button"
-      tabindex="0"
+      class="c7n-collapse-item"
+      tabindex="-1"
     >
-      <i
-        class="c7n-collapse-expand-icon c7n-collapse-collapsed"
-      />
-      This is panel header 3
+      <div
+        aria-expanded="false"
+        class="c7n-collapse-header"
+        role="button"
+        tabindex="0"
+      >
+        <span
+          class="c7n-collapse-expand-icon-wrapper"
+        >
+          <i
+            class="c7n-collapse-expand-icon c7n-collapse-collapsed"
+          />
+        </span>
+        Auto expand by context but need forceRender
+      </div>
+      <div
+        class="c7n-collapse-content c7n-collapse-content-inactive"
+      >
+        <div
+          class="c7n-collapse-content-box"
+        >
+          <form
+            class="c7n-pro-form-wrapper c7n-pro-form c7n-pro-form-horizontal c7n-pro-form-single"
+            name="form-1"
+            novalidate=""
+          >
+            <table
+              class=""
+            >
+              <colgroup>
+                <col
+                  style="width:1rem"
+                />
+                <col />
+              </colgroup>
+              <tbody>
+                <tr>
+                  <td
+                    class="c7n-pro-field-label c7n-pro-field-label-right c7n-pro-field-required c7n-pro-field-label-required-mark-left"
+                    rowspan="1"
+                  >
+                    <label>
+                      <span>
+                        姓名
+                      </span>
+                    </label>
+                  </td>
+                  <td
+                    colspan="1"
+                    rowspan="1"
+                  >
+                    <div
+                      class="c7n-pro-field-wrapper"
+                    >
+                      <span
+                        class="c7n-pro-input-wrapper c7n-pro-field c7n-pro-input-required c7n-pro-input-required-colors c7n-pro-input-empty c7n-pro-input-border"
+                      >
+                        <label>
+                          <input
+                            autocomplete="off"
+                            class="c7n-pro-input"
+                            name="name"
+                            type="text"
+                            value=""
+                          />
+                        </label>
+                      </span>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-collapse-item c7n-collapse-item-disabled"
+      tabindex="-1"
+    >
+      <div
+        aria-expanded="false"
+        class="c7n-collapse-header"
+        role="button"
+        tabindex="-1"
+      >
+        <span
+          class="c7n-collapse-expand-icon-wrapper"
+        >
+          <i
+            class="c7n-collapse-expand-icon c7n-collapse-collapsed"
+          />
+        </span>
+        Disabled will not auto expand
+      </div>
     </div>
   </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/collapse/demo/expandIcon.md correctly 1`] = `
-<div
-  class="c7n-collapse c7n-collapse-icon-position-right"
->
+<DocumentFragment>
   <div
-    class="c7n-collapse-item c7n-collapse-item-active"
+    class="c7n-collapse c7n-collapse-icon-position-right"
   >
     <div
-      aria-expanded="true"
-      class="c7n-collapse-header"
-      role="button"
-      tabindex="0"
-    >
-      <span
-        class="c7n-collapse-expand-icon-wrapper"
-      >
-        <span
-          class="c7n-collapse-expand-text"
-        >
-          Fold
-        </span>
-        <i
-          class="c7n-collapse-expand-icon c7n-collapse-expanded"
-        />
-      </span>
-      This is panel header 1
-    </div>
-    <div
-      class="c7n-collapse-content c7n-collapse-content-active"
-      role="tabpanel"
+      class="c7n-collapse-item c7n-collapse-item-active"
+      tabindex="-1"
     >
       <div
-        class="c7n-collapse-content-box"
+        aria-expanded="true"
+        class="c7n-collapse-header c7n-collapse-item-expand-renderer"
+        role="button"
+        tabindex="0"
       >
-        <p>
-          
+        <span
+          class="c7n-collapse-expand-icon-wrapper"
+        >
+          <span
+            class="c7n-collapse-expand-text"
+            style="min-width:0.52rem"
+          >
+            Fold
+          </span>
+          <i
+            class="c7n-collapse-expand-icon c7n-collapse-expanded"
+          />
+        </span>
+        This is panel header 1
+      </div>
+      <div
+        class="c7n-collapse-content c7n-collapse-content-active"
+      >
+        <div
+          class="c7n-collapse-content-box"
+        >
+          <p>
+            
   A dog is a type of domesticated animal.
   Known for its loyalty and faithfulness,
   it can be found as a welcome guest in many households across the world.
 
-        </p>
+          </p>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-collapse-item"
+      tabindex="-1"
+    >
+      <div
+        aria-expanded="false"
+        class="c7n-collapse-header c7n-collapse-item-expand-renderer"
+        role="button"
+        tabindex="0"
+      >
+        <span
+          class="c7n-collapse-expand-icon-wrapper"
+        >
+          <span
+            class="c7n-collapse-expand-text"
+            style="min-width:0.52rem"
+          >
+            Unfold
+          </span>
+          <i
+            class="c7n-collapse-expand-icon c7n-collapse-collapsed"
+          />
+        </span>
+        This is panel header 2
+      </div>
+    </div>
+    <div
+      class="c7n-collapse-item c7n-collapse-item-disabled"
+      tabindex="-1"
+    >
+      <div
+        aria-expanded="false"
+        class="c7n-collapse-header c7n-collapse-item-expand-renderer"
+        role="button"
+        tabindex="-1"
+      >
+        <span
+          class="c7n-collapse-expand-icon-wrapper"
+        >
+          <span
+            class="c7n-collapse-expand-text"
+            style="min-width:0.52rem"
+          >
+            Unfold
+          </span>
+          <i
+            class="c7n-collapse-expand-icon c7n-collapse-collapsed"
+          />
+        </span>
+        This is panel header 3
       </div>
     </div>
   </div>
-  <div
-    class="c7n-collapse-item"
-  >
-    <div
-      aria-expanded="false"
-      class="c7n-collapse-header"
-      role="button"
-      tabindex="0"
-    >
-      <span
-        class="c7n-collapse-expand-icon-wrapper"
-      >
-        <span
-          class="c7n-collapse-expand-text"
-        >
-          Unfold
-        </span>
-        <i
-          class="c7n-collapse-expand-icon c7n-collapse-collapsed"
-        />
-      </span>
-      This is panel header 2
-    </div>
-  </div>
-  <div
-    class="c7n-collapse-item c7n-collapse-item-disabled"
-  >
-    <div
-      aria-expanded="false"
-      class="c7n-collapse-header"
-      role="button"
-      tabindex="-1"
-    >
-      <span
-        class="c7n-collapse-expand-icon-wrapper"
-      >
-        <span
-          class="c7n-collapse-expand-text"
-        >
-          Unfold
-        </span>
-        <i
-          class="c7n-collapse-expand-icon c7n-collapse-collapsed"
-        />
-      </span>
-      This is panel header 3
-    </div>
-  </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/collapse/demo/mix.md correctly 1`] = `
-<div
-  class="c7n-collapse c7n-collapse-trigger c7n-collapse-icon-position-left"
->
+<DocumentFragment>
   <div
-    class="c7n-collapse-item"
+    class="c7n-collapse c7n-collapse-trigger c7n-collapse-icon-position-left"
   >
     <div
-      aria-expanded="false"
-      class="c7n-collapse-header"
-      role="button"
-      tabindex="0"
-    >
-      <i
-        class="c7n-collapse-expand-icon c7n-collapse-collapsed"
-      />
-      This is panel header 1
-    </div>
-  </div>
-  <div
-    class="c7n-collapse-item"
-  >
-    <div
-      aria-expanded="false"
-      class="c7n-collapse-header"
-      role="button"
-      tabindex="0"
-    >
-      <i
-        class="c7n-collapse-expand-icon c7n-collapse-collapsed"
-      />
-      This is panel header 2
-    </div>
-  </div>
-  <div
-    class="c7n-collapse-item"
-  >
-    <div
-      aria-expanded="false"
-      class="c7n-collapse-header"
-      role="button"
-      tabindex="0"
-    >
-      <i
-        class="c7n-collapse-expand-icon c7n-collapse-collapsed"
-      />
-      This is panel header 3
-    </div>
-  </div>
-</div>
-`;
-
-exports[`renders ./components/collapse/demo/noarrow.md correctly 1`] = `
-<div
-  class="c7n-collapse c7n-collapse-trigger c7n-collapse-icon-position-left"
->
-  <div
-    class="c7n-collapse-item c7n-collapse-item-active"
-  >
-    <div
-      aria-expanded="true"
-      class="c7n-collapse-header"
-      role="button"
-      tabindex="0"
-    >
-      <i
-        class="c7n-collapse-expand-icon c7n-collapse-expanded"
-      />
-      This is panel header with arrow icon
-    </div>
-    <div
-      class="c7n-collapse-content c7n-collapse-content-active"
-      role="tabpanel"
+      class="c7n-collapse-item"
+      tabindex="-1"
     >
       <div
-        class="c7n-collapse-content-box"
+        aria-expanded="false"
+        class="c7n-collapse-header"
+        role="button"
+        tabindex="0"
       >
-        <p>
-          
-  A dog is a type of domesticated animal.
-  Known for its loyalty and faithfulness,
-  it can be found as a welcome guest in many households across the world.
-
-        </p>
+        <span
+          class="c7n-collapse-expand-icon-wrapper"
+        >
+          <i
+            class="c7n-collapse-expand-icon c7n-collapse-collapsed"
+          />
+        </span>
+        This is panel header 1
+      </div>
+    </div>
+    <div
+      class="c7n-collapse-item"
+      tabindex="-1"
+    >
+      <div
+        aria-expanded="false"
+        class="c7n-collapse-header"
+        role="button"
+        tabindex="0"
+      >
+        <span
+          class="c7n-collapse-expand-icon-wrapper"
+        >
+          <i
+            class="c7n-collapse-expand-icon c7n-collapse-collapsed"
+          />
+        </span>
+        This is panel header 2
+      </div>
+    </div>
+    <div
+      class="c7n-collapse-item"
+      tabindex="-1"
+    >
+      <div
+        aria-expanded="false"
+        class="c7n-collapse-header"
+        role="button"
+        tabindex="0"
+      >
+        <span
+          class="c7n-collapse-expand-icon-wrapper"
+        >
+          <i
+            class="c7n-collapse-expand-icon c7n-collapse-collapsed"
+          />
+        </span>
+        This is panel header 3
       </div>
     </div>
   </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/collapse/demo/noarrow.md correctly 1`] = `
+<DocumentFragment>
   <div
-    class="c7n-collapse-item c7n-collapse-no-arrow"
+    class="c7n-collapse c7n-collapse-trigger c7n-collapse-icon-position-left"
   >
     <div
-      aria-expanded="false"
-      class="c7n-collapse-header"
-      role="button"
-      tabindex="0"
+      class="c7n-collapse-item c7n-collapse-no-arrow"
+      tabindex="-1"
     >
-      This is panel header with no arrow icon
+      <div
+        aria-expanded="false"
+        class="c7n-collapse-header"
+        role="button"
+        tabindex="0"
+      >
+        This is panel header with no arrow icon
+      </div>
     </div>
   </div>
-</div>
+</DocumentFragment>
 `;

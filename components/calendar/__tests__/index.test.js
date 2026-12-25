@@ -1,140 +1,88 @@
 import React from 'react';
 import Moment from 'moment';
-import { mount } from 'enzyme';
+import { fireEvent, render, screen, within } from '../../../tests/helpers/test-utils';
 import Calendar from '..';
 
+const february = () => Moment('2018-02-02').locale('en');
+const range = end => [february(), Moment(end).locale('en')];
+
 describe('Calendar', () => {
-  it('Calendar should be selectable', () => {
+  it('selects the requested day and reports a Moment', () => {
     const onSelect = jest.fn();
-    const wrapper = mount(<Calendar onSelect={onSelect} />);
-    wrapper
-      .find('.c7n-fullcalendar-cell')
-      .at(0)
-      .simulate('click');
-    expect(onSelect).toHaveBeenCalledWith(expect.anything());
-    const value = onSelect.mock.calls[0][0];
+    render(<Calendar defaultValue={february()} onSelect={onSelect} />);
+    fireEvent.click(screen.getByTitle('February 3, 2018'));
+    const [[value]] = onSelect.mock.calls;
     expect(Moment.isMoment(value)).toBe(true);
+    expect(value.format('YYYY-MM-DD')).toBe('2018-02-03');
   });
 
-  it('only Valid range should be selectable', () => {
+  it('only allows selection within the date range, including both ends', () => {
     const onSelect = jest.fn();
-    const validRange = [Moment('2018-02-02'), Moment('2018-02-18')];
-    const wrapper = mount(
-      <Calendar onSelect={onSelect} validRange={validRange} defaultValue={Moment('2018-02-02')} />,
-    );
-    wrapper
-      .find('[title="February 1, 2018"]')
-      .at(0)
-      .simulate('click');
-    wrapper
-      .find('[title="February 2, 2018"]')
-      .at(0)
-      .simulate('click');
-    expect(onSelect.mock.calls.length).toBe(1);
+    render(<Calendar onSelect={onSelect} validRange={range('2018-02-18')} defaultValue={february()} />);
+    const classes = 'c7n-fullcalendar-disabled-cell';
+    ['February 1, 2018', 'February 20, 2018'].forEach(day => {
+      const cell = screen.getByTitle(day);
+      expect(cell).toHaveClass(classes);
+      fireEvent.click(cell);
+    });
+    expect(onSelect).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByTitle('February 2, 2018'));
+    fireEvent.click(screen.getByTitle('February 18, 2018'));
+    expect(onSelect.mock.calls.map(([value]) => value.format('YYYY-MM-DD'))).toEqual(['2018-02-02', '2018-02-18']);
   });
 
-  it('dates other than in valid range should be disabled', () => {
+  it('combines the valid range with a custom disabledDate predicate', () => {
+    render(<Calendar validRange={range('2018-02-18')} defaultValue={february()} disabledDate={date => date.date() === 8} />);
+    expect(screen.getByTitle('February 8, 2018')).toHaveClass('c7n-fullcalendar-disabled-cell');
+    expect(screen.getByTitle('February 9, 2018')).not.toHaveClass('c7n-fullcalendar-disabled-cell');
+    expect(screen.getByTitle('February 20, 2018')).toHaveClass('c7n-fullcalendar-disabled-cell');
+  });
+
+  it('disables months outside the selected range in year mode', () => {
     const onSelect = jest.fn();
-    const validRange = [Moment('2018-02-02'), Moment('2018-02-18')];
-    const wrapper = mount(
-      <Calendar onSelect={onSelect} validRange={validRange} defaultValue={Moment('2018-02-02')} />,
-    );
-    wrapper
-      .find('[title="February 20, 2018"]')
-      .at(0)
-      .simulate('click');
-    const elem = wrapper
-      .find('[title="February 20, 2018"]')
-      .hasClass('c7n-fullcalendar-disabled-cell');
-    expect(elem).toEqual(true);
-    expect(onSelect.mock.calls.length).toBe(0);
+    render(<Calendar mode="year" onSelect={onSelect} validRange={range('2018-05-18')} defaultValue={february()} />);
+    const disabled = 'c7n-fullcalendar-month-panel-cell-disabled';
+    expect(screen.getByTitle('Jan')).toHaveClass(disabled);
+    expect(screen.getByTitle('Feb')).not.toHaveClass(disabled);
+    expect(screen.getByTitle('Jun')).toHaveClass(disabled);
+    fireEvent.click(screen.getByTitle('Jan'));
+    fireEvent.click(screen.getByTitle('Mar'));
+    expect(onSelect.mock.calls.map(([value]) => value.format('YYYY-MM'))).toEqual(['2018-03']);
   });
 
-  it('months other than in valid range should be disabled', () => {
-    const onSelect = jest.fn();
-    const validRange = [Moment('2018-02-02'), Moment('2018-05-18')];
-    const wrapper = mount(
-      <Calendar
-        onSelect={onSelect}
-        validRange={validRange}
-        defaultValue={Moment('2018-02-02')}
-        mode="year"
-      />,
-    );
-    expect(
-      wrapper
-        .find('[title="Jan"]')
-        .at(0)
-        .hasClass('c7n-fullcalendar-month-panel-cell-disabled'),
-    ).toBe(true);
-    expect(
-      wrapper
-        .find('[title="Feb"]')
-        .at(0)
-        .hasClass('c7n-fullcalendar-month-panel-cell-disabled'),
-    ).toBe(false);
-    expect(
-      wrapper
-        .find('[title="Jun"]')
-        .at(0)
-        .hasClass('c7n-fullcalendar-month-panel-cell-disabled'),
-    ).toBe(true);
-    wrapper
-      .find('[title="Jan"]')
-      .at(0)
-      .simulate('click');
-    wrapper
-      .find('[title="Mar"]')
-      .at(0)
-      .simulate('click');
-    expect(onSelect.mock.calls.length).toBe(1);
-  });
-
-  it('months other than in valid range should not be shown in header', () => {
+  it('offers only valid years and filters months after picking a year', async () => {
     const validRange = [Moment('2017-02-02'), Moment('2018-05-18')];
-    const wrapper = mount(<Calendar validRange={validRange} />);
-    wrapper
-      .find('.c7n-fullcalendar-year-select')
-      .hostNodes()
-      .simulate('click');
-    wrapper
-      .find('.c7n-select-dropdown-menu-item')
-      .first()
-      .simulate('click');
-    wrapper
-      .find('.c7n-fullcalendar-month-select')
-      .hostNodes()
-      .simulate('click');
-    // 2 years and 11 months
-    expect(wrapper.find('.c7n-select-dropdown-menu-item').length).toBe(13);
+    const { container } = render(<Calendar validRange={validRange} defaultValue={february()} />);
+    const items = menu => Array.from(menu.querySelectorAll('.c7n-select-dropdown-menu-item'), item => item.textContent);
+    const yearSelect = container.querySelector('.c7n-fullcalendar-year-select');
+    fireEvent.click(yearSelect.querySelector('.c7n-select-selection'));
+    const year = await screen.findByText('2017');
+    expect(items(year.closest('ul'))).toEqual(['2017', '2018']);
+    fireEvent.click(year);
+    const monthSelect = container.querySelector('.c7n-fullcalendar-month-select');
+    fireEvent.click(monthSelect.querySelector('.c7n-select-selection'));
+    const lastMonth = await screen.findByText('Dec');
+    expect(items(lastMonth.closest('ul'))).toEqual(['Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']);
   });
 
-  it('getDateRange should returns a disabledDate function', () => {
-    const validRange = [Moment('2018-02-02'), Moment('2018-05-18')];
-    const wrapper = mount(<Calendar validRange={validRange} defaultValue={Moment('2018-02-02')} />);
-    const instance = wrapper.instance();
-    const disabledDate = instance.getDateRange(validRange);
-    expect(disabledDate(Moment('2018-06-02'))).toBe(true);
-    expect(disabledDate(Moment('2018-04-02'))).toBe(false);
+  it('changes the displayed calendar when the mode prop changes', () => {
+    const value = february();
+    const { rerender } = render(<Calendar defaultValue={value} />);
+    expect(screen.getByTitle('February 2, 2018')).toBeVisible();
+    rerender(<Calendar defaultValue={value} mode="year" />);
+    expect(screen.getByTitle('Jan')).toBeVisible();
+    expect(screen.queryByTitle('February 2, 2018')).not.toBeInTheDocument();
   });
 
-  it('Calendar should change mode by prop', () => {
-    const monthMode = 'month';
-    const yearMode = 'year';
-    const wrapper = mount(<Calendar />);
-    expect(wrapper.state().mode).toEqual(monthMode);
-    wrapper.setProps({ mode: 'year' });
-    expect(wrapper.state().mode).toEqual(yearMode);
-  });
-
-  it('Calendar should switch mode', () => {
-    const monthMode = 'month';
-    const yearMode = 'year';
-    const onPanelChangeStub = jest.fn();
-    const wrapper = mount(<Calendar mode={yearMode} onPanelChange={onPanelChangeStub} />);
-    expect(wrapper.state().mode).toEqual(yearMode);
-    wrapper.instance().setType('date');
-    expect(wrapper.state().mode).toEqual(monthMode);
-    expect(onPanelChangeStub).toHaveBeenCalledTimes(1);
+  it('switches modes with the month radio and reports the new mode', () => {
+    const onPanelChange = jest.fn();
+    const { container } = render(<Calendar mode="year" onPanelChange={onPanelChange} defaultValue={february()} />);
+    const header = container.querySelector('.c7n-fullcalendar-header');
+    const radios = within(header).getAllByRole('radio');
+    expect(radios[1]).toBeChecked();
+    fireEvent.click(radios[0]);
+    expect(screen.getByTitle('February 2, 2018')).toBeVisible();
+    expect(onPanelChange).toHaveBeenCalledTimes(1);
+    expect(onPanelChange).toHaveBeenCalledWith(expect.anything(), 'month');
   });
 });

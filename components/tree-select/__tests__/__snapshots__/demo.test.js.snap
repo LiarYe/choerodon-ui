@@ -1,218 +1,226 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components/tree-select/demo/basic.md correctly 1`] = `
-<div
-  class="c7n-select c7n-select-has-border c7n-select-enabled c7n-select-allow-clear"
-  style="width:300px"
->
+<DocumentFragment>
   <div
-    aria-autocomplete="list"
-    aria-haspopup="true"
-    class="c7n-select-selection
-            c7n-select-selection--single"
-    role="combobox"
-    tabindex="0"
+    class="c7n-select c7n-select-has-border c7n-select-enabled c7n-select-allow-clear"
+    style="width:300px"
   >
     <div
-      class="c7n-select-selection__rendered"
+      aria-autocomplete="list"
+      aria-haspopup="true"
+      class="c7n-select-selection
+            c7n-select-selection--single"
+      role="combobox"
+      tabindex="0"
     >
       <div
-        class="c7n-select-selection__placeholder"
+        class="c7n-select-selection__rendered"
       >
-        Please select
-      </div>
-      <span
-        class="c7n-select-selection-selected-value"
-      />
-      <span
-        class="c7n-select-arrow"
-        style="user-select:none;-webkit-user-select:none"
-        unselectable="unselectable"
-      >
-        <i
-          class="icon icon-arrow_drop_down"
+        <div
+          class="c7n-select-selection__placeholder"
+        >
+          Please select
+        </div>
+        <span
+          class="c7n-select-selection-selected-value"
         />
-        <b />
-      </span>
+        <span
+          class="c7n-select-arrow"
+          style="user-select:none;-webkit-user-select:none"
+          unselectable="unselectable"
+        >
+          <i
+            class="icon icon-arrow_drop_down"
+          />
+          <b />
+        </span>
+      </div>
+    </div>
+    <div
+      class="c7n-select-underline"
+    >
+      <span
+        class="c7n-select-ripple"
+      />
     </div>
   </div>
-  <div
-    class="c7n-select-underline"
-  >
-    <span
-      class="c7n-select-ripple"
-    />
-  </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/tree-select/demo/checkable.md correctly 1`] = `
-<div
-  class="c7n-select c7n-select-has-border c7n-select-has-value c7n-select-multiple c7n-select-enabled"
-  style="width:300px"
->
+<DocumentFragment>
   <div
-    aria-autocomplete="list"
-    aria-haspopup="true"
-    class="c7n-select-selection
-            c7n-select-selection--multiple"
-    role="combobox"
+    class="c7n-select c7n-select-has-border c7n-select-has-value c7n-select-multiple c7n-select-enabled"
+    style="width:300px"
   >
     <div
-      class="c7n-select-selection__rendered"
+      aria-autocomplete="list"
+      aria-haspopup="true"
+      class="c7n-select-selection
+            c7n-select-selection--multiple"
+      role="combobox"
     >
-      <ul>
-        <li
-          class="c7n-select-selection__choice"
-          style="user-select:none;-webkit-user-select:none"
-          title="Node1"
-          unselectable="unselectable"
-        >
-          <span
-            class="c7n-select-selection__choice__remove"
+      <div
+        class="c7n-select-selection__rendered"
+      >
+        <ul>
+          <li
+            class="c7n-select-selection__choice"
+            style="user-select:none;-webkit-user-select:none"
+            title="Node1"
+            unselectable="unselectable"
           >
-            <i
-              class="icon icon-cancel"
-            />
-          </span>
-          <span
-            class="c7n-select-selection__choice__content"
-          >
-            Node1
-          </span>
-        </li>
-        <li
-          class="c7n-select-search c7n-select-search--inline"
-        >
-          <span
-            class="c7n-select-search__field__wrap"
-          >
-            <input
-              class="c7n-select-search__field"
-              role="textbox"
-              value=""
-            />
             <span
-              class="c7n-select-search__field__mirror"
+              class="c7n-select-selection__choice__remove"
             >
-               
+              <i
+                class="icon icon-cancel"
+              />
             </span>
-          </span>
-        </li>
-      </ul>
+            <span
+              class="c7n-select-selection__choice__content"
+            >
+              Node1
+            </span>
+          </li>
+          <li
+            class="c7n-select-search c7n-select-search--inline"
+          >
+            <span
+              class="c7n-select-search__field__wrap"
+            >
+              <input
+                class="c7n-select-search__field"
+                role="textbox"
+                value=""
+              />
+              <span
+                class="c7n-select-search__field__mirror"
+              >
+                 
+              </span>
+            </span>
+          </li>
+        </ul>
+      </div>
+      <span
+        class="c7n-select-search__field__placeholder"
+        style="display:none"
+      >
+        Please select
+      </span>
     </div>
-    <span
-      class="c7n-select-search__field__placeholder"
-      style="display:none"
+    <div
+      class="c7n-select-underline"
     >
-      Please select
-    </span>
+      <span
+        class="c7n-select-ripple"
+      />
+    </div>
   </div>
-  <div
-    class="c7n-select-underline"
-  >
-    <span
-      class="c7n-select-ripple"
-    />
-  </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/tree-select/demo/multiple.md correctly 1`] = `
-<div
-  class="c7n-select c7n-select-has-border c7n-select-multiple c7n-select-enabled c7n-select-allow-clear"
-  style="width:300px"
->
+<DocumentFragment>
   <div
-    aria-autocomplete="list"
-    aria-haspopup="true"
-    class="c7n-select-selection
-            c7n-select-selection--multiple"
-    role="combobox"
+    class="c7n-select c7n-select-has-border c7n-select-multiple c7n-select-enabled c7n-select-allow-clear"
+    style="width:300px"
   >
     <div
-      class="c7n-select-selection__rendered"
+      aria-autocomplete="list"
+      aria-haspopup="true"
+      class="c7n-select-selection
+            c7n-select-selection--multiple"
+      role="combobox"
     >
-      <ul>
-        <li
-          class="c7n-select-search c7n-select-search--inline"
-        >
-          <span
-            class="c7n-select-search__field__wrap"
+      <div
+        class="c7n-select-selection__rendered"
+      >
+        <ul>
+          <li
+            class="c7n-select-search c7n-select-search--inline"
           >
-            <input
-              class="c7n-select-search__field"
-              role="textbox"
-              value=""
-            />
             <span
-              class="c7n-select-search__field__mirror"
+              class="c7n-select-search__field__wrap"
             >
-               
+              <input
+                class="c7n-select-search__field"
+                role="textbox"
+                value=""
+              />
+              <span
+                class="c7n-select-search__field__mirror"
+              >
+                 
+              </span>
             </span>
-          </span>
-        </li>
-      </ul>
+          </li>
+        </ul>
+      </div>
+      <span
+        class="c7n-select-search__field__placeholder"
+        style="display:block"
+      >
+        Please select
+      </span>
     </div>
-    <span
-      class="c7n-select-search__field__placeholder"
-      style="display:block"
+    <div
+      class="c7n-select-underline"
     >
-      Please select
-    </span>
+      <span
+        class="c7n-select-ripple"
+      />
+    </div>
   </div>
-  <div
-    class="c7n-select-underline"
-  >
-    <span
-      class="c7n-select-ripple"
-    />
-  </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/tree-select/demo/treeData.md correctly 1`] = `
-<div
-  class="c7n-select c7n-select-has-border c7n-select-enabled"
-  style="width:300px"
->
+<DocumentFragment>
   <div
-    aria-autocomplete="list"
-    aria-haspopup="true"
-    class="c7n-select-selection
-            c7n-select-selection--single"
-    role="combobox"
-    tabindex="0"
+    class="c7n-select c7n-select-has-border c7n-select-enabled"
+    style="width:300px"
   >
     <div
-      class="c7n-select-selection__rendered"
+      aria-autocomplete="list"
+      aria-haspopup="true"
+      class="c7n-select-selection
+            c7n-select-selection--single"
+      role="combobox"
+      tabindex="0"
     >
       <div
-        class="c7n-select-selection__placeholder"
+        class="c7n-select-selection__rendered"
       >
-        Please select
-      </div>
-      <span
-        class="c7n-select-selection-selected-value"
-      />
-      <span
-        class="c7n-select-arrow"
-        style="user-select:none;-webkit-user-select:none"
-        unselectable="unselectable"
-      >
-        <i
-          class="icon icon-arrow_drop_down"
+        <div
+          class="c7n-select-selection__placeholder"
+        >
+          Please select
+        </div>
+        <span
+          class="c7n-select-selection-selected-value"
         />
-        <b />
-      </span>
+        <span
+          class="c7n-select-arrow"
+          style="user-select:none;-webkit-user-select:none"
+          unselectable="unselectable"
+        >
+          <i
+            class="icon icon-arrow_drop_down"
+          />
+          <b />
+        </span>
+      </div>
+    </div>
+    <div
+      class="c7n-select-underline"
+    >
+      <span
+        class="c7n-select-ripple"
+      />
     </div>
   </div>
-  <div
-    class="c7n-select-underline"
-  >
-    <span
-      class="c7n-select-ripple"
-    />
-  </div>
-</div>
+</DocumentFragment>
 `;

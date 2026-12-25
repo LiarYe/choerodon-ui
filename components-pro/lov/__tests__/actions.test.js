@@ -1,6 +1,5 @@
-import React from 'react';
-import { mount } from 'enzyme';
-import { act } from 'react-dom/test-utils';
+import React, { createRef } from 'react';
+import { act, render } from '../../../tests/helpers/test-utils';
 import { configure, isAction, _getGlobalState } from 'mobx';
 import Lov from '../Lov';
 import DataSet from '../../data-set';
@@ -43,8 +42,9 @@ describe('Lov action boundaries', () => {
       fields: [{ name: 'code', options, valueField: 'value', textField: 'meaning' }],
       data: [{}],
     });
-    wrapper = mount(<Lov dataSet={dataSet} name="code" {...props} />);
-    return { instance: wrapper.instance(), options, dataSet };
+    const ref = createRef();
+    wrapper = render(<Lov ref={ref} dataSet={dataSet} name="code" {...props} />);
+    return { instance: ref.current, options, dataSet };
   }
 
   it.each(['resolve', 'reject'])('clears searching after remote query %s', async outcome => {

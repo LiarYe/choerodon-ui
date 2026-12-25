@@ -1,403 +1,480 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components-pro/upload/demo/appendUpload.md correctly 1`] = `
-<div
-  class="c7n-pro-upload"
->
+<DocumentFragment>
   <div
-    class="flex-wrapper"
+    class="c7n-pro-upload"
   >
     <div
-      class="c7n-pro-upload-select"
+      class="flex-wrapper"
     >
-      <button
-        class="c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default c7n-pro-btn-wrapper"
-        type="button"
+      <div
+        class="c7n-pro-upload-select"
       >
-        <i
-          class="icon icon-insert_drive_file"
+        <button
+          class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
+          type="button"
+        >
+          <i
+            class="icon icon-insert_drive_file"
+          />
+          <span>
+            Select File
+          </span>
+          <div
+            class="c7n-ripple-wrapper"
+          />
+        </button>
+        <input
+          accept=".deb,.txt,.pdf,image/*"
+          action="https://www.mocky.io/v2/5cc8019d300000980a055e76"
+          class="c7n-pro-upload"
+          headers="[object Object]"
+          hidden=""
+          multiple=""
+          name="file"
+          type="file"
         />
-        <span>
-          选择文件
-        </span>
-        <div
-          class="c7n-ripple-wrapper"
-        />
-      </button>
-      <input
-        accept=".deb,.txt,.pdf,image/*"
-        action="https://www.mocky.io/v2/5cc8019d300000980a055e76"
-        class="c7n-pro-upload"
-        headers="[object Object]"
-        hidden=""
-        multiple=""
-        name="file"
-        type="file"
-      />
-      <button
-        class="c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-primary c7n-pro-btn-icon-only c7n-pro-btn-wrapper"
-        type="button"
-      >
-        <i
-          class="icon icon-file_upload"
-        />
-        <div
-          class="c7n-ripple-wrapper"
-        />
-      </button>
+        <button
+          class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-primary c7n-pro-btn-icon-only"
+          type="button"
+        >
+          <i
+            class="icon icon-file_upload"
+          />
+          <div
+            class="c7n-ripple-wrapper"
+          />
+        </button>
+      </div>
+      <div />
     </div>
-    <div />
+    <div
+      class="c7n-pro-upload-list-empty"
+    />
   </div>
-  <div
-    class="c7n-pro-upload-list-empty"
-  />
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/upload/demo/async.md correctly 1`] = `
-<div>
-  <div
-    class="c7n-pro-upload"
-  >
+<DocumentFragment>
+  <div>
     <div
-      class="flex-wrapper"
+      class="c7n-pro-upload"
     >
       <div
-        class="c7n-pro-upload-select"
+        class="flex-wrapper"
       >
-        <button
-          class="c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default c7n-pro-btn-wrapper"
-          type="button"
+        <div
+          class="c7n-pro-upload-select"
         >
-          <i
-            class="icon icon-insert_drive_file"
+          <button
+            class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
+            type="button"
+          >
+            <i
+              class="icon icon-insert_drive_file"
+            />
+            <span>
+              Select File
+            </span>
+            <div
+              class="c7n-ripple-wrapper"
+            />
+          </button>
+          <input
+            accept=".deb,.txt,.pdf,image/*"
+            action="https://www.mocky.io/v2/5cc8019d300000980a055e76"
+            class="c7n-pro-upload"
+            headers="[object Object]"
+            hidden=""
+            multiple=""
+            name="file"
+            type="file"
           />
-          <span>
-            选择文件
-          </span>
-          <div
-            class="c7n-ripple-wrapper"
-          />
-        </button>
-        <input
-          accept=".deb,.txt,.pdf,image/*"
-          action="https://www.mocky.io/v2/5cc8019d300000980a055e76"
-          class="c7n-pro-upload"
-          headers="[object Object]"
-          hidden=""
-          multiple=""
-          name="file"
-          type="file"
-        />
-        <button
-          class="c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-primary c7n-pro-btn-icon-only c7n-pro-btn-wrapper"
-          type="button"
-        >
-          <i
-            class="icon icon-file_upload"
-          />
-          <div
-            class="c7n-ripple-wrapper"
-          />
-        </button>
+          <button
+            class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-primary c7n-pro-btn-icon-only"
+            type="button"
+          >
+            <i
+              class="icon icon-file_upload"
+            />
+            <div
+              class="c7n-ripple-wrapper"
+            />
+          </button>
+        </div>
+        <div />
       </div>
-      <div />
+      <div
+        class="c7n-pro-upload-list-empty"
+      />
     </div>
-    <div
-      class="c7n-pro-upload-list-empty"
-    />
   </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/upload/demo/basic.md correctly 1`] = `
-<div>
-  <div
-    class="c7n-pro-upload"
-  >
+<DocumentFragment>
+  <div>
     <div
-      class="flex-wrapper"
+      class="c7n-pro-upload"
     >
       <div
-        class="c7n-pro-upload-select"
+        class="flex-wrapper"
       >
-        <button
-          class="c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default c7n-pro-btn-wrapper"
-          type="button"
+        <div
+          class="c7n-pro-upload-select"
         >
-          <i
-            class="icon icon-insert_drive_file"
+          <button
+            class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
+            type="button"
+          >
+            <i
+              class="icon icon-insert_drive_file"
+            />
+            <span>
+              Select File
+            </span>
+            <div
+              class="c7n-ripple-wrapper"
+            />
+          </button>
+          <input
+            accept=".deb,.txt,.pdf,image/*"
+            action="https://www.mocky.io/v2/5cc8019d300000980a055e76"
+            class="c7n-pro-upload"
+            headers="[object Object]"
+            hidden=""
+            multiple=""
+            name="file"
+            type="file"
           />
-          <span>
-            选择文件
-          </span>
-          <div
-            class="c7n-ripple-wrapper"
-          />
-        </button>
-        <input
-          accept=".deb,.txt,.pdf,image/*"
-          action="https://www.mocky.io/v2/5cc8019d300000980a055e76"
-          class="c7n-pro-upload"
-          headers="[object Object]"
-          hidden=""
-          multiple=""
-          name="file"
-          type="file"
-        />
+        </div>
+        <div />
       </div>
-      <div />
     </div>
   </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/upload/demo/beforeUpload.md correctly 1`] = `
-<div
-  class="c7n-pro-upload"
->
+<DocumentFragment>
+  <link
+    as="image"
+    href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+    rel="preload"
+  />
   <div
-    class="flex-wrapper"
+    class="c7n-pro-upload"
   >
     <div
-      class="c7n-pro-upload-select"
+      class="flex-wrapper"
     >
-      <button
-        class="c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default c7n-pro-btn-wrapper"
-        type="button"
+      <div
+        class="c7n-pro-upload-select"
       >
-        <i
-          class="icon icon-insert_drive_file"
+        <button
+          class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
+          type="button"
+        >
+          <i
+            class="icon icon-insert_drive_file"
+          />
+          <span>
+            Select File
+          </span>
+          <div
+            class="c7n-ripple-wrapper"
+          />
+        </button>
+        <input
+          accept=".deb,.txt,.pdf,image/*"
+          action="https://www.mocky.io/v2/5cc8019d300000980a055e76"
+          class="c7n-pro-upload"
+          headers="[object Object]"
+          hidden=""
+          multiple=""
+          name="file"
+          type="file"
         />
-        <span>
-          选择文件
+        <button
+          class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-primary c7n-pro-btn-icon-only"
+          type="button"
+        >
+          <i
+            class="icon icon-file_upload"
+          />
+          <div
+            class="c7n-ripple-wrapper"
+          />
+        </button>
+      </div>
+      <div />
+    </div>
+    <div
+      class="c7n-pro-upload-list"
+    >
+      <div
+        class="c7n-pro-upload-list-item c7n-pro-upload-list-item-success"
+      >
+        <img
+          src="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+          width="100"
+        />
+        <span
+          class="c7n-pro-upload-list-item-name"
+        >
+          xxx.jpg
         </span>
-        <div
-          class="c7n-ripple-wrapper"
-        />
-      </button>
-      <input
-        accept=".deb,.txt,.pdf,image/*"
-        action="https://www.mocky.io/v2/5cc8019d300000980a055e76"
-        class="c7n-pro-upload"
-        headers="[object Object]"
-        hidden=""
-        multiple=""
-        name="file"
-        type="file"
-      />
-      <button
-        class="c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-primary c7n-pro-btn-icon-only c7n-pro-btn-wrapper"
-        type="button"
-      >
         <i
-          class="icon icon-file_upload"
+          class="icon icon-close c7n-pro-upload-list-item-icon c7n-pro-upload-list-item-remove"
         />
-        <div
-          class="c7n-ripple-wrapper"
-        />
-      </button>
-    </div>
-    <div />
-  </div>
-  <div
-    class="c7n-pro-upload-list"
-  >
-    <div
-      class="c7n-pro-upload-list-item c7n-pro-upload-list-item-success"
-    >
-      <img
-        src="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
-        width="100"
-      />
-      <span
-        class="c7n-pro-upload-list-item-name"
-      >
-        xxx.jpg
-      </span>
-      <i
-        class="icon icon-close c7n-pro-upload-list-item-icon c7n-pro-upload-list-item-remove"
-      />
+      </div>
     </div>
   </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/upload/demo/custom-handler.md correctly 1`] = `
-<div>
-  <div
-    class="c7n-pro-upload"
-  >
+<DocumentFragment>
+  <div>
     <div
-      class="flex-wrapper"
+      class="c7n-pro-upload"
     >
       <div
-        class="c7n-pro-upload-select"
+        class="flex-wrapper"
       >
-        <button
-          class="c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default c7n-pro-btn-wrapper"
-          type="button"
+        <div
+          class="c7n-pro-upload-select"
         >
-          <i
-            class="icon icon-insert_drive_file"
+          <button
+            class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
+            type="button"
+          >
+            <i
+              class="icon icon-insert_drive_file"
+            />
+            <span>
+              Select File
+            </span>
+            <div
+              class="c7n-ripple-wrapper"
+            />
+          </button>
+          <input
+            accept=".deb,.txt,.pdf,image/*"
+            action="https://www.mocky.io/v2/5cc8019d300000980a055e76"
+            class="c7n-pro-upload"
+            headers="[object Object]"
+            hidden=""
+            multiple=""
+            name="file"
+            type="file"
           />
-          <span>
-            选择文件
-          </span>
-          <div
-            class="c7n-ripple-wrapper"
-          />
-        </button>
-        <input
-          accept=".deb,.txt,.pdf,image/*"
-          action="https://www.mocky.io/v2/5cc8019d300000980a055e76"
-          class="c7n-pro-upload"
-          headers="[object Object]"
-          hidden=""
-          multiple=""
-          name="file"
-          type="file"
-        />
-        <button
-          class="c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-primary c7n-pro-btn-icon-only c7n-pro-btn-wrapper"
-          type="button"
-        >
-          <i
-            class="icon icon-file_upload"
-          />
-          <div
-            class="c7n-ripple-wrapper"
-          />
-        </button>
+          <button
+            class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-primary c7n-pro-btn-icon-only"
+            type="button"
+          >
+            <i
+              class="icon icon-file_upload"
+            />
+            <div
+              class="c7n-ripple-wrapper"
+            />
+          </button>
+        </div>
+        <div />
       </div>
-      <div />
+      <div
+        class="c7n-pro-upload-list-empty"
+      />
     </div>
-    <div
-      class="c7n-pro-upload-list-empty"
-    />
   </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/upload/demo/data.md correctly 1`] = `
-<div>
-  <div
-    class="c7n-pro-upload"
-  >
+<DocumentFragment>
+  <div>
     <div
-      class="flex-wrapper"
+      class="c7n-pro-upload"
     >
       <div
-        class="c7n-pro-upload-select"
+        class="flex-wrapper"
       >
-        <button
-          class="c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default c7n-pro-btn-wrapper"
-          type="button"
+        <div
+          class="c7n-pro-upload-select"
         >
-          <i
-            class="icon icon-insert_drive_file"
+          <button
+            class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
+            type="button"
+          >
+            <i
+              class="icon icon-insert_drive_file"
+            />
+            <span>
+              Select File
+            </span>
+            <div
+              class="c7n-ripple-wrapper"
+            />
+          </button>
+          <input
+            accept=".deb,.txt,.pdf,image/*"
+            action="https://www.mocky.io/v2/5cc8019d300000980a055e76"
+            class="c7n-pro-upload"
+            headers="[object Object]"
+            hidden=""
+            multiple=""
+            name="file"
+            type="file"
           />
-          <span>
-            选择文件
-          </span>
-          <div
-            class="c7n-ripple-wrapper"
-          />
-        </button>
-        <input
-          accept=".deb,.txt,.pdf,image/*"
-          action="https://www.mocky.io/v2/5cc8019d300000980a055e76"
-          class="c7n-pro-upload"
-          headers="[object Object]"
-          hidden=""
-          multiple=""
-          name="file"
-          type="file"
-        />
-        <button
-          class="c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-primary c7n-pro-btn-icon-only c7n-pro-btn-wrapper"
-          type="button"
-        >
-          <i
-            class="icon icon-file_upload"
-          />
-          <div
-            class="c7n-ripple-wrapper"
-          />
-        </button>
+          <button
+            class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-primary c7n-pro-btn-icon-only"
+            type="button"
+          >
+            <i
+              class="icon icon-file_upload"
+            />
+            <div
+              class="c7n-ripple-wrapper"
+            />
+          </button>
+        </div>
+        <div />
       </div>
-      <div />
+      <div
+        class="c7n-pro-upload-list-empty"
+      />
     </div>
-    <div
-      class="c7n-pro-upload-list-empty"
-    />
   </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/upload/demo/extra.md correctly 1`] = `
-<div>
-  <div
-    class="c7n-pro-upload"
-  >
+<DocumentFragment>
+  <div>
     <div
-      class="flex-wrapper"
+      class="c7n-pro-upload"
     >
       <div
-        class="c7n-pro-upload-select"
+        class="flex-wrapper"
       >
-        <button
-          class="c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default c7n-pro-btn-wrapper"
-          type="button"
+        <div
+          class="c7n-pro-upload-select"
         >
-          <i
-            class="icon icon-insert_drive_file"
+          <button
+            class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
+            type="button"
+          >
+            <i
+              class="icon icon-insert_drive_file"
+            />
+            <span>
+              Select File
+            </span>
+            <div
+              class="c7n-ripple-wrapper"
+            />
+          </button>
+          <input
+            accept="image/*"
+            action="https://www.mocky.io/v2/5cc8019d300000980a055e76"
+            class="c7n-pro-upload"
+            extra="[object Object]"
+            headers="[object Object]"
+            hidden=""
+            multiple=""
+            name="file"
+            type="file"
           />
-          <span>
-            选择文件
-          </span>
-          <div
-            class="c7n-ripple-wrapper"
-          />
-        </button>
-        <input
-          accept="image/*"
-          action="https://www.mocky.io/v2/5cc8019d300000980a055e76"
-          class="c7n-pro-upload"
-          extra="[object Object]"
-          headers="[object Object]"
-          hidden=""
-          multiple=""
-          name="file"
-          type="file"
-        />
-        <button
-          class="c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-primary c7n-pro-btn-icon-only c7n-pro-btn-wrapper"
-          type="button"
-        >
-          <i
-            class="icon icon-file_upload"
-          />
-          <div
-            class="c7n-ripple-wrapper"
-          />
-        </button>
+          <button
+            class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-primary c7n-pro-btn-icon-only"
+            type="button"
+          >
+            <i
+              class="icon icon-file_upload"
+            />
+            <div
+              class="c7n-ripple-wrapper"
+            />
+          </button>
+        </div>
+        <div>
+          <p>
+            请上传图片文件(jpg, jpeg, png...)
+          </p>
+        </div>
       </div>
-      <div>
-        <p>
-          请上传图片文件(jpg, jpeg, png...)
-        </p>
-      </div>
+      <div
+        class="c7n-pro-upload-list-empty"
+      />
     </div>
-    <div
-      class="c7n-pro-upload-list-empty"
-    />
   </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/upload/demo/length.md correctly 1`] = `
-<div>
+<DocumentFragment>
+  <div>
+    <div
+      class="c7n-pro-upload"
+    >
+      <div
+        class="flex-wrapper"
+      >
+        <div
+          class="c7n-pro-upload-select"
+        >
+          <button
+            class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
+            type="button"
+          >
+            <i
+              class="icon icon-insert_drive_file"
+            />
+            <span>
+              Select File
+            </span>
+            <div
+              class="c7n-ripple-wrapper"
+            />
+          </button>
+          <input
+            accept=".deb,.txt,.pdf,image/*"
+            action="https://www.mocky.io/v2/5cc8019d300000980a055e76"
+            class="c7n-pro-upload"
+            headers="[object Object]"
+            hidden=""
+            multiple=""
+            name="file"
+            type="file"
+          />
+          <button
+            class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-primary c7n-pro-btn-icon-only"
+            type="button"
+          >
+            <i
+              class="icon icon-file_upload"
+            />
+            <div
+              class="c7n-ripple-wrapper"
+            />
+          </button>
+        </div>
+        <div />
+      </div>
+      <div
+        class="c7n-pro-upload-list-empty"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/upload/demo/remove.md correctly 1`] = `
+<DocumentFragment>
   <div
     class="c7n-pro-upload"
   >
@@ -408,14 +485,14 @@ exports[`renders ./components-pro/upload/demo/length.md correctly 1`] = `
         class="c7n-pro-upload-select"
       >
         <button
-          class="c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default c7n-pro-btn-wrapper"
+          class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
           type="button"
         >
           <i
             class="icon icon-insert_drive_file"
           />
           <span>
-            选择文件
+            Select File
           </span>
           <div
             class="c7n-ripple-wrapper"
@@ -432,7 +509,7 @@ exports[`renders ./components-pro/upload/demo/length.md correctly 1`] = `
           type="file"
         />
         <button
-          class="c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-primary c7n-pro-btn-icon-only c7n-pro-btn-wrapper"
+          class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-primary c7n-pro-btn-icon-only"
           type="button"
         >
           <i
@@ -449,67 +526,13 @@ exports[`renders ./components-pro/upload/demo/length.md correctly 1`] = `
       class="c7n-pro-upload-list-empty"
     />
   </div>
-</div>
-`;
-
-exports[`renders ./components-pro/upload/demo/remove.md correctly 1`] = `
-<div
-  class="c7n-pro-upload"
->
-  <div
-    class="flex-wrapper"
-  >
-    <div
-      class="c7n-pro-upload-select"
-    >
-      <button
-        class="c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default c7n-pro-btn-wrapper"
-        type="button"
-      >
-        <i
-          class="icon icon-insert_drive_file"
-        />
-        <span>
-          选择文件
-        </span>
-        <div
-          class="c7n-ripple-wrapper"
-        />
-      </button>
-      <input
-        accept=".deb,.txt,.pdf,image/*"
-        action="https://www.mocky.io/v2/5cc8019d300000980a055e76"
-        class="c7n-pro-upload"
-        headers="[object Object]"
-        hidden=""
-        multiple=""
-        name="file"
-        type="file"
-      />
-      <button
-        class="c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-primary c7n-pro-btn-icon-only c7n-pro-btn-wrapper"
-        type="button"
-      >
-        <i
-          class="icon icon-file_upload"
-        />
-        <div
-          class="c7n-ripple-wrapper"
-        />
-      </button>
-    </div>
-    <div />
-  </div>
-  <div
-    class="c7n-pro-upload-list-empty"
-  />
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/upload/demo/upload-method.md correctly 1`] = `
-Array [
+<DocumentFragment>
   <form
-    class="c7n-pro-form c7n-pro-form-wrapper"
+    class="c7n-pro-form-wrapper c7n-pro-form c7n-pro-form-horizontal c7n-pro-form-single"
     header="文件管理"
     name="form-1"
     novalidate=""
@@ -519,7 +542,9 @@ Array [
     >
       文件管理
     </div>
-    <table>
+    <table
+      class=""
+    >
       <colgroup>
         <col
           style="width:1rem"
@@ -532,9 +557,7 @@ Array [
             class="c7n-pro-field-label c7n-pro-field-label-right c7n-pro-field-label-output"
             rowspan="1"
           >
-            <label
-              title="选择Logo"
-            >
+            <label>
               <span>
                 选择Logo
               </span>
@@ -548,7 +571,7 @@ Array [
               class="c7n-pro-field-wrapper c7n-pro-field-output"
             >
               <span
-                class="c7n-pro-output c7n-pro-output-wrapper c7n-pro-field"
+                class="c7n-pro-output-wrapper c7n-pro-field c7n-pro-output"
                 label="选择Logo"
               >
                 <div
@@ -561,14 +584,14 @@ Array [
                       class="c7n-pro-upload-select"
                     >
                       <button
-                        class="c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default c7n-pro-btn-wrapper"
+                        class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
                         type="button"
                       >
                         <i
                           class="icon icon-insert_drive_file"
                         />
                         <span>
-                          选择文件
+                          Select File
                         </span>
                         <div
                           class="c7n-ripple-wrapper"
@@ -592,24 +615,25 @@ Array [
                   />
                 </div>
               </span>
-              <span />
             </div>
           </td>
         </tr>
       </tbody>
     </table>
-  </form>,
+  </form>
   <button
-    class="c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-primary c7n-pro-btn-wrapper"
+    class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-primary"
     style="margin-bottom:10px"
     type="button"
   >
     <span>
-      提交
+      <span>
+        提交
+      </span>
     </span>
     <div
       class="c7n-ripple-wrapper"
     />
-  </button>,
-]
+  </button>
+</DocumentFragment>
 `;

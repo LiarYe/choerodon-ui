@@ -1,5 +1,5 @@
 import React from 'react';
-import { mount } from 'enzyme';
+import { render, screen, userEvent } from '../../../tests/helpers/test-utils';
 import Form from '..';
 import DataSet from '../../data-set';
 import TextField from '../../text-field';
@@ -143,125 +143,65 @@ class GroupForm extends React.Component {
   }
 }
 
-describe('Select', () => {
-  beforeEach(() => {
-    jest.useFakeTimers();
+describe('Pro Form', () => {
+  it('preserves bound values and controls while toggling its disabled state', () => {
+    const ref = React.createRef();
+    const { container, rerender } = render(<FormTest ref={ref} disabled />);
+    const dataSet = ref.current.ds;
+    const record = dataSet.current;
+    const original = record.toData();
+    const host = container.querySelector('form');
+    const expectHost = disabled => {
+      expect(host).toBeInTheDocument();
+      expect(host.querySelectorAll('input')).toHaveLength(5);
+      expect(host.querySelectorAll('input.c7n-pro-password-fix-autofill')).toHaveLength(1);
+      const inputs = Array.from(host.querySelectorAll('input[name]:not([type="hidden"])'));
+      const buttons = screen.getAllByRole('button');
+      expect(inputs.map(input => input.name)).toEqual(['phone', 'password', 'age', 'email']);
+      expect(inputs.map(input => input.value)).toEqual(['1800000000', '', '18', 'xxx@choerodon.io']);
+      expect(buttons.map(button => button.textContent.trim())).toEqual(['注册', '重置', '设置代码描述的textField']);
+      expect(buttons.map(button => button.type)).toEqual(['submit', 'reset', 'button']);
+      expect(inputs.map(input => input.disabled)).toEqual(Array(4).fill(disabled));
+      expect(buttons.map(button => button.disabled)).toEqual(Array(3).fill(disabled));
+      expect(ref.current.ds).toBe(dataSet);
+      expect(dataSet.current).toBe(record);
+      expect(record.toData()).toEqual(original);
+    };
+    expectHost(true);
+    rerender(<FormTest ref={ref} />);
+    expectHost(false);
+    rerender(<FormTest ref={ref} disabled />);
+    expectHost(true);
   });
 
-  afterEach(() => {
-    jest.useRealTimers();
+  it('propagates useColon to each rendered field label across changes', () => {
+    const { container, rerender } = render(<FormTest useColon />);
+    const labels = () => container.querySelectorAll('td.c7n-pro-field-label-useColon');
+    expect(labels()).toHaveLength(4);
+    rerender(<FormTest useColon={false} />);
+    expect(labels()).toHaveLength(0);
+    rerender(<FormTest useColon />);
+    expect(labels()).toHaveLength(4);
   });
 
-  it('the form reder right', () => {
-    const wrapper = mount(<FormTest />);
-    jest.runAllTimers();
-    expect(wrapper.find('input').length).toBe(5);
-  });
-  it('dataset data form test', () => {
-    const wrapper = mount(<FormTest disabled />);
-    expect(
-      wrapper
-        .find('input')
-        .at(0)
-        .prop('value'),
-    ).toBe('1800000000');
-    expect(
-      wrapper
-        .find('input')
-        .at(1)
-        .prop('value'),
-    ).toBe(undefined);
-    expect(
-      wrapper
-        .find('input')
-        .at(2)
-        .prop('value'),
-    ).toBe('');
-    expect(
-      wrapper
-        .find('input')
-        .at(3)
-        .prop('value'),
-    ).toBe('18');
-    expect(
-      wrapper
-        .find('input')
-        .at(4)
-        .prop('value'),
-    ).toBe('xxx@choerodon.io');
-  });
-  it('disable test', () => {
-    const wrapper = mount(<FormTest disabled />);
-    try {
-      jest.runAllTimers();
-      const dataSet = wrapper.instance().ds;
-      const record = dataSet.current;
-      const original = record.toData();
-      const host = wrapper.getDOMNode();
-      const inputs = () => Array.from(host.querySelectorAll('input[name]:not([type="hidden"])'));
-      const buttons = () => Array.from(host.querySelectorAll('button'));
-      const expectHost = (disabled) => {
-        expect(host.tagName).toBe('FORM');
-        expect(host.querySelectorAll('input')).toHaveLength(5);
-        expect(host.querySelectorAll('input.c7n-pro-password-fix-autofill')).toHaveLength(1);
-        expect(inputs().map(input => input.name)).toEqual(['phone', 'password', 'age', 'email']);
-        expect(inputs().map(input => input.value)).toEqual(['1800000000', '', '18', 'xxx@choerodon.io']);
-        expect(buttons().map(button => button.textContent.trim())).toEqual([
-          '注册', '重置', '设置代码描述的textField',
-        ]);
-        expect(buttons().map(button => button.type)).toEqual(['submit', 'reset', 'button']);
-        expect(inputs().map(input => input.disabled)).toEqual(Array(4).fill(disabled));
-        expect(buttons().map(button => button.disabled)).toEqual(Array(3).fill(disabled));
-        expect(wrapper.instance().ds).toBe(dataSet);
-        expect(dataSet.current).toBe(record);
-        expect(record.toData()).toEqual(original);
-      };
-      expectHost(true);
-      wrapper.setProps({ disabled: false });
-      expectHost(false);
-      wrapper.setProps({ disabled: true });
-      expectHost(true);
-    } finally {
-      wrapper.unmount();
-    }
-  });
-
-  it('useColon test', () => {
-    const wrapper = mount(<FormTest useColon />);
-    jest.runAllTimers();
-    expect(wrapper.find('.c7n-pro-field-label-useColon').hostNodes()).toHaveLength(4);
-    expect(wrapper.getDOMNode().querySelectorAll('td.c7n-pro-field-label-useColon')).toHaveLength(4);
-    wrapper.setProps({ useColon: false });
-    expect(wrapper.getDOMNode().querySelectorAll('.c7n-pro-field-label-useColon')).toHaveLength(0);
-    wrapper.setProps({ useColon: true });
-    expect(wrapper.getDOMNode().querySelectorAll('td.c7n-pro-field-label-useColon')).toHaveLength(4);
-    wrapper.unmount();
-  });
-
-  // 测试嵌套写法
-  it('use nested', () => {
-    const wrapper = mount(<GroupForm />);
-    jest.runAllTimers();
-    expect(wrapper.find('input').length).toBe(6);
-    expect(wrapper.find('.c7n-pro-input-wrapper.virtual-group').length).toBe(2);
-    expect(wrapper.find('.c7n-pro-input-wrapper.virtual-group2').length).toBe(3);
-    expect(wrapper.find('button').length).toBe(2);
-    const b1 = wrapper.find('button').at(0);
-    const b2 = wrapper.find('button').at(1);
-
-    // 消除
-    b1.simulate('click');
-    expect(wrapper.find('input').length).toBe(1);
-    expect(wrapper.find('.c7n-pro-input-wrapper.virtual-group').length).toBe(0);
-    expect(wrapper.find('.c7n-pro-input-wrapper.virtual-group2').length).toBe(0);
-    b1.simulate('click');
-    b2.simulate('click');
-    expect(wrapper.find('input').length).toBe(3);
-    expect(wrapper.find('.c7n-pro-input-wrapper.virtual-group').length).toBe(2);
-    expect(wrapper.find('.c7n-pro-input-wrapper.virtual-group2').length).toBe(0);
-    b2.simulate('click');
-    expect(wrapper.find('input').length).toBe(6);
-    expect(wrapper.find('.c7n-pro-input-wrapper.virtual-group').length).toBe(2);
-    expect(wrapper.find('.c7n-pro-input-wrapper.virtual-group2').length).toBe(3);
+  it('adds and removes nested virtual groups through the toggle buttons', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<GroupForm />);
+    const expectGroups = (inputCount, outer, inner) => {
+      expect(screen.getAllByRole('textbox')).toHaveLength(inputCount);
+      expect(container.querySelectorAll('.c7n-pro-input-wrapper.virtual-group')).toHaveLength(outer);
+      expect(container.querySelectorAll('.c7n-pro-input-wrapper.virtual-group2')).toHaveLength(inner);
+    };
+    expectGroups(6, 2, 3);
+    expect(screen.getAllByRole('button')).toHaveLength(2);
+    const first = () => screen.getByRole('button', { name: '切换' });
+    const second = () => screen.getByRole('button', { name: '切换2' });
+    await user.click(first());
+    expectGroups(1, 0, 0);
+    await user.click(first());
+    await user.click(second());
+    expectGroups(3, 2, 0);
+    await user.click(second());
+    expectGroups(6, 2, 3);
   });
 });

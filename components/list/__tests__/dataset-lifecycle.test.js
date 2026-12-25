@@ -1,7 +1,6 @@
-import React from 'react';
-import { mount } from 'enzyme';
-import { act } from 'react-dom/test-utils';
+import React, { createRef } from 'react';
 import DataSet from 'choerodon-ui/dataset';
+import { act, render, screen } from '../../../tests/helpers/test-utils';
 import List from '..';
 
 describe('List DataSet lifecycle', () => {
@@ -12,20 +11,18 @@ describe('List DataSet lifecycle', () => {
       data: [{ checked: true }],
     });
     const renderItem = jest.fn(({ record }) => <List.Item>{String(record.isSelected)}</List.Item>);
-    const wrapper = mount(<List dataSet={dataSet} renderItem={renderItem} />);
-    try {
-      expect(renderItem.mock.results[0].value.props.children).toBe('true');
-    } finally {
-      wrapper.unmount();
-    }
+    render(<List dataSet={dataSet} renderItem={renderItem} />);
+    expect(screen.getByText('true')).toBeVisible();
+    expect(renderItem.mock.results[0].value.props.children).toBe('true');
   });
 
   it('defaults omitted listener arguments without falling back for explicit undefined', () => {
     const dataSet = new DataSet();
-    const wrapper = mount(<List dataSet={dataSet} renderItem={() => <List.Item />} />);
+    const ref = createRef();
+    const { unmount } = render(<List ref={ref} dataSet={dataSet} renderItem={() => <List.Item />} />);
     const add = jest.spyOn(dataSet, 'addEventListener');
     const remove = jest.spyOn(dataSet, 'removeEventListener');
-    const instance = wrapper.instance();
+    const instance = ref.current;
     try {
       instance.processDataSetListener(false);
       expect(remove).toHaveBeenCalledWith('load', instance.handleDataSetLoad);
@@ -38,7 +35,7 @@ describe('List DataSet lifecycle', () => {
       expect(remove).not.toHaveBeenCalled();
       expect(add).not.toHaveBeenCalled();
     } finally {
-      wrapper.unmount();
+      unmount();
       jest.restoreAllMocks();
     }
   });
@@ -55,12 +52,15 @@ describe('List DataSet lifecycle', () => {
     const firstRemove = jest.spyOn(first, 'removeEventListener');
     const secondAdd = jest.spyOn(second, 'addEventListener');
     const secondRemove = jest.spyOn(second, 'removeEventListener');
-    const wrapper = mount(<List dataSet={first} renderItem={() => <List.Item />} />);
-    const initialize = jest.spyOn(wrapper.instance(), 'initDefaultCheckRows');
+    const ref = createRef();
+    const renderItem = () => <List.Item />;
+    const element = (dataSet, header) => <List ref={ref} dataSet={dataSet} renderItem={renderItem} header={header} />;
+    const { rerender, unmount } = render(element(first));
+    const initialize = jest.spyOn(ref.current, 'initDefaultCheckRows');
     const handler = firstAdd.mock.calls.find(([event]) => event === 'load')[1];
     try {
       expect(first.get(0).isSelected).toBe(true);
-      act(() => { wrapper.setProps({ dataSet: second }); });
+      rerender(element(second));
       expect(firstRemove).toHaveBeenCalledWith('load', handler);
       expect(secondAdd).toHaveBeenCalledWith('load', handler);
       expect(second.get(0).isSelected).toBe(true);
@@ -71,17 +71,17 @@ describe('List DataSet lifecycle', () => {
       expect(initialize).toHaveBeenCalledTimes(1);
       expect(second.get(0).isSelected).toBe(true);
       secondAdd.mockClear();
-      act(() => { wrapper.setProps({ header: 'updated' }); });
+      rerender(element(second, 'updated'));
       expect(secondAdd).not.toHaveBeenCalled();
-      act(() => { wrapper.setProps({ dataSet: undefined }); });
+      rerender(element(undefined, 'updated'));
       expect(secondRemove).toHaveBeenCalledWith('load', handler);
       initialize.mockClear();
       act(() => { second.loadData([{ checked: true }]); });
       expect(initialize).not.toHaveBeenCalled();
-      act(() => { wrapper.setProps({ dataSet: first }); });
+      rerender(element(first, 'updated'));
       expect(first.get(0).isSelected).toBe(true);
     } finally {
-      wrapper.unmount();
+      unmount();
     }
     initialize.mockClear();
     act(() => {

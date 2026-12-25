@@ -1,88 +1,7 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components/statistic/demo/basic.md correctly 1`] = `
-<div
-  class="c7n-row"
-  style="margin-left:-8px;margin-right:-8px"
->
-  <div
-    class="c7n-col-12"
-    style="padding-left:8px;padding-right:8px"
-  >
-    <div
-      class="c7n-statistic"
-    >
-      <div
-        class="c7n-statistic-title"
-      >
-        Active Users
-      </div>
-      <div
-        class="c7n-statistic-content"
-      >
-        <span
-          class="c7n-statistic-content-value"
-        >
-          <span
-            class="c7n-statistic-content-value-int"
-          >
-            112,893
-          </span>
-        </span>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-col-12"
-    style="padding-left:8px;padding-right:8px"
-  >
-    <div
-      class="c7n-statistic"
-    >
-      <div
-        class="c7n-statistic-title"
-      >
-        Account Balance (CNY)
-      </div>
-      <div
-        class="c7n-statistic-content"
-      >
-        <span
-          class="c7n-statistic-content-value"
-        >
-          <span
-            class="c7n-statistic-content-value-int"
-          >
-            112,893
-          </span>
-          <span
-            class="c7n-statistic-content-value-decimal"
-          >
-            .00
-          </span>
-        </span>
-      </div>
-    </div>
-    <button
-      class="c7n-btn c7n-btn-primary c7n-btn-flat"
-      style="margin-top:16px"
-      type="button"
-    >
-      <span>
-        Recharge
-      </span>
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-  </div>
-</div>
-`;
-
-exports[`renders ./components/statistic/demo/card.md correctly 1`] = `
-<div
-  class="site-statistic-demo-card"
->
+<DocumentFragment>
   <div
     class="c7n-row"
     style="margin-left:-8px;margin-right:-8px"
@@ -92,51 +11,25 @@ exports[`renders ./components/statistic/demo/card.md correctly 1`] = `
       style="padding-left:8px;padding-right:8px"
     >
       <div
-        class="c7n-card c7n-card-bordered"
+        class="c7n-statistic"
       >
         <div
-          class="c7n-card-body"
+          class="c7n-statistic-title"
         >
-          <div
-            class="c7n-statistic"
+          Active Users
+        </div>
+        <div
+          class="c7n-statistic-content"
+        >
+          <span
+            class="c7n-statistic-content-value"
           >
-            <div
-              class="c7n-statistic-title"
+            <span
+              class="c7n-statistic-content-value-int"
             >
-              Active
-            </div>
-            <div
-              class="c7n-statistic-content"
-              style="color:#3f8600"
-            >
-              <span
-                class="c7n-statistic-content-prefix"
-              >
-                <i
-                  class="icon icon-backup-o"
-                />
-              </span>
-              <span
-                class="c7n-statistic-content-value"
-              >
-                <span
-                  class="c7n-statistic-content-value-int"
-                >
-                  11
-                </span>
-                <span
-                  class="c7n-statistic-content-value-decimal"
-                >
-                  .28
-                </span>
-              </span>
-              <span
-                class="c7n-statistic-content-suffix"
-              >
-                %
-              </span>
-            </div>
-          </div>
+              112,893
+            </span>
+          </span>
         </div>
       </div>
     </div>
@@ -145,205 +38,350 @@ exports[`renders ./components/statistic/demo/card.md correctly 1`] = `
       style="padding-left:8px;padding-right:8px"
     >
       <div
-        class="c7n-card c7n-card-bordered"
+        class="c7n-statistic"
       >
         <div
-          class="c7n-card-body"
+          class="c7n-statistic-title"
+        >
+          Account Balance (CNY)
+        </div>
+        <div
+          class="c7n-statistic-content"
+        >
+          <span
+            class="c7n-statistic-content-value"
+          >
+            <span
+              class="c7n-statistic-content-value-int"
+            >
+              112,893
+            </span>
+            <span
+              class="c7n-statistic-content-value-decimal"
+            >
+              .00
+            </span>
+          </span>
+        </div>
+      </div>
+      <button
+        class="c7n-btn c7n-btn-primary c7n-btn-flat"
+        style="margin-top:16px"
+        type="button"
+      >
+        <span>
+          Recharge
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/statistic/demo/card.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="site-statistic-demo-card"
+  >
+    <div
+      class="c7n-row"
+      style="margin-left:-8px;margin-right:-8px"
+    >
+      <div
+        class="c7n-col-12"
+        style="padding-left:8px;padding-right:8px"
+      >
+        <div
+          class="c7n-card c7n-card-bordered c7n-card-only-body"
         >
           <div
-            class="c7n-statistic"
+            class="c7n-card-body"
+            style="cursor:pointer"
           >
             <div
-              class="c7n-statistic-title"
+              class="c7n-statistic"
             >
-              Idle
+              <div
+                class="c7n-statistic-title"
+              >
+                Active
+              </div>
+              <div
+                class="c7n-statistic-content"
+                style="color:#3f8600"
+              >
+                <span
+                  class="c7n-statistic-content-prefix"
+                >
+                  <i
+                    class="icon icon-backup-o"
+                  />
+                </span>
+                <span
+                  class="c7n-statistic-content-value"
+                >
+                  <span
+                    class="c7n-statistic-content-value-int"
+                  >
+                    11
+                  </span>
+                  <span
+                    class="c7n-statistic-content-value-decimal"
+                  >
+                    .28
+                  </span>
+                </span>
+                <span
+                  class="c7n-statistic-content-suffix"
+                >
+                  %
+                </span>
+              </div>
             </div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="c7n-col-12"
+        style="padding-left:8px;padding-right:8px"
+      >
+        <div
+          class="c7n-card c7n-card-bordered c7n-card-only-body"
+        >
+          <div
+            class="c7n-card-body"
+            style="cursor:pointer"
+          >
             <div
-              class="c7n-statistic-content"
-              style="color:#cf1322"
+              class="c7n-statistic"
             >
-              <span
-                class="c7n-statistic-content-prefix"
+              <div
+                class="c7n-statistic-title"
               >
-                <i
-                  class="icon icon-cloud_download-o"
-                />
-              </span>
-              <span
-                class="c7n-statistic-content-value"
+                Idle
+              </div>
+              <div
+                class="c7n-statistic-content"
+                style="color:#cf1322"
               >
                 <span
-                  class="c7n-statistic-content-value-int"
+                  class="c7n-statistic-content-prefix"
                 >
-                  9
+                  <i
+                    class="icon icon-cloud_download-o"
+                  />
                 </span>
                 <span
-                  class="c7n-statistic-content-value-decimal"
+                  class="c7n-statistic-content-value"
                 >
-                  .30
+                  <span
+                    class="c7n-statistic-content-value-int"
+                  >
+                    9
+                  </span>
+                  <span
+                    class="c7n-statistic-content-value-decimal"
+                  >
+                    .30
+                  </span>
                 </span>
-              </span>
-              <span
-                class="c7n-statistic-content-suffix"
-              >
-                %
-              </span>
+                <span
+                  class="c7n-statistic-content-suffix"
+                >
+                  %
+                </span>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
   </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/statistic/demo/countdown.md correctly 1`] = `
-<div
-  class="c7n-row"
-  style="margin-left:-8px;margin-right:-8px"
->
+<DocumentFragment>
   <div
-    class="c7n-col-12"
-    style="padding-left:8px;padding-right:8px"
+    class="c7n-row"
+    style="margin-left:-8px;margin-right:-8px"
   >
     <div
-      class="c7n-statistic"
+      class="c7n-col-12"
+      style="padding-left:8px;padding-right:8px"
     >
       <div
-        class="c7n-statistic-title"
+        class="c7n-statistic"
       >
-        Countdown
-      </div>
-      <div
-        class="c7n-statistic-content"
-      >
-        <span
-          class="c7n-statistic-content-value"
+        <div
+          class="c7n-statistic-title"
         >
-          48:00:30
-        </span>
+          Countdown
+        </div>
+        <div
+          class="c7n-statistic-content"
+        >
+          <span
+            class="c7n-statistic-content-value"
+          >
+            48:00:30
+          </span>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-col-12"
+      style="padding-left:8px;padding-right:8px"
+    >
+      <div
+        class="c7n-statistic"
+      >
+        <div
+          class="c7n-statistic-title"
+        >
+          Million Seconds
+        </div>
+        <div
+          class="c7n-statistic-content"
+        >
+          <span
+            class="c7n-statistic-content-value"
+          >
+            48:00:30:000
+          </span>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-col-24"
+      style="margin-top:32px;padding-left:8px;padding-right:8px"
+    >
+      <div
+        class="c7n-statistic"
+      >
+        <div
+          class="c7n-statistic-title"
+        >
+          Countdown Formatter
+        </div>
+        <div
+          class="c7n-statistic-content"
+        >
+          <span
+            class="c7n-statistic-content-value"
+          >
+            <span
+              style="font-weight:400;font-size:14px;margin-right:10px"
+            >
+              COUNTDOWN:
+            </span>
+            48:00:30
+          </span>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-col-24"
+      style="margin-top:32px;padding-left:8px;padding-right:8px"
+    >
+      <div
+        class="c7n-statistic"
+      >
+        <div
+          class="c7n-statistic-title"
+        >
+          Day Level
+        </div>
+        <div
+          class="c7n-statistic-content"
+        >
+          <span
+            class="c7n-statistic-content-value"
+          >
+            2 天 0 时 0 分 30 秒
+          </span>
+        </div>
       </div>
     </div>
   </div>
-  <div
-    class="c7n-col-12"
-    style="padding-left:8px;padding-right:8px"
-  >
-    <div
-      class="c7n-statistic"
-    >
-      <div
-        class="c7n-statistic-title"
-      >
-        Million Seconds
-      </div>
-      <div
-        class="c7n-statistic-content"
-      >
-        <span
-          class="c7n-statistic-content-value"
-        >
-          48:00:30:000
-        </span>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-col-24"
-    style="padding-left:8px;padding-right:8px;margin-top:32px"
-  >
-    <div
-      class="c7n-statistic"
-    >
-      <div
-        class="c7n-statistic-title"
-      >
-        Day Level
-      </div>
-      <div
-        class="c7n-statistic-content"
-      >
-        <span
-          class="c7n-statistic-content-value"
-        >
-          2 天 0 时 0 分 30 秒
-        </span>
-      </div>
-    </div>
-  </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/statistic/demo/unit.md correctly 1`] = `
-<div
-  class="c7n-row"
-  style="margin-left:-8px;margin-right:-8px"
->
+<DocumentFragment>
   <div
-    class="c7n-col-12"
-    style="padding-left:8px;padding-right:8px"
+    class="c7n-row"
+    style="margin-left:-8px;margin-right:-8px"
   >
     <div
-      class="c7n-statistic"
+      class="c7n-col-12"
+      style="padding-left:8px;padding-right:8px"
     >
       <div
-        class="c7n-statistic-title"
+        class="c7n-statistic"
       >
-        Feedback
-      </div>
-      <div
-        class="c7n-statistic-content"
-      >
-        <span
-          class="c7n-statistic-content-prefix"
+        <div
+          class="c7n-statistic-title"
         >
-          <i
-            class="icon icon-people_outline-o"
-          />
-        </span>
-        <span
-          class="c7n-statistic-content-value"
+          Feedback
+        </div>
+        <div
+          class="c7n-statistic-content"
         >
           <span
-            class="c7n-statistic-content-value-int"
+            class="c7n-statistic-content-prefix"
           >
-            1,128
+            <i
+              class="icon icon-people_outline-o"
+            />
           </span>
-        </span>
+          <span
+            class="c7n-statistic-content-value"
+          >
+            <span
+              class="c7n-statistic-content-value-int"
+            >
+              1,128
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-col-12"
+      style="padding-left:8px;padding-right:8px"
+    >
+      <div
+        class="c7n-statistic"
+      >
+        <div
+          class="c7n-statistic-title"
+        >
+          Unmerged
+        </div>
+        <div
+          class="c7n-statistic-content"
+        >
+          <span
+            class="c7n-statistic-content-value"
+          >
+            <span
+              class="c7n-statistic-content-value-int"
+            >
+              93
+            </span>
+          </span>
+          <span
+            class="c7n-statistic-content-suffix"
+          >
+            / 100
+          </span>
+        </div>
       </div>
     </div>
   </div>
-  <div
-    class="c7n-col-12"
-    style="padding-left:8px;padding-right:8px"
-  >
-    <div
-      class="c7n-statistic"
-    >
-      <div
-        class="c7n-statistic-title"
-      >
-        Unmerged
-      </div>
-      <div
-        class="c7n-statistic-content"
-      >
-        <span
-          class="c7n-statistic-content-value"
-        >
-          <span
-            class="c7n-statistic-content-value-int"
-          >
-            93
-          </span>
-        </span>
-        <span
-          class="c7n-statistic-content-suffix"
-        >
-          / 100
-        </span>
-      </div>
-    </div>
-  </div>
-</div>
+</DocumentFragment>
 `;

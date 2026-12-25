@@ -1,193 +1,1019 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
-exports[`renders ./components-pro/tree/demo/async.md correctly 1`] = `
-<div
-  class="c7n-spin-nested-loading"
->
-  <div
-    class="c7n-spin-container"
-  >
-    <div
-      class="c7n-tree c7n-tree-icon-hide"
+exports[`renders ./components-pro/pagination/demo/basic.md correctly 1`] = `
+<DocumentFragment>
+  <div>
+    <form
+      class="c7n-pro-form-wrapper c7n-pro-form c7n-pro-form-horizontal c7n-pro-form-multi"
+      name="form-1"
+      novalidate=""
     >
-      <div
-        role="tree"
+      <table
+        class=""
+      >
+        <colgroup>
+          <col
+            style="width:1.5rem"
+          />
+          <col />
+          <col
+            style="width:1.5rem"
+          />
+          <col />
+          <col
+            style="width:1.5rem"
+          />
+          <col />
+          <col
+            style="width:1.5rem"
+          />
+          <col />
+        </colgroup>
+        <tbody>
+          <tr>
+            <td
+              class="c7n-pro-field-label c7n-pro-field-label-right"
+              rowspan="1"
+            >
+              <label>
+                <span>
+                  showSizeChanger
+                </span>
+              </label>
+            </td>
+            <td
+              colspan="1"
+              rowspan="1"
+            >
+              <div
+                class="c7n-pro-field-wrapper"
+              >
+                <label
+                  class="c7n-pro-switch-wrapper c7n-pro-field c7n-pro-switch-checked"
+                >
+                  <input
+                    checked=""
+                    class="c7n-pro-switch"
+                    name="showSizeChanger"
+                    type="checkbox"
+                    value="true"
+                  />
+                  <span
+                    class="c7n-pro-switch-label"
+                  />
+                </label>
+              </div>
+            </td>
+            <td
+              class="c7n-pro-field-label c7n-pro-field-label-right"
+              rowspan="1"
+            >
+              <label>
+                <span>
+                  showTotal
+                </span>
+              </label>
+            </td>
+            <td
+              colspan="1"
+              rowspan="1"
+            >
+              <div
+                class="c7n-pro-field-wrapper"
+              >
+                <label
+                  class="c7n-pro-switch-wrapper c7n-pro-field c7n-pro-switch-checked"
+                >
+                  <input
+                    checked=""
+                    class="c7n-pro-switch"
+                    name="showTotal"
+                    type="checkbox"
+                    value="true"
+                  />
+                  <span
+                    class="c7n-pro-switch-label"
+                  />
+                </label>
+              </div>
+            </td>
+            <td
+              class="c7n-pro-field-label c7n-pro-field-label-right"
+              rowspan="1"
+            >
+              <label>
+                <span>
+                  showPager
+                </span>
+              </label>
+            </td>
+            <td
+              colspan="1"
+              rowspan="1"
+            >
+              <div
+                class="c7n-pro-field-wrapper"
+              >
+                <span
+                  class="c7n-pro-select-wrapper c7n-pro-field c7n-pro-select-suffix-button c7n-pro-select-border c7n-pro-select-not-editable"
+                >
+                  <input
+                    name="showPager"
+                    type="hidden"
+                    value="false"
+                  />
+                  <label>
+                    <input
+                      autocomplete="off"
+                      class="c7n-pro-select"
+                      readonly=""
+                      style="caret-color:transparent"
+                      type="text"
+                      value="false"
+                    />
+                    <div
+                      class="c7n-pro-select-suffix c7n-pro-select-allow-clear"
+                    >
+                      <i
+                        class="icon icon-baseline-arrow_drop_down c7n-pro-select-trigger"
+                      />
+                    </div>
+                    <div
+                      class="c7n-pro-select-inner-button c7n-pro-select-clear-button"
+                    >
+                      <i
+                        class="icon icon-close"
+                      />
+                    </div>
+                  </label>
+                </span>
+              </div>
+            </td>
+            <td
+              class="c7n-pro-field-label c7n-pro-field-label-right"
+              rowspan="1"
+            >
+              <label>
+                <span>
+                  showQuickJumper
+                </span>
+              </label>
+            </td>
+            <td
+              colspan="1"
+              rowspan="1"
+            >
+              <div
+                class="c7n-pro-field-wrapper"
+              >
+                <label
+                  class="c7n-pro-switch-wrapper c7n-pro-field"
+                >
+                  <input
+                    class="c7n-pro-switch"
+                    name="showQuickJumper"
+                    type="checkbox"
+                    value="true"
+                  />
+                  <span
+                    class="c7n-pro-switch-label"
+                  />
+                </label>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td
+              class="c7n-pro-field-label c7n-pro-field-label-right"
+              rowspan="1"
+            >
+              <label>
+                <span>
+                  hideOnSinglePage
+                </span>
+              </label>
+            </td>
+            <td
+              colspan="1"
+              rowspan="1"
+            >
+              <div
+                class="c7n-pro-field-wrapper"
+              >
+                <label
+                  class="c7n-pro-switch-wrapper c7n-pro-field"
+                >
+                  <input
+                    class="c7n-pro-switch"
+                    name="hideOnSinglePage"
+                    type="checkbox"
+                    value="true"
+                  />
+                  <span
+                    class="c7n-pro-switch-label"
+                  />
+                </label>
+              </div>
+            </td>
+            <td
+              class="c7n-pro-field-label c7n-pro-field-label-right"
+              rowspan="1"
+            >
+              <label>
+                <span>
+                  simple
+                </span>
+              </label>
+            </td>
+            <td
+              colspan="1"
+              rowspan="1"
+            >
+              <div
+                class="c7n-pro-field-wrapper"
+              >
+                <label
+                  class="c7n-pro-switch-wrapper c7n-pro-field"
+                >
+                  <input
+                    class="c7n-pro-switch"
+                    name="simple"
+                    type="checkbox"
+                    value="true"
+                  />
+                  <span
+                    class="c7n-pro-switch-label"
+                  />
+                </label>
+              </div>
+            </td>
+            <td
+              class="c7n-pro-field-label c7n-pro-field-label-right"
+              rowspan="1"
+            >
+              <label>
+                <span>
+                  total
+                </span>
+              </label>
+            </td>
+            <td
+              colspan="1"
+              rowspan="1"
+            >
+              <div
+                class="c7n-pro-field-wrapper"
+              >
+                <span
+                  class="c7n-pro-input-number-wrapper c7n-pro-field c7n-pro-input-number-border"
+                >
+                  <label>
+                    <input
+                      autocomplete="off"
+                      class="c7n-pro-input-number"
+                      max="Infinity"
+                      min="-Infinity"
+                      name="total"
+                      type="text"
+                      value="90"
+                    />
+                  </label>
+                </span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </form>
+    <nav
+      class="c7n-pro-pagination-wrapper c7n-pro-pagination"
+    >
+      <span
+        class="c7n-pro-pagination-perpage"
+      >
+        Number of items per page:
+      </span>
+      <span
+        class="c7n-pro-select-wrapper c7n-pro-pagination-size-changer c7n-pro-select-sm c7n-pro-select-suffix-button c7n-pro-select-border c7n-pro-select-flat c7n-pro-select-not-editable"
       >
         <input
-          style="width:0;height:0;display:flex;overflow:hidden;opacity:0;border:0;padding:0;margin:0"
-          tabindex="0"
-          value=""
+          type="hidden"
+          value="10"
         />
-      </div>
-      <div
-        checkable="1"
-        class="c7n-tree-list"
-      >
-        <div>
+        <label>
+          <input
+            autocomplete="off"
+            class="c7n-pro-select"
+            readonly=""
+            style="caret-color:transparent;width:20px;box-sizing:content-box"
+            type="text"
+            value="10"
+          />
           <div
-            class="c7n-tree-list-holder-inner"
-            style="display:flex;flex-direction:column"
+            class="c7n-pro-select-suffix"
+          >
+            <i
+              class="icon icon-baseline-arrow_drop_down c7n-pro-select-trigger"
+            />
+          </div>
+        </label>
+      </span>
+      <span
+        class="c7n-pro-pagination-page-info"
+      >
+        1 - 10 / 90
+      </span>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-pagination-pager c7n-pro-pagination-pager-first c7n-pro-btn-disabled c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
+        disabled=""
+        type="button"
+      >
+        <i
+          class="icon icon-first_page"
+        />
+      </button>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-pagination-pager c7n-pro-pagination-pager-prev c7n-pro-btn-disabled c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
+        disabled=""
+        type="button"
+      >
+        <i
+          class="icon icon-navigate_before"
+        />
+      </button>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-pagination-pager c7n-pro-pagination-pager-next c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
+        type="button"
+      >
+        <i
+          class="icon icon-navigate_next"
+        />
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-pagination-pager c7n-pro-pagination-pager-last c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
+        type="button"
+      >
+        <i
+          class="icon icon-last_page"
+        />
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+    </nav>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/pagination/demo/controlled.md correctly 1`] = `
+<DocumentFragment>
+  <nav
+    class="c7n-pro-pagination-wrapper c7n-pro-pagination"
+  >
+    <span
+      class="c7n-pro-pagination-perpage"
+    >
+      Number of items per page:
+    </span>
+    <span
+      class="c7n-pro-select-wrapper c7n-pro-pagination-size-changer c7n-pro-select-sm c7n-pro-select-suffix-button c7n-pro-select-border c7n-pro-select-flat c7n-pro-select-not-editable"
+    >
+      <input
+        type="hidden"
+        value="20"
+      />
+      <label>
+        <input
+          autocomplete="off"
+          class="c7n-pro-select"
+          readonly=""
+          style="caret-color:transparent;width:20px;box-sizing:content-box"
+          type="text"
+          value="20"
+        />
+        <div
+          class="c7n-pro-select-suffix"
+        >
+          <i
+            class="icon icon-baseline-arrow_drop_down c7n-pro-select-trigger"
           />
         </div>
-      </div>
-    </div>
-  </div>
-</div>
+      </label>
+    </span>
+    <span
+      class="c7n-pro-pagination-page-info"
+    >
+      21 - 40 / 50
+    </span>
+    <button
+      class="c7n-pro-btn-wrapper c7n-pro-pagination-pager c7n-pro-pagination-pager-first c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
+      type="button"
+    >
+      <i
+        class="icon icon-first_page"
+      />
+      <div
+        class="c7n-ripple-wrapper"
+      />
+    </button>
+    <button
+      class="c7n-pro-btn-wrapper c7n-pro-pagination-pager c7n-pro-pagination-pager-prev c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
+      type="button"
+    >
+      <i
+        class="icon icon-navigate_before"
+      />
+      <div
+        class="c7n-ripple-wrapper"
+      />
+    </button>
+    <button
+      class="c7n-pro-btn-wrapper c7n-pro-pagination-pager c7n-pro-pagination-pager-next c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
+      type="button"
+    >
+      <i
+        class="icon icon-navigate_next"
+      />
+      <div
+        class="c7n-ripple-wrapper"
+      />
+    </button>
+    <button
+      class="c7n-pro-btn-wrapper c7n-pro-pagination-pager c7n-pro-pagination-pager-last c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
+      type="button"
+    >
+      <i
+        class="icon icon-last_page"
+      />
+      <div
+        class="c7n-ripple-wrapper"
+      />
+    </button>
+  </nav>
+</DocumentFragment>
 `;
 
-exports[`renders ./components-pro/tree/demo/checkexpand.md correctly 1`] = `
-<div
-  class="c7n-row"
->
-  <div
-    class="c7n-col-12"
+exports[`renders ./components-pro/pagination/demo/dataset.md correctly 1`] = `
+<DocumentFragment>
+  <nav
+    class="c7n-pro-pagination-wrapper c7n-pro-pagination"
   >
-    <div
-      class="c7n-spin-nested-loading"
+    <span
+      class="c7n-pro-pagination-perpage"
     >
-      <div
-        class="c7n-spin-container"
-      >
-        <div
-          class="c7n-tree c7n-tree-show-line"
-        >
-          <div
-            role="tree"
-          >
-            <input
-              style="width:0;height:0;display:flex;overflow:hidden;opacity:0;border:0;padding:0;margin:0"
-              tabindex="0"
-              value=""
-            />
-          </div>
-          <div
-            checkable="1"
-            class="c7n-tree-list"
-          >
-            <div>
-              <div
-                class="c7n-tree-list-holder-inner"
-                style="display:flex;flex-direction:column"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-col-12"
-  >
-    <div
-      class="c7n-spin-nested-loading"
+      Number of items per page:
+    </span>
+    <span
+      class="c7n-pro-select-wrapper c7n-pro-pagination-size-changer c7n-pro-select-sm c7n-pro-select-suffix-button c7n-pro-select-border c7n-pro-select-flat c7n-pro-select-not-editable"
     >
-      <div
-        class="c7n-spin-container"
-      >
+      <input
+        type="hidden"
+        value="20"
+      />
+      <label>
+        <input
+          autocomplete="off"
+          class="c7n-pro-select"
+          readonly=""
+          style="caret-color:transparent;width:20px;box-sizing:content-box"
+          type="text"
+          value="20"
+        />
         <div
-          class="c7n-tree c7n-tree-show-line"
+          class="c7n-pro-select-suffix"
         >
-          <div
-            role="tree"
-          >
-            <input
-              style="width:0;height:0;display:flex;overflow:hidden;opacity:0;border:0;padding:0;margin:0"
-              tabindex="0"
-              value=""
-            />
-          </div>
-          <div
-            checkable="1"
-            class="c7n-tree-list"
-          >
-            <div>
-              <div
-                class="c7n-tree-list-holder-inner"
-                style="display:flex;flex-direction:column"
-              />
-            </div>
-          </div>
+          <i
+            class="icon icon-baseline-arrow_drop_down c7n-pro-select-trigger"
+          />
         </div>
-      </div>
-    </div>
-  </div>
-</div>
+      </label>
+    </span>
+    <span
+      class="c7n-pro-pagination-page-info"
+    >
+      1 - 0 / 0
+    </span>
+    <button
+      class="c7n-pro-btn-wrapper c7n-pro-pagination-pager c7n-pro-pagination-pager-first c7n-pro-btn-disabled c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
+      disabled=""
+      type="button"
+    >
+      <i
+        class="icon icon-first_page"
+      />
+    </button>
+    <button
+      class="c7n-pro-btn-wrapper c7n-pro-pagination-pager c7n-pro-pagination-pager-prev c7n-pro-btn-disabled c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
+      disabled=""
+      type="button"
+    >
+      <i
+        class="icon icon-navigate_before"
+      />
+    </button>
+    <button
+      class="c7n-pro-btn-wrapper c7n-pro-pagination-pager c7n-pro-pagination-pager-next c7n-pro-btn-disabled c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
+      disabled=""
+      type="button"
+    >
+      <i
+        class="icon icon-navigate_next"
+      />
+    </button>
+    <button
+      class="c7n-pro-btn-wrapper c7n-pro-pagination-pager c7n-pro-pagination-pager-last c7n-pro-btn-disabled c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
+      disabled=""
+      type="button"
+    >
+      <i
+        class="icon icon-last_page"
+      />
+    </button>
+  </nav>
+</DocumentFragment>
 `;
 
-exports[`renders ./components-pro/tree/demo/dataset.md correctly 1`] = `
-<div
-  class="c7n-spin-nested-loading"
->
-  <div
-    class="c7n-spin-container"
+exports[`renders ./components-pro/pagination/demo/hzero.md correctly 1`] = `
+<DocumentFragment>
+  <nav
+    class="c7n-pro-pagination-wrapper c7n-pro-pagination"
   >
-    <div
-      class="c7n-tree c7n-tree-icon-hide"
+    <span
+      class="c7n-pro-pagination-quick-jumper"
     >
+      Jump to:
+    </span>
+    <span
+      class="c7n-pro-pagination-quick-jumper-input"
+    >
+      <span
+        class="c7n-pro-input-number-wrapper c7n-pro-input-number-sm c7n-pro-input-number-flat"
+      >
+        <label>
+          <input
+            autocomplete="off"
+            class="c7n-pro-input-number"
+            max="Infinity"
+            min="1"
+            style="width:12px;box-sizing:content-box"
+            type="text"
+            value="1"
+          />
+        </label>
+      </span>
+      Page
+    </span>
+    <button
+      class="c7n-pro-btn-wrapper c7n-pro-pagination-pager c7n-pro-pagination-pager-prev c7n-pro-btn-disabled c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
+      disabled=""
+      type="button"
+    >
+      <i
+        class="icon icon-navigate_before"
+      />
+    </button>
+    <button
+      class="c7n-pro-btn-wrapper c7n-pro-pagination-pager c7n-pro-pagination-pager-page c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-primary"
+      type="button"
+    >
+      1
       <div
-        role="tree"
+        class="c7n-ripple-wrapper"
+      />
+    </button>
+    <button
+      class="c7n-pro-btn-wrapper c7n-pro-pagination-pager c7n-pro-pagination-pager-page c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default"
+      type="button"
+    >
+      2
+      <div
+        class="c7n-ripple-wrapper"
+      />
+    </button>
+    <button
+      class="c7n-pro-btn-wrapper c7n-pro-pagination-pager c7n-pro-pagination-pager-page c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default"
+      type="button"
+    >
+      3
+      <div
+        class="c7n-ripple-wrapper"
+      />
+    </button>
+    <button
+      class="c7n-pro-btn-wrapper c7n-pro-pagination-pager c7n-pro-pagination-pager-page c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default"
+      type="button"
+    >
+      4
+      <div
+        class="c7n-ripple-wrapper"
+      />
+    </button>
+    <button
+      class="c7n-pro-btn-wrapper c7n-pro-pagination-pager c7n-pro-pagination-pager-page c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default"
+      type="button"
+    >
+      5
+      <div
+        class="c7n-ripple-wrapper"
+      />
+    </button>
+    <button
+      class="c7n-pro-btn-wrapper c7n-pro-pagination-pager c7n-pro-pagination-pager-next c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
+      type="button"
+    >
+      <i
+        class="icon icon-navigate_next"
+      />
+      <div
+        class="c7n-ripple-wrapper"
+      />
+    </button>
+    <span
+      class="c7n-pro-select-wrapper c7n-pro-pagination-size-changer c7n-pro-select-sm c7n-pro-select-suffix-button c7n-pro-select-border c7n-pro-select-flat c7n-pro-select-not-editable"
+    >
+      <input
+        type="hidden"
+        value="10"
+      />
+      <label>
+        <input
+          autocomplete="off"
+          class="c7n-pro-select"
+          readonly=""
+          style="caret-color:transparent;width:52px;box-sizing:content-box"
+          type="text"
+          value="10 条/页"
+        />
+        <div
+          class="c7n-pro-select-suffix"
+        >
+          <i
+            class="icon icon-baseline-arrow_drop_down c7n-pro-select-trigger"
+          />
+        </div>
+      </label>
+    </span>
+  </nav>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/pagination/demo/showQuickJumper.md correctly 1`] = `
+<DocumentFragment>
+  <div>
+    <form
+      class="c7n-pro-form-wrapper c7n-pro-form c7n-pro-form-horizontal c7n-pro-form-multi"
+      name="form-2"
+      novalidate=""
+    >
+      <table
+        class=""
+      >
+        <colgroup>
+          <col
+            style="width:1.5rem"
+          />
+          <col />
+          <col
+            style="width:1.5rem"
+          />
+          <col />
+          <col
+            style="width:1.5rem"
+          />
+          <col />
+          <col
+            style="width:1.5rem"
+          />
+          <col />
+        </colgroup>
+        <tbody>
+          <tr>
+            <td
+              class="c7n-pro-field-label c7n-pro-field-label-right"
+              rowspan="1"
+            >
+              <label>
+                <span>
+                  goButton
+                </span>
+              </label>
+            </td>
+            <td
+              colspan="1"
+              rowspan="1"
+            >
+              <div
+                class="c7n-pro-field-wrapper"
+              >
+                <label
+                  class="c7n-pro-switch-wrapper c7n-pro-field"
+                >
+                  <input
+                    class="c7n-pro-switch"
+                    name="goButton"
+                    type="checkbox"
+                    value="true"
+                  />
+                  <span
+                    class="c7n-pro-switch-label"
+                  />
+                </label>
+              </div>
+            </td>
+            <td
+              colspan="1"
+            />
+            <td
+              colspan="1"
+            />
+            <td
+              colspan="1"
+            />
+            <td
+              colspan="1"
+            />
+            <td
+              colspan="1"
+            />
+            <td
+              colspan="1"
+            />
+          </tr>
+        </tbody>
+      </table>
+    </form>
+    <nav
+      class="c7n-pro-pagination-wrapper c7n-pro-pagination"
+    >
+      <span
+        class="c7n-pro-pagination-perpage"
+      >
+        Number of items per page:
+      </span>
+      <span
+        class="c7n-pro-select-wrapper c7n-pro-pagination-size-changer c7n-pro-pagination-size-editable c7n-pro-select-sm c7n-pro-select-suffix-button c7n-pro-select-border c7n-pro-select-flat"
       >
         <input
-          style="width:0;height:0;display:flex;overflow:hidden;opacity:0;border:0;padding:0;margin:0"
-          tabindex="0"
-          value=""
+          type="hidden"
+          value="10"
         />
-      </div>
-      <div
-        checkable="1"
-        class="c7n-tree-list"
-      >
-        <div>
-          <div
-            class="c7n-tree-list-holder-inner"
-            style="display:flex;flex-direction:column"
+        <label>
+          <input
+            autocomplete="off"
+            class="c7n-pro-select"
+            style="width:20px;box-sizing:content-box"
+            type="text"
+            value="10"
           />
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-`;
-
-exports[`renders ./components-pro/tree/demo/selection.md correctly 1`] = `
-<div
-  class="c7n-row"
->
-  <div
-    class="c7n-col-12"
-  >
-    <div
-      class="c7n-spin-nested-loading"
-    >
-      <div
-        class="c7n-spin-container"
-      >
-        <div
-          class="c7n-tree c7n-tree-show-line"
-        >
           <div
-            role="tree"
+            class="c7n-pro-select-suffix"
           >
-            <input
-              style="width:0;height:0;display:flex;overflow:hidden;opacity:0;border:0;padding:0;margin:0"
-              tabindex="0"
-              value=""
+            <i
+              class="icon icon-baseline-arrow_drop_down c7n-pro-select-trigger"
             />
           </div>
-          <div
-            checkable="1"
-            class="c7n-tree-list"
-          >
-            <div>
-              <div
-                class="c7n-tree-list-holder-inner"
-                style="display:flex;flex-direction:column"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+        </label>
+      </span>
+      <span
+        class="c7n-pro-pagination-page-info"
+      >
+        1 - 10 / 90
+      </span>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-pagination-pager c7n-pro-pagination-pager-first c7n-pro-btn-disabled c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
+        disabled=""
+        type="button"
+      >
+        <i
+          class="icon icon-first_page"
+        />
+      </button>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-pagination-pager c7n-pro-pagination-pager-prev c7n-pro-btn-disabled c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
+        disabled=""
+        type="button"
+      >
+        <i
+          class="icon icon-navigate_before"
+        />
+      </button>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-pagination-pager c7n-pro-pagination-pager-next c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
+        type="button"
+      >
+        <i
+          class="icon icon-navigate_next"
+        />
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-pagination-pager c7n-pro-pagination-pager-last c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
+        type="button"
+      >
+        <i
+          class="icon icon-last_page"
+        />
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <span
+        class="c7n-pro-pagination-quick-jumper"
+      >
+        Jump to:
+      </span>
+      <span
+        class="c7n-pro-pagination-quick-jumper-input"
+      >
+        <span
+          class="c7n-pro-input-number-wrapper c7n-pro-input-number-sm c7n-pro-input-number-flat"
+        >
+          <label>
+            <input
+              autocomplete="off"
+              class="c7n-pro-input-number"
+              max="Infinity"
+              min="1"
+              style="width:12px;box-sizing:content-box"
+              type="text"
+              value="1"
+            />
+          </label>
+        </span>
+        Page
+      </span>
+    </nav>
   </div>
-</div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/pagination/demo/showTotal.md correctly 1`] = `
+<DocumentFragment>
+  <div>
+    <nav
+      class="c7n-pro-pagination-wrapper c7n-pro-pagination"
+    >
+      <span
+        class="c7n-pro-pagination-perpage"
+      >
+        Number of items per page:
+      </span>
+      <span
+        class="c7n-pro-select-wrapper c7n-pro-pagination-size-changer c7n-pro-select-sm c7n-pro-select-suffix-button c7n-pro-select-border c7n-pro-select-flat c7n-pro-select-not-editable"
+      >
+        <input
+          type="hidden"
+          value="10"
+        />
+        <label>
+          <input
+            autocomplete="off"
+            class="c7n-pro-select"
+            readonly=""
+            style="caret-color:transparent;width:20px;box-sizing:content-box"
+            type="text"
+            value="10"
+          />
+          <div
+            class="c7n-pro-select-suffix"
+          >
+            <i
+              class="icon icon-baseline-arrow_drop_down c7n-pro-select-trigger"
+            />
+          </div>
+        </label>
+      </span>
+      <span
+        class="c7n-pro-pagination-page-info"
+      >
+        1-10 of 90 页
+      </span>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-pagination-pager c7n-pro-pagination-pager-first c7n-pro-btn-disabled c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
+        disabled=""
+        type="button"
+      >
+        <i
+          class="icon icon-first_page"
+        />
+      </button>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-pagination-pager c7n-pro-pagination-pager-prev c7n-pro-btn-disabled c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
+        disabled=""
+        type="button"
+      >
+        <i
+          class="icon icon-navigate_before"
+        />
+      </button>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-pagination-pager c7n-pro-pagination-pager-next c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
+        type="button"
+      >
+        <i
+          class="icon icon-navigate_next"
+        />
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-pagination-pager c7n-pro-pagination-pager-last c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
+        type="button"
+      >
+        <i
+          class="icon icon-last_page"
+        />
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+    </nav>
+    <br />
+    <nav
+      class="c7n-pro-pagination-wrapper c7n-pro-pagination"
+    >
+      <span
+        class="c7n-pro-pagination-perpage"
+      >
+        Number of items per page:
+      </span>
+      <span
+        class="c7n-pro-select-wrapper c7n-pro-pagination-size-changer c7n-pro-select-sm c7n-pro-select-suffix-button c7n-pro-select-border c7n-pro-select-flat c7n-pro-select-not-editable"
+      >
+        <input
+          type="hidden"
+          value="10"
+        />
+        <label>
+          <input
+            autocomplete="off"
+            class="c7n-pro-select"
+            readonly=""
+            style="caret-color:transparent;width:20px;box-sizing:content-box"
+            type="text"
+            value="10"
+          />
+          <div
+            class="c7n-pro-select-suffix"
+          >
+            <i
+              class="icon icon-baseline-arrow_drop_down c7n-pro-select-trigger"
+            />
+          </div>
+        </label>
+      </span>
+      <span
+        class="c7n-pro-pagination-page-info"
+      >
+        1-10 of 95 items
+      </span>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-pagination-pager c7n-pro-pagination-pager-first c7n-pro-btn-disabled c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
+        disabled=""
+        type="button"
+      >
+        <i
+          class="icon icon-first_page"
+        />
+      </button>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-pagination-pager c7n-pro-pagination-pager-prev c7n-pro-btn-disabled c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
+        disabled=""
+        type="button"
+      >
+        <i
+          class="icon icon-navigate_before"
+        />
+      </button>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-pagination-pager c7n-pro-pagination-pager-next c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
+        type="button"
+      >
+        <i
+          class="icon icon-navigate_next"
+        />
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-pagination-pager c7n-pro-pagination-pager-last c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
+        type="button"
+      >
+        <i
+          class="icon icon-last_page"
+        />
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+    </nav>
+  </div>
+</DocumentFragment>
 `;

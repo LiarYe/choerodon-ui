@@ -1,8 +1,6 @@
-import React from 'react';
-import { mount } from 'enzyme';
-import { act } from 'react-dom/test-utils';
+import { act, fireEvent } from '../../../tests/helpers/test-utils';
+import { openColorPicker } from './test-palette';
 import { isAction } from 'mobx';
-import ColorPicker from '..';
 import observeAction from './observeAction';
 
 describe.each([
@@ -11,8 +9,7 @@ describe.each([
   ['opacity', 'opacity', 'opacityPointer', 'handleOpacityClick', 'onOpacityMouseUp', '#ff000080'],
   ['preset opacity', 'presetOpacity', 'presetOpacityPointer', 'handlePresetOpacityClick', 'handlePresetOpacityMouseUp', 'rgba(255, 0, 0, 0.5)'],
 ])('ColorPicker %s drag', (name, track, pointer, moveHandler, upHandler, expectedValue) => {
-  let wrapper;
-  let container;
+  let view;
   let picker;
   let move;
   let up;
@@ -22,16 +19,9 @@ describe.each([
 
   beforeEach(() => {
     jest.useFakeTimers();
-    container = document.createElement('div');
-    document.body.appendChild(container);
     onChange = jest.fn();
-    wrapper = mount(
-      <ColorPicker preset={track === 'presetOpacity'} defaultValue="#ff0000" onChange={onChange} />,
-      { attachTo: container },
-    );
-    picker = wrapper.instance();
-    act(() => picker.setPopup(true));
-    wrapper.update();
+    view = openColorPicker({ preset: track === 'presetOpacity', defaultValue: '#ff0000', onChange });
+    ({ picker } = view);
     jest.spyOn(picker[track], 'getBoundingClientRect').mockReturnValue({
       left: 10, top: 20, width: 200, height: 100, right: 210, bottom: 120,
     });
@@ -42,8 +32,7 @@ describe.each([
   });
 
   afterEach(() => {
-    if (wrapper) wrapper.unmount();
-    container.remove();
+    if (view) view.unmount();
     move.mockRestore();
     jest.restoreAllMocks();
     jest.clearAllTimers();
@@ -52,11 +41,7 @@ describe.each([
   });
 
   function startDrag() {
-    act(() => {
-      wrapper.findWhere(node => node.type() === 'div' && node.getDOMNode() === picker[pointer])
-        .simulate('mouseDown', { button: 0, preventDefault: jest.fn() });
-    });
-    wrapper.update();
+    fireEvent.mouseDown(picker[pointer], { button: 0 });
     expect(picker.draggingColor).toBe(true);
     expect(addListener).toHaveBeenCalledWith('mousemove', picker[moveHandler], false);
     expect(addListener).toHaveBeenCalledWith('mouseup', up, false);
@@ -67,7 +52,6 @@ describe.each([
     act(() => {
       document.dispatchEvent(event);
     });
-    if (wrapper) wrapper.update();
     return event;
   }
 
@@ -114,7 +98,6 @@ describe.each([
   it('blocks popup closing during dragging and permits closing after mouseup', () => {
     startDrag();
     act(() => picker.setPopup(false));
-    wrapper.update();
     expect(picker.popup).toBe(true);
 
     dispatch('mousemove', { clientX: 110, clientY: 70 });
@@ -123,7 +106,6 @@ describe.each([
 
     dispatch('mouseup');
     act(() => picker.setPopup(false));
-    wrapper.update();
 
     expect(picker.draggingColor).toBe(false);
     expect(picker.popup).toBe(false);
@@ -133,10 +115,8 @@ describe.each([
     startDrag();
     dispatch('mousemove', { clientX: 110, clientY: 70 });
     const clear = jest.spyOn(picker.eventManager, 'clear');
-    act(() => {
-      wrapper.unmount();
-    });
-    wrapper = undefined;
+    view.unmount();
+    view = undefined;
 
     expect(clear).toHaveBeenCalledTimes(1);
     expect(removeListener).toHaveBeenCalledWith('mousemove', picker[moveHandler], false);

@@ -1,193 +1,201 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components/popconfirm/demo/basic.md correctly 1`] = `
-<a
-  href="#"
->
-  Delete
-</a>
-`;
-
-exports[`renders ./components/popconfirm/demo/dynamic-trigger.md correctly 1`] = `
-<div>
+<DocumentFragment>
   <a
     href="#"
   >
-    Delete a task
+    Delete
   </a>
-  <br />
-  <br />
-  Whether directly execute：
-  <span
-    class="c7n-switch c7n-switch-checked"
-    tabindex="0"
-  >
+</DocumentFragment>
+`;
+
+exports[`renders ./components/popconfirm/demo/dynamic-trigger.md correctly 1`] = `
+<DocumentFragment>
+  <div>
+    <a
+      href="#"
+    >
+      Delete a task
+    </a>
+    <br />
+    <br />
+    Whether directly execute：
     <span
-      class="c7n-switch-inner"
-    />
-  </span>
-</div>
+      class="c7n-switch c7n-switch-checked"
+      tabindex="0"
+    >
+      <span
+        class="c7n-switch-inner"
+      />
+    </span>
+  </div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/popconfirm/demo/locale.md correctly 1`] = `
-<a
-  href="#"
->
-  Delete
-</a>
+<DocumentFragment>
+  <a
+    href="#"
+  >
+    Delete
+  </a>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/popconfirm/demo/placement.md correctly 1`] = `
-<div
-  class="demo"
->
+<DocumentFragment>
   <div
-    style="margin-left:70px;white-space:nowrap"
+    class="demo"
   >
-    <button
-      class="c7n-btn c7n-btn-flat"
-      type="button"
+    <div
+      style="margin-left:70px;white-space:nowrap"
     >
-      <span>
-        TL
-      </span>
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-    <button
-      class="c7n-btn c7n-btn-flat"
-      type="button"
+      <button
+        class="c7n-btn c7n-btn-flat"
+        type="button"
+      >
+        <span>
+          TL
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <button
+        class="c7n-btn c7n-btn-flat"
+        type="button"
+      >
+        <span>
+          Top
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <button
+        class="c7n-btn c7n-btn-flat"
+        type="button"
+      >
+        <span>
+          TR
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+    </div>
+    <div
+      style="width:70px;float:left"
     >
-      <span>
-        Top
-      </span>
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-    <button
-      class="c7n-btn c7n-btn-flat"
-      type="button"
+      <button
+        class="c7n-btn c7n-btn-flat"
+        type="button"
+      >
+        <span>
+          LT
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <button
+        class="c7n-btn c7n-btn-flat"
+        type="button"
+      >
+        <span>
+          Left
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <button
+        class="c7n-btn c7n-btn-flat"
+        type="button"
+      >
+        <span>
+          LB
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+    </div>
+    <div
+      style="width:70px;margin-left:304px"
     >
-      <span>
-        TR
-      </span>
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
+      <button
+        class="c7n-btn c7n-btn-flat"
+        type="button"
+      >
+        <span>
+          RT
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <button
+        class="c7n-btn c7n-btn-flat"
+        type="button"
+      >
+        <span>
+          Right
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <button
+        class="c7n-btn c7n-btn-flat"
+        type="button"
+      >
+        <span>
+          RB
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+    </div>
+    <div
+      style="margin-left:70px;clear:both;white-space:nowrap"
+    >
+      <button
+        class="c7n-btn c7n-btn-flat"
+        type="button"
+      >
+        <span>
+          BL
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <button
+        class="c7n-btn c7n-btn-flat"
+        type="button"
+      >
+        <span>
+          Bottom
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <button
+        class="c7n-btn c7n-btn-flat"
+        type="button"
+      >
+        <span>
+          BR
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+    </div>
   </div>
-  <div
-    style="width:70px;float:left"
-  >
-    <button
-      class="c7n-btn c7n-btn-flat"
-      type="button"
-    >
-      <span>
-        LT
-      </span>
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-    <button
-      class="c7n-btn c7n-btn-flat"
-      type="button"
-    >
-      <span>
-        Left
-      </span>
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-    <button
-      class="c7n-btn c7n-btn-flat"
-      type="button"
-    >
-      <span>
-        LB
-      </span>
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-  </div>
-  <div
-    style="width:70px;margin-left:304px"
-  >
-    <button
-      class="c7n-btn c7n-btn-flat"
-      type="button"
-    >
-      <span>
-        RT
-      </span>
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-    <button
-      class="c7n-btn c7n-btn-flat"
-      type="button"
-    >
-      <span>
-        Right
-      </span>
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-    <button
-      class="c7n-btn c7n-btn-flat"
-      type="button"
-    >
-      <span>
-        RB
-      </span>
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-  </div>
-  <div
-    style="margin-left:70px;clear:both;white-space:nowrap"
-  >
-    <button
-      class="c7n-btn c7n-btn-flat"
-      type="button"
-    >
-      <span>
-        BL
-      </span>
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-    <button
-      class="c7n-btn c7n-btn-flat"
-      type="button"
-    >
-      <span>
-        Bottom
-      </span>
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-    <button
-      class="c7n-btn c7n-btn-flat"
-      type="button"
-    >
-      <span>
-        BR
-      </span>
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-  </div>
-</div>
+</DocumentFragment>
 `;

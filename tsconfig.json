@@ -47,13 +47,19 @@
       ]
     }
   },
+  "include": [
+    "components/**/*",
+    "components-pro/**/*",
+    "components-dataset/**/*",
+    "components-shared/**/*",
+    "typings/**/*.d.ts"
+  ],
   "exclude": [
     "node_modules",
-    "tests-react19",
-    "pro",
-    "lib",
-    "es",
-    "dataset",
-    "shared"
+    "**/__tests__/**",
+    "**/__mocks__/**",
+    "**/test-utils/**",
+    "**/*.test.*",
+    "**/*.spec.*"
   ]
 }

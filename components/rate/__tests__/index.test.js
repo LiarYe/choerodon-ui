@@ -1,38 +1,21 @@
-import React from 'react';
-import { mount } from 'enzyme';
+import React, { createRef } from 'react';
+import { act, render, screen } from '../../../tests/helpers/test-utils';
 import Rate from '..';
 
-describe('focus and blur', () => {
-  beforeAll(() => {
-    jest.useFakeTimers();
+describe('Rate focus', () => {
+  it('focuses the rating group and reports focus through the public ref', () => {
+    const ref = createRef();
+    const onFocus = jest.fn();
+    render(<Rate ref={ref} onFocus={onFocus} />);
+    act(() => ref.current.focus());
+    expect(screen.getByRole('radiogroup')).toHaveFocus();
+    expect(onFocus).toHaveBeenCalledTimes(1);
   });
 
-  let container;
-  beforeEach(() => {
-    container = document.createElement('div');
-    document.body.appendChild(container);
-  });
-
-  afterAll(() => {
-    jest.useRealTimers();
-  });
-
-  afterEach(() => {
-    document.body.removeChild(container);
-  });
-
-  it('focus() and onFocus', () => {
-    const handleFocus = jest.fn();
-    const wrapper = mount(<Rate onFocus={handleFocus} />, { attachTo: container });
-    wrapper.instance().focus();
-    jest.runAllTimers();
-    expect(handleFocus).toHaveBeenCalled();
-  });
-
-  it('autoFocus', () => {
-    const handleFocus = jest.fn();
-    mount(<Rate autoFocus onFocus={handleFocus} />, { attachTo: container });
-    jest.runAllTimers();
-    expect(handleFocus).toHaveBeenCalled();
+  it('focuses the rating group automatically when requested', () => {
+    const onFocus = jest.fn();
+    render(<Rate autoFocus onFocus={onFocus} />);
+    expect(screen.getByRole('radiogroup')).toHaveFocus();
+    expect(onFocus).toHaveBeenCalledTimes(1);
   });
 });

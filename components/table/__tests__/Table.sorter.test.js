@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, mount } from 'enzyme';
+import { fireEvent, render } from '../../../tests/helpers/test-utils';
 import Table from '..';
 
 describe('Table.sorter', () => {
@@ -35,16 +35,16 @@ describe('Table.sorter', () => {
   }
 
   function renderedNames(wrapper) {
-    return wrapper.find('TableRow').map(row => row.props().record.name);
+    return Array.from(wrapper.container.querySelectorAll('tbody tr[data-row-key]'), row => row.cells[0].textContent);
   }
 
   it('renders sorter icon correctly', () => {
     const wrapper = render(createTable());
-    expect(wrapper.find('thead')).toMatchSnapshot();
+    expect(wrapper.getByRole('columnheader', { name: 'Name' }).querySelector('.c7n-table-sort-icon')).toBeInTheDocument();
   });
 
   it('default sort order ascend', () => {
-    const wrapper = mount(
+    const wrapper = render(
       createTable(
         {},
         {
@@ -57,7 +57,7 @@ describe('Table.sorter', () => {
   });
 
   it('default sort order descend', () => {
-    const wrapper = mount(
+    const wrapper = render(
       createTable(
         {},
         {
@@ -70,17 +70,17 @@ describe('Table.sorter', () => {
   });
 
   it('sort records', () => {
-    const wrapper = mount(createTable());
-    const columnHead = wrapper.find('th.c7n-table-column-has-filters');
-    columnHead.simulate('click');
+    const wrapper = render(createTable());
+    const columnHead = wrapper.getByRole('columnheader', { name: /Name/ });
+    fireEvent.click(columnHead);
     expect(renderedNames(wrapper)).toEqual(['Jack', 'Jerry', 'Lucy', 'Tom']);
 
-    columnHead.simulate('click');
+    fireEvent.click(columnHead);
     expect(renderedNames(wrapper)).toEqual(['Tom', 'Lucy', 'Jack', 'Jerry']);
   });
 
   it('can be controlled by sortOrder', () => {
-    const wrapper = mount(
+    const wrapper = render(
       createTable({
         columns: [{ ...column, sortOrder: 'ascend' }],
       }),
@@ -90,9 +90,9 @@ describe('Table.sorter', () => {
 
   it('fires change event', () => {
     const handleChange = jest.fn();
-    const wrapper = mount(createTable({ onChange: handleChange }));
+    const wrapper = render(createTable({ onChange: handleChange }));
 
-    wrapper.find('th.c7n-table-column-has-filters').simulate('click');
+    fireEvent.click(wrapper.getByRole('columnheader', { name: /Name/ }));
 
     const sorter = handleChange.mock.calls[0][2];
     expect(sorter.column.dataIndex).toBe('name');
@@ -128,7 +128,7 @@ describe('Table.sorter', () => {
       { key: 2, name: 'Tom', age: 21 },
       { key: 3, name: 'Jerry', age: 22 },
     ];
-    const wrapper = mount(<Table columns={columns} dataSource={testData} />);
+    const wrapper = render(<Table columns={columns} dataSource={testData} />);
 
     expect(renderedNames(wrapper)).toEqual(['Tom', 'Lucy', 'Jack', 'Jerry']);
   });

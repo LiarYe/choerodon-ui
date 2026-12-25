@@ -1,7 +1,7 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components-pro/lov/demo/button.md correctly 1`] = `
-Array [
+<DocumentFragment>
   <div
     class="c7n-row"
     style="margin-left:-5px;margin-right:-5px"
@@ -12,7 +12,7 @@ Array [
     >
       <button
         autocomplete="off"
-        class="c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default c7n-pro-btn-wrapper"
+        class="c7n-pro-btn-wrapper c7n-pro-select-lov c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
         mode="button"
         type="button"
       >
@@ -20,33 +20,32 @@ Array [
           class="icon icon-check"
         />
         <span>
-          请选择
+          <span>
+            请选择
+          </span>
         </span>
         <div
           class="c7n-ripple-wrapper"
         />
       </button>
-      <span />
     </div>
     <div
       class="c7n-col-10"
       style="padding-left:5px;padding-right:5px"
     >
       <span
-        class="c7n-pro-output c7n-pro-output-wrapper"
+        class="c7n-pro-output-wrapper c7n-pro-output"
       />
-      <span />
     </div>
     <div
       class="c7n-col-6"
       style="padding-left:5px;padding-right:5px"
     >
       <span
-        class="c7n-pro-output c7n-pro-output-wrapper"
+        class="c7n-pro-output-wrapper c7n-pro-output"
       />
-      <span />
     </div>
-  </div>,
+  </div>
   <div
     class="c7n-row"
     style="margin-left:-5px;margin-right:-5px"
@@ -57,19 +56,21 @@ Array [
     >
       <button
         autocomplete="off"
-        class="c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default c7n-pro-btn-wrapper"
+        class="c7n-pro-btn-wrapper c7n-pro-select-lov c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
         mode="button"
         type="button"
       >
         <span>
-          请选择
+          <span>
+            请选择
+          </span>
         </span>
         <div
           class="c7n-ripple-wrapper"
         />
       </button>
       <button
-        class="c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only c7n-pro-btn-wrapper c7n-pro-btn-sm"
+        class="c7n-pro-btn-wrapper c7n-pro-btn-sm c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
         type="button"
       >
         <i
@@ -79,195 +80,250 @@ Array [
           class="c7n-ripple-wrapper"
         />
       </button>
-      <span />
     </div>
-  </div>,
-]
+  </div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/lov/demo/cascade.md correctly 1`] = `
-<div
-  class="c7n-row"
-  style="margin-left:-5px;margin-right:-5px"
->
+<DocumentFragment>
   <div
-    class="c7n-col-12"
-    style="padding-left:5px;padding-right:5px"
+    class="c7n-row"
+    style="margin-left:-5px;margin-right:-5px"
   >
-    <span
-      class="c7n-pro-select-wrapper c7n-pro-select-empty c7n-pro-select-suffix-button c7n-pro-select-not-editable"
+    <div
+      class="c7n-col-12"
+      style="padding-left:5px;padding-right:5px"
     >
-      <input
-        name="mySex"
-        type="hidden"
-        value=""
-      />
-      <label>
+      <span
+        class="c7n-pro-select-wrapper c7n-pro-select-empty c7n-pro-select-suffix-button c7n-pro-select-border c7n-pro-select-not-editable"
+      >
         <input
-          autocomplete="off"
-          class="c7n-pro-select"
-          readonly=""
-          type="text"
+          name="mySex"
+          type="hidden"
           value=""
         />
-        <div
-          class="c7n-pro-select-inner-button c7n-pro-select-clear-button"
-        >
-          <i
-            class="icon icon-close"
+        <label>
+          <input
+            autocomplete="off"
+            class="c7n-pro-select"
+            readonly=""
+            type="text"
+            value=""
           />
-        </div>
-        <div
-          class="c7n-pro-select-suffix"
-        >
-          <i
-            class="icon icon-baseline-arrow_drop_down c7n-pro-select-trigger"
-          />
-        </div>
-      </label>
-    </span>
-    <span />
-  </div>
-  <div
-    class="c7n-col-12"
-    style="padding-left:5px;padding-right:5px"
-  >
-    <span
-      class="c7n-pro-select-wrapper c7n-pro-select-disabled c7n-pro-select-empty c7n-pro-select-suffix-button"
+          <div
+            class="c7n-pro-select-suffix c7n-pro-select-allow-clear"
+          >
+            <i
+              class="icon icon-baseline-arrow_drop_down c7n-pro-select-trigger"
+            />
+          </div>
+          <div
+            class="c7n-pro-select-inner-button c7n-pro-select-clear-button"
+          >
+            <i
+              class="icon icon-close"
+            />
+          </div>
+        </label>
+      </span>
+    </div>
+    <div
+      class="c7n-col-12"
+      style="padding-left:5px;padding-right:5px"
     >
-      <input
-        name="code"
-        type="hidden"
-        value=""
-      />
-      <label>
+      <span
+        class="c7n-pro-select-wrapper c7n-pro-select-disabled c7n-pro-select-empty c7n-pro-select-border c7n-pro-select-lov"
+      >
         <input
-          autocomplete="off"
-          class="c7n-pro-select"
-          disabled=""
-          readonly=""
-          type="text"
+          name="code"
+          type="hidden"
           value=""
         />
-        <div
-          class="c7n-pro-select-suffix"
-        >
-          <i
-            class="icon icon-search"
+        <label>
+          <input
+            autocomplete="off"
+            class="c7n-pro-select"
+            disabled=""
+            readonly=""
+            type="text"
+            value=""
           />
-        </div>
-      </label>
-    </span>
-    <span />
+        </label>
+      </span>
+    </div>
   </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/lov/demo/dataset.md correctly 1`] = `
-<div
-  class="c7n-row"
-  style="margin-left:-5px;margin-right:-5px"
->
+<DocumentFragment>
   <div
-    class="c7n-col-12"
-    style="padding-left:5px;padding-right:5px"
+    class="c7n-row"
+    style="margin-left:-5px;margin-right:-5px"
   >
-    <span
-      class="c7n-pro-select-wrapper c7n-pro-select-required c7n-pro-select-empty c7n-pro-select-suffix-button c7n-pro-select-not-editable"
+    <div
+      class="c7n-col-12"
+      style="padding-left:5px;padding-right:5px"
     >
-      <input
-        name="code"
-        type="hidden"
-        value=""
-      />
-      <label>
+      <span
+        class="c7n-pro-select-wrapper c7n-pro-select-required c7n-pro-select-required-colors c7n-pro-select-empty c7n-pro-select-suffix-button c7n-pro-select-border c7n-pro-select-lov"
+      >
         <input
-          autocomplete="off"
-          class="c7n-pro-select"
-          readonly=""
-          type="text"
+          name="code"
+          type="hidden"
           value=""
         />
-        <div
-          class="c7n-pro-select-inner-button c7n-pro-select-clear-button"
-        >
-          <i
-            class="icon icon-close"
+        <label>
+          <input
+            autocomplete="off"
+            class="c7n-pro-select"
+            style="padding-right:0.410rem"
+            type="text"
+            value=""
           />
-        </div>
-        <div
-          class="c7n-pro-select-suffix"
-        >
-          <i
-            class="icon icon-search"
-          />
-        </div>
-      </label>
-    </span>
-    <span />
-  </div>
-  <div
-    class="c7n-col-12"
-    style="padding-left:5px;padding-right:5px"
-  >
-    <span
-      class="c7n-pro-select-wrapper c7n-pro-select-required c7n-pro-select-empty c7n-pro-select-suffix-button c7n-pro-select-not-editable"
+          <div
+            class="c7n-pro-select-suffix"
+          >
+            <i
+              class="icon icon-search"
+            />
+          </div>
+          <div
+            class="c7n-pro-select-inner-button c7n-pro-select-clear-button"
+            style="right:0.21rem"
+          >
+            <i
+              class="icon icon-close"
+            />
+          </div>
+        </label>
+      </span>
+    </div>
+    <div
+      class="c7n-col-12"
+      style="padding-left:5px;padding-right:5px"
     >
-      <input
-        name="code_string"
-        type="hidden"
-        value=""
-      />
-      <label>
+      <span
+        class="c7n-pro-select-wrapper c7n-pro-select-required c7n-pro-select-required-colors c7n-pro-select-empty c7n-pro-select-suffix-button c7n-pro-select-border c7n-pro-select-lov c7n-pro-select-not-editable"
+      >
         <input
-          autocomplete="off"
-          class="c7n-pro-select"
-          readonly=""
-          type="text"
+          name="code_string"
+          type="hidden"
           value=""
         />
-        <div
-          class="c7n-pro-select-inner-button c7n-pro-select-clear-button"
-        >
-          <i
-            class="icon icon-close"
+        <label>
+          <input
+            autocomplete="off"
+            class="c7n-pro-select"
+            readonly=""
+            style="padding-right:0.410rem"
+            type="text"
+            value=""
           />
-        </div>
-        <div
-          class="c7n-pro-select-suffix"
-        >
-          <i
-            class="icon icon-search"
-          />
-        </div>
-      </label>
-    </span>
-    <span />
+          <div
+            class="c7n-pro-select-suffix"
+          >
+            <i
+              class="icon icon-search"
+            />
+          </div>
+          <div
+            class="c7n-pro-select-inner-button c7n-pro-select-clear-button"
+            style="right:0.21rem"
+          >
+            <i
+              class="icon icon-close"
+            />
+          </div>
+        </label>
+      </span>
+    </div>
   </div>
-</div>
+</DocumentFragment>
 `;
 
-exports[`renders ./components-pro/lov/demo/multiple.md correctly 1`] = `
-Array [
+exports[`renders ./components-pro/lov/demo/duplicate-value-field.md correctly 1`] = `
+<DocumentFragment>
   <span
-    class="c7n-pro-select-wrapper c7n-pro-select-required c7n-pro-select-empty c7n-pro-select-suffix-button c7n-pro-select-multiple c7n-pro-select-not-editable"
+    class="c7n-pro-select-wrapper c7n-pro-select-empty c7n-pro-select-suffix-button c7n-pro-select-multiple c7n-pro-select-border c7n-pro-select-lov"
   >
     <input
       class="c7n-pro-select-multiple-value"
-      name="code"
+      name="duplicateValue"
+      style="width:auto"
       value=""
     />
     <div
       class="c7n-pro-select-placeholder"
     >
-      复选LOV
+      <span
+        class="c7n-pro-select-placeholder-inner"
+      >
+        Open to see duplicate values on page 1
+      </span>
+    </div>
+    <label>
+      <div
+        class="c7n-pro-select"
+        style="padding-right:0.410rem"
+      >
+        <ul>
+          <li
+            class="c7n-pro-select-multiple-input-wrap"
+          >
+            <input
+              autocomplete="off"
+              class="c7n-pro-select-multiple-input"
+              type="text"
+              value=""
+            />
+          </li>
+        </ul>
+      </div>
+      <div
+        class="c7n-pro-select-suffix"
+      >
+        <i
+          class="icon icon-search"
+        />
+      </div>
+      <div
+        class="c7n-pro-select-inner-button c7n-pro-select-clear-button"
+        style="right:0.21rem"
+      >
+        <i
+          class="icon icon-close"
+        />
+      </div>
+    </label>
+  </span>
+  <span
+    class="c7n-pro-select-wrapper c7n-pro-select-empty c7n-pro-select-suffix-button c7n-pro-select-multiple c7n-pro-select-border c7n-pro-select-lov c7n-pro-select-lov-popup-mode c7n-pro-select-not-editable"
+  >
+    <input
+      class="c7n-pro-select-multiple-value"
+      name="duplicateValue"
+      style="width:auto"
+      value=""
+    />
+    <div
+      class="c7n-pro-select-placeholder"
+    >
+      <span
+        class="c7n-pro-select-placeholder-inner"
+      >
+        Open to see duplicate values on page 1
+      </span>
     </div>
     <label>
       <div
         class="c7n-pro-select"
       >
         <ul>
-          <li>
+          <li
+            class="c7n-pro-select-multiple-input-wrap"
+          >
             <input
               autocomplete="off"
               class="c7n-pro-select-multiple-input"
@@ -280,11 +336,61 @@ Array [
         </ul>
       </div>
       <div
+        class="c7n-pro-select-suffix c7n-pro-select-allow-clear"
+      >
+        <i
+          class="icon icon-baseline-arrow_drop_down c7n-pro-select-trigger"
+        />
+      </div>
+      <div
         class="c7n-pro-select-inner-button c7n-pro-select-clear-button"
       >
         <i
           class="icon icon-close"
         />
+      </div>
+    </label>
+  </span>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/lov/demo/multiple.md correctly 1`] = `
+<DocumentFragment>
+  <span
+    class="c7n-pro-select-wrapper c7n-pro-select-required c7n-pro-select-required-colors c7n-pro-select-suffix-button c7n-pro-select-multiple c7n-pro-select-border c7n-pro-select-lov"
+  >
+    <input
+      class="c7n-pro-select-multiple-value"
+      name="code"
+      style="width:auto"
+      value="[object Object],[object Object],[object Object]"
+    />
+    <div
+      class="c7n-pro-select-placeholder"
+    >
+      <span
+        class="c7n-pro-select-placeholder-inner"
+      >
+        复选LOV
+      </span>
+    </div>
+    <label>
+      <div
+        class="c7n-pro-select"
+        style="padding-right:0.410rem"
+      >
+        <ul>
+          <li
+            class="c7n-pro-select-multiple-input-wrap"
+          >
+            <input
+              autocomplete="off"
+              class="c7n-pro-select-multiple-input"
+              type="text"
+              value=""
+            />
+          </li>
+        </ul>
       </div>
       <div
         class="c7n-pro-select-suffix"
@@ -293,8 +399,1184 @@ Array [
           class="icon icon-search"
         />
       </div>
+      <div
+        class="c7n-pro-select-inner-button c7n-pro-select-clear-button"
+        style="right:0.21rem"
+      >
+        <i
+          class="icon icon-close"
+        />
+      </div>
     </label>
-  </span>,
-  <span />,
-]
+  </span>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/lov/demo/other-mode.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="c7n-row"
+    style="margin-left:-5px;margin-right:-5px"
+  >
+    <div
+      class="c7n-col-24"
+      style="padding-left:5px;padding-right:5px"
+    >
+      POPUP MODE
+    </div>
+  </div>
+  <div
+    class="c7n-row"
+    style="margin-left:-5px;margin-right:-5px"
+  >
+    <div
+      class="c7n-col-12"
+      style="padding-left:5px;padding-right:5px"
+    >
+      <span
+        class="c7n-pro-select-wrapper c7n-pro-select-required c7n-pro-select-required-colors c7n-pro-select-empty c7n-pro-select-suffix-button c7n-pro-select-border c7n-pro-select-lov c7n-pro-select-lov-popup-mode c7n-pro-select-not-editable"
+      >
+        <input
+          name="popup_code"
+          type="hidden"
+          value=""
+        />
+        <label>
+          <input
+            autocomplete="off"
+            class="c7n-pro-select"
+            readonly=""
+            type="text"
+            value=""
+          />
+          <div
+            class="c7n-pro-select-suffix c7n-pro-select-allow-clear"
+          >
+            <i
+              class="icon icon-baseline-arrow_drop_down c7n-pro-select-trigger"
+            />
+          </div>
+          <div
+            class="c7n-pro-select-inner-button c7n-pro-select-clear-button"
+          >
+            <i
+              class="icon icon-close"
+            />
+          </div>
+        </label>
+      </span>
+    </div>
+    <div
+      class="c7n-col-12"
+      style="padding-left:5px;padding-right:5px"
+    >
+      <span
+        class="c7n-pro-select-wrapper c7n-pro-select-suffix-button c7n-pro-select-multiple c7n-pro-select-border c7n-pro-select-lov c7n-pro-select-lov-popup-mode c7n-pro-select-not-editable"
+      >
+        <input
+          class="c7n-pro-select-multiple-value"
+          name="popup_code_string"
+          style="width:auto"
+          value="[object Object]"
+        />
+        <label>
+          <div
+            class="c7n-pro-select"
+          >
+            <ul>
+              <li
+                class="c7n-pro-select-multiple-input-wrap"
+              >
+                <input
+                  autocomplete="off"
+                  class="c7n-pro-select-multiple-input"
+                  readonly=""
+                  style="position:absolute;left:0;top:0;z-index:-1;caret-color:transparent"
+                  type="text"
+                  value=""
+                />
+              </li>
+            </ul>
+          </div>
+          <div
+            class="c7n-pro-select-suffix c7n-pro-select-allow-clear"
+          >
+            <i
+              class="icon icon-baseline-arrow_drop_down c7n-pro-select-trigger"
+            />
+          </div>
+          <div
+            class="c7n-pro-select-inner-button c7n-pro-select-clear-button"
+          >
+            <i
+              class="icon icon-close"
+            />
+          </div>
+        </label>
+      </span>
+    </div>
+  </div>
+  <div
+    class="c7n-row"
+    style="margin-left:-5px;margin-right:-5px"
+  >
+    <div
+      class="c7n-col-24"
+      style="padding-left:5px;padding-right:5px"
+    >
+      DRAWER MODE
+    </div>
+  </div>
+  <div
+    class="c7n-row"
+    style="margin-left:-5px;margin-right:-5px"
+  >
+    <div
+      class="c7n-col-12"
+      style="padding-left:5px;padding-right:5px"
+    >
+      <span
+        class="c7n-pro-select-wrapper c7n-pro-select-required c7n-pro-select-required-colors c7n-pro-select-empty c7n-pro-select-suffix-button c7n-pro-select-multiple c7n-pro-select-border c7n-pro-select-lov"
+      >
+        <input
+          class="c7n-pro-select-multiple-value"
+          name="drawer_code"
+          style="width:auto"
+          value=""
+        />
+        <label>
+          <div
+            class="c7n-pro-select"
+            style="padding-right:0.410rem"
+          >
+            <ul>
+              <li
+                class="c7n-pro-select-multiple-input-wrap"
+              >
+                <input
+                  autocomplete="off"
+                  class="c7n-pro-select-multiple-input"
+                  type="text"
+                  value=""
+                />
+              </li>
+            </ul>
+          </div>
+          <div
+            class="c7n-pro-select-suffix"
+          >
+            <i
+              class="icon icon-search"
+            />
+          </div>
+          <div
+            class="c7n-pro-select-inner-button c7n-pro-select-clear-button"
+            style="right:0.21rem"
+          >
+            <i
+              class="icon icon-close"
+            />
+          </div>
+        </label>
+      </span>
+    </div>
+    <div
+      class="c7n-col-12"
+      style="padding-left:5px;padding-right:5px"
+    >
+      <span
+        class="c7n-pro-select-wrapper c7n-pro-select-required c7n-pro-select-required-colors c7n-pro-select-empty c7n-pro-select-suffix-button c7n-pro-select-multiple c7n-pro-select-border c7n-pro-select-lov"
+      >
+        <input
+          class="c7n-pro-select-multiple-value"
+          name="drawer_code_string"
+          style="width:auto"
+          value=""
+        />
+        <label>
+          <div
+            class="c7n-pro-select"
+            style="padding-right:0.410rem"
+          >
+            <ul>
+              <li
+                class="c7n-pro-select-multiple-input-wrap"
+              >
+                <input
+                  autocomplete="off"
+                  class="c7n-pro-select-multiple-input"
+                  type="text"
+                  value=""
+                />
+              </li>
+            </ul>
+          </div>
+          <div
+            class="c7n-pro-select-suffix"
+          >
+            <i
+              class="icon icon-search"
+            />
+          </div>
+          <div
+            class="c7n-pro-select-inner-button c7n-pro-select-clear-button"
+            style="right:0.21rem"
+          >
+            <i
+              class="icon icon-close"
+            />
+          </div>
+        </label>
+      </span>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/lov/demo/popup-avatar.md correctly 1`] = `
+<DocumentFragment>
+  <form
+    class="c7n-pro-form-wrapper c7n-pro-form c7n-pro-form-horizontal c7n-pro-form-multi"
+    header="popup"
+    name="form-1"
+    novalidate=""
+  >
+    <div
+      class="c7n-pro-form-header"
+    >
+      popup
+    </div>
+    <table
+      class=""
+    >
+      <colgroup>
+        <col
+          style="width:1rem"
+        />
+        <col />
+        <col
+          style="width:1rem"
+        />
+        <col />
+      </colgroup>
+      <tbody>
+        <tr>
+          <td
+            class="c7n-pro-field-label c7n-pro-field-label-right c7n-pro-field-required c7n-pro-field-label-required-mark-left"
+            rowspan="1"
+          >
+            <label>
+              <span>
+                单选下拉
+              </span>
+            </label>
+          </td>
+          <td
+            colspan="1"
+            rowspan="1"
+          >
+            <div
+              class="c7n-pro-field-wrapper"
+            >
+              <span
+                class="c7n-pro-select-wrapper c7n-pro-field c7n-pro-select-required c7n-pro-select-required-colors c7n-pro-select-empty c7n-pro-select-suffix-button c7n-pro-select-border c7n-pro-select-lov c7n-pro-select-lov-popup-mode c7n-pro-select-not-editable"
+              >
+                <input
+                  name="single"
+                  type="hidden"
+                  value=""
+                />
+                <label>
+                  <input
+                    autocomplete="off"
+                    class="c7n-pro-select"
+                    readonly=""
+                    type="text"
+                    value=""
+                  />
+                  <div
+                    class="c7n-pro-select-suffix c7n-pro-select-allow-clear"
+                  >
+                    <i
+                      class="icon icon-baseline-arrow_drop_down c7n-pro-select-trigger"
+                    />
+                  </div>
+                  <div
+                    class="c7n-pro-select-inner-button c7n-pro-select-clear-button"
+                  >
+                    <i
+                      class="icon icon-close"
+                    />
+                  </div>
+                </label>
+              </span>
+            </div>
+          </td>
+          <td
+            class="c7n-pro-field-label c7n-pro-field-label-right c7n-pro-field-required c7n-pro-field-label-required-mark-left"
+            rowspan="1"
+          >
+            <label>
+              <span>
+                多选下拉
+              </span>
+            </label>
+          </td>
+          <td
+            colspan="1"
+            rowspan="1"
+          >
+            <div
+              class="c7n-pro-field-wrapper"
+            >
+              <span
+                class="c7n-pro-select-wrapper c7n-pro-field c7n-pro-select-required c7n-pro-select-required-colors c7n-pro-select-empty c7n-pro-select-suffix-button c7n-pro-select-multiple c7n-pro-select-border c7n-pro-select-lov c7n-pro-select-lov-popup-mode c7n-pro-select-not-editable"
+              >
+                <input
+                  class="c7n-pro-select-multiple-value"
+                  name="multiple"
+                  style="width:auto"
+                  value=""
+                />
+                <label>
+                  <div
+                    class="c7n-pro-select"
+                  >
+                    <ul>
+                      <li
+                        class="c7n-pro-select-multiple-input-wrap"
+                      >
+                        <input
+                          autocomplete="off"
+                          class="c7n-pro-select-multiple-input"
+                          readonly=""
+                          style="position:absolute;left:0;top:0;z-index:-1"
+                          type="text"
+                          value=""
+                        />
+                      </li>
+                    </ul>
+                  </div>
+                  <div
+                    class="c7n-pro-select-suffix c7n-pro-select-allow-clear"
+                  >
+                    <i
+                      class="icon icon-baseline-arrow_drop_down c7n-pro-select-trigger"
+                    />
+                  </div>
+                  <div
+                    class="c7n-pro-select-inner-button c7n-pro-select-clear-button"
+                  >
+                    <i
+                      class="icon icon-close"
+                    />
+                  </div>
+                </label>
+              </span>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td
+            class="c7n-pro-field-label c7n-pro-field-label-right c7n-pro-field-required c7n-pro-field-label-required-mark-left"
+            rowspan="1"
+          >
+            <label>
+              <span>
+                单选头像
+              </span>
+            </label>
+          </td>
+          <td
+            colspan="1"
+            rowspan="1"
+          >
+            <div
+              class="c7n-pro-field-wrapper"
+            >
+              <span
+                class="c7n-pro-select-wrapper c7n-pro-field c7n-pro-select-required c7n-pro-select-required-colors c7n-pro-select-empty c7n-pro-select-suffix-button c7n-pro-select-border c7n-pro-select-lov c7n-pro-select-lov-popup-mode c7n-pro-select-not-editable"
+              >
+                <input
+                  name="avatar1"
+                  type="hidden"
+                  value=""
+                />
+                <label>
+                  <input
+                    autocomplete="off"
+                    class="c7n-pro-select"
+                    readonly=""
+                    type="text"
+                    value=""
+                  />
+                  <div
+                    class="c7n-pro-select-suffix c7n-pro-select-allow-clear"
+                  >
+                    <i
+                      class="icon icon-baseline-arrow_drop_down c7n-pro-select-trigger"
+                    />
+                  </div>
+                  <div
+                    class="c7n-pro-select-inner-button c7n-pro-select-clear-button"
+                  >
+                    <i
+                      class="icon icon-close"
+                    />
+                  </div>
+                </label>
+              </span>
+            </div>
+          </td>
+          <td
+            class="c7n-pro-field-label c7n-pro-field-label-right c7n-pro-field-required c7n-pro-field-label-required-mark-left"
+            rowspan="1"
+          >
+            <label>
+              <span>
+                多选头像
+              </span>
+            </label>
+          </td>
+          <td
+            colspan="1"
+            rowspan="1"
+          >
+            <div
+              class="c7n-pro-field-wrapper"
+            >
+              <span
+                class="c7n-pro-select-wrapper c7n-pro-field c7n-pro-select-required c7n-pro-select-required-colors c7n-pro-select-empty c7n-pro-select-suffix-button c7n-pro-select-multiple c7n-pro-select-border c7n-pro-select-lov c7n-pro-select-lov-popup-mode c7n-pro-select-not-editable"
+              >
+                <input
+                  class="c7n-pro-select-multiple-value"
+                  name="avatar2"
+                  style="width:auto"
+                  value=""
+                />
+                <label>
+                  <div
+                    class="c7n-pro-select"
+                  >
+                    <ul>
+                      <li
+                        class="c7n-pro-select-multiple-input-wrap"
+                      >
+                        <input
+                          autocomplete="off"
+                          class="c7n-pro-select-multiple-input"
+                          readonly=""
+                          style="position:absolute;left:0;top:0;z-index:-1"
+                          type="text"
+                          value=""
+                        />
+                      </li>
+                    </ul>
+                  </div>
+                  <div
+                    class="c7n-pro-select-suffix c7n-pro-select-allow-clear"
+                  >
+                    <i
+                      class="icon icon-baseline-arrow_drop_down c7n-pro-select-trigger"
+                    />
+                  </div>
+                  <div
+                    class="c7n-pro-select-inner-button c7n-pro-select-clear-button"
+                  >
+                    <i
+                      class="icon icon-close"
+                    />
+                  </div>
+                </label>
+              </span>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td
+            class="c7n-pro-field-label c7n-pro-field-label-right c7n-pro-field-required c7n-pro-field-label-required-mark-left"
+            rowspan="1"
+          >
+            <label>
+              <span>
+                多色头像
+              </span>
+            </label>
+          </td>
+          <td
+            colspan="1"
+            rowspan="1"
+          >
+            <div
+              class="c7n-pro-field-wrapper"
+            >
+              <span
+                class="c7n-pro-select-wrapper c7n-pro-field c7n-pro-select-required c7n-pro-select-required-colors c7n-pro-select-empty c7n-pro-select-suffix-button c7n-pro-select-multiple c7n-pro-select-border c7n-pro-select-lov c7n-pro-select-lov-popup-mode c7n-pro-select-not-editable"
+              >
+                <input
+                  class="c7n-pro-select-multiple-value"
+                  name="avatar-color"
+                  style="width:auto"
+                  value=""
+                />
+                <label>
+                  <div
+                    class="c7n-pro-select"
+                  >
+                    <ul>
+                      <li
+                        class="c7n-pro-select-multiple-input-wrap"
+                      >
+                        <input
+                          autocomplete="off"
+                          class="c7n-pro-select-multiple-input"
+                          readonly=""
+                          style="position:absolute;left:0;top:0;z-index:-1"
+                          type="text"
+                          value=""
+                        />
+                      </li>
+                    </ul>
+                  </div>
+                  <div
+                    class="c7n-pro-select-suffix c7n-pro-select-allow-clear"
+                  >
+                    <i
+                      class="icon icon-baseline-arrow_drop_down c7n-pro-select-trigger"
+                    />
+                  </div>
+                  <div
+                    class="c7n-pro-select-inner-button c7n-pro-select-clear-button"
+                  >
+                    <i
+                      class="icon icon-close"
+                    />
+                  </div>
+                </label>
+              </span>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </form>
+  <form
+    class="c7n-pro-form-wrapper c7n-pro-form c7n-pro-form-horizontal c7n-pro-form-multi"
+    header="searchable"
+    name="form-2"
+    novalidate=""
+  >
+    <div
+      class="c7n-pro-form-header"
+    >
+      searchable
+    </div>
+    <table
+      class=""
+    >
+      <colgroup>
+        <col
+          style="width:1rem"
+        />
+        <col />
+        <col
+          style="width:1rem"
+        />
+        <col />
+      </colgroup>
+      <tbody>
+        <tr>
+          <td
+            class="c7n-pro-field-label c7n-pro-field-label-right c7n-pro-field-required c7n-pro-field-label-required-mark-left"
+            rowspan="1"
+          >
+            <label>
+              <span>
+                单选下拉
+              </span>
+            </label>
+          </td>
+          <td
+            colspan="1"
+            rowspan="1"
+          >
+            <div
+              class="c7n-pro-field-wrapper"
+            >
+              <span
+                class="c7n-pro-select-wrapper c7n-pro-field c7n-pro-select-required c7n-pro-select-required-colors c7n-pro-select-empty c7n-pro-select-suffix-button c7n-pro-select-border c7n-pro-select-lov"
+              >
+                <input
+                  name="single"
+                  type="hidden"
+                  value=""
+                />
+                <label>
+                  <input
+                    autocomplete="off"
+                    class="c7n-pro-select"
+                    style="padding-right:0.410rem"
+                    type="text"
+                    value=""
+                  />
+                  <div
+                    class="c7n-pro-select-suffix"
+                  >
+                    <i
+                      class="icon icon-search"
+                    />
+                  </div>
+                  <div
+                    class="c7n-pro-select-inner-button c7n-pro-select-clear-button"
+                    style="right:0.21rem"
+                  >
+                    <i
+                      class="icon icon-close"
+                    />
+                  </div>
+                </label>
+              </span>
+            </div>
+          </td>
+          <td
+            class="c7n-pro-field-label c7n-pro-field-label-right c7n-pro-field-required c7n-pro-field-label-required-mark-left"
+            rowspan="1"
+          >
+            <label>
+              <span>
+                多选下拉
+              </span>
+            </label>
+          </td>
+          <td
+            colspan="1"
+            rowspan="1"
+          >
+            <div
+              class="c7n-pro-field-wrapper"
+            >
+              <span
+                class="c7n-pro-select-wrapper c7n-pro-field c7n-pro-select-required c7n-pro-select-required-colors c7n-pro-select-empty c7n-pro-select-suffix-button c7n-pro-select-multiple c7n-pro-select-border c7n-pro-select-lov"
+              >
+                <input
+                  class="c7n-pro-select-multiple-value"
+                  name="multiple"
+                  style="width:auto"
+                  value=""
+                />
+                <label>
+                  <div
+                    class="c7n-pro-select"
+                    style="padding-right:0.410rem"
+                  >
+                    <ul>
+                      <li
+                        class="c7n-pro-select-multiple-input-wrap"
+                      >
+                        <input
+                          autocomplete="off"
+                          class="c7n-pro-select-multiple-input"
+                          type="text"
+                          value=""
+                        />
+                      </li>
+                    </ul>
+                  </div>
+                  <div
+                    class="c7n-pro-select-suffix"
+                  >
+                    <i
+                      class="icon icon-search"
+                    />
+                  </div>
+                  <div
+                    class="c7n-pro-select-inner-button c7n-pro-select-clear-button"
+                    style="right:0.21rem"
+                  >
+                    <i
+                      class="icon icon-close"
+                    />
+                  </div>
+                </label>
+              </span>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td
+            class="c7n-pro-field-label c7n-pro-field-label-right c7n-pro-field-required c7n-pro-field-label-required-mark-left"
+            rowspan="1"
+          >
+            <label>
+              <span>
+                单选头像
+              </span>
+            </label>
+          </td>
+          <td
+            colspan="1"
+            rowspan="1"
+          >
+            <div
+              class="c7n-pro-field-wrapper"
+            >
+              <span
+                class="c7n-pro-select-wrapper c7n-pro-field c7n-pro-select-required c7n-pro-select-required-colors c7n-pro-select-empty c7n-pro-select-suffix-button c7n-pro-select-border c7n-pro-select-lov"
+              >
+                <input
+                  name="avatar1"
+                  type="hidden"
+                  value=""
+                />
+                <label>
+                  <input
+                    autocomplete="off"
+                    class="c7n-pro-select"
+                    style="padding-right:0.410rem"
+                    type="text"
+                    value=""
+                  />
+                  <div
+                    class="c7n-pro-select-suffix"
+                  >
+                    <i
+                      class="icon icon-search"
+                    />
+                  </div>
+                  <div
+                    class="c7n-pro-select-inner-button c7n-pro-select-clear-button"
+                    style="right:0.21rem"
+                  >
+                    <i
+                      class="icon icon-close"
+                    />
+                  </div>
+                </label>
+              </span>
+            </div>
+          </td>
+          <td
+            class="c7n-pro-field-label c7n-pro-field-label-right c7n-pro-field-required c7n-pro-field-label-required-mark-left"
+            rowspan="1"
+          >
+            <label>
+              <span>
+                多选头像
+              </span>
+            </label>
+          </td>
+          <td
+            colspan="1"
+            rowspan="1"
+          >
+            <div
+              class="c7n-pro-field-wrapper"
+            >
+              <span
+                class="c7n-pro-select-wrapper c7n-pro-field c7n-pro-select-required c7n-pro-select-required-colors c7n-pro-select-empty c7n-pro-select-suffix-button c7n-pro-select-multiple c7n-pro-select-border c7n-pro-select-lov"
+              >
+                <input
+                  class="c7n-pro-select-multiple-value"
+                  name="avatar2"
+                  style="width:auto"
+                  value=""
+                />
+                <label>
+                  <div
+                    class="c7n-pro-select"
+                    style="padding-right:0.410rem"
+                  >
+                    <ul>
+                      <li
+                        class="c7n-pro-select-multiple-input-wrap"
+                      >
+                        <input
+                          autocomplete="off"
+                          class="c7n-pro-select-multiple-input"
+                          type="text"
+                          value=""
+                        />
+                      </li>
+                    </ul>
+                  </div>
+                  <div
+                    class="c7n-pro-select-suffix"
+                  >
+                    <i
+                      class="icon icon-search"
+                    />
+                  </div>
+                  <div
+                    class="c7n-pro-select-inner-button c7n-pro-select-clear-button"
+                    style="right:0.21rem"
+                  >
+                    <i
+                      class="icon icon-close"
+                    />
+                  </div>
+                </label>
+              </span>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td
+            class="c7n-pro-field-label c7n-pro-field-label-right c7n-pro-field-required c7n-pro-field-label-required-mark-left"
+            rowspan="1"
+          >
+            <label>
+              <span>
+                多色头像
+              </span>
+            </label>
+          </td>
+          <td
+            colspan="1"
+            rowspan="1"
+          >
+            <div
+              class="c7n-pro-field-wrapper"
+            >
+              <span
+                class="c7n-pro-select-wrapper c7n-pro-field c7n-pro-select-required c7n-pro-select-required-colors c7n-pro-select-empty c7n-pro-select-suffix-button c7n-pro-select-multiple c7n-pro-select-border c7n-pro-select-lov"
+              >
+                <input
+                  class="c7n-pro-select-multiple-value"
+                  name="avatar-color"
+                  style="width:auto"
+                  value=""
+                />
+                <label>
+                  <div
+                    class="c7n-pro-select"
+                    style="padding-right:0.410rem"
+                  >
+                    <ul>
+                      <li
+                        class="c7n-pro-select-multiple-input-wrap"
+                      >
+                        <input
+                          autocomplete="off"
+                          class="c7n-pro-select-multiple-input"
+                          type="text"
+                          value=""
+                        />
+                      </li>
+                    </ul>
+                  </div>
+                  <div
+                    class="c7n-pro-select-suffix"
+                  >
+                    <i
+                      class="icon icon-search"
+                    />
+                  </div>
+                  <div
+                    class="c7n-pro-select-inner-button c7n-pro-select-clear-button"
+                    style="right:0.21rem"
+                  >
+                    <i
+                      class="icon icon-close"
+                    />
+                  </div>
+                </label>
+              </span>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </form>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/lov/demo/show-detail.md correctly 1`] = `
+<DocumentFragment>
+  <span
+    class="c7n-pro-select-wrapper c7n-pro-select-disabled c7n-pro-select-suffix-button c7n-pro-select-multiple c7n-pro-select-border c7n-pro-select-lov c7n-pro-select-lov-readonly-show-detail"
+  >
+    <input
+      class="c7n-pro-select-multiple-value"
+      name="code"
+      style="width:auto"
+      value="[object Object],[object Object]"
+    />
+    <label>
+      <div
+        class="c7n-pro-select"
+      >
+        <ul>
+          <li
+            class="c7n-pro-select-multiple-input-wrap"
+          >
+            <input
+              autocomplete="off"
+              class="c7n-pro-select-multiple-input"
+              disabled=""
+              readonly=""
+              style="position:absolute;left:0;top:0;z-index:-1;caret-color:transparent"
+              type="text"
+              value=""
+            />
+          </li>
+        </ul>
+      </div>
+      <div
+        class="c7n-pro-select-suffix"
+      >
+        <i
+          class="icon icon-manage_search"
+        />
+      </div>
+    </label>
+  </span>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/lov/demo/tree.md correctly 1`] = `
+<DocumentFragment>
+  <form
+    class="c7n-pro-form-wrapper c7n-pro-form c7n-pro-form-horizontal c7n-pro-form-single"
+    name="form-3"
+    novalidate=""
+  >
+    <table
+      class=""
+    >
+      <colgroup>
+        <col />
+      </colgroup>
+      <tbody>
+        <tr>
+          <td
+            colspan="1"
+            rowspan="1"
+          >
+            <div
+              class="c7n-pro-field-wrapper"
+            >
+              <span
+                class="c7n-pro-select-box-wrapper c7n-pro-field c7n-pro-select-box-suffix-button c7n-pro-select-box-border c7n-pro-select-box-not-editable"
+              >
+                <div
+                  class="c7n-pro-select-box"
+                >
+                  <label
+                    class="c7n-pro-radio-wrapper"
+                  >
+                    <input
+                      class="c7n-pro-radio"
+                      novalidate=""
+                      type="radio"
+                      value="SHOW_CHILD"
+                    />
+                    <span
+                      class="c7n-pro-radio-inner"
+                    />
+                    <span
+                      class="c7n-pro-radio-label"
+                    >
+                      SHOW_CHILD
+                    </span>
+                  </label>
+                  <label
+                    class="c7n-pro-radio-wrapper"
+                  >
+                    <input
+                      class="c7n-pro-radio"
+                      novalidate=""
+                      type="radio"
+                      value="SHOW_PARENT"
+                    />
+                    <span
+                      class="c7n-pro-radio-inner"
+                    />
+                    <span
+                      class="c7n-pro-radio-label"
+                    >
+                      SHOW_PARENT
+                    </span>
+                  </label>
+                  <label
+                    class="c7n-pro-radio-wrapper c7n-pro-radio-checked"
+                  >
+                    <input
+                      checked=""
+                      class="c7n-pro-radio"
+                      novalidate=""
+                      type="radio"
+                      value="SHOW_ALL"
+                    />
+                    <span
+                      class="c7n-pro-radio-inner"
+                    />
+                    <span
+                      class="c7n-pro-radio-label"
+                    >
+                      SHOW_All
+                    </span>
+                  </label>
+                </div>
+              </span>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td
+            colspan="1"
+            rowspan="1"
+          >
+            <div
+              class="c7n-pro-field-wrapper"
+            >
+              <span
+                class="c7n-pro-select-wrapper c7n-pro-field c7n-pro-select-empty c7n-pro-select-suffix-button c7n-pro-select-multiple c7n-pro-select-border c7n-pro-select-lov"
+              >
+                <input
+                  class="c7n-pro-select-multiple-value"
+                  name="code"
+                  style="width:auto"
+                  value=""
+                />
+                <label>
+                  <div
+                    class="c7n-pro-select"
+                    style="padding-right:0.410rem"
+                  >
+                    <ul>
+                      <li
+                        class="c7n-pro-select-multiple-input-wrap"
+                      >
+                        <input
+                          autocomplete="off"
+                          class="c7n-pro-select-multiple-input"
+                          type="text"
+                          value=""
+                        />
+                      </li>
+                    </ul>
+                  </div>
+                  <div
+                    class="c7n-pro-select-suffix"
+                  >
+                    <i
+                      class="icon icon-search"
+                    />
+                  </div>
+                  <div
+                    class="c7n-pro-select-inner-button c7n-pro-select-clear-button"
+                    style="right:0.21rem"
+                  >
+                    <i
+                      class="icon icon-close"
+                    />
+                  </div>
+                </label>
+              </span>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td
+            colspan="1"
+            rowspan="1"
+          >
+            <div
+              class="c7n-pro-field-wrapper"
+            >
+              <span
+                class="c7n-pro-select-wrapper c7n-pro-field c7n-pro-select-empty c7n-pro-select-suffix-button c7n-pro-select-border c7n-pro-select-lov"
+              >
+                <input
+                  name="code"
+                  type="hidden"
+                  value=""
+                />
+                <label>
+                  <input
+                    autocomplete="off"
+                    class="c7n-pro-select"
+                    style="padding-right:0.410rem"
+                    type="text"
+                    value=""
+                  />
+                  <div
+                    class="c7n-pro-select-suffix"
+                  >
+                    <i
+                      class="icon icon-search"
+                    />
+                  </div>
+                  <div
+                    class="c7n-pro-select-inner-button c7n-pro-select-clear-button"
+                    style="right:0.21rem"
+                  >
+                    <i
+                      class="icon icon-close"
+                    />
+                  </div>
+                </label>
+              </span>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td
+            colspan="1"
+            rowspan="1"
+          >
+            <div
+              class="c7n-pro-field-wrapper"
+            >
+              <span
+                class="c7n-pro-select-wrapper c7n-pro-field c7n-pro-select-empty c7n-pro-select-suffix-button c7n-pro-select-multiple c7n-pro-select-border c7n-pro-select-lov c7n-pro-select-lov-popup-mode c7n-pro-select-not-editable"
+              >
+                <input
+                  class="c7n-pro-select-multiple-value"
+                  name="code"
+                  style="width:auto"
+                  value=""
+                />
+                <label>
+                  <div
+                    class="c7n-pro-select"
+                  >
+                    <ul>
+                      <li
+                        class="c7n-pro-select-multiple-input-wrap"
+                      >
+                        <input
+                          autocomplete="off"
+                          class="c7n-pro-select-multiple-input"
+                          readonly=""
+                          style="position:absolute;left:0;top:0;z-index:-1"
+                          type="text"
+                          value=""
+                        />
+                      </li>
+                    </ul>
+                  </div>
+                  <div
+                    class="c7n-pro-select-suffix c7n-pro-select-allow-clear"
+                  >
+                    <i
+                      class="icon icon-baseline-arrow_drop_down c7n-pro-select-trigger"
+                    />
+                  </div>
+                  <div
+                    class="c7n-pro-select-inner-button c7n-pro-select-clear-button"
+                  >
+                    <i
+                      class="icon icon-close"
+                    />
+                  </div>
+                </label>
+              </span>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </form>
+</DocumentFragment>
 `;

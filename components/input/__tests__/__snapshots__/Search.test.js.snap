@@ -1,75 +1,51 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`Input.Search should support custom Button 1`] = `
 <span
-  class="c7n-input-wrapper c7n-input-has-suffix c7n-input-has-border"
+  class="c7n-input-affix-wrapper c7n-input-affix-wrapper-sm c7n-input-has-border c7n-input-wrapper c7n-input-has-suffix"
 >
-  <div
-    class="c7n-input-content"
+  <input
+    class="c7n-input c7n-input-sm c7n-input-search c7n-input-search-enter-button c7n-input-search-small"
+    style="padding-right: 0px;"
+    type="text"
+    value=""
+  />
+  <span
+    class="c7n-input-suffix"
   >
-    <div
-      class="c7n-input-rendered-wrapper"
+    <button
+      class="c7n-btn c7n-input-search-button c7n-btn-sm c7n-btn-flat"
+      type="button"
     >
-      <div
-        class="c7n-input-rendered c7n-input-rendered-sm"
-        style="margin: 0px 0px 0px 0px;"
-      >
-        <input
-          class="c7n-input c7n-input-sm c7n-input-search c7n-input-search-enter-button c7n-input-search-small"
-          type="text"
-          value=""
-        />
-      </div>
-      <span
-        class="c7n-input-suffix c7n-input-suffix-sm"
-      >
-        <button
-          class="c7n-btn c7n-input-search-button c7n-btn-sm c7n-btn-flat"
-          type="button"
-        >
-          <span>
-            ok
-          </span>
-          <div
-            class="c7n-ripple-wrapper"
-          />
-        </button>
+      <span>
+        ok
       </span>
-    </div>
-  </div>
+      <div
+        class="c7n-ripple-wrapper"
+      />
+    </button>
+  </span>
 </span>
 `;
 
 exports[`Input.Search should support custom button 1`] = `
 <span
-  class="c7n-input-wrapper c7n-input-has-suffix c7n-input-has-border"
+  class="c7n-input-affix-wrapper c7n-input-affix-wrapper-sm c7n-input-has-border c7n-input-wrapper c7n-input-has-suffix"
 >
-  <div
-    class="c7n-input-content"
+  <input
+    class="c7n-input c7n-input-sm c7n-input-search c7n-input-search-enter-button c7n-input-search-small"
+    style="padding-right: 0px;"
+    type="text"
+    value=""
+  />
+  <span
+    class="c7n-input-suffix"
   >
-    <div
-      class="c7n-input-rendered-wrapper"
+    <button
+      type="button"
     >
-      <div
-        class="c7n-input-rendered c7n-input-rendered-sm"
-        style="margin: 0px 0px 0px 0px;"
-      >
-        <input
-          class="c7n-input c7n-input-sm c7n-input-search c7n-input-search-enter-button c7n-input-search-small"
-          type="text"
-          value=""
-        />
-      </div>
-      <span
-        class="c7n-input-suffix c7n-input-suffix-sm"
-      >
-        <button
-          type="button"
-        >
-          ok
-        </button>
-      </span>
-    </div>
-  </div>
+      ok
+    </button>
+  </span>
 </span>
 `;

@@ -1,5 +1,5 @@
 import React from 'react';
-import { mount } from 'enzyme';
+import { fireEvent, render } from '../../../tests/helpers/test-utils';
 import DatePicker from '..';
 
 const { RangePicker } = DatePicker;
@@ -8,20 +8,11 @@ describe('DatePicker with showTime', () => {
   it('should trigger onChange when select value', () => {
     const onChangeFn = jest.fn();
     const onOpenChangeFn = jest.fn();
-    const wrapper = mount(
+    render(
       <DatePicker showTime open onChange={onChangeFn} onOpenChange={onOpenChangeFn} />,
     );
 
-    const calendarWrapper = mount(
-      wrapper
-        .find('Trigger')
-        .instance()
-        .getComponent(),
-    );
-    calendarWrapper
-      .find('.c7n-calendar-date')
-      .at(0)
-      .simulate('click');
+    fireEvent.click(document.querySelectorAll('.c7n-calendar-date')[0]);
     expect(onChangeFn).toHaveBeenCalled();
     expect(onOpenChangeFn).not.toHaveBeenCalled();
   });
@@ -31,7 +22,7 @@ describe('DatePicker with showTime', () => {
     const onOpenChangeFn = jest.fn();
     const onChangeFn = jest.fn();
 
-    const wrapper = mount(
+    render(
       <DatePicker
         showTime
         open
@@ -41,13 +32,7 @@ describe('DatePicker with showTime', () => {
       />,
     );
 
-    const calendarWrapper = mount(
-      wrapper
-        .find('Trigger')
-        .instance()
-        .getComponent(),
-    );
-    calendarWrapper.find('.c7n-calendar-ok-btn').simulate('click');
+    fireEvent.click(document.querySelector('.c7n-calendar-ok-btn'));
     expect(onOkFn).toHaveBeenCalled();
     expect(onOpenChangeFn).toHaveBeenCalledWith(false);
     expect(onChangeFn).not.toHaveBeenCalled();
@@ -57,35 +42,20 @@ describe('DatePicker with showTime', () => {
     const onOpenChangeFn = jest.fn();
     const onChangeFn = jest.fn();
 
-    const wrapper = mount(
+    render(
       <DatePicker showTime open onChange={onChangeFn} onOpenChange={onOpenChangeFn} />,
     );
 
-    const calendarWrapper = mount(
-      wrapper
-        .find('Trigger')
-        .instance()
-        .getComponent(),
-    );
-    calendarWrapper.find('.c7n-calendar-today-btn').simulate('click');
+    fireEvent.click(document.querySelector('.c7n-calendar-today-btn'));
     expect(onOpenChangeFn).toHaveBeenCalledWith(false);
     expect(onChangeFn).toHaveBeenCalled();
   });
 
   it('should have correct className when use12Hours is true', () => {
-    const wrapper = mount(<DatePicker showTime={{ use12Hours: true }} open />);
-    const calendarWrapper = mount(
-      wrapper
-        .find('Trigger')
-        .instance()
-        .getComponent(),
-    );
-    expect(calendarWrapper.find('.c7n-calendar-time-picker-column-4').length).toBe(0);
-    calendarWrapper
-      .find('.c7n-calendar-time-picker-btn')
-      .at(0)
-      .simulate('click');
-    expect(calendarWrapper.find('.c7n-calendar-time-picker-column-4').hostNodes().length).toBe(1);
+    render(<DatePicker showTime={{ use12Hours: true }} open />);
+    expect(document.querySelectorAll('.c7n-calendar-time-picker-column-4').length).toBe(0);
+    fireEvent.click(document.querySelectorAll('.c7n-calendar-time-picker-btn')[0]);
+    expect(document.querySelectorAll('.c7n-calendar-time-picker-column-4').length).toBe(1);
   });
 });
 
@@ -93,39 +63,23 @@ describe('RangePicker with showTime', () => {
   it('should trigger onChange when select value', () => {
     const onChangeFn = jest.fn();
     const onOpenChangeFn = jest.fn();
-    const wrapper = mount(
+    render(
       <RangePicker showTime open onChange={onChangeFn} onOpenChange={onOpenChangeFn} />,
     );
 
-    const calendarWrapper = mount(
-      wrapper
-        .find('Trigger')
-        .instance()
-        .getComponent(),
-    );
     expect(
-      calendarWrapper
-        .find('.c7n-calendar-time-picker-btn')
-        .hasClass('c7n-calendar-time-picker-btn-disabled'),
+      document.querySelector('.c7n-calendar-time-picker-btn').classList.contains('c7n-calendar-time-picker-btn-disabled'),
     ).toBe(true);
     expect(
-      calendarWrapper.find('.c7n-calendar-ok-btn').hasClass('c7n-calendar-ok-btn-disabled'),
+      document.querySelector('.c7n-calendar-ok-btn').classList.contains('c7n-calendar-ok-btn-disabled'),
     ).toBe(true);
-    calendarWrapper
-      .find('.c7n-calendar-date')
-      .at(10)
-      .simulate('click');
-    calendarWrapper
-      .find('.c7n-calendar-date')
-      .at(11)
-      .simulate('click');
+    fireEvent.click(document.querySelectorAll('.c7n-calendar-date')[10]);
+    fireEvent.click(document.querySelectorAll('.c7n-calendar-date')[11]);
     expect(
-      calendarWrapper
-        .find('.c7n-calendar-time-picker-btn')
-        .hasClass('c7n-calendar-time-picker-btn-disabled'),
+      document.querySelector('.c7n-calendar-time-picker-btn').classList.contains('c7n-calendar-time-picker-btn-disabled'),
     ).toBe(false);
     expect(
-      calendarWrapper.find('.c7n-calendar-ok-btn').hasClass('c7n-calendar-ok-btn-disabled'),
+      document.querySelector('.c7n-calendar-ok-btn').classList.contains('c7n-calendar-ok-btn-disabled'),
     ).toBe(false);
     expect(onChangeFn).toHaveBeenCalled();
     expect(onOpenChangeFn).not.toHaveBeenCalled();
@@ -135,7 +89,7 @@ describe('RangePicker with showTime', () => {
     const onOkFn = jest.fn();
     const onChangeFn = jest.fn();
     const onOpenChangeFn = jest.fn();
-    const wrapper = mount(
+    render(
       <RangePicker
         showTime
         open
@@ -145,22 +99,10 @@ describe('RangePicker with showTime', () => {
       />,
     );
 
-    const calendarWrapper = mount(
-      wrapper
-        .find('Trigger')
-        .instance()
-        .getComponent(),
-    );
-    calendarWrapper
-      .find('.c7n-calendar-date')
-      .at(10)
-      .simulate('click');
-    calendarWrapper
-      .find('.c7n-calendar-date')
-      .at(11)
-      .simulate('click');
+    fireEvent.click(document.querySelectorAll('.c7n-calendar-date')[10]);
+    fireEvent.click(document.querySelectorAll('.c7n-calendar-date')[11]);
     onChangeFn.mockClear();
-    calendarWrapper.find('.c7n-calendar-ok-btn').simulate('click');
+    fireEvent.click(document.querySelector('.c7n-calendar-ok-btn'));
     expect(onOkFn).toHaveBeenCalled();
     expect(onOpenChangeFn).toHaveBeenCalledWith(false);
     expect(onChangeFn).not.toHaveBeenCalled();

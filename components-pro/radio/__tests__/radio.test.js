@@ -1,13 +1,11 @@
 import React from 'react';
-import { render } from 'enzyme';
+import { render, screen } from '../../../tests/helpers/test-utils';
+import focusTest from '../../../tests/helpers/focusTest';
 import Radio from '..';
-import focusTest from '../../../tests/shared/focusTest';
 
-describe('Radio-pro', () => {
-  focusTest(Radio);
+focusTest(Radio);
 
-  it('should render correctly', () => {
-    const wrapper = render(<Radio>Test</Radio>);
-    expect(wrapper).toMatchSnapshot();
-  });
+it('renders the radio with the supplied label', () => {
+  render(<Radio>Test</Radio>);
+  expect(screen.getByRole('radio', { name: 'Test' })).not.toBeChecked();
 });

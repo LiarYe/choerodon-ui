@@ -1,352 +1,521 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components-pro/color-picker/demo/basic.md correctly 1`] = `
-<span
-  class="c7n-pro-color-picker-wrapper c7n-pro-color-picker-suffix-button c7n-pro-color-picker-border c7n-pro-color-picker-prefix-button"
->
-  <label>
-    <div
-      class="c7n-pro-color-picker-prefix"
-    >
-      <span
-        class="c7n-pro-color-picker-color"
-        style="background:#f1c7f2"
+<DocumentFragment>
+  <span
+    class="c7n-pro-color-picker-wrapper c7n-pro-color-picker-suffix-button c7n-pro-color-picker-border c7n-pro-color-picker-prefix-button"
+  >
+    <label>
+      <div
+        class="c7n-pro-color-picker-prefix"
+      >
+        <span
+          class="c7n-pro-color-picker-color"
+        >
+          <span
+            class="c7n-pro-color-picker-prefix-value"
+            style="background:#f1c7f2"
+          />
+        </span>
+      </div>
+      <input
+        autocomplete="off"
+        class="c7n-pro-color-picker"
+        type="text"
+        value="#f1c7f2"
       />
-    </div>
-    <input
-      autocomplete="off"
-      class="c7n-pro-color-picker"
-      type="text"
-      value="#f1c7f2"
-    />
-    <div
-      class="c7n-pro-color-picker-suffix"
-    >
-      <i
-        class="icon icon-palette c7n-pro-color-picker-trigger"
-      />
-    </div>
-  </label>
-</span>
+      <div
+        class="c7n-pro-color-picker-suffix"
+      >
+        <i
+          class="icon icon-palette c7n-pro-color-picker-trigger"
+        />
+      </div>
+    </label>
+  </span>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/color-picker/demo/button-mode.md correctly 1`] = `
-<div>
-  <div
-    class="c7n-row"
-    style="margin-left:-5px;margin-right:-5px"
+<DocumentFragment>
+  <span
+    class="c7n-pro-color-picker-wrapper c7n-pro-color-picker-suffix-button c7n-pro-color-picker-border c7n-pro-color-picker-prefix-button c7n-pro-color-picker-button"
+    style="margin-right:30px"
   >
-    <div
-      class="c7n-col-12"
-      style="padding-left:5px;padding-right:5px"
-    >
-      <span
-        class="c7n-pro-color-picker-wrapper c7n-pro-color-picker-suffix-button c7n-pro-color-picker-border c7n-pro-color-picker-prefix-button c7n-pro-color-picker-button"
-        style="margin-right:30px"
-      >
-        <label>
-          <div
-            class="c7n-pro-color-picker-prefix"
-          >
-            <span
-              class="c7n-pro-color-picker-button-color"
-              style="background:#e88b3463"
-            />
-          </div>
-          <input
-            autocomplete="off"
-            class="c7n-pro-color-picker"
-            type="text"
-            value="#e88b3463"
-          />
-          <div
-            class="c7n-pro-color-picker-suffix"
-          >
-            <i
-              class="icon icon- c7n-pro-color-picker-trigger"
-            />
-          </div>
-        </label>
-      </span>
-    </div>
-  </div>
-  <div
-    class="c7n-row"
-    style="margin-left:-5px;margin-right:-5px"
-  >
-    <div
-      class="c7n-col-12"
-      style="padding-left:5px;padding-right:5px"
-    >
-      <span
-        class="c7n-pro-color-picker-wrapper c7n-pro-color-picker-suffix-button c7n-pro-color-picker-border c7n-pro-color-picker-prefix-button c7n-pro-color-picker-button"
+    <label>
+      <div
+        class="c7n-pro-color-picker-prefix"
       >
         <span
-          class="c7n-pro-color-picker-rendered-value"
+          class="c7n-pro-color-picker-button-color"
         >
           <span
-            class="c7n-pro-color-picker-rendered-value-inner"
-          >
-            <i
-              class="icon icon-color_lens-o"
-              style="color:#e88b34"
-            />
-          </span>
+            class="c7n-pro-color-picker-prefix-value"
+            style="background:#e88b3463"
+          />
         </span>
-        <label>
-          <i
-            class="icon icon-color_lens-o"
-            style="color:#e88b34"
-          />
-          <input
-            autocomplete="off"
-            class="c7n-pro-color-picker"
-            style="text-indent:-100000px;color:transparent"
-            type="text"
-            value=" "
-          />
-          <div
-            class="c7n-pro-color-picker-suffix"
-          >
-            <i
-              class="icon icon- c7n-pro-color-picker-trigger"
-            />
-          </div>
-        </label>
-      </span>
-    </div>
-  </div>
-  <div
-    class="c7n-row"
-    style="margin-left:-5px;margin-right:-5px"
+      </div>
+      <input
+        autocomplete="off"
+        class="c7n-pro-color-picker"
+        type="text"
+        value="#e88b3463"
+      />
+      <div
+        class="c7n-pro-color-picker-suffix"
+      >
+        <i
+          class="icon icon- c7n-pro-color-picker-trigger"
+        />
+      </div>
+    </label>
+  </span>
+  <span
+    class="c7n-pro-color-picker-wrapper c7n-pro-color-picker-suffix-button c7n-pro-color-picker-border c7n-pro-color-picker-prefix-button c7n-pro-color-picker-button"
   >
-    <div
-      class="c7n-col-12"
-      style="padding-left:5px;padding-right:5px"
+    <span
+      class="c7n-pro-color-picker-rendered-value"
     >
       <span
-        class="c7n-pro-color-picker-wrapper c7n-pro-color-picker-suffix-button c7n-pro-color-picker-border c7n-pro-color-picker-prefix-button"
+        class="c7n-pro-color-picker-rendered-value-inner"
       >
-        <label>
-          <div
-            class="c7n-pro-color-picker-prefix"
-          >
-            <span
-              class="c7n-pro-color-picker-color"
-              style="background:#e88b34"
-            />
-          </div>
-          <input
-            autocomplete="off"
-            class="c7n-pro-color-picker"
-            type="text"
-            value="#e88b34"
-          />
-          <div
-            class="c7n-pro-color-picker-suffix"
-          >
-            <i
-              class="icon icon-palette c7n-pro-color-picker-trigger"
-            />
-          </div>
-        </label>
+        <i
+          class="icon icon-color_lens-o"
+          style="color:#e88b34"
+        />
       </span>
-    </div>
-  </div>
-  <div
-    class="c7n-row"
-    style="margin-left:-5px;margin-right:-5px"
-  >
-    <div
-      class="c7n-col-12"
-      style="padding-left:5px;padding-right:5px"
-    >
-      <span
-        class="c7n-pro-color-picker-wrapper c7n-pro-color-picker-suffix-button c7n-pro-color-picker-border c7n-pro-color-picker-prefix-button"
+    </span>
+    <label>
+      <i
+        class="icon icon-color_lens-o"
+        style="color:#e88b34"
+      />
+      <input
+        autocomplete="off"
+        class="c7n-pro-color-picker"
+        style="text-indent:-100000px;color:transparent"
+        type="text"
+        value=" "
+      />
+      <div
+        class="c7n-pro-color-picker-suffix"
       >
-        <label>
-          <div
-            class="c7n-pro-color-picker-prefix"
-          >
-            <span
-              class="c7n-pro-color-picker-color"
-              style="background:#e88b34"
-            />
-          </div>
-          <input
-            autocomplete="off"
-            class="c7n-pro-color-picker"
-            type="text"
-            value="#e88b34"
-          />
-          <div
-            class="c7n-pro-color-picker-suffix"
-          >
-            <i
-              class="icon icon-palette c7n-pro-color-picker-trigger"
-            />
-          </div>
-        </label>
-      </span>
-    </div>
-  </div>
-  <div
-    class="c7n-row"
-    style="margin-left:-5px;margin-right:-5px"
-  >
-    <div
-      class="c7n-col-12"
-      style="padding-left:5px;padding-right:5px"
-    >
-      <span
-        class="c7n-pro-color-picker-wrapper c7n-pro-color-picker-suffix-button c7n-pro-color-picker-border c7n-pro-color-picker-prefix-button"
-      >
-        <label>
-          <div
-            class="c7n-pro-color-picker-prefix"
-          >
-            <span
-              class="c7n-pro-color-picker-color"
-              style="background:#e88b34"
-            />
-          </div>
-          <input
-            autocomplete="off"
-            class="c7n-pro-color-picker"
-            type="text"
-            value="#e88b34"
-          />
-          <div
-            class="c7n-pro-color-picker-suffix"
-          >
-            <i
-              class="icon icon-palette c7n-pro-color-picker-trigger"
-            />
-          </div>
-        </label>
-      </span>
-    </div>
-  </div>
-</div>
+        <i
+          class="icon icon- c7n-pro-color-picker-trigger"
+        />
+      </div>
+    </label>
+  </span>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/color-picker/demo/controlled.md correctly 1`] = `
-<span
-  class="c7n-pro-color-picker-wrapper c7n-pro-color-picker-suffix-button c7n-pro-color-picker-border c7n-pro-color-picker-prefix-button"
->
-  <label>
-    <div
-      class="c7n-pro-color-picker-prefix"
-    >
-      <span
-        class="c7n-pro-color-picker-color"
-        style="background:#0000ff"
+<DocumentFragment>
+  <span
+    class="c7n-pro-color-picker-wrapper c7n-pro-color-picker-suffix-button c7n-pro-color-picker-border c7n-pro-color-picker-prefix-button"
+  >
+    <label>
+      <div
+        class="c7n-pro-color-picker-prefix"
+      >
+        <span
+          class="c7n-pro-color-picker-color"
+        >
+          <span
+            class="c7n-pro-color-picker-prefix-value"
+            style="background:#0000ff"
+          />
+        </span>
+      </div>
+      <input
+        autocomplete="off"
+        class="c7n-pro-color-picker"
+        type="text"
+        value="#0000ff"
       />
-    </div>
-    <input
-      autocomplete="off"
-      class="c7n-pro-color-picker"
-      type="text"
-      value="#0000ff"
-    />
-    <div
-      class="c7n-pro-color-picker-suffix"
-    >
-      <i
-        class="icon icon-palette c7n-pro-color-picker-trigger"
-      />
-    </div>
-  </label>
-</span>
+      <div
+        class="c7n-pro-color-picker-suffix"
+      >
+        <i
+          class="icon icon-palette c7n-pro-color-picker-trigger"
+        />
+      </div>
+    </label>
+  </span>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/color-picker/demo/dataset.md correctly 1`] = `
-<span
-  class="c7n-pro-color-picker-wrapper c7n-pro-color-picker-required c7n-pro-color-picker-required-colors c7n-pro-color-picker-suffix-button c7n-pro-color-picker-border c7n-pro-color-picker-prefix-button"
->
-  <label>
-    <div
-      class="c7n-pro-color-picker-prefix"
-    >
-      <span
-        class="c7n-pro-color-picker-color"
-        style="background:#00ff00"
+<DocumentFragment>
+  <span
+    class="c7n-pro-color-picker-wrapper c7n-pro-color-picker-required c7n-pro-color-picker-required-colors c7n-pro-color-picker-suffix-button c7n-pro-color-picker-border c7n-pro-color-picker-prefix-button"
+  >
+    <label>
+      <div
+        class="c7n-pro-color-picker-prefix"
+      >
+        <span
+          class="c7n-pro-color-picker-color"
+        >
+          <span
+            class="c7n-pro-color-picker-prefix-value"
+            style="background:#00ff00"
+          />
+        </span>
+      </div>
+      <input
+        autocomplete="off"
+        class="c7n-pro-color-picker"
+        name="color"
+        type="text"
+        value="#00ff00"
       />
-    </div>
-    <input
-      autocomplete="off"
-      class="c7n-pro-color-picker"
-      name="color"
-      type="text"
-      value="#00ff00"
-    />
-    <div
-      class="c7n-pro-color-picker-suffix"
-    >
-      <i
-        class="icon icon-palette c7n-pro-color-picker-trigger"
-      />
-    </div>
-  </label>
-</span>
+      <div
+        class="c7n-pro-color-picker-suffix"
+      >
+        <i
+          class="icon icon-palette c7n-pro-color-picker-trigger"
+        />
+      </div>
+    </label>
+  </span>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/color-picker/demo/gradient-mode.md correctly 1`] = `
-<div>
-  <span
-    class="c7n-pro-color-picker-wrapper c7n-pro-color-picker-suffix-button c7n-pro-color-picker-border c7n-pro-color-picker-prefix-button"
+<DocumentFragment>
+  <form
+    class="c7n-pro-form-wrapper c7n-pro-form c7n-pro-form-horizontal c7n-pro-form-single"
+    name="form-1"
+    novalidate=""
   >
-    <label>
-      <div
-        class="c7n-pro-color-picker-prefix"
-      >
-        <span
-          class="c7n-pro-color-picker-color"
-          style="background:linear-gradient(90deg, #ff0000 0%, #0000ff 100%)"
+    <table
+      class=""
+    >
+      <colgroup>
+        <col
+          style="width:1rem"
         />
-      </div>
-      <input
-        autocomplete="off"
-        class="c7n-pro-color-picker"
-        type="text"
-        value="linear-gradient(90deg, #ff0000 0%, #0000ff 100%)"
-      />
-      <div
-        class="c7n-pro-color-picker-suffix"
-      >
-        <i
-          class="icon icon-palette c7n-pro-color-picker-trigger"
-        />
-      </div>
-    </label>
-  </span>
-  <span
-    class="c7n-pro-color-picker-wrapper c7n-pro-color-picker-suffix-button c7n-pro-color-picker-border c7n-pro-color-picker-prefix-button"
-    style="margin-left:16px"
-  >
-    <label>
-      <div
-        class="c7n-pro-color-picker-prefix"
-      >
-        <span
-          class="c7n-pro-color-picker-color"
-          style="background:#00a854"
-        />
-      </div>
-      <input
-        autocomplete="off"
-        class="c7n-pro-color-picker"
-        type="text"
-        value="#00a854"
-      />
-      <div
-        class="c7n-pro-color-picker-suffix"
-      >
-        <i
-          class="icon icon-palette c7n-pro-color-picker-trigger"
-        />
-      </div>
-    </label>
-  </span>
-</div>
+        <col />
+      </colgroup>
+      <tbody>
+        <tr>
+          <td
+            class="c7n-pro-field-label c7n-pro-field-label-right"
+            rowspan="1"
+          >
+            <label>
+              <span>
+                单色
+              </span>
+            </label>
+          </td>
+          <td
+            colspan="1"
+            rowspan="1"
+          >
+            <div
+              class="c7n-pro-field-wrapper"
+            >
+              <span
+                class="c7n-pro-color-picker-wrapper c7n-pro-field c7n-pro-color-picker-empty c7n-pro-color-picker-suffix-button c7n-pro-color-picker-border c7n-pro-color-picker-prefix-button"
+              >
+                <label>
+                  <div
+                    class="c7n-pro-color-picker-prefix"
+                  >
+                    <span
+                      class="c7n-pro-color-picker-color"
+                    >
+                      <span
+                        class="c7n-pro-color-picker-prefix-value"
+                      />
+                    </span>
+                  </div>
+                  <input
+                    autocomplete="off"
+                    class="c7n-pro-color-picker"
+                    label="单色"
+                    type="text"
+                    value=""
+                  />
+                  <div
+                    class="c7n-pro-color-picker-suffix"
+                  >
+                    <i
+                      class="icon icon-palette c7n-pro-color-picker-trigger"
+                    />
+                  </div>
+                </label>
+              </span>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td
+            class="c7n-pro-field-label c7n-pro-field-label-right"
+            rowspan="1"
+          >
+            <label>
+              <span>
+                渐变
+              </span>
+            </label>
+          </td>
+          <td
+            colspan="1"
+            rowspan="1"
+          >
+            <div
+              class="c7n-pro-field-wrapper"
+            >
+              <span
+                class="c7n-pro-color-picker-wrapper c7n-pro-field c7n-pro-color-picker-suffix-button c7n-pro-color-picker-border c7n-pro-color-picker-prefix-button"
+              >
+                <label>
+                  <div
+                    class="c7n-pro-color-picker-prefix"
+                  >
+                    <span
+                      class="c7n-pro-color-picker-color"
+                    >
+                      <span
+                        class="c7n-pro-color-picker-prefix-value"
+                        style="background:linear-gradient(90deg, #ff0000 0%, #0000ff 100%)"
+                      />
+                    </span>
+                  </div>
+                  <input
+                    autocomplete="off"
+                    class="c7n-pro-color-picker"
+                    label="渐变"
+                    type="text"
+                    value="linear-gradient(90deg, #ff0000 0%, #0000ff 100%)"
+                  />
+                  <div
+                    class="c7n-pro-color-picker-suffix"
+                  >
+                    <i
+                      class="icon icon-palette c7n-pro-color-picker-trigger"
+                    />
+                  </div>
+                </label>
+              </span>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td
+            class="c7n-pro-field-label c7n-pro-field-label-right"
+            rowspan="1"
+          >
+            <label>
+              <span>
+                单色+渐变
+              </span>
+            </label>
+          </td>
+          <td
+            colspan="1"
+            rowspan="1"
+          >
+            <div
+              class="c7n-pro-field-wrapper"
+            >
+              <span
+                class="c7n-pro-color-picker-wrapper c7n-pro-field c7n-pro-color-picker-suffix-button c7n-pro-color-picker-border c7n-pro-color-picker-prefix-button"
+              >
+                <label>
+                  <div
+                    class="c7n-pro-color-picker-prefix"
+                  >
+                    <span
+                      class="c7n-pro-color-picker-color"
+                    >
+                      <span
+                        class="c7n-pro-color-picker-prefix-value"
+                        style="background:#00a854"
+                      />
+                    </span>
+                  </div>
+                  <input
+                    autocomplete="off"
+                    class="c7n-pro-color-picker"
+                    label="单色+渐变"
+                    type="text"
+                    value="#00a854"
+                  />
+                  <div
+                    class="c7n-pro-color-picker-suffix"
+                  >
+                    <i
+                      class="icon icon-palette c7n-pro-color-picker-trigger"
+                    />
+                  </div>
+                </label>
+              </span>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td
+            class="c7n-pro-field-label c7n-pro-field-label-right"
+            rowspan="1"
+          >
+            <label>
+              <span>
+                预设
+              </span>
+            </label>
+          </td>
+          <td
+            colspan="1"
+            rowspan="1"
+          >
+            <div
+              class="c7n-pro-field-wrapper"
+            >
+              <span
+                class="c7n-pro-color-picker-wrapper c7n-pro-field c7n-pro-color-picker-empty c7n-pro-color-picker-suffix-button c7n-pro-color-picker-border c7n-pro-color-picker-prefix-button"
+              >
+                <label>
+                  <div
+                    class="c7n-pro-color-picker-prefix"
+                  >
+                    <span
+                      class="c7n-pro-color-picker-color"
+                    >
+                      <span
+                        class="c7n-pro-color-picker-prefix-value"
+                      />
+                    </span>
+                  </div>
+                  <input
+                    autocomplete="off"
+                    class="c7n-pro-color-picker"
+                    label="预设"
+                    type="text"
+                    value=""
+                  />
+                  <div
+                    class="c7n-pro-color-picker-suffix"
+                  >
+                    <i
+                      class="icon icon-palette c7n-pro-color-picker-trigger"
+                    />
+                  </div>
+                </label>
+              </span>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td
+            class="c7n-pro-field-label c7n-pro-field-label-right"
+            rowspan="1"
+          >
+            <label>
+              <span>
+                预设+渐变
+              </span>
+            </label>
+          </td>
+          <td
+            colspan="1"
+            rowspan="1"
+          >
+            <div
+              class="c7n-pro-field-wrapper"
+            >
+              <span
+                class="c7n-pro-color-picker-wrapper c7n-pro-field c7n-pro-color-picker-empty c7n-pro-color-picker-suffix-button c7n-pro-color-picker-border c7n-pro-color-picker-prefix-button"
+              >
+                <label>
+                  <div
+                    class="c7n-pro-color-picker-prefix"
+                  >
+                    <span
+                      class="c7n-pro-color-picker-color"
+                    >
+                      <span
+                        class="c7n-pro-color-picker-prefix-value"
+                      />
+                    </span>
+                  </div>
+                  <input
+                    autocomplete="off"
+                    class="c7n-pro-color-picker"
+                    label="预设+渐变"
+                    type="text"
+                    value=""
+                  />
+                  <div
+                    class="c7n-pro-color-picker-suffix"
+                  >
+                    <i
+                      class="icon icon-palette c7n-pro-color-picker-trigger"
+                    />
+                  </div>
+                </label>
+              </span>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td
+            class="c7n-pro-field-label c7n-pro-field-label-right"
+            rowspan="1"
+          >
+            <label>
+              <span>
+                预设+单色+渐变
+              </span>
+            </label>
+          </td>
+          <td
+            colspan="1"
+            rowspan="1"
+          >
+            <div
+              class="c7n-pro-field-wrapper"
+            >
+              <span
+                class="c7n-pro-color-picker-wrapper c7n-pro-field c7n-pro-color-picker-suffix-button c7n-pro-color-picker-border c7n-pro-color-picker-prefix-button"
+              >
+                <label>
+                  <div
+                    class="c7n-pro-color-picker-prefix"
+                  >
+                    <span
+                      class="c7n-pro-color-picker-color"
+                    >
+                      <span
+                        class="c7n-pro-color-picker-prefix-value"
+                        style="background:#00a854"
+                      />
+                    </span>
+                  </div>
+                  <input
+                    autocomplete="off"
+                    class="c7n-pro-color-picker"
+                    label="预设+单色+渐变"
+                    type="text"
+                    value="#00a854"
+                  />
+                  <div
+                    class="c7n-pro-color-picker-suffix"
+                  >
+                    <i
+                      class="icon icon-palette c7n-pro-color-picker-trigger"
+                    />
+                  </div>
+                </label>
+              </span>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </form>
+</DocumentFragment>
 `;

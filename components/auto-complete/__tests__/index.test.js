@@ -1,38 +1,35 @@
 import React from 'react';
-import { mount } from 'enzyme';
+import { fireEvent, render, screen } from '../../../tests/helpers/test-utils';
 import AutoComplete from '..';
-import focusTest from '../../../tests/shared/focusTest';
+import focusTest from '../../../tests/helpers/focusTest';
 
-describe('AutoComplete with Custom Input Element Render', () => {
+describe('AutoComplete with a custom input', () => {
   focusTest(AutoComplete);
 
-  it('AutoComplete with custom Input render perfectly', () => {
-    const wrapper = mount(
+  it('keeps all options by default when entering text in a textarea', async () => {
+    render(
       <AutoComplete dataSource={['12345', '23456', '34567']}>
-        <textarea />
+        <textarea aria-label="Search options" />
       </AutoComplete>,
     );
-
-    expect(wrapper.find('textarea').length).toBe(1);
-    wrapper.find('textarea').simulate('change', { target: { value: '123' } });
-    const dropdownWrapper = mount(
-      wrapper
-        .find('Trigger')
-        .instance()
-        .getComponent(),
-    );
-
-    // should not filter data source defaultly
-    expect(dropdownWrapper.find('MenuItem').length).toBe(3);
+    const input = screen.getByLabelText('Search options');
+    expect(input.tagName).toBe('TEXTAREA');
+    fireEvent.focus(input);
+    fireEvent.change(input, { target: { value: '123' } });
+    // The legacy menu renders its popup in a portal.
+    const options = await Promise.all(['12345', '23456', '34567'].map(option => screen.findByText(option)));
+    options.forEach(option => expect(option).toBeVisible());
   });
 
-  it('child.ref should work', () => {
+  it('passes the native input to its ref and clears it on unmount', () => {
     const mockRef = jest.fn();
-    mount(
+    const { getByLabelText, unmount } = render(
       <AutoComplete dataSource={[]}>
-        <input ref={mockRef} />
+        <input aria-label="Custom input" ref={mockRef} />
       </AutoComplete>,
     );
-    expect(mockRef).toHaveBeenCalled();
+    expect(mockRef).toHaveBeenCalledWith(getByLabelText('Custom input'));
+    unmount();
+    expect(mockRef).toHaveBeenLastCalledWith(null);
   });
 });

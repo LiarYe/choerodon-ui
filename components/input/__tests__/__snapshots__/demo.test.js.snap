@@ -1,21 +1,24 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components/input/demo/addon.md correctly 1`] = `
-<div>
-  <div
-    style="margin-bottom:16px"
-  >
-    <span
-      class="c7n-input-wrapper c7n-input-has-value c7n-input-has-border"
+<DocumentFragment>
+  <div>
+    <div
+      style="margin-bottom:16px"
     >
-      <div
-        class="c7n-input-content"
+      <span
+        class="c7n-input-group-wrapper"
       >
-        <div
-          class="c7n-input-rendered-wrapper"
+        <span
+          class="c7n-input-wrapper c7n-input-has-value c7n-input-group"
         >
-          <div
-            class="c7n-input-rendered"
+          <span
+            class="c7n-input-group-addon"
+          >
+            Http://
+          </span>
+          <span
+            class="c7n-input-has-border"
           >
             <input
               class="c7n-input"
@@ -23,143 +26,215 @@ exports[`renders ./components/input/demo/addon.md correctly 1`] = `
               type="text"
               value="mysite"
             />
-          </div>
-        </div>
+          </span>
+          <span
+            class="c7n-input-group-addon"
+          >
+            .com
+          </span>
+        </span>
         <div
           class="c7n-input-length-info"
         >
           6/30
         </div>
-      </div>
-    </span>
-  </div>
-  <div
-    style="margin-bottom:16px"
-  >
-    <span
-      class="c7n-input-wrapper c7n-input-has-value c7n-input-has-border"
+      </span>
+    </div>
+    <div
+      style="margin-bottom:16px"
     >
-      <div
-        class="c7n-input-content"
+      <span
+        class="c7n-input-group-wrapper"
       >
-        <div
-          class="c7n-input-rendered-wrapper"
+        <span
+          class="c7n-input-wrapper c7n-input-has-value c7n-input-group"
         >
-          <div
-            class="c7n-input-rendered"
+          <span
+            class="c7n-input-group-addon"
+          >
+            <div
+              class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
+              style="width:90px"
+            >
+              <div
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-haspopup="true"
+                class="c7n-select-selection
+            c7n-select-selection--single"
+                role="combobox"
+                tabindex="0"
+              >
+                <div
+                  class="c7n-select-selection__rendered"
+                >
+                  <div
+                    class="c7n-select-selection-selected-value"
+                    style="display:block;opacity:1"
+                    title="Http://"
+                  >
+                    Http://
+                  </div>
+                  <span
+                    class="c7n-select-arrow"
+                    style="user-select:none;-webkit-user-select:none"
+                    unselectable="on"
+                  >
+                    <i
+                      class="icon icon-arrow_drop_down"
+                    />
+                    <b />
+                  </span>
+                </div>
+              </div>
+            </div>
+          </span>
+          <span
+            class="c7n-input-has-border"
           >
             <input
               class="c7n-input"
               type="text"
               value="mysite"
             />
-          </div>
-        </div>
-      </div>
-    </span>
-  </div>
-  <div
-    style="margin-bottom:16px"
-  >
-    <span
-      class="c7n-input-wrapper c7n-input-has-label c7n-input-has-border"
-    >
-      <div
-        class="c7n-input-content"
-      >
-        <div
-          class="c7n-input-rendered-wrapper"
-        >
-          <div
-            class="c7n-input-rendered"
+          </span>
+          <span
+            class="c7n-input-group-addon"
           >
-            <input
-              class="c7n-input"
-              type="text"
-              value=""
-            />
             <div
-              class="c7n-input-label-wrapper"
+              class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
+              style="width:80px"
             >
               <div
-                class="c7n-input-label"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-haspopup="true"
+                class="c7n-select-selection
+            c7n-select-selection--single"
+                role="combobox"
+                tabindex="0"
               >
-                mysite
+                <div
+                  class="c7n-select-selection__rendered"
+                >
+                  <div
+                    class="c7n-select-selection-selected-value"
+                    style="display:block;opacity:1"
+                    title=".com"
+                  >
+                    .com
+                  </div>
+                  <span
+                    class="c7n-select-arrow"
+                    style="user-select:none;-webkit-user-select:none"
+                    unselectable="on"
+                  >
+                    <i
+                      class="icon icon-arrow_drop_down"
+                    />
+                    <b />
+                  </span>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-      </div>
-    </span>
+          </span>
+        </span>
+      </span>
+    </div>
+    <div
+      style="margin-bottom:16px"
+    >
+      <span
+        class="c7n-input-group-wrapper"
+      >
+        <span
+          class="c7n-input-wrapper c7n-input-has-label c7n-input-group"
+        >
+          <span
+            class="c7n-input-has-border"
+          >
+            <div
+              class="c7n-input-rendered"
+            >
+              <input
+                class="c7n-input"
+                type="text"
+                value=""
+              />
+              <div
+                class="c7n-input-label-wrapper"
+              >
+                <div
+                  class="c7n-input-label"
+                >
+                  mysite
+                </div>
+              </div>
+            </div>
+          </span>
+          <span
+            class="c7n-input-group-addon"
+          >
+            <i
+              class="icon icon-settings"
+            />
+          </span>
+        </span>
+      </span>
+    </div>
   </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/input/demo/autosize-textarea.md correctly 1`] = `
-<div>
-  <span
-    class="c7n-input-wrapper c7n-input-textarea c7n-input-has-border"
-  >
-    <div
-      class="c7n-input-rendered-wrapper"
+<DocumentFragment>
+  <div>
+    <span
+      class="c7n-input-wrapper c7n-input-textarea c7n-input-has-border"
     >
-      <textarea
-        class="c7n-input c7n-input-textarea-element"
-      />
       <div
-        class="c7n-input-label-wrapper"
+        class="c7n-input-rendered-wrapper"
       >
-        <div
-          class="c7n-input-label"
-        >
-          Autosize height based on content lines
-        </div>
+        <textarea
+          class="c7n-input c7n-input-textarea-element"
+          placeholder="Autosize height based on content lines"
+        />
       </div>
-    </div>
-  </span>
-  <div
-    style="margin:24px 0"
-  />
-  <span
-    class="c7n-input-wrapper c7n-input-textarea c7n-input-has-border"
-  >
+    </span>
     <div
-      class="c7n-input-rendered-wrapper"
+      style="margin:24px 0"
+    />
+    <span
+      class="c7n-input-wrapper c7n-input-textarea c7n-input-has-border"
     >
-      <textarea
-        class="c7n-input c7n-input-textarea-element"
-      />
       <div
-        class="c7n-input-label-wrapper"
+        class="c7n-input-rendered-wrapper"
       >
-        <div
-          class="c7n-input-label"
-        >
-          Autosize height with minimum and maximum number of lines
-        </div>
+        <textarea
+          class="c7n-input c7n-input-textarea-element"
+          placeholder="Autosize height with minimum and maximum number of lines"
+        />
       </div>
-    </div>
-  </span>
-</div>
+    </span>
+  </div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/input/demo/basic.md correctly 1`] = `
-<div
-  class="c7n-row"
-  style="margin-left:-4px;margin-right:-4px"
->
+<DocumentFragment>
   <div
-    class="c7n-col-12"
-    style="padding-left:4px;padding-right:4px"
+    class="c7n-row"
+    style="margin-left:-4px;margin-right:-4px"
   >
-    <span
-      class="c7n-input-wrapper c7n-input-has-label c7n-input-has-border"
+    <div
+      class="c7n-col-12"
+      style="padding-left:4px;padding-right:4px"
     >
-      <div
-        class="c7n-input-content"
+      <span
+        class="c7n-input-wrapper c7n-input-has-label"
       >
-        <div
-          class="c7n-input-rendered-wrapper"
+        <span
+          class="c7n-input-has-border"
         >
           <div
             class="c7n-input-rendered"
@@ -177,44 +252,40 @@ exports[`renders ./components/input/demo/basic.md correctly 1`] = `
               <div
                 class="c7n-input-label"
               >
-                Basic usage
+                Basic
               </div>
             </div>
             <span
-              class="c7n-input-icon"
+              class="c7n-input-icon "
             >
               <i
                 class="icon icon-library_books c7n-input-icon-copy"
               />
             </span>
           </div>
-        </div>
+        </span>
         <div
           class="c7n-input-length-info"
         >
           0/50
         </div>
-      </div>
-    </span>
-  </div>
-  <div
-    class="c7n-col-12"
-    style="padding-left:4px;padding-right:4px"
-  >
-    <span
-      class="c7n-input-wrapper c7n-input-has-value c7n-input-disabled c7n-input-has-label c7n-input-has-border"
+      </span>
+    </div>
+    <div
+      class="c7n-col-12"
+      style="padding-left:4px;padding-right:4px"
     >
-      <div
-        class="c7n-input-content"
+      <span
+        class="c7n-input-wrapper c7n-input-has-value c7n-input-disabled c7n-input-has-label"
       >
-        <div
-          class="c7n-input-rendered-wrapper"
+        <span
+          class="c7n-input-has-border"
         >
           <div
             class="c7n-input-rendered"
           >
             <input
-              class="c7n-input"
+              class="c7n-input c7n-input-disabled"
               disabled=""
               maxlength="20"
               required=""
@@ -231,270 +302,196 @@ exports[`renders ./components/input/demo/basic.md correctly 1`] = `
               </div>
             </div>
           </div>
-        </div>
+        </span>
         <div
           class="c7n-input-length-info"
         >
           3/20
         </div>
-      </div>
-    </span>
+      </span>
+    </div>
   </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/input/demo/group.md correctly 1`] = `
-<div>
-  <span
-    class="c7n-input-group c7n-input-group-lg"
-  >
-    <div
-      class="c7n-col-5"
+<DocumentFragment>
+  <div>
+    <span
+      class="c7n-input-group c7n-input-group-lg"
+    >
+      <div
+        class="c7n-col-5"
+      >
+        <span
+          class="c7n-input-has-border c7n-input-wrapper c7n-input-has-value"
+        >
+          <input
+            class="c7n-input"
+            type="text"
+            value="0571"
+          />
+        </span>
+      </div>
+      <div
+        class="c7n-col-8"
+      >
+        <span
+          class="c7n-input-has-border c7n-input-wrapper c7n-input-has-value"
+        >
+          <input
+            class="c7n-input"
+            type="text"
+            value="26888888"
+          />
+        </span>
+      </div>
+    </span>
+    <br />
+    <span
+      class="c7n-input-group c7n-input-group-compact"
     >
       <span
-        class="c7n-input-wrapper c7n-input-has-value c7n-input-has-border"
+        class="c7n-input-has-border c7n-input-wrapper c7n-input-has-value"
+        style="width:20%"
       >
-        <div
-          class="c7n-input-content"
-        >
-          <div
-            class="c7n-input-rendered-wrapper"
-          >
-            <div
-              class="c7n-input-rendered"
-            >
-              <input
-                class="c7n-input"
-                type="text"
-                value="0571"
-              />
-            </div>
-          </div>
-        </div>
+        <input
+          class="c7n-input"
+          type="text"
+          value="0571"
+        />
       </span>
-    </div>
-    <div
-      class="c7n-col-8"
-    >
       <span
-        class="c7n-input-wrapper c7n-input-has-value c7n-input-has-border"
+        class="c7n-input-has-border c7n-input-wrapper c7n-input-has-value"
+        style="width:30%"
       >
-        <div
-          class="c7n-input-content"
-        >
-          <div
-            class="c7n-input-rendered-wrapper"
-          >
-            <div
-              class="c7n-input-rendered"
-            >
-              <input
-                class="c7n-input"
-                type="text"
-                value="26888888"
-              />
-            </div>
-          </div>
-        </div>
+        <input
+          class="c7n-input"
+          type="text"
+          value="26888888"
+        />
       </span>
-    </div>
-  </span>
-  <br />
-  <span
-    class="c7n-input-group c7n-input-group-compact"
-  >
+    </span>
+    <br />
     <span
-      class="c7n-input-wrapper c7n-input-has-value c7n-input-has-border"
-      style="width:20%"
+      class="c7n-input-group c7n-input-group-compact"
     >
       <div
-        class="c7n-input-content"
+        class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
       >
         <div
-          class="c7n-input-rendered-wrapper"
-        >
-          <div
-            class="c7n-input-rendered"
-          >
-            <input
-              class="c7n-input"
-              type="text"
-              value="0571"
-            />
-          </div>
-        </div>
-      </div>
-    </span>
-    <span
-      class="c7n-input-wrapper c7n-input-has-value c7n-input-has-border"
-      style="width:30%"
-    >
-      <div
-        class="c7n-input-content"
-      >
-        <div
-          class="c7n-input-rendered-wrapper"
-        >
-          <div
-            class="c7n-input-rendered"
-          >
-            <input
-              class="c7n-input"
-              type="text"
-              value="26888888"
-            />
-          </div>
-        </div>
-      </div>
-    </span>
-  </span>
-  <br />
-  <span
-    class="c7n-input-group c7n-input-group-compact"
-  >
-    <div
-      class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
-    >
-      <div
-        aria-autocomplete="list"
-        aria-expanded="false"
-        aria-haspopup="true"
-        class="c7n-select-selection
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-haspopup="true"
+          class="c7n-select-selection
             c7n-select-selection--single"
-        role="combobox"
-        tabindex="0"
-      >
-        <div
-          class="c7n-select-selection__rendered"
+          role="combobox"
+          tabindex="0"
         >
           <div
-            class="c7n-select-selection-selected-value"
-            style="opacity:1"
-            title="Zhejiang"
-          >
-            Zhejiang
-          </div>
-          <span
-            class="c7n-select-arrow"
-            style="user-select:none;-webkit-user-select:none"
-            unselectable="unselectable"
-          >
-            <i
-              class="icon icon-arrow_drop_down"
-            />
-            <b />
-          </span>
-        </div>
-      </div>
-    </div>
-    <span
-      class="c7n-input-wrapper c7n-input-has-value c7n-input-has-border"
-      style="width:50%"
-    >
-      <div
-        class="c7n-input-content"
-      >
-        <div
-          class="c7n-input-rendered-wrapper"
-        >
-          <div
-            class="c7n-input-rendered"
-          >
-            <input
-              class="c7n-input"
-              type="text"
-              value="Xihu District, Hangzhou"
-            />
-          </div>
-        </div>
-      </div>
-    </span>
-  </span>
-  <br />
-  <span
-    class="c7n-input-group c7n-input-group-compact"
-  >
-    <div
-      class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
-    >
-      <div
-        aria-autocomplete="list"
-        aria-expanded="false"
-        aria-haspopup="true"
-        class="c7n-select-selection
-            c7n-select-selection--single"
-        role="combobox"
-        tabindex="0"
-      >
-        <div
-          class="c7n-select-selection__rendered"
-        >
-          <div
-            class="c7n-select-selection-selected-value"
-            style="opacity:1"
-            title="Option1"
-          >
-            Option1
-          </div>
-          <span
-            class="c7n-select-arrow"
-            style="user-select:none;-webkit-user-select:none"
-            unselectable="unselectable"
-          >
-            <i
-              class="icon icon-arrow_drop_down"
-            />
-            <b />
-          </span>
-        </div>
-      </div>
-    </div>
-    <span
-      class="c7n-input-wrapper c7n-input-has-value c7n-input-has-border"
-      style="width:50%"
-    >
-      <div
-        class="c7n-input-content"
-      >
-        <div
-          class="c7n-input-rendered-wrapper"
-        >
-          <div
-            class="c7n-input-rendered"
-          >
-            <input
-              class="c7n-input"
-              type="text"
-              value="input content"
-            />
-          </div>
-        </div>
-      </div>
-    </span>
-    <div
-      class="c7n-input-number"
-    >
-      <span
-        class="c7n-input-wrapper c7n-input-has-suffix c7n-input-has-border"
-      >
-        <div
-          class="c7n-input-content"
-        >
-          <div
-            class="c7n-input-rendered-wrapper"
+            class="c7n-select-selection__rendered"
           >
             <div
-              class="c7n-input-rendered"
+              class="c7n-select-selection-selected-value"
+              style="display:block;opacity:1"
+              title="Zhejiang"
             >
-              <input
-                autocomplete="off"
-                class="c7n-input"
-                min="-9007199254740991"
-                step="1"
-                type="text"
-                value=""
-              />
+              Zhejiang
             </div>
+            <span
+              class="c7n-select-arrow"
+              style="user-select:none;-webkit-user-select:none"
+              unselectable="on"
+            >
+              <i
+                class="icon icon-arrow_drop_down"
+              />
+              <b />
+            </span>
+          </div>
+        </div>
+      </div>
+      <span
+        class="c7n-input-has-border c7n-input-wrapper c7n-input-has-value"
+        style="width:50%"
+      >
+        <input
+          class="c7n-input"
+          type="text"
+          value="Xihu District, Hangzhou"
+        />
+      </span>
+    </span>
+    <br />
+    <span
+      class="c7n-input-group c7n-input-group-compact"
+    >
+      <div
+        class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
+      >
+        <div
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-haspopup="true"
+          class="c7n-select-selection
+            c7n-select-selection--single"
+          role="combobox"
+          tabindex="0"
+        >
+          <div
+            class="c7n-select-selection__rendered"
+          >
+            <div
+              class="c7n-select-selection-selected-value"
+              style="display:block;opacity:1"
+              title="Option1"
+            >
+              Option1
+            </div>
+            <span
+              class="c7n-select-arrow"
+              style="user-select:none;-webkit-user-select:none"
+              unselectable="on"
+            >
+              <i
+                class="icon icon-arrow_drop_down"
+              />
+              <b />
+            </span>
+          </div>
+        </div>
+      </div>
+      <span
+        class="c7n-input-has-border c7n-input-wrapper c7n-input-has-value"
+        style="width:50%"
+      >
+        <input
+          class="c7n-input"
+          type="text"
+          value="input content"
+        />
+      </span>
+      <div
+        class="c7n-input-number"
+      >
+        <div
+          class="c7n-input-number-input-wrap"
+        >
+          <span
+            class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-suffix"
+          >
+            <input
+              aria-valuemax="Infinity"
+              aria-valuemin="-Infinity"
+              autocomplete="off"
+              class="c7n-input c7n-input-number-input"
+              max="Infinity"
+              min="-Infinity"
+              role="spinbutton"
+              step="1"
+              type="text"
+              value=""
+            />
             <span
               class="c7n-input-suffix"
             >
@@ -527,501 +524,378 @@ exports[`renders ./components/input/demo/group.md correctly 1`] = `
                 </span>
               </div>
             </span>
-          </div>
-        </div>
-      </span>
-    </div>
-  </span>
-  <br />
-  <span
-    class="c7n-input-group c7n-input-group-compact"
-  >
-    <span
-      class="c7n-input-wrapper c7n-input-has-value c7n-input-has-border"
-      style="width:50%"
-    >
-      <div
-        class="c7n-input-content"
-      >
-        <div
-          class="c7n-input-rendered-wrapper"
-        >
-          <div
-            class="c7n-input-rendered"
-          >
-            <input
-              class="c7n-input"
-              type="text"
-              value="input content"
-            />
-          </div>
+          </span>
         </div>
       </div>
     </span>
+    <br />
     <span
-      class="c7n-calendar-picker"
+      class="c7n-input-group c7n-input-group-compact"
     >
       <span
-        class="c7n-input-wrapper c7n-input-has-suffix c7n-input-has-border"
+        class="c7n-input-has-border c7n-input-wrapper c7n-input-has-value"
+        style="width:50%"
+      >
+        <input
+          class="c7n-input"
+          type="text"
+          value="input content"
+        />
+      </span>
+      <span
+        class="c7n-calendar-picker"
+      >
+        <span
+          class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-suffix"
+        >
+          <input
+            class="c7n-input c7n-calendar-picker-input c7n-input"
+            placeholder="Select date"
+            readonly=""
+            type="text"
+            value=""
+          />
+          <span
+            class="c7n-input-suffix"
+          >
+            <span
+              class="c7n-calendar-picker-icon-wrapper"
+            >
+              <i
+                class="icon icon-date_range c7n-calendar-picker-icon"
+              />
+            </span>
+          </span>
+        </span>
+      </span>
+    </span>
+    <br />
+    <span
+      class="c7n-input-group c7n-input-group-compact"
+    >
+      <div
+        class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
       >
         <div
-          class="c7n-input-content"
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-haspopup="true"
+          class="c7n-select-selection
+            c7n-select-selection--single"
+          role="combobox"
+          tabindex="0"
         >
           <div
-            class="c7n-input-rendered-wrapper"
+            class="c7n-select-selection__rendered"
           >
             <div
-              class="c7n-input-rendered"
+              class="c7n-select-selection-selected-value"
+              style="display:block;opacity:1"
+              title="Option1-1"
             >
-              <input
-                class="c7n-input c7n-calendar-picker-input c7n-input"
-                readonly=""
-                type="text"
-                value=""
-              />
-              <div
-                class="c7n-input-label-wrapper"
-              >
-                <div
-                  class="c7n-input-label"
-                >
-                  Select date
-                </div>
-              </div>
+              Option1-1
             </div>
             <span
-              class="c7n-input-suffix"
+              class="c7n-select-arrow"
+              style="user-select:none;-webkit-user-select:none"
+              unselectable="on"
             >
-              <span
-                class="c7n-calendar-picker-icon-wrapper"
-              >
-                <i
-                  class="icon icon-date_range c7n-calendar-picker-icon"
-                />
-              </span>
+              <i
+                class="icon icon-arrow_drop_down"
+              />
+              <b />
             </span>
           </div>
         </div>
-      </span>
-    </span>
-  </span>
-  <br />
-  <span
-    class="c7n-input-group c7n-input-group-compact"
-  >
-    <div
-      class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
-    >
-      <div
-        aria-autocomplete="list"
-        aria-expanded="false"
-        aria-haspopup="true"
-        class="c7n-select-selection
-            c7n-select-selection--single"
-        role="combobox"
-        tabindex="0"
-      >
-        <div
-          class="c7n-select-selection__rendered"
-        >
-          <div
-            class="c7n-select-selection-selected-value"
-            style="opacity:1"
-            title="Option1-1"
-          >
-            Option1-1
-          </div>
-          <span
-            class="c7n-select-arrow"
-            style="user-select:none;-webkit-user-select:none"
-            unselectable="unselectable"
-          >
-            <i
-              class="icon icon-arrow_drop_down"
-            />
-            <b />
-          </span>
-        </div>
       </div>
-    </div>
-    <div
-      class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
-    >
       <div
-        aria-autocomplete="list"
-        aria-expanded="false"
-        aria-haspopup="true"
-        class="c7n-select-selection
+        class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
+      >
+        <div
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-haspopup="true"
+          class="c7n-select-selection
             c7n-select-selection--single"
-        role="combobox"
-        tabindex="0"
-      >
-        <div
-          class="c7n-select-selection__rendered"
+          role="combobox"
+          tabindex="0"
         >
           <div
-            class="c7n-select-selection-selected-value"
-            style="opacity:1"
-            title="Option2-2"
+            class="c7n-select-selection__rendered"
           >
-            Option2-2
-          </div>
-          <span
-            class="c7n-select-arrow"
-            style="user-select:none;-webkit-user-select:none"
-            unselectable="unselectable"
-          >
-            <i
-              class="icon icon-arrow_drop_down"
-            />
-            <b />
-          </span>
-        </div>
-      </div>
-    </div>
-  </span>
-  <br />
-  <span
-    class="c7n-input-group c7n-input-group-compact"
-  >
-    <div
-      class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
-    >
-      <div
-        aria-autocomplete="list"
-        aria-expanded="false"
-        aria-haspopup="true"
-        class="c7n-select-selection
-            c7n-select-selection--single"
-        role="combobox"
-        tabindex="0"
-      >
-        <div
-          class="c7n-select-selection__rendered"
-        >
-          <div
-            class="c7n-select-selection-selected-value"
-            style="opacity:1"
-            title="Between"
-          >
-            Between
-          </div>
-          <span
-            class="c7n-select-arrow"
-            style="user-select:none;-webkit-user-select:none"
-            unselectable="unselectable"
-          >
-            <i
-              class="icon icon-arrow_drop_down"
-            />
-            <b />
-          </span>
-        </div>
-      </div>
-    </div>
-    <span
-      class="c7n-input-wrapper c7n-input-has-border"
-      style="width:100px;text-align:center"
-    >
-      <div
-        class="c7n-input-content"
-      >
-        <div
-          class="c7n-input-rendered-wrapper"
-        >
-          <div
-            class="c7n-input-rendered"
-          >
-            <input
-              class="c7n-input"
-              type="text"
-              value=""
-            />
             <div
-              class="c7n-input-label-wrapper"
+              class="c7n-select-selection-selected-value"
+              style="display:block;opacity:1"
+              title="Option2-2"
             >
-              <div
-                class="c7n-input-label"
-              >
-                Minimum
-              </div>
+              Option2-2
             </div>
-          </div>
-        </div>
-      </div>
-    </span>
-    <span
-      class="c7n-input-wrapper c7n-input-has-value c7n-input-disabled c7n-input-has-border"
-      style="width:30px;border-left:0;pointer-events:none;background-color:#fff"
-    >
-      <div
-        class="c7n-input-content"
-      >
-        <div
-          class="c7n-input-rendered-wrapper"
-        >
-          <div
-            class="c7n-input-rendered"
-          >
-            <input
-              class="c7n-input"
-              disabled=""
-              type="text"
-              value="~"
-            />
-          </div>
-        </div>
-      </div>
-    </span>
-    <span
-      class="c7n-input-wrapper c7n-input-has-border"
-      style="width:100px;text-align:center;border-left:0"
-    >
-      <div
-        class="c7n-input-content"
-      >
-        <div
-          class="c7n-input-rendered-wrapper"
-        >
-          <div
-            class="c7n-input-rendered"
-          >
-            <input
-              class="c7n-input"
-              type="text"
-              value=""
-            />
-            <div
-              class="c7n-input-label-wrapper"
+            <span
+              class="c7n-select-arrow"
+              style="user-select:none;-webkit-user-select:none"
+              unselectable="on"
             >
-              <div
-                class="c7n-input-label"
-              >
-                Maximum
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </span>
-  </span>
-  <br />
-  <span
-    class="c7n-input-group c7n-input-group-compact"
-  >
-    <div
-      class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
-    >
-      <div
-        aria-autocomplete="list"
-        aria-expanded="false"
-        aria-haspopup="true"
-        class="c7n-select-selection
-            c7n-select-selection--single"
-        role="combobox"
-        tabindex="0"
-      >
-        <div
-          class="c7n-select-selection__rendered"
-        >
-          <div
-            class="c7n-select-selection-selected-value"
-            style="opacity:1"
-            title="Sign Up"
-          >
-            Sign Up
-          </div>
-          <span
-            class="c7n-select-arrow"
-            style="user-select:none;-webkit-user-select:none"
-            unselectable="unselectable"
-          >
-            <i
-              class="icon icon-arrow_drop_down"
-            />
-            <b />
-          </span>
-        </div>
-      </div>
-    </div>
-    <div
-      class="c7n-select-show-search c7n-select-auto-complete c7n-select c7n-select-combobox c7n-select-enabled c7n-select-has-border"
-      style="width:200px"
-    >
-      <div
-        aria-autocomplete="list"
-        aria-expanded="false"
-        aria-haspopup="true"
-        class="c7n-select-selection
-            c7n-select-selection--single"
-        role="combobox"
-      >
-        <div
-          class="c7n-select-selection__rendered"
-        >
-          <div
-            class="c7n-select-search c7n-select-search--inline"
-            style="display:inline-block"
-          >
-            <div
-              class="c7n-select-search__field__wrap"
-            >
-              <span
-                class="c7n-input-wrapper"
-              >
-                <div
-                  class="c7n-input-content"
-                >
-                  <div
-                    class="c7n-input-rendered-wrapper"
-                  >
-                    <div
-                      class="c7n-input-rendered"
-                    >
-                      <input
-                        class="c7n-input c7n-select-search__field"
-                        type="text"
-                        value=""
-                      />
-                    </div>
-                  </div>
-                </div>
-              </span>
-              <span
-                class="c7n-select-search__field__mirror"
-              >
-                 
-              </span>
-            </div>
-          </div>
-          <span
-            class="c7n-select-arrow"
-            style="user-select:none;-webkit-user-select:none"
-            unselectable="unselectable"
-          >
-            <i
-              class="icon icon-arrow_drop_down"
-            />
-            <b />
-          </span>
-        </div>
-        <div
-          class="c7n-select-label-wrapper"
-        >
-          <div
-            class="c7n-select-label"
-          >
-            Email
-          </div>
-        </div>
-      </div>
-    </div>
-  </span>
-  <br />
-  <span
-    class="c7n-input-group c7n-input-group-compact"
-  >
-    <div
-      class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
-      style="width:30%"
-    >
-      <div
-        aria-autocomplete="list"
-        aria-expanded="false"
-        aria-haspopup="true"
-        class="c7n-select-selection
-            c7n-select-selection--single"
-        role="combobox"
-        tabindex="0"
-      >
-        <div
-          class="c7n-select-selection__rendered"
-        >
-          <div
-            class="c7n-select-selection-selected-value"
-            style="opacity:1"
-            title="Home"
-          >
-            Home
-          </div>
-          <span
-            class="c7n-select-arrow"
-            style="user-select:none;-webkit-user-select:none"
-            unselectable="unselectable"
-          >
-            <i
-              class="icon icon-arrow_drop_down"
-            />
-            <b />
-          </span>
-        </div>
-      </div>
-    </div>
-    <span
-      class="c7n-cascader-picker"
-      style="width:70%"
-      tabindex="0"
-    >
-      <span
-        class="c7n-cascader-picker-label"
-      />
-      <span
-        class="c7n-input-wrapper c7n-input-has-border"
-      >
-        <div
-          class="c7n-input-content"
-        >
-          <div
-            class="c7n-input-rendered-wrapper"
-          >
-            <div
-              class="c7n-input-rendered"
-            >
-              <input
-                autocomplete="off"
-                class="c7n-input c7n-cascader-input "
-                readonly=""
-                type="text"
-                value=""
+              <i
+                class="icon icon-arrow_drop_down"
               />
-              <div
-                class="c7n-input-label-wrapper"
-              >
-                <div
-                  class="c7n-input-label"
-                >
-                  Select Address
-                </div>
-              </div>
-            </div>
+              <b />
+            </span>
           </div>
         </div>
-      </span>
-      <i
-        class="icon icon-arrow_drop_down c7n-cascader-picker-arrow"
-      />
+      </div>
     </span>
-  </span>
-</div>
+    <br />
+    <span
+      class="c7n-input-group c7n-input-group-compact"
+    >
+      <div
+        class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
+      >
+        <div
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-haspopup="true"
+          class="c7n-select-selection
+            c7n-select-selection--single"
+          role="combobox"
+          tabindex="0"
+        >
+          <div
+            class="c7n-select-selection__rendered"
+          >
+            <div
+              class="c7n-select-selection-selected-value"
+              style="display:block;opacity:1"
+              title="Between"
+            >
+              Between
+            </div>
+            <span
+              class="c7n-select-arrow"
+              style="user-select:none;-webkit-user-select:none"
+              unselectable="on"
+            >
+              <i
+                class="icon icon-arrow_drop_down"
+              />
+              <b />
+            </span>
+          </div>
+        </div>
+      </div>
+      <span
+        class="c7n-input-has-border c7n-input-wrapper"
+        style="width:100px;text-align:center"
+      >
+        <input
+          class="c7n-input"
+          placeholder="Minimum"
+          type="text"
+          value=""
+        />
+      </span>
+      <span
+        class="c7n-input-has-border c7n-input-wrapper c7n-input-has-value c7n-input-disabled"
+        style="width:30px;border-left:0;pointer-events:none;background-color:#fff"
+      >
+        <input
+          class="c7n-input c7n-input-disabled"
+          disabled=""
+          type="text"
+          value="~"
+        />
+      </span>
+      <span
+        class="c7n-input-has-border c7n-input-wrapper"
+        style="width:100px;text-align:center;border-left:0"
+      >
+        <input
+          class="c7n-input"
+          placeholder="Maximum"
+          type="text"
+          value=""
+        />
+      </span>
+    </span>
+    <br />
+    <span
+      class="c7n-input-group c7n-input-group-compact"
+    >
+      <div
+        class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
+      >
+        <div
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-haspopup="true"
+          class="c7n-select-selection
+            c7n-select-selection--single"
+          role="combobox"
+          tabindex="0"
+        >
+          <div
+            class="c7n-select-selection__rendered"
+          >
+            <div
+              class="c7n-select-selection-selected-value"
+              style="display:block;opacity:1"
+              title="Sign Up"
+            >
+              Sign Up
+            </div>
+            <span
+              class="c7n-select-arrow"
+              style="user-select:none;-webkit-user-select:none"
+              unselectable="on"
+            >
+              <i
+                class="icon icon-arrow_drop_down"
+              />
+              <b />
+            </span>
+          </div>
+        </div>
+      </div>
+      <div
+        class="c7n-select-show-search c7n-select-auto-complete c7n-select c7n-select-combobox c7n-select-enabled c7n-select-has-border"
+        style="width:200px"
+      >
+        <div
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-haspopup="true"
+          class="c7n-select-selection
+            c7n-select-selection--single"
+          role="combobox"
+        >
+          <div
+            class="c7n-select-selection__rendered"
+          >
+            <div
+              class="c7n-select-selection__placeholder"
+              style="display:block;user-select:none;-webkit-user-select:none"
+              unselectable="on"
+            >
+              Email
+            </div>
+            <ul>
+              <li
+                class="c7n-select-search c7n-select-search--inline"
+              >
+                <div
+                  class="c7n-select-search__field__wrap"
+                >
+                  <input
+                    class="c7n-select-search__field c7n-input c7n-input-wrapper"
+                    type="text"
+                    value=""
+                  />
+                  <span
+                    class="c7n-select-search__field__mirror"
+                  >
+                     
+                  </span>
+                </div>
+              </li>
+            </ul>
+            <span
+              class="c7n-select-arrow"
+              style="user-select:none;-webkit-user-select:none"
+              unselectable="on"
+            >
+              <i
+                class="icon icon-arrow_drop_down"
+              />
+              <b />
+            </span>
+          </div>
+        </div>
+      </div>
+    </span>
+    <br />
+    <span
+      class="c7n-input-group c7n-input-group-compact"
+    >
+      <div
+        class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
+        style="width:30%"
+      >
+        <div
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-haspopup="true"
+          class="c7n-select-selection
+            c7n-select-selection--single"
+          role="combobox"
+          tabindex="0"
+        >
+          <div
+            class="c7n-select-selection__rendered"
+          >
+            <div
+              class="c7n-select-selection-selected-value"
+              style="display:block;opacity:1"
+              title="Home"
+            >
+              Home
+            </div>
+            <span
+              class="c7n-select-arrow"
+              style="user-select:none;-webkit-user-select:none"
+              unselectable="on"
+            >
+              <i
+                class="icon icon-arrow_drop_down"
+              />
+              <b />
+            </span>
+          </div>
+        </div>
+      </div>
+      <span
+        class="c7n-cascader-picker"
+        style="width:70%"
+        tabindex="0"
+      >
+        <span
+          class="c7n-cascader-picker-label"
+        />
+        <span
+          class="c7n-input-has-border c7n-input-wrapper"
+        >
+          <input
+            autocomplete="off"
+            class="c7n-input c7n-cascader-input"
+            placeholder="Select Address"
+            readonly=""
+            type="text"
+            value=""
+          />
+        </span>
+        <i
+          class="icon icon-arrow_drop_down c7n-cascader-picker-arrow"
+        />
+      </span>
+    </span>
+  </div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/input/demo/password.md correctly 1`] = `
-<div
-  class="c7n-row"
-  style="margin-left:-4px;margin-right:-4px"
->
+<DocumentFragment>
   <div
-    class="c7n-col-8"
-    style="padding-left:4px;padding-right:4px"
+    class="c7n-row"
+    style="margin-left:-4px;margin-right:-4px"
   >
-    <span
-      class="c7n-input-wrapper c7n-input-has-label c7n-input-has-border"
+    <div
+      class="c7n-col-8"
+      style="padding-left:4px;padding-right:4px"
     >
-      <div
-        class="c7n-input-content"
+      <span
+        class="c7n-input-wrapper c7n-input-has-label"
       >
-        <div
-          class="c7n-input-rendered-wrapper"
+        <span
+          class="c7n-input-has-border"
         >
           <div
             class="c7n-input-rendered"
@@ -1043,27 +917,23 @@ exports[`renders ./components/input/demo/password.md correctly 1`] = `
               </div>
             </div>
           </div>
-        </div>
+        </span>
         <div
           class="c7n-input-length-info"
         >
           0/50
         </div>
-      </div>
-    </span>
-  </div>
-  <div
-    class="c7n-col-8"
-    style="padding-left:4px;padding-right:4px"
-  >
-    <span
-      class="c7n-input-wrapper c7n-input-has-label c7n-input-has-border"
+      </span>
+    </div>
+    <div
+      class="c7n-col-8"
+      style="padding-left:4px;padding-right:4px"
     >
-      <div
-        class="c7n-input-content"
+      <span
+        class="c7n-input-wrapper c7n-input-has-label"
       >
-        <div
-          class="c7n-input-rendered-wrapper"
+        <span
+          class="c7n-input-has-border"
         >
           <div
             class="c7n-input-rendered"
@@ -1085,33 +955,29 @@ exports[`renders ./components/input/demo/password.md correctly 1`] = `
               </div>
             </div>
           </div>
-        </div>
+        </span>
         <div
           class="c7n-input-length-info"
         >
           0/20
         </div>
-      </div>
-    </span>
-  </div>
-  <div
-    class="c7n-col-8"
-    style="padding-left:4px;padding-right:4px"
-  >
-    <span
-      class="c7n-input-wrapper c7n-input-has-label c7n-input-has-border"
+      </span>
+    </div>
+    <div
+      class="c7n-col-8"
+      style="padding-left:4px;padding-right:4px"
     >
-      <div
-        class="c7n-input-content"
+      <span
+        class="c7n-input-wrapper c7n-input-has-label"
       >
-        <div
-          class="c7n-input-rendered-wrapper"
+        <span
+          class="c7n-input-has-border"
         >
           <div
             class="c7n-input-rendered"
           >
             <input
-              class="c7n-input"
+              class="c7n-input c7n-input-has-eye"
               maxlength="20"
               required=""
               type="password"
@@ -1127,234 +993,168 @@ exports[`renders ./components/input/demo/password.md correctly 1`] = `
               </div>
             </div>
             <span
-              class="c7n-input-icon"
+              class="c7n-input-icon c7n-input-icon-eye"
             >
               <i
                 class="icon icon-visibility_off c7n-input-icon-copy"
               />
             </span>
           </div>
-        </div>
+        </span>
         <div
           class="c7n-input-length-info"
         >
           0/20
         </div>
-      </div>
-    </span>
+      </span>
+    </div>
   </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/input/demo/presuffix.md correctly 1`] = `
-<span
-  class="c7n-input-wrapper c7n-input-has-value c7n-input-has-label c7n-input-has-prefix c7n-input-has-suffix c7n-input-has-border"
->
-  <div
-    class="c7n-input-content"
+<DocumentFragment>
+  <span
+    class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-value c7n-input-has-label c7n-input-has-prefix c7n-input-has-suffix"
   >
-    <div
-      class="c7n-input-rendered-wrapper"
+    <span
+      class="c7n-input-prefix"
     >
-      <span
-        class="c7n-input-prefix"
-      >
-        input-
-      </span>
+      input-
+    </span>
+    <div
+      class="c7n-input-rendered"
+    >
+      <input
+        class="c7n-input c7n-input-has-copy"
+        type="text"
+        value="xxx"
+      />
       <div
-        class="c7n-input-rendered"
+        class="c7n-input-label-wrapper"
       >
-        <input
-          class="c7n-input c7n-input-has-copy"
-          type="text"
-          value="xxx"
-        />
         <div
-          class="c7n-input-label-wrapper"
+          class="c7n-input-label"
         >
-          <div
-            class="c7n-input-label"
-          >
-            username
-          </div>
+          username
         </div>
-        <span
-          class="c7n-input-icon"
-        >
-          <i
-            class="icon icon-library_books c7n-input-icon-copy"
-          />
-        </span>
       </div>
       <span
-        class="c7n-input-suffix"
+        class="c7n-input-icon "
       >
         <i
-          class="icon icon-close"
+          class="icon icon-library_books c7n-input-icon-copy"
         />
       </span>
     </div>
-  </div>
-</span>
+    <span
+      class="c7n-input-suffix"
+    >
+      <i
+        class="icon icon-close"
+      />
+    </span>
+  </span>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/input/demo/search-input.md correctly 1`] = `
-<div>
-  <span
-    class="c7n-input-wrapper c7n-input-has-suffix c7n-input-has-border"
-    style="width:200px"
-  >
-    <div
-      class="c7n-input-content"
+<DocumentFragment>
+  <div>
+    <span
+      class="c7n-input-affix-wrapper c7n-input-affix-wrapper-sm c7n-input-has-border c7n-input-wrapper c7n-input-has-suffix"
+      style="width:200px"
     >
-      <div
-        class="c7n-input-rendered-wrapper"
+      <input
+        class="c7n-input c7n-input-sm c7n-input-search c7n-input-search-enter-button c7n-input-search-small"
+        placeholder="input search text"
+        type="text"
+        value=""
+      />
+      <span
+        class="c7n-input-suffix"
       >
-        <div
-          class="c7n-input-rendered c7n-input-rendered-sm"
+        <button
+          class="c7n-btn c7n-input-search-button c7n-btn-primary c7n-btn-sm c7n-btn-icon-only c7n-btn-flat"
+          type="button"
         >
-          <input
-            class="c7n-input c7n-input-sm c7n-input-search c7n-input-search-small"
-            type="text"
-            value=""
+          <i
+            class="icon icon-search"
           />
           <div
-            class="c7n-input-label-wrapper"
-          >
-            <div
-              class="c7n-input-label"
-            >
-              input search text
-            </div>
-          </div>
-        </div>
-        <span
-          class="c7n-input-suffix c7n-input-suffix-sm"
-        >
-          <button
-            class="c7n-btn c7n-btn-primary c7n-btn-circle c7n-btn-sm c7n-btn-icon-only c7n-btn-flat"
-            type="button"
-          >
-            <i
-              class="icon icon-search"
-            />
-            <div
-              class="c7n-ripple-wrapper"
-            />
-          </button>
-        </span>
-      </div>
-    </div>
-  </span>
-  <br />
-  <br />
-  <span
-    class="c7n-input-wrapper c7n-input-has-suffix c7n-input-has-border"
-  >
-    <div
-      class="c7n-input-content"
+            class="c7n-ripple-wrapper"
+          />
+        </button>
+      </span>
+    </span>
+    <br />
+    <br />
+    <span
+      class="c7n-input-affix-wrapper c7n-input-affix-wrapper-sm c7n-input-has-border c7n-input-wrapper c7n-input-has-suffix"
     >
-      <div
-        class="c7n-input-rendered-wrapper"
+      <input
+        class="c7n-input c7n-input-sm c7n-input-search c7n-input-search-enter-button c7n-input-search-small"
+        placeholder="input search text"
+        type="text"
+        value=""
+      />
+      <span
+        class="c7n-input-suffix"
       >
-        <div
-          class="c7n-input-rendered c7n-input-rendered-sm"
+        <button
+          class="c7n-btn c7n-input-search-button c7n-btn-primary c7n-btn-sm c7n-btn-icon-only c7n-btn-flat"
+          type="button"
         >
-          <input
-            class="c7n-input c7n-input-sm c7n-input-search c7n-input-search-enter-button c7n-input-search-small"
-            type="text"
-            value=""
+          <i
+            class="icon icon-search"
           />
           <div
-            class="c7n-input-label-wrapper"
-          >
-            <div
-              class="c7n-input-label"
-            >
-              input search text
-            </div>
-          </div>
-        </div>
-        <span
-          class="c7n-input-suffix c7n-input-suffix-sm"
-        >
-          <button
-            class="c7n-btn c7n-btn-primary c7n-btn-circle c7n-btn-sm c7n-btn-icon-only c7n-btn-flat"
-            type="button"
-          >
-            <i
-              class="icon icon-search"
-            />
-            <div
-              class="c7n-ripple-wrapper"
-            />
-          </button>
-        </span>
-      </div>
-    </div>
-  </span>
-  <br />
-  <br />
-  <span
-    class="c7n-input-wrapper c7n-input-has-suffix c7n-input-has-border"
-  >
-    <div
-      class="c7n-input-content"
-    >
-      <div
-        class="c7n-input-rendered-wrapper"
-      >
-        <div
-          class="c7n-input-rendered c7n-input-rendered-lg"
-        >
-          <input
-            class="c7n-input c7n-input-lg c7n-input-search c7n-input-search-enter-button c7n-input-search-large"
-            type="text"
-            value=""
+            class="c7n-ripple-wrapper"
           />
-          <div
-            class="c7n-input-label-wrapper"
-          >
-            <div
-              class="c7n-input-label"
-            >
-              input search text
-            </div>
-          </div>
-        </div>
-        <span
-          class="c7n-input-suffix c7n-input-suffix-lg"
+        </button>
+      </span>
+    </span>
+    <br />
+    <br />
+    <span
+      class="c7n-input-affix-wrapper c7n-input-affix-wrapper-lg c7n-input-has-border c7n-input-wrapper c7n-input-has-suffix"
+    >
+      <input
+        class="c7n-input c7n-input-lg c7n-input-search c7n-input-search-enter-button c7n-input-search-large"
+        placeholder="input search text"
+        type="text"
+        value=""
+      />
+      <span
+        class="c7n-input-suffix"
+      >
+        <button
+          class="c7n-btn c7n-input-search-button c7n-btn-primary c7n-btn-lg c7n-btn-flat"
+          type="button"
         >
-          <button
-            class="c7n-btn c7n-btn-primary c7n-btn-lg c7n-btn-flat"
-            type="button"
-          >
-            <span>
-              Search
-            </span>
-            <div
-              class="c7n-ripple-wrapper"
-            />
-          </button>
-        </span>
-      </div>
-    </div>
-  </span>
-</div>
+          <span>
+            Search
+          </span>
+          <div
+            class="c7n-ripple-wrapper"
+          />
+        </button>
+      </span>
+    </span>
+  </div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/input/demo/size.md correctly 1`] = `
-<div
-  class="example-input"
->
-  <span
-    class="c7n-input-wrapper c7n-input-has-label c7n-input-has-border"
+<DocumentFragment>
+  <div
+    class="example-input"
   >
-    <div
-      class="c7n-input-content"
+    <span
+      class="c7n-input-wrapper c7n-input-has-label"
     >
-      <div
-        class="c7n-input-rendered-wrapper"
+      <span
+        class="c7n-input-has-border"
       >
         <div
           class="c7n-input-rendered c7n-input-rendered-lg"
@@ -1371,129 +1171,35 @@ exports[`renders ./components/input/demo/size.md correctly 1`] = `
             <div
               class="c7n-input-label"
             >
-              large size
+              Large
             </div>
           </div>
         </div>
-      </div>
+      </span>
       <div
         class="c7n-input-length-info"
       >
         0/20
       </div>
-    </div>
-  </span>
-  <span
-    class="c7n-input-wrapper c7n-input-has-border"
-  >
-    <div
-      class="c7n-input-content"
+    </span>
+    <span
+      class="c7n-input-has-border c7n-input-wrapper"
+    >
+      <input
+        class="c7n-input"
+        placeholder="default size"
+        type="text"
+        value=""
+      />
+    </span>
+    <span
+      class="c7n-input-has-border c7n-input-wrapper c7n-input-has-label"
     >
       <div
-        class="c7n-input-rendered-wrapper"
-      >
-        <div
-          class="c7n-input-rendered"
-        >
-          <input
-            class="c7n-input"
-            type="text"
-            value=""
-          />
-          <div
-            class="c7n-input-label-wrapper"
-          >
-            <div
-              class="c7n-input-label"
-            >
-              default size
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </span>
-  <span
-    class="c7n-input-wrapper c7n-input-has-label c7n-input-has-border"
-  >
-    <div
-      class="c7n-input-content"
-    >
-      <div
-        class="c7n-input-rendered-wrapper"
-      >
-        <div
-          class="c7n-input-rendered c7n-input-rendered-sm"
-        >
-          <input
-            class="c7n-input c7n-input-sm"
-            type="text"
-            value=""
-          />
-          <div
-            class="c7n-input-label-wrapper"
-          >
-            <div
-              class="c7n-input-label"
-            >
-              small size
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </span>
-</div>
-`;
-
-exports[`renders ./components/input/demo/textarea.md correctly 1`] = `
-<span
-  class="c7n-input-wrapper c7n-input-textarea c7n-input-has-label c7n-input-has-border"
->
-  <div
-    class="c7n-input-rendered-wrapper"
-  >
-    <textarea
-      class="c7n-input c7n-input-textarea-element"
-      label="textarea"
-      maxlength="20"
-      rows="4"
-    />
-    <div
-      class="c7n-input-label-wrapper"
-    >
-      <div
-        class="c7n-input-label"
-      >
-        textarea usage
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-input-length-info"
-  >
-    0/20
-  </div>
-</span>
-`;
-
-exports[`renders ./components/input/demo/tooltip.md correctly 1`] = `
-<span
-  class="c7n-input-wrapper c7n-input-has-border"
-  style="width:120px"
->
-  <div
-    class="c7n-input-content"
-  >
-    <div
-      class="c7n-input-rendered-wrapper"
-    >
-      <div
-        class="c7n-input-rendered"
+        class="c7n-input-rendered c7n-input-rendered-sm"
       >
         <input
-          class="c7n-input"
-          maxlength="25"
+          class="c7n-input c7n-input-sm"
           type="text"
           value=""
         />
@@ -1503,16 +1209,70 @@ exports[`renders ./components/input/demo/tooltip.md correctly 1`] = `
           <div
             class="c7n-input-label"
           >
-            Input a number
+            small
           </div>
+        </div>
+      </div>
+    </span>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/input/demo/textarea.md correctly 1`] = `
+<DocumentFragment>
+  <span
+    class="c7n-input-wrapper c7n-input-textarea c7n-input-has-label c7n-input-has-border"
+  >
+    <div
+      class="c7n-input-rendered-wrapper"
+    >
+      <textarea
+        class="c7n-input c7n-input-textarea-element"
+        label="textarea"
+        maxlength="20"
+        rows="4"
+      />
+      <div
+        class="c7n-input-label-wrapper"
+      >
+        <div
+          class="c7n-input-label"
+        >
+          textarea
         </div>
       </div>
     </div>
     <div
       class="c7n-input-length-info"
     >
+      0/20
+    </div>
+  </span>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/input/demo/tooltip.md correctly 1`] = `
+<DocumentFragment>
+  <span
+    class="c7n-input-wrapper"
+    style="width:120px"
+  >
+    <span
+      class="c7n-input-has-border"
+    >
+      <input
+        class="c7n-input"
+        maxlength="25"
+        placeholder="Input a number"
+        type="text"
+        value=""
+      />
+    </span>
+    <div
+      class="c7n-input-length-info"
+    >
       0/25
     </div>
-  </div>
-</span>
+  </span>
+</DocumentFragment>
 `;

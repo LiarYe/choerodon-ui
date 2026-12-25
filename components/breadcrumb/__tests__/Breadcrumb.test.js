@@ -1,5 +1,5 @@
 import React from 'react';
-import { mount, render } from 'enzyme';
+import { render } from '../../../tests/helpers/test-utils';
 import Breadcrumb from '../index';
 
 describe('Breadcrumb', () => {
@@ -13,10 +13,9 @@ describe('Breadcrumb', () => {
     errorSpy.mockRestore();
   });
 
-  // https://github.com/airbnb/enzyme/issues/875
   it('warns on non-Breadcrumb.Item children', () => {
     const MyCom = () => <div>foo</div>;
-    mount(
+    render(
       <Breadcrumb>
         <MyCom />
       </Breadcrumb>,
@@ -36,7 +35,8 @@ describe('Breadcrumb', () => {
       </Breadcrumb>,
     );
     expect(errorSpy).not.toHaveBeenCalled();
-    expect(wrapper).toMatchSnapshot();
+    expect(wrapper.getByText('Home')).toBeInTheDocument();
+    expect(wrapper.container.firstChild).toMatchSnapshot();
   });
 
   it('should not display Breadcrumb Item when its children is falsy', () => {
@@ -47,6 +47,7 @@ describe('Breadcrumb', () => {
         <Breadcrumb.Item>yyy</Breadcrumb.Item>
       </Breadcrumb>,
     );
-    expect(wrapper).toMatchSnapshot();
+    expect(wrapper.container.querySelectorAll('.c7n-breadcrumb-link')).toHaveLength(2);
+    expect(wrapper.container.firstChild).toMatchSnapshot();
   });
 });

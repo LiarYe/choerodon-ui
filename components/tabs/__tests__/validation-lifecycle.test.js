@@ -1,8 +1,7 @@
 import React, { useCallback } from 'react';
-import { mount } from 'enzyme';
-import { act } from 'react-dom/test-utils';
 import { observable, runInAction } from 'mobx';
 import DataSet from 'choerodon-ui/dataset';
+import { act, render } from '../../../tests/helpers/test-utils';
 import TabPane from '../TabPane';
 import TabsContext from '../TabsContext';
 
@@ -17,7 +16,7 @@ describe('TabPane validation event lifecycle', () => {
     const first = createDataSet();
     const second = createDataSet();
     const validationMap = observable.map();
-    const render = showInvalidTips => (
+    const pane = showInvalidTips => (
       <div>
         <TabsContext.Provider value={{ validationMap, showInvalidTips }}>
           <TabPane active={active} eventKey="first" dataSet={first} />
@@ -27,34 +26,34 @@ describe('TabPane validation event lifecycle', () => {
         </TabsContext.Provider>
       </div>
     );
-    const wrapper = mount(render(true));
+    const view = render(pane(true));
     try {
       await act(async () => {
         await first.validate();
         await second.validate();
       });
       expect(Array.from(validationMap.entries())).toEqual([['first', false], ['second', false]]);
-      act(() => { wrapper.setProps(render(false).props); });
+      view.rerender(pane(false));
       expect(Array.from(validationMap.entries())).toEqual([['second', false]]);
       await act(async () => { await first.validate(); });
       expect(Array.from(validationMap.entries())).toEqual([['second', false]]);
       act(() => { second.reset(); });
       expect(Array.from(validationMap.entries())).toEqual([['second', true]]);
-      act(() => { wrapper.setProps(render(true).props); });
+      view.rerender(pane(true));
       act(() => { first.reset(); });
       expect(validationMap.get('first')).toBe(true);
       expect(validationMap.get('second')).toBe(true);
     } finally {
-      wrapper.unmount();
+      view.unmount();
     }
   });
 
   it.each(['pane', undefined])('only removes its own entry for reports with tips disabled and eventKey %s', eventKey => {
     const validationMap = observable.map();
     useCallback.mockClear();
-    let wrapper;
+    let view;
     try {
-      wrapper = mount(
+      view = render(
         <TabsContext.Provider value={{ validationMap, showInvalidTips: false }}>
           <TabPane active eventKey={eventKey} />
         </TabsContext.Provider>,
@@ -71,7 +70,7 @@ describe('TabPane validation event lifecycle', () => {
       expect(validationMap.get('other-valid')).toBe(true);
     } finally {
       useCallback.mockClear();
-      if (wrapper) wrapper.unmount();
+      if (view) view.unmount();
     }
   });
 
@@ -80,31 +79,31 @@ describe('TabPane validation event lifecycle', () => {
     const first = createDataSet();
     const second = createDataSet();
     const validationMap = observable.map();
-    const render = (showInvalidTips, dataSet = [first, second]) => (
+    const pane = (showInvalidTips, dataSet = [first, second]) => (
       <TabsContext.Provider value={{ validationMap, showInvalidTips }}>
         <TabPane active={active} eventKey="pane" dataSet={dataSet} />
       </TabsContext.Provider>
     );
-    const wrapper = mount(render(true));
+    const view = render(pane(true));
     try {
       await act(async () => {
         await first.validate();
         await second.validate();
       });
       expect(validationMap.get('pane')).toBe(false);
-      act(() => { wrapper.setProps(render(false).props); });
+      view.rerender(pane(false));
       expect(validationMap.size).toBe(0);
       await act(async () => { await first.validate(); });
       expect(validationMap.size).toBe(0);
-      act(() => { wrapper.setProps(render(false, [second]).props); });
+      view.rerender(pane(false, [second]));
       expect(validationMap.size).toBe(0);
-      act(() => { wrapper.setProps(render(true).props); });
+      view.rerender(pane(true));
       act(() => { first.reset(); });
       expect(validationMap.get('pane')).toBe(true);
       await act(async () => { await second.validate(); });
       expect(validationMap.get('pane')).toBe(false);
     } finally {
-      wrapper.unmount();
+      view.unmount();
     }
   });
 
@@ -112,16 +111,16 @@ describe('TabPane validation event lifecycle', () => {
     const dataSet = new DataSet({ forceValidate: true, fields: [{ name: 'name', required: true }], data: [{}] });
     const oldMap = observable.map();
     const validationMap = observable.map();
-    const render = (eventKey, map) => (
+    const pane = (eventKey, map) => (
       <TabsContext.Provider value={{ validationMap: map, showInvalidTips: true }}>
         <TabPane active eventKey={eventKey} dataSet={dataSet} />
       </TabsContext.Provider>
     );
-    const wrapper = mount(render('old', oldMap));
+    const view = render(pane('old', oldMap));
     try {
       await act(async () => { await dataSet.validate(); });
       expect(oldMap.get('old')).toBe(false);
-      act(() => { wrapper.setProps(render('current', validationMap).props); });
+      view.rerender(pane('current', validationMap));
       await act(async () => { await dataSet.validate(); });
       expect(validationMap.get('current')).toBe(false);
       act(() => {
@@ -133,7 +132,7 @@ describe('TabPane validation event lifecycle', () => {
       expect(validationMap.has('old')).toBe(false);
       expect(oldMap.get('old')).toBe(false);
     } finally {
-      wrapper.unmount();
+      view.unmount();
     }
   });
 
@@ -141,22 +140,22 @@ describe('TabPane validation event lifecycle', () => {
     const dataSet = new DataSet({ forceValidate: true, fields: [{ name: 'name', required: true }], data: [{}] });
     const oldMap = observable.map();
     const validationMap = observable.map();
-    const render = map => (
+    const pane = map => (
       <TabsContext.Provider value={{ validationMap: map, showInvalidTips: true }}>
         <TabPane active eventKey="same" dataSet={dataSet} />
       </TabsContext.Provider>
     );
-    const wrapper = mount(render(oldMap));
+    const view = render(pane(oldMap));
     try {
       await act(async () => { await dataSet.validate(); });
-      act(() => { wrapper.setProps(render(validationMap).props); });
+      view.rerender(pane(validationMap));
       await act(async () => { await dataSet.validate(); });
       expect(validationMap.get('same')).toBe(false);
       act(() => { dataSet.reset(); });
       expect(validationMap.get('same')).toBe(true);
       expect(oldMap.get('same')).toBe(false);
     } finally {
-      wrapper.unmount();
+      view.unmount();
     }
     await act(async () => { await dataSet.validate(); });
     expect(validationMap.get('same')).toBe(true);

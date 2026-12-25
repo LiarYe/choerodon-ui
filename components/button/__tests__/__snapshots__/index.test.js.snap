@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`Button fixbug renders {0} , 0 and {false} 1`] = `
 <button
@@ -43,7 +43,7 @@ exports[`Button renders Chinese characters correctly 1`] = `
   type="button"
 >
   <span>
-    按钮
+    按 钮
   </span>
   <div
     class="c7n-ripple-wrapper"

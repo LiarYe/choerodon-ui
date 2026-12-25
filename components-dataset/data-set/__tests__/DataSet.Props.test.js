@@ -1,5 +1,5 @@
 import React from 'react';
-import { mount, render } from "enzyme";
+import { render } from '../../../tests/helpers/test-utils';
 import DataSet from "..";
 import Record from '../Record';
 import Tree from '../../../components-pro/tree';
@@ -194,10 +194,10 @@ describe('DataSet Props', () => {
       const data = simpleTreeDs.data.map(data => ({...data, check: true}));
       const testDsWithoutCheckField = new DataSet({...simpleTreeDs, data});
       const testDsWithCheckField = new DataSet({...simpleTreeDs, data, checkField: 'check'});
-      const wrapperWithoutCheckField = mount(<Tree checkable dataSet={testDsWithoutCheckField} />)
-      const wrapperWithCheckField = mount(<Tree checkable dataSet={testDsWithCheckField} />)
-      const checkedCount1 = wrapperWithoutCheckField.find('.c7n-tree-checkbox-checked').length;
-      const checkedCount2 = wrapperWithCheckField.find('.c7n-tree-checkbox-checked').length;
+      const withoutCheckField = render(<Tree checkable dataSet={testDsWithoutCheckField} />);
+      const withCheckField = render(<Tree checkable dataSet={testDsWithCheckField} />);
+      const checkedCount1 = withoutCheckField.container.querySelectorAll('.c7n-tree-checkbox-checked').length;
+      const checkedCount2 = withCheckField.container.querySelectorAll('.c7n-tree-checkbox-checked').length;
       expect({checkedCount1, checkedCount2}).toEqual({checkedCount1: 0, checkedCount2: 4});
     });
   });
@@ -546,23 +546,6 @@ describe('DataSet Props', () => {
     })
   });
 
-  // TODO: ①死数据无法翻页 ②由于弹出框的渲染位置并不在mount挂载的元素内部，因此find方法找不到
-  // issue: https://github.com/enzymejs/enzyme/issues/2389
-  // describe('modifiedCheck', () => {
-  //   it('modifiedCheck: true,有记录更改,验证是否有警告提示', () => {
-  //     const ds = new DataSet({ ...commonDs, modifiedCheck: true, data: randomData(30) });
-  //     window.ds = ds;
-
-  //     ds.get(0).set('name','changedName');
-  //     ds.page(2);
-  //     // const bodyEle = document.querySelector('body');
-  //     const bodyEle = document.body.querySelector('div');
-  //     const wrapper = mount(bodyEle);
-  //     // const wrapper = mount(<span>test</span>)
-  //     expect(wrapper.find('.c7n-pro-modal-content').length).toBe(1);
-  //   })
-  // });
-
   describe('queryDataSet', () => {
     it('queryDataSet-校验是否可以成功创建查询数据源', () => {
       const queryDs = new DataSet({
@@ -617,8 +600,6 @@ describe('DataSet Props', () => {
   });
 
   describe('modifiedCheck', () => {
-    // TODO: ①死数据无法翻页 ②由于弹出框的渲染位置并不在mount挂载的元素内部，因此find方法找不到，因此根据其判定逻辑侧面进行证明
-    // issue: https://github.com/enzymejs/enzyme/issues/2389
     it('modifiedCheck: true,有记录更改,验证是否有警告提示', () => {
       const ds = new DataSet({ ...commonDs, modifiedCheck: true, data: data, pageSize: 5 });
       const { modifiedCheck, cacheModified } = ds.props;

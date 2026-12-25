@@ -117,7 +117,11 @@ function checkOutputs() {
       assert(!fs.existsSync(path.join(directory, output, `rc-components/${component}/orphan.js`)), output);
     });
   });
-  assert.strictEqual(read('dataset/axios/_helpers/contract.js'), read('components-dataset/axios/_helpers/contract.js'));
+  ['bind', 'buildURL', 'utils'].forEach(helper => {
+    const relative = `dataset/axios/_helpers/${helper}.js`;
+    assert.strictEqual(read(relative), read(`components-${relative}`));
+  });
+  assert(!fs.existsSync(path.join(directory, 'dataset/axios/_helpers/unrelated.js')));
 }
 
 function checkPackageEntries() {
@@ -141,6 +145,7 @@ async function streamRegression(projectRoot) {
   const context = {
     merge2: require('merge2'),
     through2: require('through2'),
+    path: require('path'),
     argv: {},
     tsConfig: {},
     tsDefaultReporter: { error() {}, finish() {} },
@@ -174,10 +179,18 @@ async function streamRegression(projectRoot) {
   const successDestination = createStream();
   const successResults = [];
   context.runCompile(successSource, successDestination, error => successResults.push(error));
-  for (let index = 0; index < 100; index += 1) successSource.write({ index });
+  for (let index = 0; index < 100; index += 1) successSource.write({ relative: `${index}.js` });
   successSource.end();
   await tick();
   check.deepStrictEqual(successResults, [undefined]);
+  const conflictingSource = createStream();
+  const conflictingResults = [];
+  context.runCompile(conflictingSource, createStream(), error => conflictingResults.push(error));
+  conflictingSource.write({ relative: 'same.js' });
+  conflictingSource.end({ relative: 'same.js' });
+  await tick();
+  check.strictEqual(conflictingResults.length, 1);
+  check.match(conflictingResults[0].message, /Build inputs collide at same\.js/);
   for (const failure of ['typescript', 'source', 'js', 'dts', 'asset', 'close', 'typescript-close', 'cancel']) {
     input = createStream();
     const asset = createStream();
@@ -267,7 +280,10 @@ try {
     write(`${dir}/index.jsx`, 'export const answer = "stale-jsx";');
     write(`${dir}/orphan.js`, 'export const answer = "stale-orphan";');
   });
-  write('components-dataset/axios/_helpers/contract.js', 'module.exports = 42;');
+  ['bind', 'buildURL', 'utils'].forEach(helper => {
+    write(`components-dataset/axios/_helpers/${helper}.js`, `module.exports = '${helper}';`);
+  });
+  write('components-dataset/axios/_helpers/unrelated.js', 'module.exports = false;');
   for (let iteration = 0; iteration < 2; iteration += 1) {
     outputs.forEach(output => write(`${output}/stale.js`, 'stale'));
     run('compile');

@@ -1,8 +1,7 @@
 import React from 'react';
-import { mount } from 'enzyme';
-import { act } from 'react-dom/test-utils';
 import { observable } from 'mobx';
 import DataSet from 'choerodon-ui/dataset';
+import { act, render } from '../../../tests/helpers/test-utils';
 import TabPane from '../TabPane';
 import TabsContext from '../TabsContext';
 
@@ -17,19 +16,19 @@ describe('TabPane DataSet replacement lifecycle', () => {
     const retained = createDataSet();
     const replacement = createDataSet();
     const validationMap = observable.map();
-    const render = dataSet => (
+    const pane = dataSet => (
       <TabsContext.Provider value={{ validationMap, showInvalidTips: true }}>
         <TabPane active={active} eventKey="pane" dataSet={dataSet} />
       </TabsContext.Provider>
     );
-    const wrapper = mount(render([first, retained]));
+    const view = render(pane([first, retained]));
     try {
       await act(async () => {
         await first.validate();
         await retained.validate();
       });
       expect(validationMap.get('pane')).toBe(false);
-      act(() => { wrapper.setProps(render([replacement, retained]).props); });
+      view.rerender(pane([replacement, retained]));
       expect(validationMap.get('pane')).toBe(false);
       act(() => { retained.reset(); });
       expect(validationMap.get('pane')).toBe(true);
@@ -37,21 +36,21 @@ describe('TabPane DataSet replacement lifecycle', () => {
       expect(validationMap.get('pane')).toBe(true);
       await act(async () => { await replacement.validate(); });
       expect(validationMap.get('pane')).toBe(false);
-      act(() => { wrapper.setProps(render([retained]).props); });
+      view.rerender(pane([retained]));
       expect(validationMap.get('pane')).toBe(true);
       await act(async () => { await retained.validate(); });
       expect(validationMap.get('pane')).toBe(false);
-      act(() => { wrapper.setProps(render(undefined).props); });
+      view.rerender(pane(undefined));
       expect(validationMap.get('pane')).toBe(true);
       await act(async () => { await retained.validate(); });
       expect(validationMap.get('pane')).toBe(true);
-      act(() => { wrapper.setProps(render(replacement).props); });
+      view.rerender(pane(replacement));
       await act(async () => { await replacement.validate(); });
       expect(validationMap.get('pane')).toBe(false);
       act(() => { replacement.reset(); });
       expect(validationMap.get('pane')).toBe(true);
     } finally {
-      wrapper.unmount();
+      view.unmount();
     }
     await act(async () => {
       await first.validate();

@@ -1,5 +1,5 @@
 import React from 'react';
-import { render } from 'enzyme';
+import { render } from '../../../tests/helpers/test-utils';
 import List from '..';
 import Icon from '../../icon';
 
@@ -9,9 +9,9 @@ describe('List', () => {
       spinning: true,
     };
     const wrapper = render(
-      <List loading={loading} dataSource={[]} renderItem={() => <List.Item />} />,
+      <List loading={loading} dataSource={[]} renderItem={item => <List.Item key={item} />} />,
     );
-    expect(wrapper.find('.c7n-list-empty-text')).toHaveLength(0);
+    expect(wrapper.container.querySelector('.c7n-list-empty-text')).not.toBeInTheDocument();
   });
 
   it('renders object loading', () => {
@@ -19,21 +19,21 @@ describe('List', () => {
       spinning: true,
     };
     const wrapper = render(
-      <List loading={loading} dataSource={[1]} renderItem={() => <List.Item />} />,
+      <List loading={loading} dataSource={[1]} renderItem={item => <List.Item key={item} />} />,
     );
-    expect(wrapper.find('.c7n-spin-spinning')).toHaveLength(1);
+    expect(wrapper.container.querySelector('.c7n-spin-spinning')).toBeInTheDocument();
   });
 
   it('renders object loading with indicator', () => {
-    const c7nIcon = <Icon type="loading" style={{ fontSize: 24 }} spin />;
+    const c7nIcon = <Icon type="loading" style={{ fontSize: 24 }} />;
 
     const loading = {
       spinning: true,
       indicator: c7nIcon,
     };
     const wrapper = render(
-      <List loading={loading} dataSource={[1]} renderItem={() => <List.Item />} />,
+      <List loading={loading} dataSource={[1]} renderItem={item => <List.Item key={item} />} />,
     );
-    expect(wrapper.find('.icon-loading')).toHaveLength(1);
+    expect(wrapper.container.querySelector('.icon-loading')).toBeInTheDocument();
   });
 });

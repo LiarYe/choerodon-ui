@@ -1,758 +1,730 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components/rate/demo/basic.md correctly 1`] = `
-<ul
-  class="c7n-rate"
-  tabindex="0"
->
-  <li
-    class="c7n-rate-star c7n-rate-star-zero"
+<DocumentFragment>
+  <ul
+    class="c7n-rate"
+    role="radiogroup"
+    tabindex="0"
   >
-    <div
-      class="c7n-rate-star-first"
+    <li
+      aria-checked="false"
+      aria-posinset="1"
+      aria-setsize="5"
+      class="c7n-rate-star c7n-rate-star-zero"
+      role="radio"
+      tabindex="0"
     >
-      <i
-        class="icon icon-star"
-      />
-    </div>
-    <div
-      class="c7n-rate-star-second"
+      <div
+        class="c7n-rate-star-first"
+      >
+        <i
+          class="icon icon-star"
+        />
+      </div>
+      <div
+        class="c7n-rate-star-second"
+      >
+        <i
+          class="icon icon-star"
+        />
+      </div>
+    </li>
+    <li
+      aria-checked="false"
+      aria-posinset="2"
+      aria-setsize="5"
+      class="c7n-rate-star c7n-rate-star-zero"
+      role="radio"
+      tabindex="0"
     >
-      <i
-        class="icon icon-star"
-      />
-    </div>
-  </li>
-  <li
-    class="c7n-rate-star c7n-rate-star-zero"
-  >
-    <div
-      class="c7n-rate-star-first"
+      <div
+        class="c7n-rate-star-first"
+      >
+        <i
+          class="icon icon-star"
+        />
+      </div>
+      <div
+        class="c7n-rate-star-second"
+      >
+        <i
+          class="icon icon-star"
+        />
+      </div>
+    </li>
+    <li
+      aria-checked="false"
+      aria-posinset="3"
+      aria-setsize="5"
+      class="c7n-rate-star c7n-rate-star-zero"
+      role="radio"
+      tabindex="0"
     >
-      <i
-        class="icon icon-star"
-      />
-    </div>
-    <div
-      class="c7n-rate-star-second"
+      <div
+        class="c7n-rate-star-first"
+      >
+        <i
+          class="icon icon-star"
+        />
+      </div>
+      <div
+        class="c7n-rate-star-second"
+      >
+        <i
+          class="icon icon-star"
+        />
+      </div>
+    </li>
+    <li
+      aria-checked="false"
+      aria-posinset="4"
+      aria-setsize="5"
+      class="c7n-rate-star c7n-rate-star-zero"
+      role="radio"
+      tabindex="0"
     >
-      <i
-        class="icon icon-star"
-      />
-    </div>
-  </li>
-  <li
-    class="c7n-rate-star c7n-rate-star-zero"
-  >
-    <div
-      class="c7n-rate-star-first"
+      <div
+        class="c7n-rate-star-first"
+      >
+        <i
+          class="icon icon-star"
+        />
+      </div>
+      <div
+        class="c7n-rate-star-second"
+      >
+        <i
+          class="icon icon-star"
+        />
+      </div>
+    </li>
+    <li
+      aria-checked="false"
+      aria-posinset="5"
+      aria-setsize="5"
+      class="c7n-rate-star c7n-rate-star-zero"
+      role="radio"
+      tabindex="0"
     >
-      <i
-        class="icon icon-star"
-      />
-    </div>
-    <div
-      class="c7n-rate-star-second"
-    >
-      <i
-        class="icon icon-star"
-      />
-    </div>
-  </li>
-  <li
-    class="c7n-rate-star c7n-rate-star-zero"
-  >
-    <div
-      class="c7n-rate-star-first"
-    >
-      <i
-        class="icon icon-star"
-      />
-    </div>
-    <div
-      class="c7n-rate-star-second"
-    >
-      <i
-        class="icon icon-star"
-      />
-    </div>
-  </li>
-  <li
-    class="c7n-rate-star c7n-rate-star-zero"
-  >
-    <div
-      class="c7n-rate-star-first"
-    >
-      <i
-        class="icon icon-star"
-      />
-    </div>
-    <div
-      class="c7n-rate-star-second"
-    >
-      <i
-        class="icon icon-star"
-      />
-    </div>
-  </li>
-</ul>
+      <div
+        class="c7n-rate-star-first"
+      >
+        <i
+          class="icon icon-star"
+        />
+      </div>
+      <div
+        class="c7n-rate-star-second"
+      >
+        <i
+          class="icon icon-star"
+        />
+      </div>
+    </li>
+  </ul>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/rate/demo/character.md correctly 1`] = `
-<div>
-  <ul
-    class="c7n-rate"
-    tabindex="0"
-  >
-    <li
-      class="c7n-rate-star c7n-rate-star-zero"
+<DocumentFragment>
+  <div>
+    <ul
+      class="c7n-rate"
+      role="radiogroup"
+      tabindex="0"
     >
-      <div
-        class="c7n-rate-star-first"
+      <li
+        aria-checked="false"
+        aria-posinset="1"
+        aria-setsize="5"
+        class="c7n-rate-star c7n-rate-star-zero"
+        role="radio"
+        tabindex="0"
       >
-        <i
-          class="icon icon-heart"
-        />
-      </div>
-      <div
-        class="c7n-rate-star-second"
+        <div
+          class="c7n-rate-star-first"
+        >
+          <i
+            class="icon icon-heart"
+          />
+        </div>
+        <div
+          class="c7n-rate-star-second"
+        >
+          <i
+            class="icon icon-heart"
+          />
+        </div>
+      </li>
+      <li
+        aria-checked="false"
+        aria-posinset="2"
+        aria-setsize="5"
+        class="c7n-rate-star c7n-rate-star-zero"
+        role="radio"
+        tabindex="0"
       >
-        <i
-          class="icon icon-heart"
-        />
-      </div>
-    </li>
-    <li
-      class="c7n-rate-star c7n-rate-star-zero"
+        <div
+          class="c7n-rate-star-first"
+        >
+          <i
+            class="icon icon-heart"
+          />
+        </div>
+        <div
+          class="c7n-rate-star-second"
+        >
+          <i
+            class="icon icon-heart"
+          />
+        </div>
+      </li>
+      <li
+        aria-checked="false"
+        aria-posinset="3"
+        aria-setsize="5"
+        class="c7n-rate-star c7n-rate-star-zero"
+        role="radio"
+        tabindex="0"
+      >
+        <div
+          class="c7n-rate-star-first"
+        >
+          <i
+            class="icon icon-heart"
+          />
+        </div>
+        <div
+          class="c7n-rate-star-second"
+        >
+          <i
+            class="icon icon-heart"
+          />
+        </div>
+      </li>
+      <li
+        aria-checked="false"
+        aria-posinset="4"
+        aria-setsize="5"
+        class="c7n-rate-star c7n-rate-star-zero"
+        role="radio"
+        tabindex="0"
+      >
+        <div
+          class="c7n-rate-star-first"
+        >
+          <i
+            class="icon icon-heart"
+          />
+        </div>
+        <div
+          class="c7n-rate-star-second"
+        >
+          <i
+            class="icon icon-heart"
+          />
+        </div>
+      </li>
+      <li
+        aria-checked="false"
+        aria-posinset="5"
+        aria-setsize="5"
+        class="c7n-rate-star c7n-rate-star-zero"
+        role="radio"
+        tabindex="0"
+      >
+        <div
+          class="c7n-rate-star-first"
+        >
+          <i
+            class="icon icon-heart"
+          />
+        </div>
+        <div
+          class="c7n-rate-star-second"
+        >
+          <i
+            class="icon icon-heart"
+          />
+        </div>
+      </li>
+    </ul>
+    <br />
+    <ul
+      class="c7n-rate"
+      role="radiogroup"
+      style="font-size:36px"
+      tabindex="0"
     >
-      <div
-        class="c7n-rate-star-first"
+      <li
+        aria-checked="false"
+        aria-posinset="1"
+        aria-setsize="5"
+        class="c7n-rate-star c7n-rate-star-zero"
+        role="radio"
+        tabindex="0"
       >
-        <i
-          class="icon icon-heart"
-        />
-      </div>
-      <div
-        class="c7n-rate-star-second"
+        <div
+          class="c7n-rate-star-first"
+        >
+          A
+        </div>
+        <div
+          class="c7n-rate-star-second"
+        >
+          A
+        </div>
+      </li>
+      <li
+        aria-checked="false"
+        aria-posinset="2"
+        aria-setsize="5"
+        class="c7n-rate-star c7n-rate-star-zero"
+        role="radio"
+        tabindex="0"
       >
-        <i
-          class="icon icon-heart"
-        />
-      </div>
-    </li>
-    <li
-      class="c7n-rate-star c7n-rate-star-zero"
+        <div
+          class="c7n-rate-star-first"
+        >
+          A
+        </div>
+        <div
+          class="c7n-rate-star-second"
+        >
+          A
+        </div>
+      </li>
+      <li
+        aria-checked="false"
+        aria-posinset="3"
+        aria-setsize="5"
+        class="c7n-rate-star c7n-rate-star-zero"
+        role="radio"
+        tabindex="0"
+      >
+        <div
+          class="c7n-rate-star-first"
+        >
+          A
+        </div>
+        <div
+          class="c7n-rate-star-second"
+        >
+          A
+        </div>
+      </li>
+      <li
+        aria-checked="false"
+        aria-posinset="4"
+        aria-setsize="5"
+        class="c7n-rate-star c7n-rate-star-zero"
+        role="radio"
+        tabindex="0"
+      >
+        <div
+          class="c7n-rate-star-first"
+        >
+          A
+        </div>
+        <div
+          class="c7n-rate-star-second"
+        >
+          A
+        </div>
+      </li>
+      <li
+        aria-checked="false"
+        aria-posinset="5"
+        aria-setsize="5"
+        class="c7n-rate-star c7n-rate-star-zero"
+        role="radio"
+        tabindex="0"
+      >
+        <div
+          class="c7n-rate-star-first"
+        >
+          A
+        </div>
+        <div
+          class="c7n-rate-star-second"
+        >
+          A
+        </div>
+      </li>
+    </ul>
+    <br />
+    <ul
+      class="c7n-rate"
+      role="radiogroup"
+      tabindex="0"
     >
-      <div
-        class="c7n-rate-star-first"
+      <li
+        aria-checked="false"
+        aria-posinset="1"
+        aria-setsize="5"
+        class="c7n-rate-star c7n-rate-star-zero"
+        role="radio"
+        tabindex="0"
       >
-        <i
-          class="icon icon-heart"
-        />
-      </div>
-      <div
-        class="c7n-rate-star-second"
+        <div
+          class="c7n-rate-star-first"
+        >
+          好
+        </div>
+        <div
+          class="c7n-rate-star-second"
+        >
+          好
+        </div>
+      </li>
+      <li
+        aria-checked="false"
+        aria-posinset="2"
+        aria-setsize="5"
+        class="c7n-rate-star c7n-rate-star-zero"
+        role="radio"
+        tabindex="0"
       >
-        <i
-          class="icon icon-heart"
-        />
-      </div>
-    </li>
-    <li
-      class="c7n-rate-star c7n-rate-star-zero"
-    >
-      <div
-        class="c7n-rate-star-first"
+        <div
+          class="c7n-rate-star-first"
+        >
+          好
+        </div>
+        <div
+          class="c7n-rate-star-second"
+        >
+          好
+        </div>
+      </li>
+      <li
+        aria-checked="false"
+        aria-posinset="3"
+        aria-setsize="5"
+        class="c7n-rate-star c7n-rate-star-zero"
+        role="radio"
+        tabindex="0"
       >
-        <i
-          class="icon icon-heart"
-        />
-      </div>
-      <div
-        class="c7n-rate-star-second"
+        <div
+          class="c7n-rate-star-first"
+        >
+          好
+        </div>
+        <div
+          class="c7n-rate-star-second"
+        >
+          好
+        </div>
+      </li>
+      <li
+        aria-checked="false"
+        aria-posinset="4"
+        aria-setsize="5"
+        class="c7n-rate-star c7n-rate-star-zero"
+        role="radio"
+        tabindex="0"
       >
-        <i
-          class="icon icon-heart"
-        />
-      </div>
-    </li>
-    <li
-      class="c7n-rate-star c7n-rate-star-zero"
-    >
-      <div
-        class="c7n-rate-star-first"
+        <div
+          class="c7n-rate-star-first"
+        >
+          好
+        </div>
+        <div
+          class="c7n-rate-star-second"
+        >
+          好
+        </div>
+      </li>
+      <li
+        aria-checked="false"
+        aria-posinset="5"
+        aria-setsize="5"
+        class="c7n-rate-star c7n-rate-star-zero"
+        role="radio"
+        tabindex="0"
       >
-        <i
-          class="icon icon-heart"
-        />
-      </div>
-      <div
-        class="c7n-rate-star-second"
-      >
-        <i
-          class="icon icon-heart"
-        />
-      </div>
-    </li>
-  </ul>
-  <br />
-  <ul
-    class="c7n-rate"
-    style="font-size:36px"
-    tabindex="0"
-  >
-    <li
-      class="c7n-rate-star c7n-rate-star-zero"
-    >
-      <div
-        class="c7n-rate-star-first"
-      >
-        A
-      </div>
-      <div
-        class="c7n-rate-star-second"
-      >
-        A
-      </div>
-    </li>
-    <li
-      class="c7n-rate-star c7n-rate-star-zero"
-    >
-      <div
-        class="c7n-rate-star-first"
-      >
-        A
-      </div>
-      <div
-        class="c7n-rate-star-second"
-      >
-        A
-      </div>
-    </li>
-    <li
-      class="c7n-rate-star c7n-rate-star-zero"
-    >
-      <div
-        class="c7n-rate-star-first"
-      >
-        A
-      </div>
-      <div
-        class="c7n-rate-star-second"
-      >
-        A
-      </div>
-    </li>
-    <li
-      class="c7n-rate-star c7n-rate-star-zero"
-    >
-      <div
-        class="c7n-rate-star-first"
-      >
-        A
-      </div>
-      <div
-        class="c7n-rate-star-second"
-      >
-        A
-      </div>
-    </li>
-    <li
-      class="c7n-rate-star c7n-rate-star-zero"
-    >
-      <div
-        class="c7n-rate-star-first"
-      >
-        A
-      </div>
-      <div
-        class="c7n-rate-star-second"
-      >
-        A
-      </div>
-    </li>
-  </ul>
-  <br />
-  <ul
-    class="c7n-rate"
-    tabindex="0"
-  >
-    <li
-      class="c7n-rate-star c7n-rate-star-zero"
-    >
-      <div
-        class="c7n-rate-star-first"
-      >
-        好
-      </div>
-      <div
-        class="c7n-rate-star-second"
-      >
-        好
-      </div>
-    </li>
-    <li
-      class="c7n-rate-star c7n-rate-star-zero"
-    >
-      <div
-        class="c7n-rate-star-first"
-      >
-        好
-      </div>
-      <div
-        class="c7n-rate-star-second"
-      >
-        好
-      </div>
-    </li>
-    <li
-      class="c7n-rate-star c7n-rate-star-zero"
-    >
-      <div
-        class="c7n-rate-star-first"
-      >
-        好
-      </div>
-      <div
-        class="c7n-rate-star-second"
-      >
-        好
-      </div>
-    </li>
-    <li
-      class="c7n-rate-star c7n-rate-star-zero"
-    >
-      <div
-        class="c7n-rate-star-first"
-      >
-        好
-      </div>
-      <div
-        class="c7n-rate-star-second"
-      >
-        好
-      </div>
-    </li>
-    <li
-      class="c7n-rate-star c7n-rate-star-zero"
-    >
-      <div
-        class="c7n-rate-star-first"
-      >
-        好
-      </div>
-      <div
-        class="c7n-rate-star-second"
-      >
-        好
-      </div>
-    </li>
-  </ul>
-</div>
+        <div
+          class="c7n-rate-star-first"
+        >
+          好
+        </div>
+        <div
+          class="c7n-rate-star-second"
+        >
+          好
+        </div>
+      </li>
+    </ul>
+  </div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/rate/demo/clear.md correctly 1`] = `
-<div>
-  <ul
-    class="c7n-rate"
-    tabindex="0"
-  >
-    <li
-      class="c7n-rate-star c7n-rate-star-full"
+<DocumentFragment>
+  <div>
+    <ul
+      class="c7n-rate"
+      role="radiogroup"
+      tabindex="0"
     >
-      <div
-        class="c7n-rate-star-first"
+      <li
+        aria-checked="true"
+        aria-posinset="1"
+        aria-setsize="5"
+        class="c7n-rate-star c7n-rate-star-full"
+        role="radio"
+        tabindex="0"
       >
-        <i
-          class="icon icon-star"
-        />
-      </div>
-      <div
-        class="c7n-rate-star-second"
+        <div
+          class="c7n-rate-star-first"
+        >
+          <i
+            class="icon icon-star"
+          />
+        </div>
+        <div
+          class="c7n-rate-star-second"
+        >
+          <i
+            class="icon icon-star"
+          />
+        </div>
+      </li>
+      <li
+        aria-checked="true"
+        aria-posinset="2"
+        aria-setsize="5"
+        class="c7n-rate-star c7n-rate-star-full"
+        role="radio"
+        tabindex="0"
       >
-        <i
-          class="icon icon-star"
-        />
-      </div>
-    </li>
-    <li
-      class="c7n-rate-star c7n-rate-star-full"
+        <div
+          class="c7n-rate-star-first"
+        >
+          <i
+            class="icon icon-star"
+          />
+        </div>
+        <div
+          class="c7n-rate-star-second"
+        >
+          <i
+            class="icon icon-star"
+          />
+        </div>
+      </li>
+      <li
+        aria-checked="true"
+        aria-posinset="3"
+        aria-setsize="5"
+        class="c7n-rate-star c7n-rate-star-full"
+        role="radio"
+        tabindex="0"
+      >
+        <div
+          class="c7n-rate-star-first"
+        >
+          <i
+            class="icon icon-star"
+          />
+        </div>
+        <div
+          class="c7n-rate-star-second"
+        >
+          <i
+            class="icon icon-star"
+          />
+        </div>
+      </li>
+      <li
+        aria-checked="false"
+        aria-posinset="4"
+        aria-setsize="5"
+        class="c7n-rate-star c7n-rate-star-zero"
+        role="radio"
+        tabindex="0"
+      >
+        <div
+          class="c7n-rate-star-first"
+        >
+          <i
+            class="icon icon-star"
+          />
+        </div>
+        <div
+          class="c7n-rate-star-second"
+        >
+          <i
+            class="icon icon-star"
+          />
+        </div>
+      </li>
+      <li
+        aria-checked="false"
+        aria-posinset="5"
+        aria-setsize="5"
+        class="c7n-rate-star c7n-rate-star-zero"
+        role="radio"
+        tabindex="0"
+      >
+        <div
+          class="c7n-rate-star-first"
+        >
+          <i
+            class="icon icon-star"
+          />
+        </div>
+        <div
+          class="c7n-rate-star-second"
+        >
+          <i
+            class="icon icon-star"
+          />
+        </div>
+      </li>
+    </ul>
+     allowClear: true
+    <br />
+    <ul
+      class="c7n-rate"
+      role="radiogroup"
+      tabindex="0"
     >
-      <div
-        class="c7n-rate-star-first"
+      <li
+        aria-checked="true"
+        aria-posinset="1"
+        aria-setsize="5"
+        class="c7n-rate-star c7n-rate-star-full"
+        role="radio"
+        tabindex="0"
       >
-        <i
-          class="icon icon-star"
-        />
-      </div>
-      <div
-        class="c7n-rate-star-second"
+        <div
+          class="c7n-rate-star-first"
+        >
+          <i
+            class="icon icon-star"
+          />
+        </div>
+        <div
+          class="c7n-rate-star-second"
+        >
+          <i
+            class="icon icon-star"
+          />
+        </div>
+      </li>
+      <li
+        aria-checked="true"
+        aria-posinset="2"
+        aria-setsize="5"
+        class="c7n-rate-star c7n-rate-star-full"
+        role="radio"
+        tabindex="0"
       >
-        <i
-          class="icon icon-star"
-        />
-      </div>
-    </li>
-    <li
-      class="c7n-rate-star c7n-rate-star-full"
-    >
-      <div
-        class="c7n-rate-star-first"
+        <div
+          class="c7n-rate-star-first"
+        >
+          <i
+            class="icon icon-star"
+          />
+        </div>
+        <div
+          class="c7n-rate-star-second"
+        >
+          <i
+            class="icon icon-star"
+          />
+        </div>
+      </li>
+      <li
+        aria-checked="true"
+        aria-posinset="3"
+        aria-setsize="5"
+        class="c7n-rate-star c7n-rate-star-full"
+        role="radio"
+        tabindex="0"
       >
-        <i
-          class="icon icon-star"
-        />
-      </div>
-      <div
-        class="c7n-rate-star-second"
+        <div
+          class="c7n-rate-star-first"
+        >
+          <i
+            class="icon icon-star"
+          />
+        </div>
+        <div
+          class="c7n-rate-star-second"
+        >
+          <i
+            class="icon icon-star"
+          />
+        </div>
+      </li>
+      <li
+        aria-checked="false"
+        aria-posinset="4"
+        aria-setsize="5"
+        class="c7n-rate-star c7n-rate-star-zero"
+        role="radio"
+        tabindex="0"
       >
-        <i
-          class="icon icon-star"
-        />
-      </div>
-    </li>
-    <li
-      class="c7n-rate-star c7n-rate-star-zero"
-    >
-      <div
-        class="c7n-rate-star-first"
+        <div
+          class="c7n-rate-star-first"
+        >
+          <i
+            class="icon icon-star"
+          />
+        </div>
+        <div
+          class="c7n-rate-star-second"
+        >
+          <i
+            class="icon icon-star"
+          />
+        </div>
+      </li>
+      <li
+        aria-checked="false"
+        aria-posinset="5"
+        aria-setsize="5"
+        class="c7n-rate-star c7n-rate-star-zero"
+        role="radio"
+        tabindex="0"
       >
-        <i
-          class="icon icon-star"
-        />
-      </div>
-      <div
-        class="c7n-rate-star-second"
-      >
-        <i
-          class="icon icon-star"
-        />
-      </div>
-    </li>
-    <li
-      class="c7n-rate-star c7n-rate-star-zero"
-    >
-      <div
-        class="c7n-rate-star-first"
-      >
-        <i
-          class="icon icon-star"
-        />
-      </div>
-      <div
-        class="c7n-rate-star-second"
-      >
-        <i
-          class="icon icon-star"
-        />
-      </div>
-    </li>
-  </ul>
-   allowClear: true
-  <br />
-  <ul
-    class="c7n-rate"
-    tabindex="0"
-  >
-    <li
-      class="c7n-rate-star c7n-rate-star-full"
-    >
-      <div
-        class="c7n-rate-star-first"
-      >
-        <i
-          class="icon icon-star"
-        />
-      </div>
-      <div
-        class="c7n-rate-star-second"
-      >
-        <i
-          class="icon icon-star"
-        />
-      </div>
-    </li>
-    <li
-      class="c7n-rate-star c7n-rate-star-full"
-    >
-      <div
-        class="c7n-rate-star-first"
-      >
-        <i
-          class="icon icon-star"
-        />
-      </div>
-      <div
-        class="c7n-rate-star-second"
-      >
-        <i
-          class="icon icon-star"
-        />
-      </div>
-    </li>
-    <li
-      class="c7n-rate-star c7n-rate-star-full"
-    >
-      <div
-        class="c7n-rate-star-first"
-      >
-        <i
-          class="icon icon-star"
-        />
-      </div>
-      <div
-        class="c7n-rate-star-second"
-      >
-        <i
-          class="icon icon-star"
-        />
-      </div>
-    </li>
-    <li
-      class="c7n-rate-star c7n-rate-star-zero"
-    >
-      <div
-        class="c7n-rate-star-first"
-      >
-        <i
-          class="icon icon-star"
-        />
-      </div>
-      <div
-        class="c7n-rate-star-second"
-      >
-        <i
-          class="icon icon-star"
-        />
-      </div>
-    </li>
-    <li
-      class="c7n-rate-star c7n-rate-star-zero"
-    >
-      <div
-        class="c7n-rate-star-first"
-      >
-        <i
-          class="icon icon-star"
-        />
-      </div>
-      <div
-        class="c7n-rate-star-second"
-      >
-        <i
-          class="icon icon-star"
-        />
-      </div>
-    </li>
-  </ul>
-   allowClear: false
-</div>
+        <div
+          class="c7n-rate-star-first"
+        >
+          <i
+            class="icon icon-star"
+          />
+        </div>
+        <div
+          class="c7n-rate-star-second"
+        >
+          <i
+            class="icon icon-star"
+          />
+        </div>
+      </li>
+    </ul>
+     allowClear: false
+  </div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/rate/demo/disabled.md correctly 1`] = `
-<ul
-  class="c7n-rate c7n-rate-disabled"
-  tabindex="-1"
->
-  <li
-    class="c7n-rate-star c7n-rate-star-full"
-  >
-    <div
-      class="c7n-rate-star-first"
-    >
-      <i
-        class="icon icon-star"
-      />
-    </div>
-    <div
-      class="c7n-rate-star-second"
-    >
-      <i
-        class="icon icon-star"
-      />
-    </div>
-  </li>
-  <li
-    class="c7n-rate-star c7n-rate-star-full"
-  >
-    <div
-      class="c7n-rate-star-first"
-    >
-      <i
-        class="icon icon-star"
-      />
-    </div>
-    <div
-      class="c7n-rate-star-second"
-    >
-      <i
-        class="icon icon-star"
-      />
-    </div>
-  </li>
-  <li
-    class="c7n-rate-star c7n-rate-star-zero"
-  >
-    <div
-      class="c7n-rate-star-first"
-    >
-      <i
-        class="icon icon-star"
-      />
-    </div>
-    <div
-      class="c7n-rate-star-second"
-    >
-      <i
-        class="icon icon-star"
-      />
-    </div>
-  </li>
-  <li
-    class="c7n-rate-star c7n-rate-star-zero"
-  >
-    <div
-      class="c7n-rate-star-first"
-    >
-      <i
-        class="icon icon-star"
-      />
-    </div>
-    <div
-      class="c7n-rate-star-second"
-    >
-      <i
-        class="icon icon-star"
-      />
-    </div>
-  </li>
-  <li
-    class="c7n-rate-star c7n-rate-star-zero"
-  >
-    <div
-      class="c7n-rate-star-first"
-    >
-      <i
-        class="icon icon-star"
-      />
-    </div>
-    <div
-      class="c7n-rate-star-second"
-    >
-      <i
-        class="icon icon-star"
-      />
-    </div>
-  </li>
-</ul>
-`;
-
-exports[`renders ./components/rate/demo/half.md correctly 1`] = `
-<ul
-  class="c7n-rate"
-  tabindex="0"
->
-  <li
-    class="c7n-rate-star c7n-rate-star-full"
-  >
-    <div
-      class="c7n-rate-star-first"
-    >
-      <i
-        class="icon icon-star"
-      />
-    </div>
-    <div
-      class="c7n-rate-star-second"
-    >
-      <i
-        class="icon icon-star"
-      />
-    </div>
-  </li>
-  <li
-    class="c7n-rate-star c7n-rate-star-full"
-  >
-    <div
-      class="c7n-rate-star-first"
-    >
-      <i
-        class="icon icon-star"
-      />
-    </div>
-    <div
-      class="c7n-rate-star-second"
-    >
-      <i
-        class="icon icon-star"
-      />
-    </div>
-  </li>
-  <li
-    class="c7n-rate-star c7n-rate-star-half c7n-rate-star-active"
-  >
-    <div
-      class="c7n-rate-star-first"
-    >
-      <i
-        class="icon icon-star"
-      />
-    </div>
-    <div
-      class="c7n-rate-star-second"
-    >
-      <i
-        class="icon icon-star"
-      />
-    </div>
-  </li>
-  <li
-    class="c7n-rate-star c7n-rate-star-zero"
-  >
-    <div
-      class="c7n-rate-star-first"
-    >
-      <i
-        class="icon icon-star"
-      />
-    </div>
-    <div
-      class="c7n-rate-star-second"
-    >
-      <i
-        class="icon icon-star"
-      />
-    </div>
-  </li>
-  <li
-    class="c7n-rate-star c7n-rate-star-zero"
-  >
-    <div
-      class="c7n-rate-star-first"
-    >
-      <i
-        class="icon icon-star"
-      />
-    </div>
-    <div
-      class="c7n-rate-star-second"
-    >
-      <i
-        class="icon icon-star"
-      />
-    </div>
-  </li>
-</ul>
-`;
-
-exports[`renders ./components/rate/demo/text.md correctly 1`] = `
-<span>
+<DocumentFragment>
   <ul
-    class="c7n-rate"
-    tabindex="0"
+    class="c7n-rate c7n-rate-disabled"
+    role="radiogroup"
+    tabindex="-1"
   >
     <li
+      aria-checked="true"
+      aria-posinset="1"
+      aria-setsize="5"
       class="c7n-rate-star c7n-rate-star-full"
+      role="radio"
+      tabindex="0"
     >
       <div
         class="c7n-rate-star-first"
@@ -770,7 +742,12 @@ exports[`renders ./components/rate/demo/text.md correctly 1`] = `
       </div>
     </li>
     <li
+      aria-checked="true"
+      aria-posinset="2"
+      aria-setsize="5"
       class="c7n-rate-star c7n-rate-star-full"
+      role="radio"
+      tabindex="0"
     >
       <div
         class="c7n-rate-star-first"
@@ -788,25 +765,12 @@ exports[`renders ./components/rate/demo/text.md correctly 1`] = `
       </div>
     </li>
     <li
-      class="c7n-rate-star c7n-rate-star-full"
-    >
-      <div
-        class="c7n-rate-star-first"
-      >
-        <i
-          class="icon icon-star"
-        />
-      </div>
-      <div
-        class="c7n-rate-star-second"
-      >
-        <i
-          class="icon icon-star"
-        />
-      </div>
-    </li>
-    <li
+      aria-checked="false"
+      aria-posinset="3"
+      aria-setsize="5"
       class="c7n-rate-star c7n-rate-star-zero"
+      role="radio"
+      tabindex="0"
     >
       <div
         class="c7n-rate-star-first"
@@ -824,7 +788,35 @@ exports[`renders ./components/rate/demo/text.md correctly 1`] = `
       </div>
     </li>
     <li
+      aria-checked="false"
+      aria-posinset="4"
+      aria-setsize="5"
       class="c7n-rate-star c7n-rate-star-zero"
+      role="radio"
+      tabindex="0"
+    >
+      <div
+        class="c7n-rate-star-first"
+      >
+        <i
+          class="icon icon-star"
+        />
+      </div>
+      <div
+        class="c7n-rate-star-second"
+      >
+        <i
+          class="icon icon-star"
+        />
+      </div>
+    </li>
+    <li
+      aria-checked="false"
+      aria-posinset="5"
+      aria-setsize="5"
+      class="c7n-rate-star c7n-rate-star-zero"
+      role="radio"
+      tabindex="0"
     >
       <div
         class="c7n-rate-star-first"
@@ -842,10 +834,264 @@ exports[`renders ./components/rate/demo/text.md correctly 1`] = `
       </div>
     </li>
   </ul>
-  <span
-    class="c7n-rate-text"
+</DocumentFragment>
+`;
+
+exports[`renders ./components/rate/demo/half.md correctly 1`] = `
+<DocumentFragment>
+  <ul
+    class="c7n-rate"
+    role="radiogroup"
+    tabindex="0"
   >
-    3 stars
+    <li
+      aria-checked="true"
+      aria-posinset="1"
+      aria-setsize="5"
+      class="c7n-rate-star c7n-rate-star-full"
+      role="radio"
+      tabindex="0"
+    >
+      <div
+        class="c7n-rate-star-first"
+      >
+        <i
+          class="icon icon-star"
+        />
+      </div>
+      <div
+        class="c7n-rate-star-second"
+      >
+        <i
+          class="icon icon-star"
+        />
+      </div>
+    </li>
+    <li
+      aria-checked="true"
+      aria-posinset="2"
+      aria-setsize="5"
+      class="c7n-rate-star c7n-rate-star-full"
+      role="radio"
+      tabindex="0"
+    >
+      <div
+        class="c7n-rate-star-first"
+      >
+        <i
+          class="icon icon-star"
+        />
+      </div>
+      <div
+        class="c7n-rate-star-second"
+      >
+        <i
+          class="icon icon-star"
+        />
+      </div>
+    </li>
+    <li
+      aria-checked="true"
+      aria-posinset="3"
+      aria-setsize="5"
+      class="c7n-rate-star c7n-rate-star-half c7n-rate-star-active"
+      role="radio"
+      tabindex="0"
+    >
+      <div
+        class="c7n-rate-star-first"
+      >
+        <i
+          class="icon icon-star"
+        />
+      </div>
+      <div
+        class="c7n-rate-star-second"
+      >
+        <i
+          class="icon icon-star"
+        />
+      </div>
+    </li>
+    <li
+      aria-checked="false"
+      aria-posinset="4"
+      aria-setsize="5"
+      class="c7n-rate-star c7n-rate-star-zero"
+      role="radio"
+      tabindex="0"
+    >
+      <div
+        class="c7n-rate-star-first"
+      >
+        <i
+          class="icon icon-star"
+        />
+      </div>
+      <div
+        class="c7n-rate-star-second"
+      >
+        <i
+          class="icon icon-star"
+        />
+      </div>
+    </li>
+    <li
+      aria-checked="false"
+      aria-posinset="5"
+      aria-setsize="5"
+      class="c7n-rate-star c7n-rate-star-zero"
+      role="radio"
+      tabindex="0"
+    >
+      <div
+        class="c7n-rate-star-first"
+      >
+        <i
+          class="icon icon-star"
+        />
+      </div>
+      <div
+        class="c7n-rate-star-second"
+      >
+        <i
+          class="icon icon-star"
+        />
+      </div>
+    </li>
+  </ul>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/rate/demo/text.md correctly 1`] = `
+<DocumentFragment>
+  <span>
+    <ul
+      class="c7n-rate"
+      role="radiogroup"
+      tabindex="0"
+    >
+      <li
+        aria-checked="true"
+        aria-posinset="1"
+        aria-setsize="5"
+        class="c7n-rate-star c7n-rate-star-full"
+        role="radio"
+        tabindex="0"
+      >
+        <div
+          class="c7n-rate-star-first"
+        >
+          <i
+            class="icon icon-star"
+          />
+        </div>
+        <div
+          class="c7n-rate-star-second"
+        >
+          <i
+            class="icon icon-star"
+          />
+        </div>
+      </li>
+      <li
+        aria-checked="true"
+        aria-posinset="2"
+        aria-setsize="5"
+        class="c7n-rate-star c7n-rate-star-full"
+        role="radio"
+        tabindex="0"
+      >
+        <div
+          class="c7n-rate-star-first"
+        >
+          <i
+            class="icon icon-star"
+          />
+        </div>
+        <div
+          class="c7n-rate-star-second"
+        >
+          <i
+            class="icon icon-star"
+          />
+        </div>
+      </li>
+      <li
+        aria-checked="true"
+        aria-posinset="3"
+        aria-setsize="5"
+        class="c7n-rate-star c7n-rate-star-full"
+        role="radio"
+        tabindex="0"
+      >
+        <div
+          class="c7n-rate-star-first"
+        >
+          <i
+            class="icon icon-star"
+          />
+        </div>
+        <div
+          class="c7n-rate-star-second"
+        >
+          <i
+            class="icon icon-star"
+          />
+        </div>
+      </li>
+      <li
+        aria-checked="false"
+        aria-posinset="4"
+        aria-setsize="5"
+        class="c7n-rate-star c7n-rate-star-zero"
+        role="radio"
+        tabindex="0"
+      >
+        <div
+          class="c7n-rate-star-first"
+        >
+          <i
+            class="icon icon-star"
+          />
+        </div>
+        <div
+          class="c7n-rate-star-second"
+        >
+          <i
+            class="icon icon-star"
+          />
+        </div>
+      </li>
+      <li
+        aria-checked="false"
+        aria-posinset="5"
+        aria-setsize="5"
+        class="c7n-rate-star c7n-rate-star-zero"
+        role="radio"
+        tabindex="0"
+      >
+        <div
+          class="c7n-rate-star-first"
+        >
+          <i
+            class="icon icon-star"
+          />
+        </div>
+        <div
+          class="c7n-rate-star-second"
+        >
+          <i
+            class="icon icon-star"
+          />
+        </div>
+      </li>
+    </ul>
+    <span
+      class="c7n-rate-text"
+    >
+      3 stars
+    </span>
   </span>
-</span>
+</DocumentFragment>
 `;

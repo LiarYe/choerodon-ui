@@ -1,6 +1,5 @@
 import React from 'react';
-import { mount } from 'enzyme';
-import { act } from 'react-dom/test-utils';
+import { act, render, screen } from '../../../tests/helpers/test-utils';
 import warning from 'choerodon-ui/lib/_util/warning';
 import CardCommand from '../CardCommand';
 
@@ -14,50 +13,45 @@ const deferred = () => {
 };
 
 describe('CardCommand rejected renderer lifecycle', () => {
-  let wrapper;
   beforeEach(() => warning.mockClear());
-  afterEach(() => {
-    if (wrapper) wrapper.unmount();
-    wrapper = undefined;
-  });
 
-  const mountPending = async pending => {
-    await act(async () => {
-      wrapper = mount(<CardCommand prefixCls="card" buttonDisplay="limit" record={{ id: 1 }} dataSet={{}} renderCommand={() => pending.promise} />);
-    });
+  const renderPending = pending => {
+    const record = { id: 1 };
+    const dataSet = {};
+    const view = renderCommand => (
+      <CardCommand prefixCls="card" buttonDisplay="limit" record={record} dataSet={dataSet} renderCommand={renderCommand} />
+    );
+    const { container, rerender, unmount } = render(view(() => pending.promise));
+    return { container, unmount, updateRenderer: renderer => rerender(view(renderer)) };
   };
 
   it('reports a current rejection and recovers on the next renderer', async () => {
     const pending = deferred();
-    await mountPending(pending);
+    const { container, updateRenderer } = renderPending(pending);
     await act(async () => { pending.reject(new Error('renderer failed')); });
-    wrapper.update();
     expect(warning).toHaveBeenCalledTimes(1);
     expect(warning).toHaveBeenCalledWith(false, 'renderer failed');
-    expect(wrapper.find('button')).toHaveLength(0);
-    expect(wrapper.text()).toBe('');
-    await act(async () => { wrapper.setProps({ renderCommand: () => [{ children: 'recovered' }] }); });
-    wrapper.update();
-    expect(wrapper.text()).toContain('recovered');
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+    expect(container).toBeEmptyDOMElement();
+    await act(async () => { updateRenderer(() => [{ children: 'recovered' }]); });
+    expect(screen.getByRole('button', { name: 'recovered' })).toBeVisible();
   });
 
   it('consumes an obsolete rejection without changing the newer result or reporting it', async () => {
     const older = deferred();
     const newer = deferred();
-    await mountPending(older);
-    await act(async () => { wrapper.setProps({ renderCommand: () => newer.promise }); });
+    const { updateRenderer } = renderPending(older);
+    await act(async () => { updateRenderer(() => newer.promise); });
     await act(async () => { newer.resolve([{ children: 'newer' }]); });
     await act(async () => { older.reject(new Error('obsolete')); });
-    wrapper.update();
-    expect(wrapper.text()).toContain('newer');
+    expect(screen.getByRole('button', { name: 'newer' })).toBeVisible();
     expect(warning).not.toHaveBeenCalled();
   });
 
   it('consumes a rejection after unmount without reporting or updating state', async () => {
     const pending = deferred();
-    await mountPending(pending);
-    wrapper.unmount();
-    wrapper = undefined;
+    const { unmount } = renderPending(pending);
+    unmount();
     const error = jest.spyOn(console, 'error');
     try {
       await act(async () => { pending.reject(new Error('unmounted')); });

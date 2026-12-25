@@ -1,5 +1,5 @@
-import React from 'react';
-import { mount } from 'enzyme';
+import React, { createRef } from 'react';
+import { render, screen } from '../../../tests/helpers/test-utils';
 import PerformanceTable from '../Table';
 
 describe('PerformanceTable column updates', () => {
@@ -8,21 +8,24 @@ describe('PerformanceTable column updates', () => {
       { key: 'name', dataKey: 'name', title: 'Name', width: 100 },
       { key: 'age', dataKey: 'age', title: 'Age', width: 100 },
     ]);
-    const wrapper = mount(<PerformanceTable columns={[]} data={[]} rowSelection={{ columnIndex }} queryBar={false} width={500} height={300} virtualized={false} />);
+    const ref = createRef();
+    const data = [];
+    const view = (currentColumns, rowSelection) => <PerformanceTable ref={ref} columns={currentColumns} data={data} rowSelection={rowSelection} queryBar={false} width={500} height={300} virtualized={false} />;
+    const { rerender, unmount } = render(view([], { columnIndex }));
     try {
-      wrapper.setProps({ columns });
+      rerender(view(columns, { columnIndex }));
       const expected = ['name', 'age'];
       expected.splice(columnIndex, 0, 'rowSelection');
-      expect(wrapper.instance().tableStore.originalColumns.map(column => column.key)).toEqual(['rowSelection', 'name', 'age']);
-      expect(wrapper.instance().state.shouldFixedColumn).toBe(true);
-      expect(wrapper.text()).toContain('Name');
-      expect(wrapper.text()).toContain('Age');
-      wrapper.setProps({ rowSelection: { columnIndex, fixed: false } });
-      expect(wrapper.instance().tableStore.originalColumns.map(column => column.key)).toEqual(expected);
+      expect(ref.current.tableStore.originalColumns.map(column => column.key)).toEqual(['rowSelection', 'name', 'age']);
+      expect(ref.current.state.shouldFixedColumn).toBe(true);
+      expect(screen.getByText('Name')).toBeVisible();
+      expect(screen.getByText('Age')).toBeVisible();
+      rerender(view(columns, { columnIndex, fixed: false }));
+      expect(ref.current.tableStore.originalColumns.map(column => column.key)).toEqual(expected);
       expect(columns.map(column => column.key)).toEqual(['name', 'age']);
-      expect(wrapper.instance().props.columns).toBe(columns);
+      expect(ref.current.props.columns).toBe(columns);
     } finally {
-      wrapper.unmount();
+      unmount();
     }
   });
 });

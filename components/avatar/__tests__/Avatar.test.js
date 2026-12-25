@@ -1,67 +1,58 @@
 import React from 'react';
-import { mount } from 'enzyme';
+import { fireEvent, render, screen } from '../../../tests/helpers/test-utils';
+import defaults from '../../configure/default';
 import Avatar from '..';
 
-describe('Avatar Render', () => {
-  it('Render long string correctly', () => {
-    const wrapper = mount(<Avatar>TestString</Avatar>);
-    const children = wrapper.find('.c7n-avatar-string');
-    expect(children.length).toBe(1);
+describe('Avatar', () => {
+  it('renders its text content', () => {
+    render(<Avatar>TestString</Avatar>);
+
+    expect(screen.getByText('TestString')).toBeInTheDocument();
   });
 
-  it('should render fallback string correctly', () => {
-    const div = global.document.createElement('div');
-    global.document.body.appendChild(div);
+  it('shows fallback content when the image fails to load', () => {
+    const offsetWidth = jest.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(function getWidth() {
+      return this.classList.contains('c7n-avatar-string') ? 48 : 32;
+    });
 
-    const wrapper = mount(<Avatar src="http://error.url">Fallback</Avatar>, { attachTo: div });
-    wrapper.instance().setScale = jest.fn(() => wrapper.instance().setState({ scale: 0.5 }));
+    try {
+      render(<Avatar src="/broken.png" alt="Profile">Fallback</Avatar>);
 
-    wrapper.find('img').simulate('error');
+      fireEvent.error(screen.getByRole('img', { name: 'Profile' }));
 
-    const children = wrapper.find('.c7n-avatar-string');
-    expect(children.length).toBe(1);
-    expect(children.text()).toBe('Fallback');
-    expect(wrapper.instance().setScale).toHaveBeenCalled();
-    expect(div.querySelector('.c7n-avatar-string').style.transform).toContain('scale(0.5)');
-
-    wrapper.detach();
-    global.document.body.removeChild(div);
-  });
-
-  it('should handle onError correctly', () => {
-    const LOAD_FAILURE_SRC = 'http://error.url';
-    const LOAD_SUCCESS_SRC = 'https://zos.alipayobjects.com/rmsportal/ODTLcjxAfvqbxHnVXCYX.png';
-
-    const div = global.document.createElement('div');
-    global.document.body.appendChild(div);
-
-    class Foo extends React.Component {
-      state = {
-        src: LOAD_FAILURE_SRC,
-      };
-
-      handleImgError = () => {
-        this.setState({
-          src: LOAD_SUCCESS_SRC,
-        });
-        return false;
-      };
-
-      render() {
-        const { src } = this.state;
-        return <Avatar src={src} onError={this.handleImgError} />;
-      }
+      expect(screen.getByText('Fallback')).toHaveStyle({ transform: 'scale(0.5) translateX(-50%)' });
+      expect(screen.queryByRole('img', { name: 'Profile' })).not.toBeInTheDocument();
+    } finally {
+      offsetWidth.mockRestore();
     }
+  });
 
-    const wrapper = mount(<Foo />, { attachTo: div });
-    // mock img load Error, since jsdom do not load resource by default
-    // https://github.com/jsdom/jsdom/issues/1816
-    wrapper.find('img').simulate('error');
+  it('keeps the image when onError handles the failure', () => {
+    const onError = jest.fn(() => false);
+    const nextSrc = 'https://example.com/avatar.png';
+    const { rerender } = render(<Avatar src="/profile.png" alt="Profile" onError={onError} />);
+    const image = screen.getByRole('img', { name: 'Profile' });
+    expect(image).toHaveAttribute('src', '/profile.png');
 
-    expect(wrapper.find(Avatar).instance().state.isImgExist).toBe(true);
-    expect(div.querySelector('img').getAttribute('src')).toBe(LOAD_SUCCESS_SRC);
+    fireEvent.error(image);
 
-    wrapper.detach();
-    global.document.body.removeChild(div);
+    expect(onError).toHaveBeenCalled();
+    expect(screen.getByRole('img', { name: 'Profile' })).toBe(image);
+
+    rerender(<Avatar src={nextSrc} alt="Profile" onError={onError} />);
+    expect(screen.getByRole('img', { name: 'Profile' })).toHaveAttribute('src', nextSrc);
+  });
+
+  it('uses the default prefixes for avatar shapes and the person icon', () => {
+    const { container, rerender } = render(<Avatar icon="person" />);
+    const avatarPrefix = `${defaults.prefixCls}-avatar`;
+
+    expect(container.firstElementChild).toHaveClass(`${avatarPrefix}-circle`);
+    expect(container.querySelector('i')).toHaveClass(`${defaults.iconfontPrefix}-person`);
+    expect(container.innerHTML).not.toContain('undefined');
+
+    rerender(<Avatar shape="square" icon="person" />);
+    expect(container.firstElementChild).toHaveClass(`${avatarPrefix}-square`);
+    expect(container.innerHTML).not.toContain('undefined');
   });
 });

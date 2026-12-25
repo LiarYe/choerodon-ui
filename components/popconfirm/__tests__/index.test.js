@@ -1,48 +1,43 @@
 import React from 'react';
-import { mount } from 'enzyme';
+import { fireEvent, render, screen } from '../../../tests/helpers/test-utils';
 import Popconfirm from '..';
 
 describe('Popconfirm', () => {
-  it('should popup Popconfirm dialog', () => {
+  it('reports visibility changes when the trigger toggles', async () => {
     const onVisibleChange = jest.fn();
-
-    const wrapper = mount(
-      <Popconfirm
-        title={<span className="popconfirm-test">Are you sure delete this task?</span>}
-        okText="Yes"
-        cancelText="No"
-        mouseEnterDelay={0}
-        mouseLeaveDelay={0}
-        onVisibleChange={onVisibleChange}
-      >
-        <span>Delete</span>
+    render(
+      <Popconfirm title="Are you sure you want to delete this task?" okText="Yes" cancelText="No" onVisibleChange={onVisibleChange}>
+        <button type="button">Delete</button>
       </Popconfirm>,
     );
-
-    const triggerNode = wrapper.find('span').at(0);
-    triggerNode.simulate('click');
-    expect(onVisibleChange).toHaveBeenCalledWith(true);
-    expect(wrapper.find('.popconfirm-test').length).toBe(1);
-
-    triggerNode.simulate('click');
-    expect(onVisibleChange).toHaveBeenCalledWith(false);
+    const trigger = screen.getByRole('button', { name: 'Delete' });
+    expect(screen.queryByText(/sure you want to delete/)).not.toBeInTheDocument();
+    fireEvent.click(trigger);
+    expect(await screen.findByText(/sure you want to delete/)).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Yes' })).toBeVisible();
+    expect(screen.getByRole('button', { name: 'No' })).toBeVisible();
+    expect(onVisibleChange).toHaveBeenLastCalledWith(true);
+    fireEvent.click(trigger);
+    expect(onVisibleChange.mock.calls).toEqual([[true], [false]]);
   });
 
-  it('should show overlay when trigger is clicked', () => {
-    const popconfirm = mount(
-      <Popconfirm title="code">
-        <span>show me your code</span>
+  it('places its overlay above the trigger and handles cancel and confirm', async () => {
+    const onCancel = jest.fn();
+    const onConfirm = jest.fn();
+    render(
+      <Popconfirm title="Share the code?" okText="Yes" cancelText="No" onCancel={onCancel} onConfirm={onConfirm}>
+        <button type="button">Share</button>
       </Popconfirm>,
     );
-
-    expect(popconfirm.instance().getPopupDomNode()).toBe(null);
-
-    popconfirm.find('span').simulate('click');
-
-    const popup = popconfirm.instance().getPopupDomNode();
-    expect(popup).not.toBe(null);
-    expect(popup.className).toContain('c7n-popover-placement-top');
-    expect(popup.innerHTML).toMatchSnapshot();
-    expect(popup.innerHTML).toMatchSnapshot();
+    const trigger = screen.getByRole('button', { name: 'Share' });
+    fireEvent.click(trigger);
+    const title = await screen.findByText('Share the code?');
+    expect(title.closest('.c7n-popover')).toHaveClass('c7n-popover-placement-top');
+    fireEvent.click(screen.getByRole('button', { name: 'No' }));
+    expect(onCancel).toHaveBeenCalledTimes(1);
+    expect(onConfirm).not.toHaveBeenCalled();
+    fireEvent.click(trigger);
+    fireEvent.click(await screen.findByRole('button', { name: 'Yes' }));
+    expect(onConfirm).toHaveBeenCalledTimes(1);
   });
 });

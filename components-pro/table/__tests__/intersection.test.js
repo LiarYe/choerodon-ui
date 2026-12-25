@@ -5,7 +5,7 @@ import TableContext from '../TableContext';
 import TableVirtualRow from '../TableVirtualRow';
 import TableVirtualCell from '../TableVirtualCell';
 import TableVirtualHeaderCell from '../TableVirtualHeaderCell';
-import intersectionHarness from './intersectionHarness';
+import intersectionHarness from '../../../tests/helpers/intersectionHarness';
 
 jest.mock('mobx-react-lite', () => ({ observer: component => component }));
 jest.mock('../TableContext', () => jest.requireActual('react').createContext(null));

@@ -1,13 +1,6 @@
-/* eslint no-use-before-define: "off" */
 import React from 'react';
-import { render, mount } from 'enzyme';
+import { fireEvent, render, screen, within } from '../../../tests/helpers/test-utils';
 import Transfer from '..';
-import TransferList from '../list';
-import TransferOperation from '../operation';
-import TransferSearch from '../search';
-import TransferItem from '../item';
-import Button from '../../button';
-import Checkbox from '../../checkbox';
 
 const listCommonProps = {
   dataSource: [
@@ -93,103 +86,73 @@ const searchTransferProps = {
 
 describe('Transfer', () => {
   it('should render correctly', () => {
-    const wrapper = render(<Transfer {...listCommonProps} />);
-    expect(wrapper).toMatchSnapshot();
+    const { container } = render(<Transfer {...listCommonProps} render={item => item.title} />);
+    const lists = container.querySelectorAll('.c7n-transfer-list');
+    expect(within(lists[0]).getByText('a')).toBeVisible();
+    expect(within(lists[1]).getByText('b')).toBeVisible();
+    expect(within(lists[0]).getByText('c').closest('li').querySelector('input')).toBeDisabled();
   });
 
   it('should move selected keys to corresponding list', () => {
     const handleChange = jest.fn();
-    const wrapper = mount(<Transfer {...listCommonProps} onChange={handleChange} />);
-    wrapper
-      .find(TransferOperation)
-      .find(Button)
-      .at(1)
-      .simulate('click'); // move selected keys to right list
+    const { container } = render(<Transfer {...listCommonProps} onChange={handleChange} />);
+    fireEvent.click(container.querySelectorAll('.c7n-transfer-operation button')[1]); // move selected keys to right list
     expect(handleChange).toHaveBeenCalledWith(['a', 'b'], 'right', ['a']);
   });
 
   it('should move selected keys expect disabled to corresponding list', () => {
     const handleChange = jest.fn();
-    const wrapper = mount(<Transfer {...listDisabledProps} onChange={handleChange} />);
-    wrapper
-      .find(TransferOperation)
-      .find(Button)
-      .at(1)
-      .simulate('click'); // move selected keys to right list
+    const { container } = render(<Transfer {...listDisabledProps} onChange={handleChange} />);
+    fireEvent.click(container.querySelectorAll('.c7n-transfer-operation button')[1]); // move selected keys to right list
     expect(handleChange).toHaveBeenCalledWith(['b'], 'right', ['b']);
   });
 
   it('should uncheck checkbox when click on checked item', () => {
     const handleSelectChange = jest.fn();
-    const wrapper = mount(<Transfer {...listCommonProps} onSelectChange={handleSelectChange} />);
-    wrapper
-      .find(TransferItem)
-      .filterWhere(n => n.prop('item').key === 'a')
-      .simulate('click');
+    render(<Transfer {...listCommonProps} render={item => item.title} onSelectChange={handleSelectChange} />);
+    fireEvent.click(screen.getByText('a').closest('li'));
     expect(handleSelectChange).toHaveBeenLastCalledWith([], []);
   });
 
   it('should check checkbox when click on unchecked item', () => {
     const handleSelectChange = jest.fn();
-    const wrapper = mount(<Transfer {...listCommonProps} onSelectChange={handleSelectChange} />);
-    wrapper
-      .find(TransferItem)
-      .filterWhere(n => n.prop('item').key === 'b')
-      .simulate('click');
+    render(<Transfer {...listCommonProps} render={item => item.title} onSelectChange={handleSelectChange} />);
+    fireEvent.click(screen.getByText('b').closest('li'));
     expect(handleSelectChange).toHaveBeenLastCalledWith(['a'], ['b']);
   });
 
   it('should not check checkbox when click on disabled item', () => {
     const handleSelectChange = jest.fn();
-    const wrapper = mount(<Transfer {...listCommonProps} onSelectChange={handleSelectChange} />);
-    wrapper
-      .find(TransferItem)
-      .filterWhere(n => n.prop('item').key === 'c')
-      .simulate('click');
+    render(<Transfer {...listCommonProps} render={item => item.title} onSelectChange={handleSelectChange} />);
+    fireEvent.click(screen.getByText('c').closest('li'));
     expect(handleSelectChange).not.toHaveBeenCalled();
   });
 
   it('should check all item when click on check all', () => {
     const handleSelectChange = jest.fn();
-    const wrapper = mount(<Transfer {...listCommonProps} onSelectChange={handleSelectChange} />);
-    wrapper
-      .find('.c7n-transfer-list-header input[type="checkbox"]')
-      .filterWhere(n => !n.prop('checked'))
-      .simulate('change');
+    const { container } = render(<Transfer {...listCommonProps} render={item => item.title} onSelectChange={handleSelectChange} />);
+    fireEvent.click(Array.from(container.querySelectorAll('.c7n-transfer-list-header input[type="checkbox"]')).find(box => !box.checked));
     expect(handleSelectChange).toHaveBeenCalledWith(['a'], ['b']);
   });
 
   it('should uncheck all item when click on uncheck all', () => {
     const handleSelectChange = jest.fn();
-    const wrapper = mount(<Transfer {...listCommonProps} onSelectChange={handleSelectChange} />);
-    wrapper
-      .find('.c7n-transfer-list-header input[type="checkbox"]')
-      .filterWhere(n => n.prop('checked'))
-      .simulate('change');
+    const { container } = render(<Transfer {...listCommonProps} render={item => item.title} onSelectChange={handleSelectChange} />);
+    fireEvent.click(Array.from(container.querySelectorAll('.c7n-transfer-list-header input[type="checkbox"]')).find(box => box.checked));
     expect(handleSelectChange).toHaveBeenCalledWith([], []);
   });
 
   it('should call `filterOption` when use input in search box', () => {
     const filterOption = (inputValue, option) => inputValue === option.title;
-    const wrapper = mount(<Transfer {...listCommonProps} showSearch filterOption={filterOption} />);
-    wrapper
-      .find(TransferSearch)
-      .at(0)
-      .find('input')
-      .simulate('change', { target: { value: 'a' } });
-    expect(
-      wrapper
-        .find(TransferList)
-        .at(0)
-        .find(TransferItem)
-        .find(Checkbox),
-    ).toHaveLength(1);
+    const { container } = render(<Transfer {...listCommonProps} render={item => item.title} showSearch filterOption={filterOption} />);
+    fireEvent.change(container.querySelector('.c7n-transfer-list input[type="text"]'), { target: { value: 'a' } });
+    expect(container.querySelectorAll('.c7n-transfer-list:first-child li.c7n-transfer-list-content-item')).toHaveLength(1);
   });
 
   it('should display the correct count of items when filter by input', () => {
     const filterOption = (inputValue, option) => option.description.indexOf(inputValue) > -1;
     const renderFunc = item => item.title;
-    const wrapper = mount(
+    const { container } = render(
       <Transfer
         {...searchTransferProps}
         showSearch
@@ -197,28 +160,15 @@ describe('Transfer', () => {
         render={renderFunc}
       />,
     );
-    wrapper
-      .find(TransferSearch)
-      .at(0)
-      .find('input')
-      .simulate('change', { target: { value: 'content2' } });
-    expect(
-      wrapper
-        .find(TransferList)
-        .at(0)
-        .find('.c7n-transfer-list-header-selected > span')
-        .at(0)
-        .first()
-        .text()
-        .trim(),
-    ).toEqual('1 items');
+    fireEvent.change(container.querySelector('.c7n-transfer-list input[type="text"]'), { target: { value: 'content2' } });
+    expect(container.querySelector('.c7n-transfer-list-header-selected')).toHaveTextContent('1 items');
   });
 
   it('should just check the filtered item when click on check all after search by input', () => {
     const filterOption = (inputValue, option) => option.description.indexOf(inputValue) > -1;
     const renderFunc = item => item.title;
     const handleSelectChange = jest.fn();
-    const wrapper = mount(
+    const { container } = render(
       <Transfer
         {...searchTransferProps}
         showSearch
@@ -227,17 +177,8 @@ describe('Transfer', () => {
         onSelectChange={handleSelectChange}
       />,
     );
-    wrapper
-      .find(TransferSearch)
-      .at(0)
-      .find('input')
-      .simulate('change', { target: { value: 'content2' } });
-    wrapper
-      .find(TransferList)
-      .at(0)
-      .find('.c7n-transfer-list-header input[type="checkbox"]')
-      .filterWhere(n => !n.prop('checked'))
-      .simulate('change');
+    fireEvent.change(container.querySelector('.c7n-transfer-list input[type="text"]'), { target: { value: 'content2' } });
+    fireEvent.click(container.querySelector('.c7n-transfer-list-header input[type="checkbox"]'));
     expect(handleSelectChange).toHaveBeenCalledWith(['1'], []);
   });
 
@@ -245,37 +186,16 @@ describe('Transfer', () => {
     const filterOption = (inputValue, option) => option.description.indexOf(inputValue) > -1;
     const renderFunc = item => item.title;
     const handleChange = jest.fn();
-    const handleSelectChange = (sourceSelectedKeys, targetSelectedKeys) => {
-      wrapper.setProps({
-        selectedKeys: [...sourceSelectedKeys, ...targetSelectedKeys],
-      });
+    const ControlledTransfer = () => {
+      const [selectedKeys, setSelectedKeys] = React.useState([]);
+      return <Transfer {...searchTransferProps} showSearch filterOption={filterOption} render={renderFunc}
+        selectedKeys={selectedKeys} onSelectChange={(source, target) => setSelectedKeys([...source, ...target])}
+        onChange={handleChange} />;
     };
-    const wrapper = mount(
-      <Transfer
-        {...searchTransferProps}
-        showSearch
-        filterOption={filterOption}
-        render={renderFunc}
-        onSelectChange={handleSelectChange}
-        onChange={handleChange}
-      />,
-    );
-    wrapper
-      .find(TransferSearch)
-      .at(0)
-      .find('input')
-      .simulate('change', { target: { value: 'content2' } });
-    wrapper
-      .find(TransferList)
-      .at(0)
-      .find('.c7n-transfer-list-header input[type="checkbox"]')
-      .filterWhere(n => !n.prop('checked'))
-      .simulate('change');
-    wrapper
-      .find(TransferOperation)
-      .find(Button)
-      .at(1)
-      .simulate('click');
+    const { container } = render(<ControlledTransfer />);
+    fireEvent.change(container.querySelector('.c7n-transfer-list input[type="text"]'), { target: { value: 'content2' } });
+    fireEvent.click(container.querySelector('.c7n-transfer-list-header input[type="checkbox"]'));
+    fireEvent.click(container.querySelectorAll('.c7n-transfer-operation button')[1]);
     expect(handleChange).toHaveBeenCalledWith(['1', '3', '4'], 'right', ['1']);
   });
 
@@ -284,7 +204,7 @@ describe('Transfer', () => {
     delete newProps.targetKeys;
     delete newProps.selectedKeys;
     const handleSelectChange = jest.fn();
-    const wrapper = mount(
+    const { container } = render(
       <Transfer
         {...newProps}
         showSearch
@@ -292,27 +212,12 @@ describe('Transfer', () => {
         render={item => item.title}
       />,
     );
-    wrapper
-      .find(TransferItem)
-      .filterWhere(n => n.prop('item').key === 'b')
-      .simulate('click');
+    fireEvent.click(screen.getByText('b').closest('li'));
     expect(handleSelectChange).toHaveBeenLastCalledWith(['b'], []);
-    wrapper
-      .find(TransferSearch)
-      .at(0)
-      .find('input')
-      .simulate('change', { target: { value: 'a' } });
-    wrapper
-      .find(TransferList)
-      .at(0)
-      .find('.c7n-transfer-list-header input[type="checkbox"]')
-      .simulate('change');
+    fireEvent.change(container.querySelector('.c7n-transfer-list input[type="text"]'), { target: { value: 'a' } });
+    fireEvent.click(container.querySelector('.c7n-transfer-list-header input[type="checkbox"]'));
     expect(handleSelectChange).toHaveBeenLastCalledWith(['b', 'a'], []);
-    wrapper
-      .find(TransferList)
-      .at(0)
-      .find('.c7n-transfer-list-header input[type="checkbox"]')
-      .simulate('change');
+    fireEvent.click(container.querySelector('.c7n-transfer-list-header input[type="checkbox"]'));
     expect(handleSelectChange).toHaveBeenLastCalledWith(['b'], []);
   });
 
@@ -335,7 +240,8 @@ describe('Transfer', () => {
       targetKeys: ['c', 'b'],
       lazy: false,
     };
-    const wrapper = render(<Transfer {...sortedTargetKeyProps} render={item => item.title} />);
-    expect(wrapper).toMatchSnapshot();
+    const { container } = render(<Transfer {...sortedTargetKeyProps} render={item => item.title} />);
+    const target = container.querySelectorAll('.c7n-transfer-list')[1];
+    expect(within(target).getAllByRole('listitem').map(item => item.textContent)).toEqual(['c', 'b']);
   });
 });

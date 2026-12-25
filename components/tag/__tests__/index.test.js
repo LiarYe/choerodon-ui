@@ -1,5 +1,5 @@
 import React from 'react';
-import { mount } from 'enzyme';
+import { act, fireEvent, render } from '../../../tests/helpers/test-utils';
 import Tag from '..';
 
 describe('Tag', () => {
@@ -13,25 +13,24 @@ describe('Tag', () => {
 
   it('should be closable', () => {
     const onClose = jest.fn();
-    const wrapper = mount(<Tag closable onClose={onClose} />);
-    expect(wrapper.find('.icon-close').length).toBe(1);
-    expect(wrapper.find('.c7n-tag').not({ hidden: true }).length).toBe(1);
-    wrapper.find('.icon-close').simulate('click');
+    const { container } = render(<Tag closable onClose={onClose}>Tag</Tag>);
+    expect(container.querySelector('.icon-close')).toBeInTheDocument();
+    expect(container.querySelector('.c7n-tag')).toBeVisible();
+    fireEvent.click(container.querySelector('.icon-close'));
     expect(onClose).toHaveBeenCalled();
-    jest.runAllTimers();
-    wrapper.update();
-    expect(wrapper.find('.c7n-tag').not({ hidden: true }).length).toBe(0);
+    act(() => jest.runAllTimers());
+    expect(container.querySelector('.c7n-tag')).not.toBeVisible();
   });
 
   it('should not be closed when prevent default', () => {
     const onClose = e => {
       e.preventDefault();
     };
-    const wrapper = mount(<Tag closable onClose={onClose} />);
-    expect(wrapper.find('.icon-close').length).toBe(1);
-    expect(wrapper.find('.c7n-tag').not({ hidden: true }).length).toBe(1);
-    wrapper.find('.icon-close').simulate('click');
-    jest.runAllTimers();
-    expect(wrapper.find('.c7n-tag').not({ hidden: true }).length).toBe(1);
+    const { container } = render(<Tag closable onClose={onClose}>Tag</Tag>);
+    expect(container.querySelector('.icon-close')).toBeInTheDocument();
+    expect(container.querySelector('.c7n-tag')).toBeVisible();
+    fireEvent.click(container.querySelector('.icon-close'));
+    act(() => jest.runAllTimers());
+    expect(container.querySelector('.c7n-tag')).toBeVisible();
   });
 });

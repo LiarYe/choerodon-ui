@@ -1,5 +1,5 @@
-import React from 'react';
-import { mount } from 'enzyme';
+import React, { createRef, useContext } from 'react';
+import { act, render, renderHook } from '../../../tests/helpers/test-utils';
 import FilterSelect from '../query-bar/FilterSelect';
 import DataSet from '../../data-set';
 import FormContext from '../../form/FormContext';
@@ -10,7 +10,8 @@ describe('FilterSelect subscription lifecycle', () => {
 
   it('does not attach DataSet listeners or a reaction in the constructor', () => {
     const queryDataSet = createDataSet();
-    const instance = new FilterSelect({ ...FilterSelect.defaultProps, queryDataSet, optionDataSet: new DataSet() }, FormContext._currentValue);
+    const { result } = renderHook(() => useContext(FormContext));
+    const instance = new FilterSelect({ ...FilterSelect.defaultProps, queryDataSet, optionDataSet: new DataSet() }, result.current);
     expect(instance.reaction).toBeUndefined();
     expect(instance.queryDataSet).toBeUndefined();
     expect(listeners(queryDataSet, 'update', instance.handleDataSetUpdate)).toHaveLength(0);
@@ -23,40 +24,46 @@ describe('FilterSelect subscription lifecycle', () => {
     const optionDataSet = new DataSet();
     const query = jest.spyOn(optionDataSet, 'query').mockResolvedValue(undefined);
     const onReset = jest.fn();
-    const wrapper = mount(<FilterSelect queryDataSet={first} optionDataSet={optionDataSet} onReset={onReset} />);
-    const instance = wrapper.instance();
+    const ref = createRef();
+    const view = (queryDataSet, className) => <FilterSelect ref={ref} queryDataSet={queryDataSet} optionDataSet={optionDataSet} onReset={onReset} className={className} />;
+    const { rerender, unmount } = render(view(first));
+    const instance = ref.current;
     const expectListeners = (dataSet, count) => {
       expect(listeners(dataSet, 'update', instance.handleDataSetUpdate)).toHaveLength(count);
       expect(listeners(dataSet, 'reset', instance.handleDataSetReset)).toHaveLength(count);
     };
     try {
       expectListeners(first, 1);
-      first.current.set('name', 'first');
-      await Promise.resolve();
+      await act(async () => { first.current.set('name', 'first'); });
       expect(query).toHaveBeenCalledTimes(1);
       expect(instance.getValues()).toEqual(['name']);
-      wrapper.setProps({ queryDataSet: next });
+      rerender(view(next));
       expectListeners(first, 0);
       expectListeners(next, 1);
-      wrapper.setProps({ className: 'updated' });
+      rerender(view(next, 'updated'));
       expectListeners(next, 1);
       query.mockClear();
-      first.current.set('name', 'detached');
-      first.current.reset();
-      await Promise.resolve();
+      await act(async () => {
+        first.current.set('name', 'detached');
+        first.current.reset();
+      });
       expect(query).not.toHaveBeenCalled();
       expect(onReset).not.toHaveBeenCalled();
-      next.current.set('name', 'next');
-      next.current.reset();
+      await act(async () => {
+        next.current.set('name', 'next');
+        next.current.reset();
+      });
       expect(onReset).toHaveBeenCalledTimes(1);
-      wrapper.setProps({ queryDataSet: undefined });
+      rerender(view(undefined, 'updated'));
       expectListeners(next, 0);
       expect(instance.queryDataSet).toBeUndefined();
-      wrapper.setProps({ queryDataSet: first });
+      rerender(view(first, 'updated'));
       expectListeners(first, 1);
-      instance.setText('pending filter');
-      instance.doQuery();
-      wrapper.unmount();
+      act(() => {
+        instance.setText('pending filter');
+        instance.doQuery();
+      });
+      unmount();
       expectListeners(first, 0);
       expectListeners(next, 0);
       expect(instance.reaction).toBeUndefined();
@@ -71,7 +78,7 @@ describe('FilterSelect subscription lifecycle', () => {
       expect(onReset).not.toHaveBeenCalled();
       expect(instance.filterText).toBeUndefined();
     } finally {
-      if (wrapper.exists()) wrapper.unmount();
+      unmount();
       query.mockRestore();
     }
   });

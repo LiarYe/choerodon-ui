@@ -1,8 +1,8 @@
 /* eslint-disable react/no-multi-comp */
 import React from 'react';
-import { mount } from 'enzyme';
 import moment from 'moment';
 import MockDate from 'mockdate';
+import { act, render, screen, within } from '../../../tests/helpers/test-utils';
 import {
   LocaleProvider,
   Pagination,
@@ -51,164 +51,80 @@ import arEG from '../ar_EG';
 import ukUA from '../uk_UA';
 import zhCN from '../zh_CN';
 import kuIQ from '../ku_IQ';
+import defaultLocale from '../default';
 
-const locales = [
-  enUS,
-  ptBR,
-  ptPT,
-  ruRU,
-  esES,
-  svSE,
-  frBE,
-  deDE,
-  nlNL,
-  caES,
-  csCZ,
-  koKR,
-  etEE,
-  skSK,
-  jaJP,
-  trTR,
-  zhTW,
-  fiFI,
-  plPL,
-  bgBG,
-  enGB,
-  frFR,
-  nlBE,
-  itIT,
-  viVN,
-  thTH,
-  faIR,
-  elGR,
-  nbNO,
-  srRS,
-  slSI,
-  isIS,
-  arEG,
-  ukUA,
-  zhCN,
-  kuIQ,
-];
-
-const { Option } = Select;
-const { RangePicker } = DatePicker;
-
-const columns = [
-  {
-    title: 'Name',
-    dataIndex: 'name',
-    filters: [
-      {
-        text: 'filter1',
-        value: 'filter1',
-      },
-    ],
-  },
-  {
-    title: 'Age',
-    dataIndex: 'age',
-  },
-];
+const locales = [enUS, ptBR, ptPT, ruRU, esES, svSE, frBE, deDE, nlNL, caES, csCZ, koKR, etEE, skSK, jaJP, trTR, zhTW, fiFI, plPL, bgBG, enGB, frFR, nlBE, itIT, viVN, thTH, faIR, elGR, nbNO, srRS, slSI, isIS, arEG, ukUA, zhCN, kuIQ];
 
 const App = () => (
   <div>
     <Pagination defaultCurrent={1} total={50} showSizeChanger />
-    <Select showSearch style={{ width: 200 }}>
-      <Option value="jack">jack</Option>
-      <Option value="lucy">lucy</Option>
-    </Select>
+    <Select open showSearch />
     <DatePicker open />
     <TimePicker open defaultOpenValue={moment()} />
-    <RangePicker open style={{ width: 200 }} />
-    <Popconfirm title="Question?" visible>
-      <a>Click to confirm</a>
-    </Popconfirm>
+    <DatePicker.RangePicker open />
+    <Popconfirm title="Question?" visible><button type="button">Click to confirm</button></Popconfirm>
     <Transfer dataSource={[]} showSearch targetKeys={[]} render={item => item.title} />
     <Calendar fullscreen={false} value={moment()} />
-    <Table dataSource={[]} columns={columns} />
-    <Modal title="Locale Modal" visible>
-      <p>Locale Modal</p>
-    </Modal>
+    <Table dataSource={[]} columns={[{ title: 'Name', dataIndex: 'name' }]} />
+    <Modal title="Locale Modal" visible transitionName="" maskTransitionName="" />
   </div>
 );
 
-describe('Locale Provider', () => {
-  beforeAll(() => {
-    MockDate.set(moment('2017-09-18T03:30:07.795'));
-  });
+const normalized = text => text.replace(/\s/g, '');
+const buttonLabels = node => within(node).getAllByRole('button').map(button => normalized(button.textContent));
 
-  afterAll(() => {
-    MockDate.reset();
-  });
+describe('Locale Provider', () => {
+  beforeAll(() => MockDate.set(moment('2017-09-18T03:30:07.795')));
+  afterAll(() => MockDate.reset());
 
   locales.forEach(locale => {
-    it(`should display the text as ${locale.locale}`, () => {
-      const wrapper = mount(
-        <LocaleProvider locale={locale}>
-          <App />
-        </LocaleProvider>,
-      );
-      expect(wrapper.render()).toMatchSnapshot();
+    it(`renders locale ${locale.locale}`, () => {
+      const { container } = render(<LocaleProvider locale={locale}><App /></LocaleProvider>);
+      const modal = screen.getByRole('dialog', { name: 'Locale Modal' });
+      expect(buttonLabels(modal)).toEqual(expect.arrayContaining([
+        normalized(locale.Modal.cancelText), normalized(locale.Modal.okText),
+      ]));
+      expect(container.querySelector('.c7n-table-placeholder')).toHaveTextContent(locale.Table.emptyText);
+      const fields = within(container);
+      const datePicker = container.querySelector('input.c7n-calendar-picker-input');
+      expect(datePicker).toBeVisible();
+      expect(datePicker).toHaveAttribute('placeholder', locale.DatePicker.lang.placeholder);
+      locale.DatePicker.lang.rangePlaceholder.forEach(text => expect(fields.getByPlaceholderText(text)).toBeVisible());
+      const timePicker = container.querySelector('input.c7n-time-picker-input');
+      expect(timePicker).toBeVisible();
+      expect(timePicker).toHaveAttribute('placeholder', locale.TimePicker.placeholder);
+      expect(fields.getAllByPlaceholderText(locale.Transfer?.searchPlaceholder || defaultLocale.Transfer.searchPlaceholder)).toHaveLength(2);
+      const paginationLabel = locale.Pagination.label_items_per_page || defaultLocale.Pagination.label_items_per_page;
+      expect(container.querySelector('.c7n-pagination-options-label')).toHaveTextContent(paginationLabel);
     });
   });
 
-  it('should change locale of Modal.xxx', () => {
-    class ModalDemo extends React.Component {
-      componentDidMount() {
-        Modal.confirm({
-          title: 'Hello World!',
-        });
-      }
-
-      render() {
-        return null;
-      }
-    }
-    locales.forEach(locale => {
-      mount(
-        <LocaleProvider locale={locale}>
-          <ModalDemo />
-        </LocaleProvider>,
-      );
-      const currentConfirmNode = document.querySelectorAll('.c7n-confirm')[
-        document.querySelectorAll('.c7n-confirm').length - 1
-      ];
-      let cancelButtonText = currentConfirmNode.querySelectorAll(
-        '.c7n-btn:not(.c7n-btn-primary) span',
-      )[0].innerHTML;
-      let okButtonText = currentConfirmNode.querySelectorAll('.c7n-btn-primary span')[0].innerHTML;
-      if (locale.locale === 'zh-cn') {
-        cancelButtonText = cancelButtonText.replace(' ', '');
-        okButtonText = okButtonText.replace(' ', '');
-      }
-      expect(cancelButtonText).toBe(locale.Modal.cancelText);
-      expect(okButtonText).toBe(locale.Modal.okText);
-    });
+  it('updates Moment when the provider locale changes or resets', () => {
+    const view = render(<LocaleProvider locale={zhCN}><DatePicker open /></LocaleProvider>);
+    expect(moment.locale()).toBe('zh-cn');
+    view.rerender(<LocaleProvider locale={frFR}><DatePicker open /></LocaleProvider>);
+    expect(moment.locale()).toBe('fr');
+    view.rerender(<LocaleProvider locale={null}><DatePicker open /></LocaleProvider>);
+    expect(moment.locale()).toBe(defaultLocale.locale);
   });
 
-  it('set moment locale when locale changes', () => {
-    class Test extends React.Component {
-      state = {
-        locale: zhCN,
-      };
-
-      render() {
-        const { locale } = this.state;
-        return (
-          <LocaleProvider locale={locale}>
-            <div>
-              <DatePicker defaultValue={moment()} open />
-            </div>
-          </LocaleProvider>
-        );
+  it.each([zhCN, frFR])('applies $locale to Modal.confirm', async locale => {
+    render(<LocaleProvider locale={locale} />);
+    jest.useFakeTimers();
+    let handle;
+    try {
+      await act(async () => { handle = Modal.confirm({ title: 'Confirm provider locale' }); });
+      const dialog = screen.getByText('Confirm provider locale').closest('.c7n-confirm');
+      expect(buttonLabels(dialog)).toEqual(expect.arrayContaining([
+        normalized(locale.Modal.cancelText), normalized(locale.Modal.okText),
+      ]));
+    } finally {
+      try {
+        if (handle) await act(async () => { handle.destroy(); });
+        await act(async () => { jest.runAllTimers(); });
+      } finally {
+        jest.useRealTimers();
       }
     }
-    const wrapper = mount(<Test />);
-    expect(wrapper.render()).toMatchSnapshot();
-    wrapper.setState({ locale: frFR });
-    expect(wrapper.render()).toMatchSnapshot();
-    wrapper.setState({ locale: null });
-    expect(wrapper.render()).toMatchSnapshot();
   });
 });

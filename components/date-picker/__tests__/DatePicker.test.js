@@ -1,10 +1,10 @@
 import React from 'react';
-import { mount } from 'enzyme';
 import moment from 'moment';
 import MockDate from 'mockdate';
+import { render, screen } from '../../../tests/helpers/test-utils';
 import DatePicker from '..';
 import { selectDate, openPanel, clearInput, nextYear, nextMonth, hasSelected } from './utils';
-import focusTest from '../../../tests/shared/focusTest';
+import focusTest from '../../../tests/helpers/focusTest';
 
 describe('DatePicker', () => {
   focusTest(DatePicker);
@@ -53,8 +53,9 @@ describe('DatePicker', () => {
       },
     };
     const birthday = moment('2000-01-01', 'YYYY-MM-DD');
-    const wrapper = mount(<DatePicker open locale={locale} value={birthday} />);
-    expect(wrapper.render()).toMatchSnapshot();
+    render(<DatePicker open locale={locale} value={birthday} />);
+    expect(screen.getByTitle(locale.lang.nextMonth)).toBeVisible();
+    expect(screen.getByText(locale.lang.today)).toBeVisible();
   });
 
   it('control value after panel closed', () => {
@@ -92,34 +93,33 @@ describe('DatePicker', () => {
       }
     }
 
-    const wrapper = mount(<Test />);
+    const { container } = render(<Test />);
     // clear input
-    clearInput(wrapper);
-    openPanel(wrapper);
-    selectDate(wrapper, moment('2016-11-13'));
-    expect(wrapper.find('.c7n-calendar-input').getDOMNode().value).toBe('2016-11-13 12:12:12');
-    selectDate(wrapper, moment('2016-11-14'));
-    expect(wrapper.find('.c7n-calendar-input').getDOMNode().value).toBe('2016-11-14 12:12:12');
+    clearInput(container);
+    openPanel(container);
+    selectDate(moment('2016-11-13'));
+    expect(document.querySelector('.c7n-calendar-input').value).toBe('2016-11-13 12:12:12');
+    selectDate(moment('2016-11-14'));
+    expect(document.querySelector('.c7n-calendar-input').value).toBe('2016-11-14 12:12:12');
   });
 
   it('triggers onChange only when date was selected', () => {
     const handleChange = jest.fn();
-    const wrapper = mount(<DatePicker onChange={handleChange} />);
-    openPanel(wrapper);
-    nextYear(wrapper);
+    const { container } = render(<DatePicker onChange={handleChange} />);
+    openPanel(container);
+    nextYear();
     expect(handleChange).not.toHaveBeenCalled();
-    nextMonth(wrapper);
+    nextMonth();
     expect(handleChange).not.toHaveBeenCalled();
-    selectDate(wrapper, moment('2017-12-22'));
+    selectDate(moment('2017-12-22'));
     expect(handleChange).toHaveBeenCalled();
   });
 
   it('clear input', () => {
-    const wrapper = mount(<DatePicker />);
-    openPanel(wrapper);
-    selectDate(wrapper, moment('2016-11-23'));
-    clearInput(wrapper);
-    openPanel(wrapper);
-    expect(hasSelected(wrapper, moment('2016-11-22'))).toBe(true);
+    const { container } = render(<DatePicker open />);
+    selectDate(moment('2016-11-23'));
+    clearInput(container);
+    expect(container.querySelector('.c7n-calendar-picker-input')).toHaveValue('');
+    expect(hasSelected(moment('2016-11-22'))).toBe(true);
   });
 });

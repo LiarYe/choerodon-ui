@@ -1,6 +1,5 @@
-import React from 'react';
-import { mount } from 'enzyme';
-import { act } from 'react-dom/test-utils';
+import React, { createRef } from 'react';
+import { act, render } from '../../../tests/helpers/test-utils';
 import { autorun, isAction, isObservable, isObservableArray, runInAction } from 'mobx';
 import PerformanceTableProfessionalBar from '../query-bar/TableProfessionalBar';
 import TableProfessionalBar from '../../table/query-bar/TableProfessionalBar';
@@ -53,22 +52,21 @@ describe.each([
   it.each([false, true])('renders observer Select fields and updates expansion with defaultExpanded=%s', defaultExpanded => {
     const queryDataSet = new DataSet({ autoCreate: true, fields: [{ name: 'status' }] });
     const field = <Select key='status' name='status' />;
-    const wrapper = mount(
+    const ref = createRef();
+    const { container, unmount } = render(
       <Context.Provider value={{ tableStore: {} }}>
-        <Bar dataSet={new DataSet()} queryDataSet={queryDataSet} queryFields={[<span key='visible' />, field]} queryFieldsLimit={1} buttons={[]} defaultExpanded={defaultExpanded} />
+        <Bar ref={ref} dataSet={new DataSet()} queryDataSet={queryDataSet} queryFields={[<span key='visible' />, field]} queryFieldsLimit={1} buttons={[]} defaultExpanded={defaultExpanded} />
       </Context.Provider>,
     );
     try {
-      const bar = wrapper.find(Bar).instance();
-      expect(wrapper.find(Select).length).toBe(defaultExpanded ? 1 : 0);
+      const bar = ref.current;
+      expect(container.querySelectorAll('input[name="status"]').length).toBe(defaultExpanded ? 1 : 0);
       act(() => { bar.openMore(bar.createFields([field])); });
-      wrapper.update();
-      expect(wrapper.find(Select).length).toBe(defaultExpanded ? 0 : 1);
+      expect(container.querySelectorAll('input[name="status"]').length).toBe(defaultExpanded ? 0 : 1);
       act(() => { bar.openMore(bar.createFields([field])); });
-      wrapper.update();
-      expect(wrapper.find(Select).length).toBe(defaultExpanded ? 1 : 0);
+      expect(container.querySelectorAll('input[name="status"]').length).toBe(defaultExpanded ? 1 : 0);
     } finally {
-      wrapper.unmount();
+      unmount();
     }
   });
 });

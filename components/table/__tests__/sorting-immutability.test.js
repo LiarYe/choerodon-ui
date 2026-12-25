@@ -1,6 +1,5 @@
 import React from 'react';
-import { mount } from 'enzyme';
-import 'intersection-observer';
+import { render } from '../../../tests/helpers/test-utils';
 import Table from '..';
 
 describe('Table sorting immutability', () => {
@@ -15,24 +14,22 @@ describe('Table sorting immutability', () => {
       { key: 'r1', value: 1 },
     ]);
     const column = { title: 'Value', dataIndex: 'value', sorter: (a, b) => a.value - b.value };
-    const wrapper = mount(<Table dataSource={dataSource} childrenColumnName={childrenColumnName} columns={[column]} pagination={false} />);
-    try {
-      ['ascend', 'descend', null].forEach(sortOrder => {
-        wrapper.setProps({ columns: [{ ...column, sortOrder }] });
-        const result = wrapper.instance().getLocalData();
-        const expected = sortOrder === 'ascend' ? [1, 2] : [2, 1];
-        expect(result.map(item => item.value)).toEqual(expected);
-        const sortedChildren = result.find(item => item.key === 'r2')[childrenColumnName];
-        expect(sortedChildren.map(item => item.value)).toEqual(expected);
-        expect(sortedChildren.find(item => item.key === 'c2')[childrenColumnName].map(item => item.value)).toEqual(expected);
-        expect(dataSource.map(item => item.value)).toEqual([2, 1]);
-        expect(children.map(item => item.value)).toEqual([2, 1]);
-        expect(grandchildren.map(item => item.value)).toEqual([2, 1]);
-        expect(dataSource[0][childrenColumnName]).toBe(children);
-        expect(children[0][childrenColumnName]).toBe(grandchildren);
-      });
-    } finally {
-      wrapper.unmount();
-    }
+    const view = sortOrder => (
+      <Table dataSource={dataSource} childrenColumnName={childrenColumnName}
+        columns={[{ ...column, sortOrder }]} pagination={false} defaultExpandAllRows />
+    );
+    const { container, rerender } = render(view(null));
+    ['ascend', 'descend', null].forEach(sortOrder => {
+      rerender(view(sortOrder));
+      const rowKeys = Array.from(container.querySelectorAll('tr[data-row-key]'), row => row.dataset.rowKey);
+      expect(rowKeys).toEqual(sortOrder === 'ascend'
+        ? ['r1', 'r2', 'c1', 'c2', 'g1', 'g2']
+        : ['r2', 'c2', 'g2', 'g1', 'c1', 'r1']);
+      expect(dataSource.map(item => item.value)).toEqual([2, 1]);
+      expect(children.map(item => item.value)).toEqual([2, 1]);
+      expect(grandchildren.map(item => item.value)).toEqual([2, 1]);
+      expect(dataSource[0][childrenColumnName]).toBe(children);
+      expect(children[0][childrenColumnName]).toBe(grandchildren);
+    });
   });
 });

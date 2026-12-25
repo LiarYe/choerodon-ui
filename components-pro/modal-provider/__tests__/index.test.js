@@ -1,75 +1,38 @@
 import React from 'react';
-import { mount } from 'enzyme';
+import { render, screen, userEvent, waitFor, within } from '../../../tests/helpers/test-utils';
 import ModalProviderTest from './modalProviderTest';
 
+const openInner = async user => {
+  await user.click(screen.getByRole('button', { name: 'Open inner modal' }));
+  return screen.findByText('Modal with context<provider>');
+};
+
 describe('ModalProvider', () => {
-  beforeEach(() => {
-    jest.useFakeTimers();
+  it('shows a mask and a modal with the surrounding context', async () => {
+    const user = userEvent.setup();
+    render(<ModalProviderTest />);
+    expect(document.querySelector('.c7n-pro-mask-wrapper')).not.toBeVisible();
+    expect(screen.queryByText('Modal with context<provider>')).not.toBeInTheDocument();
+    const content = await openInner(user);
+    expect(content).toBeVisible();
+    expect(document.querySelector('.c7n-pro-mask-wrapper')).toBeVisible();
   });
 
-  afterEach(() => {
-    jest.useRealTimers();
+  it('closes the nested modal through its cancel action', async () => {
+    const user = userEvent.setup();
+    render(<ModalProviderTest />);
+    const content = await openInner(user);
+    const dialog = content.closest('.c7n-pro-modal');
+    await user.click(within(dialog).getByRole('button', { name: /cancel|取消/i }));
+    await waitFor(() => expect(content).not.toBeVisible());
   });
 
-  it('the mask appears when click the button', () => {
-    const wrapper = mount(<ModalProviderTest />);
-    expect(wrapper.find('.c7n-pro-mask-wrapper').length).toBe(0);
-    wrapper
-      .find('button')
-      .at(1)
-      .simulate('click');
-    jest.runAllTimers();
-    wrapper.update();
-    expect(wrapper.find('.c7n-pro-mask-wrapper').length).toBe(1);
-
-  });
-
-  it('the modal show when click the button', () => {
-    const wrapper = mount(<ModalProviderTest />);
-    expect(wrapper.find('.c7n-pro-modal')).toHaveLength(0);
-    wrapper
-      .find('button')
-      .at(1)
-      .simulate('click');
-    jest.runAllTimers();
-    wrapper.update();
-    expect(wrapper.find('.c7n-pro-modal')).toHaveLength(1);
-  });
-
-  it('the modal hidden when click the button cancel', () => {
-    const wrapper = mount(<ModalProviderTest />);
-    wrapper
-      .find('button')
-      .at(1)
-      .simulate('click');
-    jest.runAllTimers();
-    wrapper.update();
-    expect(wrapper.find('.c7n-pro-modal')).toHaveLength(1);
-    expect(
-      wrapper
-        .find('.c7n-pro-modal')
-        .hostNodes()
-        .find('button')
-        .at(1),
-    ).toHaveLength(1);
-    wrapper
-      .find('.c7n-pro-modal')
-      .hostNodes()
-      .find('button')
-      .at(1)
-      .simulate('click');
-    jest.runAllTimers();
-    wrapper.update();
-    expect(wrapper.find('.c7n-pro-mask-wrapper').prop('hidden')).toBe(false);
-
-    wrapper
-      .find('.c7n-pro-modal')
-      .hostNodes()
-      .find('button')
-      .at(0)
-      .simulate('click');
-    jest.runAllTimers();
-    wrapper.update();
-    expect(wrapper.find('.c7n-pro-modal')).toHaveLength(2);
+  it('opens the confirmation from the nested modal through its OK action', async () => {
+    const user = userEvent.setup();
+    render(<ModalProviderTest />);
+    const content = await openInner(user);
+    const dialog = content.closest('.c7n-pro-modal');
+    await user.click(within(dialog).getByRole('button', { name: /^(ok|确定)$/i }));
+    expect(await screen.findByText('This is normal Modal confirm')).toBeVisible();
   });
 });

@@ -1,70 +1,72 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components-pro/password/demo/basic.md correctly 1`] = `
-<div
-  class="c7n-row"
-  style="margin-left:-5px;margin-right:-5px"
->
+<DocumentFragment>
   <div
-    class="c7n-col-12"
-    style="padding-left:5px;padding-right:5px"
+    class="c7n-row"
+    style="margin-left:-5px;margin-right:-5px"
   >
-    <span
-      class="c7n-pro-password-wrapper c7n-pro-password-empty"
+    <div
+      class="c7n-col-12"
+      style="padding-left:5px;padding-right:5px"
     >
-      <input
-        class="c7n-pro-password-fix-autofill"
-        tabindex="-1"
-      />
-      <label>
+      <span
+        class="c7n-pro-password-wrapper c7n-pro-password-empty c7n-pro-password-border"
+      >
         <input
-          autocomplete="off"
-          class="c7n-pro-password"
-          placeholder="请输入密码"
-          type="password"
-          value=""
+          class="c7n-pro-password-fix-autofill"
+          tabindex="-1"
         />
-        <div
-          class="c7n-pro-password-inner-button"
-        >
-          <i
-            class="icon icon-visibility_off"
+        <label>
+          <input
+            autocomplete="off"
+            class="c7n-pro-password"
+            placeholder="请输入密码"
+            tooltip="none"
+            type="password"
+            value=""
           />
-        </div>
-      </label>
-    </span>
-    <span />
-  </div>
-  <div
-    class="c7n-col-12"
-    style="padding-left:5px;padding-right:5px"
-  >
-    <span
-      class="c7n-pro-password-wrapper c7n-pro-password-empty"
+          <div
+            class="c7n-pro-password-inner-button"
+          >
+            <i
+              class="icon icon-visibility_off"
+            />
+          </div>
+        </label>
+      </span>
+    </div>
+    <div
+      class="c7n-col-12"
+      style="padding-left:5px;padding-right:5px"
     >
-      <input
-        class="c7n-pro-password-fix-autofill"
-        tabindex="-1"
-      />
-      <label>
+      <span
+        class="c7n-pro-password-wrapper c7n-pro-password-empty c7n-pro-password-border"
+      >
         <input
-          autocomplete="off"
-          class="c7n-pro-password"
-          placeholder="无揭示按钮"
-          type="password"
-          value=""
+          class="c7n-pro-password-fix-autofill"
+          tabindex="-1"
         />
-      </label>
-    </span>
-    <span />
+        <label>
+          <input
+            autocomplete="off"
+            class="c7n-pro-password"
+            placeholder="无揭示按钮"
+            tooltip="none"
+            type="password"
+            value=""
+          />
+        </label>
+      </span>
+    </div>
   </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/password/demo/controlled.md correctly 1`] = `
-Array [
+<DocumentFragment>
   <span
-    class="c7n-pro-password-wrapper"
+    class="c7n-pro-password-wrapper c7n-pro-password-border"
   >
     <input
       class="c7n-pro-password-fix-autofill"
@@ -74,6 +76,7 @@ Array [
       <input
         autocomplete="off"
         class="c7n-pro-password"
+        tooltip="none"
         type="password"
         value="default"
       />
@@ -85,15 +88,14 @@ Array [
         />
       </div>
     </label>
-  </span>,
-  <span />,
-]
+  </span>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/password/demo/dataset.md correctly 1`] = `
-Array [
+<DocumentFragment>
   <span
-    class="c7n-pro-password-wrapper c7n-pro-password-required"
+    class="c7n-pro-password-wrapper c7n-pro-password-required c7n-pro-password-required-colors c7n-pro-password-border"
   >
     <input
       class="c7n-pro-password-fix-autofill"
@@ -104,6 +106,7 @@ Array [
         autocomplete="off"
         class="c7n-pro-password"
         name="first-name"
+        tooltip="none"
         type="password"
         value="choerodon-pro"
       />
@@ -115,7 +118,6 @@ Array [
         />
       </div>
     </label>
-  </span>,
-  <span />,
-]
+  </span>
+</DocumentFragment>
 `;

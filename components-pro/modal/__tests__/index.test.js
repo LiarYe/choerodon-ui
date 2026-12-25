@@ -1,45 +1,40 @@
 import React from 'react';
-import { mount } from 'enzyme';
+import { render, screen, userEvent, waitFor } from '../../../tests/helpers/test-utils';
+import mountTest from '../../../tests/helpers/mountTest';
 import Modal from '..';
-import mountTest from '../../../tests/shared/mountTest';
 
-describe('modal-pro', () => {
+describe('Modal-pro', () => {
   mountTest(Modal);
 
-  beforeEach(() => {
-    jest.useFakeTimers();
+  it('renders content and default footer controls', () => {
+    render(<Modal title="Settings">Modal content</Modal>);
+    expect(screen.getByText('Modal content')).toBeVisible();
+    expect(screen.getByRole('button', { name: /^(ok|确定)$/i })).toBeVisible();
+    expect(screen.getByRole('button', { name: /cancel|取消/i })).toBeVisible();
   });
 
-  afterEach(() => {
-    jest.useRealTimers();
+  it.each([
+    [/cancel|取消/i, 'onCancel'],
+    [/^(ok|确定)$/i, 'onOk'],
+  ])('calls %s through the footer button', async (name, prop) => {
+    const user = userEvent.setup();
+    const handler = jest.fn();
+    render(<Modal {...{ [prop]: handler }} />);
+    await user.click(screen.getByRole('button', { name }));
+    await waitFor(() => expect(handler).toHaveBeenCalledTimes(1));
   });
 
-  it('renders modal-pro correctly', () => {
-    const wrapper = mount(<Modal />);
-    expect(wrapper).toMatchSnapshot();
+  it('omits the default footer when it is set to null', () => {
+    const { container } = render(<Modal footer={null}>Modal content</Modal>);
+    expect(screen.getByText('Modal content')).toBeVisible();
+    expect(container.querySelector('.c7n-pro-modal-footer')).not.toBeInTheDocument();
   });
 
-  it('onCancel should be called when the methods handleCancel trigger', () => {
+  it('exposes a working close button when closable is enabled', async () => {
+    const user = userEvent.setup();
     const onCancel = jest.fn();
-    const wrapper = mount(<Modal onCancel={onCancel} />);
-    wrapper.instance().handleCancel();
-    expect(onCancel).toHaveBeenCalled();
-  });
-
-  it('onOk should be called when the methods handleOk trigger', () => {
-    const onOk = jest.fn();
-    const wrapper = mount(<Modal onOk={onOk} />);
-    wrapper.instance().handleOk();
-    expect(onOk).toHaveBeenCalled();
-  });
-
-  it('render correctly without footer', () => {
-    const wrapper = mount(<Modal footer={null} />);
-    expect(wrapper.render()).toMatchSnapshot();
-  });
-
-  it('render close correctly', () => {
-    const wrapper = mount(<Modal closable />);
-    expect(wrapper.render()).toMatchSnapshot();
+    const { container } = render(<Modal title="Settings" closable onCancel={onCancel} />);
+    await user.click(container.querySelector('button.c7n-pro-modal-header-button'));
+    expect(onCancel).toHaveBeenCalledTimes(1);
   });
 });

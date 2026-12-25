@@ -1,6 +1,5 @@
-import React from 'react';
-import { mount } from 'enzyme';
-import { act } from 'react-dom/test-utils';
+import React, { createRef } from 'react';
+import { act, render, screen } from '../../../tests/helpers/test-utils';
 import { getObserverTree, runInAction } from 'mobx';
 import { observer } from 'mobx-react';
 import TextArea from '../TextArea';
@@ -39,8 +38,9 @@ describe('TextArea observer inheritance', () => {
   });
 
   it.each([TextArea, IntlField, Mentions])('reacts to inherited state and disposes %p', Component => {
-    const wrapper = mount(<Component defaultValue="hello" />);
-    const instance = wrapper.instance();
+    const ref = createRef();
+    const { unmount } = render(<Component ref={ref} defaultValue="hello" />);
+    const instance = ref.current;
     const forceUpdate = jest.spyOn(instance, 'forceUpdate');
     try {
       expect(instance).toBeInstanceOf(TextArea);
@@ -50,10 +50,10 @@ describe('TextArea observer inheritance', () => {
       act(() => {
         runInAction(() => { instance.text = 'changed'; });
       });
-      expect(wrapper.getDOMNode().querySelector('input, textarea').value).toBe('changed');
+      expect(screen.getByRole('textbox')).toHaveValue('changed');
       expect(forceUpdate).toHaveBeenCalled();
     } finally {
-      wrapper.unmount();
+      unmount();
     }
     expect(getObserverTree(instance, 'text').observers || []).toHaveLength(0);
     forceUpdate.mockClear();
@@ -64,40 +64,37 @@ describe('TextArea observer inheritance', () => {
   });
 
   it('preserves IntlField prefixes after prop updates and mode changes', () => {
-    const wrapper = mount(<IntlField />);
-    try {
-      wrapper.setProps({ readOnly: true });
-      expect(wrapper.find('input').prop('readOnly')).toBe(true);
-      expect(wrapper.find('.c7n-pro-input-suffix')).toHaveLength(1);
-      wrapper.setProps({ readOnly: false, type: 'multipleLine' });
-      expect(wrapper.find('textarea.c7n-pro-textarea')).toHaveLength(1);
-      wrapper.setProps({ displayOutput: true });
-      expect(wrapper.instance().prefixCls).toBe('c7n-pro-output');
-      wrapper.setProps({ displayOutput: false, type: 'singleLine' });
-      expect(wrapper.find('input.c7n-pro-input')).toHaveLength(1);
-      expect(wrapper.find('.c7n-pro-input-suffix')).toHaveLength(1);
-      wrapper.setProps({ prefixCls: 'custom-intl' });
-      expect(wrapper.instance().prefixCls).toBe('custom-intl');
-      wrapper.setProps({ prefixCls: undefined });
-      expect(wrapper.find('.c7n-pro-input-suffix')).toHaveLength(1);
-    } finally {
-      wrapper.unmount();
-    }
+    const { container, rerender } = render(<IntlField />);
+    rerender(<IntlField readOnly />);
+    expect(screen.getByRole('textbox')).toHaveAttribute('readonly');
+    expect(container.querySelector('.c7n-pro-input-suffix')).toBeInTheDocument();
+    rerender(<IntlField type="multipleLine" />);
+    expect(container.querySelector('textarea.c7n-pro-textarea')).toBeInTheDocument();
+    rerender(<IntlField type="multipleLine" displayOutput />);
+    expect(container.querySelector('.c7n-pro-output')).toBeInTheDocument();
+    rerender(<IntlField type="singleLine" />);
+    expect(container.querySelector('input.c7n-pro-input')).toBeInTheDocument();
+    expect(container.querySelector('.c7n-pro-input-suffix')).toBeInTheDocument();
+    rerender(<IntlField type="singleLine" prefixCls="custom-intl" />);
+    expect(screen.getByRole('textbox')).toHaveClass('custom-intl');
+    rerender(<IntlField type="singleLine" />);
+    expect(container.querySelector('.c7n-pro-input-suffix')).toBeInTheDocument();
   });
 
   it('tracks IntlField own loading state and runs inherited cleanup', () => {
-    const wrapper = mount(<IntlField />);
-    const instance = wrapper.instance();
+    const ref = createRef();
+    const { container, unmount } = render(<IntlField ref={ref} />);
+    const instance = ref.current;
     const close = jest.fn();
     const removeListener = jest.spyOn(window, 'removeEventListener');
     try {
-      expect(wrapper.getDOMNode().querySelector('.c7n-progress')).toBeNull();
+      expect(container.querySelector('.c7n-progress')).toBeNull();
       act(() => { instance.setLoading(true); });
-      expect(wrapper.getDOMNode().querySelector('.c7n-progress')).not.toBeNull();
+      expect(container.querySelector('.c7n-progress')).not.toBeNull();
       expect(getObserverTree(instance, 'loading').observers.length).toBeGreaterThan(0);
       instance.modal = { close };
     } finally {
-      wrapper.unmount();
+      unmount();
     }
     expect(close).toHaveBeenCalledTimes(1);
     expect(removeListener).toHaveBeenCalledWith('resize', instance.handleWindowResize, false);
@@ -106,22 +103,23 @@ describe('TextArea observer inheritance', () => {
   });
 
   it('tracks Mentions own measuring state and releases its subscription', () => {
-    const wrapper = mount(<Mentions defaultValue="@alice" />);
-    const instance = wrapper.instance();
+    const ref = createRef();
+    const { container, unmount } = render(<Mentions ref={ref} defaultValue="@alice" />);
+    const instance = ref.current;
     try {
-      expect(wrapper.getDOMNode().querySelector('.c7n-pro-mentions-measure')).toBeNull();
+      expect(container.querySelector('.c7n-pro-mentions-measure')).toBeNull();
       act(() => {
         runInAction(() => {
           instance.measurePrefix = '@';
           instance.measuring = true;
         });
       });
-      expect(wrapper.getDOMNode().querySelector('.c7n-pro-mentions-measure')).not.toBeNull();
+      expect(container.querySelector('.c7n-pro-mentions-measure')).not.toBeNull();
       expect(getObserverTree(instance, 'measuring').observers.length).toBeGreaterThan(0);
       act(() => { instance.stopMeasure(); });
-      expect(wrapper.getDOMNode().querySelector('.c7n-pro-mentions-measure')).toBeNull();
+      expect(container.querySelector('.c7n-pro-mentions-measure')).toBeNull();
     } finally {
-      wrapper.unmount();
+      unmount();
     }
     expect(getObserverTree(instance, 'measuring').observers || []).toHaveLength(0);
   });

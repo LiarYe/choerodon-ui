@@ -1,43 +1,22 @@
 import React from 'react';
-import { mount } from 'enzyme';
+import { fireEvent, render } from '../../../tests/helpers/test-utils';
+import focusTest from '../../../tests/helpers/focusTest';
 import SwitchTest from './SwitchTest';
 import Switch from '..';
-import focusTest from '../../../tests/shared/focusTest';
 
-const setupByMount = () => {
-  const wrapper = mount(<SwitchTest />);
-  return {
-    wrapper,
-  };
-};
-describe('Switch-pro', () => {
-  beforeEach(() => {
-    jest.useFakeTimers();
-  });
+focusTest(Switch);
 
-  afterEach(() => {
-    jest.useRealTimers();
-  });
-  focusTest(Switch);
-  it('should have five Switch', () => {
-    const { wrapper } = setupByMount();
-    expect(wrapper.find('Switch').length).toBe(5);
-  });
-  it('should change when key enter down', () => {
-    const wrapper = mount(<Switch defaultChecked />);
-    expect(
-      wrapper
-        .find('input')
-        .at(0)
-        .prop('checked'),
-    ).toBe(true);
-    wrapper.find('input').simulate('keyDown', { keyCode: 39 });
-    wrapper.find('input').simulate('keyDown', { keyCode: 37 });
-    expect(
-      wrapper
-        .find('input')
-        .at(0)
-        .prop('checked'),
-    ).toBe(false);
-  });
+it('renders the five DataSet switches', () => {
+  const { container } = render(<SwitchTest />);
+  expect(container.querySelectorAll('input[type="checkbox"]')).toHaveLength(5);
+});
+
+it('uses left and right arrow keys to toggle the switch', () => {
+  const { container } = render(<Switch defaultChecked />);
+  const input = container.querySelector('input[type="checkbox"]');
+  expect(input).toBeChecked();
+  fireEvent.keyDown(input, { key: 'ArrowLeft', keyCode: 37 });
+  expect(input).not.toBeChecked();
+  fireEvent.keyDown(input, { key: 'ArrowRight', keyCode: 39 });
+  expect(input).toBeChecked();
 });

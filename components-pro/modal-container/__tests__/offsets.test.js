@@ -1,21 +1,20 @@
-import React from 'react';
-import { mount } from 'enzyme';
-import { act } from 'react-dom/test-utils';
+import React, { createRef } from 'react';
+import { act, render } from '../../../tests/helpers/test-utils';
 import { autorun } from 'mobx';
 import { ModalContainerClass, getContainer } from '../ModalContainer';
 import Modal from '../../modal/Modal';
 
 describe('mounted modal container offsets', () => {
-  let wrappers;
+  let views;
   let hosts;
 
   beforeEach(() => {
-    wrappers = [];
+    views = [];
     hosts = [];
   });
 
   afterEach(() => {
-    wrappers.reverse().forEach(wrapper => wrapper.unmount());
+    views.reverse().forEach(view => view.unmount());
     hosts.forEach(host => host.remove());
   });
 
@@ -27,16 +26,18 @@ describe('mounted modal container offsets', () => {
   }
 
   function createContainer(props = {}, host = createHost()) {
-    const wrapper = mount(<ModalContainerClass {...props} />, { attachTo: host });
-    wrappers.push(wrapper);
-    return wrapper;
+    const ref = createRef();
+    const view = render(<ModalContainerClass ref={ref} {...props} />, { container: host });
+    views.push(view);
+    return { ref, rerender: next => view.rerender(<ModalContainerClass ref={ref} {...next} />) };
   }
 
-  function openDrawer(wrapper, key, drawerOffset, drawerTransitionName = 'slide-right') {
+  function openDrawer(view, key, drawerOffset, drawerTransitionName = 'slide-right') {
     act(() => {
-      wrapper.instance().open({
+      view.ref.current.open({
         ...Modal.defaultProps,
         key,
+        className: `test-drawer-${key}`,
         drawer: true,
         drawerOffset,
         drawerTransitionName,
@@ -44,12 +45,11 @@ describe('mounted modal container offsets', () => {
         children: key,
       });
     });
-    wrapper.update();
   }
 
-  function margin(wrapper, key, name = 'marginRight') {
-    wrapper.update();
-    return wrapper.find(Modal).filterWhere(node => node.prop('eventKey') === key).prop('style')[name];
+  function margin(key, name = 'marginRight') {
+    const value = document.querySelector(`.test-drawer-${key}`).style[name];
+    return value ? parseFloat(value) : undefined;
   }
 
   it.each(['slide-up', 'slide-right', 'slide-down', 'slide-left'])(
@@ -66,15 +66,15 @@ describe('mounted modal container offsets', () => {
       }[direction];
       openDrawer(first, 'first', 20, direction);
       openDrawer(second, 'second', 30, direction);
-      expect(margin(first, 'first', side)).toBe(30);
+      expect(margin('first', side)).toBe(30);
       openDrawer(second, 'third', 40, direction);
-      expect(margin(first, 'first', side)).toBe(70);
-      expect(margin(second, 'second', side)).toBe(40);
+      expect(margin('first', side)).toBe(70);
+      expect(margin('second', side)).toBe(40);
       expect(host.style.overflow).toBe('hidden');
-      act(() => second.instance().close({ key: 'third', destroyOnClose: true }));
-      expect(margin(first, 'first', side)).toBe(30);
-      act(() => second.instance().close({ key: 'second', destroyOnClose: true }));
-      expect(margin(first, 'first', side)).toBeUndefined();
+      act(() => second.ref.current.close({ key: 'third', destroyOnClose: true }));
+      expect(margin('first', side)).toBe(30);
+      act(() => second.ref.current.close({ key: 'second', destroyOnClose: true }));
+      expect(margin('first', side)).toBeUndefined();
       expect(host.style.overflow).toBe('hidden');
     },
   );
@@ -86,13 +86,13 @@ describe('mounted modal container offsets', () => {
     const second = createContainer({ getContainer: separate });
     openDrawer(first, 'first', 20);
     openDrawer(second, 'second', 30);
-    expect(margin(first, 'first')).toBeUndefined();
-    second.setProps({ getContainer: () => shared });
-    expect(margin(first, 'first')).toBe(30);
-    expect(second.instance().getContainer()).toBe(shared);
-    second.setProps({ getContainer: separate });
-    expect(margin(first, 'first')).toBeUndefined();
-    expect(second.instance().getContainer()).toBe(separate);
+    expect(margin('first')).toBeUndefined();
+    second.rerender({ getContainer: () => shared });
+    expect(margin('first')).toBe(30);
+    expect(second.ref.current.getContainer()).toBe(shared);
+    second.rerender({ getContainer: separate });
+    expect(margin('first')).toBeUndefined();
+    expect(second.ref.current.getContainer()).toBe(separate);
     expect(separate.textContent).toContain('second');
   });
 
@@ -102,13 +102,13 @@ describe('mounted modal container offsets', () => {
     const first = createContainer({ getContainer: host });
     openDrawer(first, 'first', 20);
     openDrawer(second, 'second', 30);
-    expect(second.instance().state.mount.parentElement).toBe(host);
-    expect(second.instance().getOffsetContainer()).toBe(host);
-    expect(margin(first, 'first')).toBe(30);
+    expect(host).toContainElement(document.querySelector('.test-drawer-second'));
+    expect(second.ref.current.getOffsetContainer()).toBe(host);
+    expect(margin('first')).toBe(30);
     const body = createContainer({ getContainer: document.body });
-    expect(await getContainer()).toBe(body.instance());
+    expect(await getContainer()).toBe(body.ref.current);
     let offset;
-    const dispose = autorun(() => { offset = second.instance().getOffsetContainer(); });
+    const dispose = autorun(() => { offset = second.ref.current.getOffsetContainer(); });
     try {
       expect(offset).toBe(host);
     } finally {

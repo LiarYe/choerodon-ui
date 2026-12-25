@@ -1,3 +1,3 @@
-import demoTest from '../../../tests/shared/demoTest';
+import demoTest from '../../../tests/helpers/demoTest';
 
-demoTest('breadcrumb', { skip: ['router.md', 'router-4.md'] });
+demoTest('breadcrumb', { client: true, skip: ['router.md', 'router-4.md'] });

@@ -1,15 +1,13 @@
-import React from 'react';
-import { mount } from 'enzyme';
-import { unmountComponentAtNode } from 'react-dom';
-import { act } from 'react-dom/test-utils';
+import React, { createRef } from 'react';
+import { act, fireEvent, render, screen, waitFor } from '../../../tests/helpers/test-utils';
 import IntlField from '..';
 import IntlList from '../IntlList';
 import IntlFieldTest from './intlField';
-import focusTest from '../../../tests/shared/focusTest';
-import mountTest from '../../../tests/shared/mountTest';
+import focusTest from '../../../tests/helpers/focusTest';
+import mountTest from '../../../tests/helpers/mountTest';
 import { open } from '../../modal-container/ModalContainer';
 import DataSet from '../../data-set';
-import ModalManager from '../../modal-manager';
+import ModalContainer from '../../modal-container/ModalContainer';
 import { getConfig } from '../../../components/configure';
 import localeContext from '../../locale-context';
 
@@ -17,141 +15,81 @@ mountTest(() => <IntlList getConfig={getConfig} lang={localeContext.locale.lang}
 mountTest(IntlField);
 focusTest(IntlField);
 
-describe('IntlField-pro', () => {
-  let wrappers;
-  const mountField = element => {
-    const wrapper = mount(element);
-    wrappers.push(wrapper);
-    return wrapper;
-  };
-  const settle = async callback => {
-    await act(async () => {
-      await callback();
-      await new Promise(resolve => setTimeout(resolve, 250));
-    });
+describe('IntlField', () => {
+  const field = element => render(<><ModalContainer getContainer={false} />{element}</>);
+  const suffix = container => container.querySelector('.c7n-pro-input-suffix');
+  const modal = () => document.querySelector('.c7n-pro-modal');
+  const openTranslations = async container => {
+    fireEvent.click(suffix(container));
+    await waitFor(() => expect(modal()).toBeVisible());
   };
 
-  beforeEach(() => {
-    wrappers = [];
+  it('renders an empty editor and exposes focus on the field wrapper', () => {
+    const { container } = field(<IntlField />);
+    const input = screen.getByRole('textbox');
+    expect(input).toHaveValue('');
+    expect(suffix(container)).toBeVisible();
+    expect(container.querySelector('.c7n-pro-input-focused')).not.toBeInTheDocument();
+    act(() => input.focus());
+    expect(input).toHaveFocus();
+    expect(container.querySelector('.c7n-pro-input-focused')).toBeInTheDocument();
   });
 
-  afterEach(async () => {
-    await act(async () => {
-      wrappers.forEach(wrapper => wrapper.unmount());
-      await Promise.resolve();
-      await Promise.resolve();
-    });
-    if (ModalManager.root) {
-      unmountComponentAtNode(ModalManager.root);
-      ModalManager.root.remove();
-      delete ModalManager.root;
-    }
-    document.body.innerHTML = '';
+  it('opens the read-only translations without a confirmation button', async () => {
+    const ref = createRef();
+    const { container, rerender } = field(<IntlField />);
+    expect(screen.getByRole('textbox')).not.toHaveAttribute('readonly');
+    rerender(<><ModalContainer getContainer={false} /><IntlField ref={ref} readOnly /></>);
+    expect(screen.getByRole('textbox')).toHaveAttribute('readonly');
+    await openTranslations(container);
+    const editors = modal().querySelectorAll('input[type="text"]');
+    expect(editors.length).toBeGreaterThan(0);
+    editors.forEach(editor => expect(editor).toHaveAttribute('readonly'));
+    expect(modal().querySelector('.c7n-pro-btn-primary')).not.toBeInTheDocument();
+    await act(async () => { await ref.current.modal.close(true); });
   });
 
-  const _pro = className => {
-    return document.body.querySelectorAll(className);
-  };
-
-  it('renders IntlField correctly', () => {
-    const wrapper = mountField(<IntlField />);
-    expect(wrapper).toMatchSnapshot();
-  });
-
-  it('should focused when the input click or mousedown', async () => {
-    const wrapper = mountField(<IntlField />);
-    expect(wrapper.find('.c7n-pro-input-focused')).toHaveLength(0);
-    await settle(() => wrapper.find('input').simulate('focus'));
-    wrapper.update();
-    expect(wrapper.find('.c7n-pro-input-focused')).toHaveLength(1);
-  });
-
-  it('input should render readOnly correctly', async () => {
-    const wrapper = mountField(<IntlField />);
-    expect(wrapper.prop('readOnly')).toBe(false);
-    wrapper.setProps({ readOnly: true });
-    wrapper.update();
-    expect(wrapper.prop('readOnly')).toBe(true);
-    expect(wrapper.find('input').prop('readOnly')).toBe(true);
-    await settle(() => wrapper.find('.c7n-pro-input-suffix').simulate('click'));
-    expect(_pro('.c7n-pro-modal-container')).toHaveLength(1);
-    expect(_pro('.c7n-pro-modal input').length).toBeGreaterThan(0);
-    expect(Array.from(_pro('.c7n-pro-modal input')).every(input => input.readOnly)).toBe(true);
-    expect(_pro('.c7n-pro-btn-primary')).toHaveLength(0);
-  });
-
-  it('trigger onOk once when click on ok button', async () => {
+  it('calls onOk once when confirming an imperative modal', async () => {
     const onCancel = jest.fn();
     const onOk = jest.fn();
-    await settle(() => open({
-      onCancel,
-      onOk,
-    }));
-    await settle(() => _pro('.c7n-pro-modal-footer')[0]
-      .querySelector('.c7n-pro-btn-primary')
-      .click());
-    expect(onCancel.mock.calls.length).toBe(0);
-    expect(onOk.mock.calls.length).toBe(1);
+    field(null);
+    await act(async () => { open({ onCancel, onOk }); });
+    fireEvent.click(modal().querySelector('.c7n-pro-btn-primary'));
+    await waitFor(() => expect(onOk).toHaveBeenCalledTimes(1));
+    expect(onCancel).not.toHaveBeenCalled();
   });
 
-  it('renders dataset correctly', () => {
-    const handleDataSetChange = jest.fn();
-    const wrapper = mountField(<IntlFieldTest />);
-    expect(wrapper.find('IntlField').props().name).toEqual('first-name');
-    expect(wrapper.find('input').props().value).toEqual('吴');
-    expect(wrapper).toMatchSnapshot();
-    const ds = new DataSet({
-      lang: 'en_GB',
-      primaryKey: 'pk',
-      data: [{}],
-      tlsUrl: '/dataset/user/languages',
-      fields: [
-        {
-          name: 'first',
-          type: 'intl',
-          required: true,
-        },
-      ],
-      events: {
-        update: handleDataSetChange,
-      },
-    });
-    const wrapper1 = mountField(<IntlField dataSet={ds} name="first" />);
-    expect(wrapper1.find('IntlField').props().name).toEqual('first');
-    expect(wrapper1).toMatchSnapshot();
+  it('displays the DataSet value and submits the configured field names', () => {
+    field(<IntlFieldTest />);
+    expect(screen.getByRole('textbox')).toHaveValue('吴');
+    expect(screen.getByRole('textbox')).toHaveAttribute('name', 'first-name');
+    const dataSet = new DataSet({ lang: 'en_GB', data: [{}], fields: [{ name: 'first', type: 'intl', required: true }] });
+    const next = render(<IntlField dataSet={dataSet} name="first" />);
+    expect(next.container.querySelector('input')).toHaveAttribute('name', 'first');
   });
 
-  it('{ ok, cancel } button click render correctly', async () => {
+  it('confirms and cancels translations on successive opens', async () => {
+    const ref = createRef();
     const onOk = jest.fn();
     const onCancel = jest.fn();
-    const wrapper = mountField(<IntlField modalProps={{ onOk, onCancel }} />);
-    expect(_pro('.c7n-pro-modal-container')).toHaveLength(0);
-    await settle(() => wrapper.find('.c7n-pro-input-suffix').simulate('click'));
-    expect(_pro('.c7n-pro-modal-container')).toHaveLength(1);
-    expect(_pro('.c7n-pro-btn')).toHaveLength(2);
-    await settle(() => _pro('.c7n-pro-btn-primary')[0].click());
+    const { container } = field(<IntlField ref={ref} modalProps={{ onOk, onCancel }} />);
+    await openTranslations(container);
+    fireEvent.click(modal().querySelector('.c7n-pro-btn-primary'));
+    await waitFor(() => expect(ref.current.modal).toBeUndefined());
     expect(onOk).toHaveBeenCalledTimes(1);
     expect(onCancel).not.toHaveBeenCalled();
-    expect(wrapper.instance().modal).toBeUndefined();
-    await settle(() => wrapper.find('.c7n-pro-input-suffix').simulate('click'));
-    await settle(() => _pro('.c7n-pro-btn-default')[0].click());
+    await waitFor(() => expect(modal()).not.toBeInTheDocument());
+    await openTranslations(container);
+    fireEvent.click(modal().querySelector('.c7n-pro-btn-default'));
+    await waitFor(() => expect(ref.current.modal).toBeUndefined());
     expect(onCancel).toHaveBeenCalledTimes(1);
-    expect(wrapper.instance().modal).toBeUndefined();
-    wrapper.setProps({ modalProps: undefined });
-    wrapper.update();
-    expect(wrapper).toMatchSnapshot();
   });
 
-  it('the input keydown event , keyCode {down}', async () => {
-    const wrapper = mountField(<IntlField />);
-    expect(_pro('.c7n-pro-modal-container')).toHaveLength(0);
-    await settle(() => wrapper.find('input').simulate('keydown', { keyCode: 40 }));
-    wrapper.update();
-    expect(_pro('.c7n-pro-modal-container')).toHaveLength(1);
-  });
-
-  it('modal should unmout', () => {
-    const wrapper = mount(<IntlField />);
-    wrapper.unmount();
+  it('opens translations on ArrowDown and removes the modal when unmounted', async () => {
+    const { rerender } = field(<IntlField />);
+    fireEvent.keyDown(screen.getByRole('textbox'), { key: 'ArrowDown', keyCode: 40 });
+    await waitFor(() => expect(modal()).toBeVisible());
+    rerender(<><ModalContainer getContainer={false} /></>);
+    await waitFor(() => expect(modal()).not.toBeInTheDocument());
   });
 });

@@ -1,8 +1,7 @@
 import React from 'react';
-import { render, mount } from 'enzyme';
-import KeyCode from '../../_util/KeyCode';
+import { fireEvent, render, screen, userEvent } from '../../../tests/helpers/test-utils';
 import Cascader from '..';
-import focusTest from '../../../tests/shared/focusTest';
+import focusTest from '../../../tests/helpers/focusTest';
 
 const options = [
   {
@@ -42,129 +41,56 @@ const options = [
 describe('Cascader', () => {
   focusTest(Cascader);
 
-  it('popup correctly when panel is hidden', () => {
-    const wrapper = mount(<Cascader options={options} />);
-    expect(
-      render(
-        wrapper
-          .find('Trigger')
-          .instance()
-          .getComponent(),
-      ),
-    ).toMatchSnapshot();
+  it('keeps options hidden initially and opens the first menu on click', async () => {
+    render(<Cascader options={options} />);
+    expect(screen.queryByText('Zhejiang')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('textbox'));
+    expect(await screen.findByText('Zhejiang')).toBeVisible();
+    expect(screen.getByText('Jiangsu')).toBeVisible();
+    expect(screen.queryByText('Hangzhou')).not.toBeInTheDocument();
   });
 
-  it('popup correctly when panel is open', () => {
-    const wrapper = mount(<Cascader options={options} />);
-    wrapper.find('input').simulate('click');
-    expect(
-      render(
-        wrapper
-          .find('Trigger')
-          .instance()
-          .getComponent(),
-      ),
-    ).toMatchSnapshot();
+  it('updates the visible label when the value is controlled', () => {
+    const { rerender } = render(<Cascader options={options} />);
+    rerender(<Cascader options={options} value={['zhejiang', 'hangzhou', 'xihu']} />);
+    expect(screen.getByText('Zhejiang / Hangzhou / West Lake')).toBeVisible();
   });
 
-  it('support controlled mode', () => {
-    const wrapper = mount(<Cascader options={options} />);
-    wrapper.setProps({
-      value: ['zhejiang', 'hangzhou', 'xihu'],
-    });
-    expect(wrapper.render()).toMatchSnapshot();
+  it('opens all columns for the current default path', async () => {
+    render(<Cascader options={options} defaultValue={['zhejiang', 'hangzhou']} />);
+    fireEvent.click(screen.getByRole('textbox'));
+    expect(await screen.findByText('West Lake')).toBeVisible();
+    expect(screen.getByText('Hangzhou')).toBeVisible();
   });
 
-  it('popup correctly with defaultValue', () => {
-    const wrapper = mount(<Cascader options={options} defaultValue={['zhejiang', 'hangzhou']} />);
-    wrapper.find('input').simulate('click');
-    expect(
-      render(
-        wrapper
-          .find('Trigger')
-          .instance()
-          .getComponent(),
-      ),
-    ).toMatchSnapshot();
+  it('selects a leaf through the three rendered menus', async () => {
+    const onChange = jest.fn();
+    render(<Cascader options={options} onChange={onChange} />);
+    fireEvent.click(screen.getByRole('textbox'));
+    fireEvent.click(await screen.findByText('Zhejiang'));
+    fireEvent.click(screen.getByText('Hangzhou'));
+    expect(onChange).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByText('West Lake'));
+    expect(onChange).toHaveBeenCalledWith(['zhejiang', 'hangzhou', 'xihu'], [
+      options[0], options[0].children[0], options[0].children[0].children[0],
+    ]);
+    expect(screen.getByText('Zhejiang / Hangzhou / West Lake')).toBeVisible();
   });
 
-  it('can be selected', () => {
-    const wrapper = mount(<Cascader options={options} />);
-    wrapper.find('input').simulate('click');
-    let popupWrapper = mount(
-      wrapper
-        .find('Trigger')
-        .instance()
-        .getComponent(),
-    );
-    popupWrapper
-      .find('.c7n-cascader-menu')
-      .at(0)
-      .find('.c7n-cascader-menu-item')
-      .at(0)
-      .simulate('click');
-    expect(
-      render(
-        wrapper
-          .find('Trigger')
-          .instance()
-          .getComponent(),
-      ),
-    ).toMatchSnapshot();
-    popupWrapper = mount(
-      wrapper
-        .find('Trigger')
-        .instance()
-        .getComponent(),
-    );
-    popupWrapper
-      .find('.c7n-cascader-menu')
-      .at(1)
-      .find('.c7n-cascader-menu-item')
-      .at(0)
-      .simulate('click');
-    expect(
-      render(
-        wrapper
-          .find('Trigger')
-          .instance()
-          .getComponent(),
-      ),
-    ).toMatchSnapshot();
-    popupWrapper = mount(
-      wrapper
-        .find('Trigger')
-        .instance()
-        .getComponent(),
-    );
-    popupWrapper
-      .find('.c7n-cascader-menu')
-      .at(2)
-      .find('.c7n-cascader-menu-item')
-      .at(0)
-      .simulate('click');
-    expect(
-      render(
-        wrapper
-          .find('Trigger')
-          .instance()
-          .getComponent(),
-      ),
-    ).toMatchSnapshot();
+  it('removes the last character of the search input with Backspace', async () => {
+    const user = userEvent.setup();
+    render(<Cascader options={options} showSearch />);
+    const input = screen.getByRole('textbox');
+    await user.type(input, '123');
+    expect(input).toHaveValue('123');
+    await user.keyboard('{Backspace}');
+    expect(input).toHaveValue('12');
   });
 
-  it('backspace should work with `Cascader[showSearch]`', () => {
-    const wrapper = mount(<Cascader options={options} showSearch />);
-    wrapper.find('input').simulate('change', { target: { value: '123' } });
-    expect(wrapper.state('inputValue')).toBe('123');
-    wrapper.find('input').simulate('keydown', { keyCode: KeyCode.BACKSPACE });
-    // Simulate onKeyDown will not trigger onChange by default, so the value is still '123'
-    expect(wrapper.state('inputValue')).toBe('123');
+  it('renders a single menu when menuMode is single', async () => {
+    render(<Cascader options={options} menuMode="single" />);
+    fireEvent.click(screen.getByRole('textbox'));
+    const option = await screen.findByText('Zhejiang');
+    expect(option.closest('.c7n-cascader-menu-single')).toBeVisible();
   });
-
-  it('when use single mode you can look only menu items',() => {
-    const wrapper = mount(<Cascader options={options} menuMode="single" />)
-    wrapper.find('input').simulate('click');
-    expect(wrapper.find('.c7n-cascader-menu-single').length).toBe(1);  
-  })
 });

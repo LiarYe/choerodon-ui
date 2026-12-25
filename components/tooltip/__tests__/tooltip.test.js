@@ -1,192 +1,105 @@
 import React from 'react';
-import { mount } from 'enzyme';
+import { fireEvent, render, screen, waitFor } from '../../../tests/helpers/test-utils';
 import Tooltip from '..';
 import Button from '../../button';
+import getPlacements from '../placements';
+
+const delays = { mouseEnterDelay: 0, mouseLeaveDelay: 0 };
+const bubble = text => screen.queryByText(text)?.closest('.c7n-tooltip');
+
+async function checkHidden(text) {
+  await waitFor(() => {
+    const popup = bubble(text);
+    if (popup) expect(popup).toHaveClass('c7n-tooltip-hidden');
+  });
+}
 
 describe('Tooltip', () => {
-  it('check `onVisibleChange` arguments', () => {
+  it('reports visibility changes for nonempty titles and honors controlled visibility', async () => {
     const onVisibleChange = jest.fn();
-
-    const wrapper = mount(
-      <Tooltip title="" mouseEnterDelay={0} mouseLeaveDelay={0} onVisibleChange={onVisibleChange}>
-        <div id="hello">Hello world!</div>
-      </Tooltip>,
+    const view = props => (
+      <Tooltip {...delays} onVisibleChange={onVisibleChange} {...props}>
+        <button type="button">Trigger</button>
+      </Tooltip>
     );
-
-    // `title` is empty.
-    const div = wrapper.find('#hello').at(0);
-    div.simulate('mouseenter');
+    const { rerender } = render(view({ title: '' }));
+    const trigger = screen.getByRole('button', { name: 'Trigger' });
+    fireEvent.mouseEnter(trigger);
+    fireEvent.mouseLeave(trigger);
     expect(onVisibleChange).not.toHaveBeenCalled();
-    expect(wrapper.instance().tooltip.props.visible).toBe(false);
 
-    div.simulate('mouseleave');
-    expect(onVisibleChange).not.toHaveBeenCalled();
-    expect(wrapper.instance().tooltip.props.visible).toBe(false);
-
-    // update `title` value.
-    wrapper.setProps({ title: 'Have a nice day!' });
-    wrapper.find('#hello').simulate('mouseenter');
+    const title = 'Have a nice day!';
+    rerender(view({ title }));
+    fireEvent.mouseEnter(trigger);
+    expect(await screen.findByText(title)).toBeVisible();
     expect(onVisibleChange).toHaveBeenLastCalledWith(true);
-    expect(wrapper.instance().tooltip.props.visible).toBe(true);
-
-    wrapper.find('#hello').simulate('mouseleave');
+    fireEvent.mouseLeave(trigger);
     expect(onVisibleChange).toHaveBeenLastCalledWith(false);
-    expect(wrapper.instance().tooltip.props.visible).toBe(false);
+    await checkHidden(title);
 
-    // add `visible` props.
-    wrapper.setProps({ visible: false });
-    wrapper.find('#hello').simulate('mouseenter');
+    rerender(view({ title, visible: false }));
+    fireEvent.mouseEnter(trigger);
     expect(onVisibleChange).toHaveBeenLastCalledWith(true);
-    const lastCount = onVisibleChange.mock.calls.length;
-    expect(wrapper.instance().tooltip.props.visible).toBe(false);
-
-    // always trigger onVisibleChange
-    wrapper.simulate('mouseleave');
-    expect(onVisibleChange.mock.calls.length).toBe(lastCount); // no change with lastCount
-    expect(wrapper.instance().tooltip.props.visible).toBe(false);
+    const callCount = onVisibleChange.mock.calls.length;
+    expect(bubble(title)).toHaveClass('c7n-tooltip-hidden');
+    fireEvent.mouseLeave(trigger);
+    expect(onVisibleChange).toHaveBeenCalledTimes(callCount);
+    await checkHidden(title);
   });
 
-  it('should hide when mouse leave native disabled button', () => {
+  it.each(['native', 'component'])('hides on leaving the wrapper for a disabled %s button', async kind => {
     const onVisibleChange = jest.fn();
-    const wrapper = mount(
-      <Tooltip
-        title="xxxxx"
-        mouseEnterDelay={0}
-        mouseLeaveDelay={0}
-        onVisibleChange={onVisibleChange}
-      >
-        <button type="button" disabled>
-          Hello world!
-        </button>
+    render(
+      <Tooltip title="Disabled action" {...delays} onVisibleChange={onVisibleChange}>
+        {kind === 'native'
+          ? <button type="button" disabled>Trigger</button>
+          : <Button disabled>Trigger</Button>}
       </Tooltip>,
     );
-
-    expect(wrapper.find('span')).toHaveLength(1);
-    const button = wrapper.find('span').at(0);
-    button.simulate('mouseenter');
-    expect(onVisibleChange).toHaveBeenCalledWith(true);
-    expect(wrapper.instance().tooltip.props.visible).toBe(true);
-
-    button.simulate('mouseleave');
-    expect(onVisibleChange).toHaveBeenCalledWith(false);
-    expect(wrapper.instance().tooltip.props.visible).toBe(false);
+    const button = screen.getByRole('button', { name: 'Trigger' });
+    const wrapper = button.parentElement;
+    expect(button).toBeDisabled();
+    expect(wrapper.tagName).toBe('SPAN');
+    fireEvent.mouseEnter(wrapper);
+    expect(await screen.findByText('Disabled action')).toBeVisible();
+    expect(onVisibleChange).toHaveBeenLastCalledWith(true);
+    fireEvent.mouseLeave(wrapper);
+    expect(onVisibleChange).toHaveBeenLastCalledWith(false);
+    await checkHidden('Disabled action');
   });
 
-  it('should hide when mouse leave choerodon-ui disabled Button', () => {
-    const onVisibleChange = jest.fn();
-    const wrapper = mount(
-      <Tooltip
-        title="xxxxx"
-        mouseEnterDelay={0}
-        mouseLeaveDelay={0}
-        onVisibleChange={onVisibleChange}
-      >
-        <Button disabled>Hello world!</Button>
+  it.each([undefined, 'block'])('keeps the display style of a disabled button with display %s', display => {
+    render(
+      <Tooltip title="Disabled action">
+        <Button disabled style={display ? { display } : undefined}>Trigger</Button>
       </Tooltip>,
     );
-
-    expect(wrapper.render()).toMatchSnapshot();
-    const button = wrapper.find('span').at(0);
-    button.simulate('mouseenter');
-    expect(onVisibleChange).toHaveBeenCalledWith(true);
-    expect(wrapper.instance().tooltip.props.visible).toBe(true);
-
-    button.simulate('mouseleave');
-    expect(onVisibleChange).toHaveBeenCalledWith(false);
-    expect(wrapper.instance().tooltip.props.visible).toBe(false);
+    const button = screen.getByRole('button');
+    if (display) expect(button.parentElement).toHaveStyle({ display });
+    else expect(button.parentElement).toHaveClass('c7n-btn-disabled-wrapper');
   });
 
-  it('should render disabled Button style properly', () => {
-    const wrapper1 = mount(
-      <Tooltip title="xxxxx">
-        <Button disabled>Hello world!</Button>
+  it('does not wrap a disabled button for a click trigger', () => {
+    const { container } = render(
+      <Tooltip title="Disabled action" trigger="click" {...delays}>
+        <button type="button" disabled>Trigger</button>
       </Tooltip>,
     );
-    const wrapper2 = mount(
-      <Tooltip title="xxxxx">
-        <Button disabled style={{ display: 'block' }}>
-          Hello world!
-        </Button>
-      </Tooltip>,
-    );
-    expect(
-      wrapper1
-        .find('span')
-        .first()
-        .getDOMNode().style.display,
-    ).toBe('inline-block');
-    expect(
-      wrapper2
-        .find('span')
-        .first()
-        .getDOMNode().style.display,
-    ).toBe('block');
+    expect(container.firstElementChild).toBe(screen.getByRole('button'));
   });
 
-  it('should not wrap span when trigger is not hover', () => {
-    const wrapper = mount(
-      <Tooltip title="xxxxx" trigger="click" mouseEnterDelay={0} mouseLeaveDelay={0}>
-        <button type="button" disabled>
-          Hello world!
-        </button>
+  it('aligns the arrow against the midpoint instead of the edge when configured', async () => {
+    const edge = getPlacements().bottomLeft;
+    const centered = getPlacements({ arrowPointAtCenter: true }).bottomLeft;
+    expect(edge.points).toEqual(['tl', 'bl']);
+    expect(centered.points).toEqual(['tl', 'bc']);
+    expect(centered.offset[0]).toBe(-21);
+    render(
+      <Tooltip title="Centered tooltip" placement="bottomLeft" arrowPointAtCenter trigger="click" {...delays}>
+        <button type="button">Trigger</button>
       </Tooltip>,
     );
-
-    expect(wrapper.find('span')).toHaveLength(0);
-  });
-
-  it('should works for arrowPointAtCenter', () => {
-    const arrowWidth = 5;
-    const horizontalArrowShift = 16;
-    const triggerWidth = 200;
-
-    const suit = () => {
-      const wrapper = mount(
-        <Tooltip
-          title="xxxxx"
-          trigger="click"
-          mouseEnterDelay={0}
-          mouseLeaveDelay={0}
-          placement="bottomLeft"
-        >
-          <button type="button" style={{ width: triggerWidth }}>
-            Hello world!
-          </button>
-        </Tooltip>,
-      );
-      wrapper
-        .find('button')
-        .at(0)
-        .simulate('click');
-      const popupLeftDefault = parseInt(wrapper.instance().getPopupDomNode().style.left, 10);
-
-      const wrapper2 = mount(
-        <Tooltip
-          title="xxxxx"
-          trigger="click"
-          mouseEnterDelay={0}
-          mouseLeaveDelay={0}
-          placement="bottomLeft"
-          arrowPointAtCenter
-        >
-          <button type="button" style={{ width: triggerWidth }}>
-            Hello world!
-          </button>
-        </Tooltip>,
-      );
-      wrapper2
-        .find('button')
-        .at(0)
-        .simulate('click');
-      const popupLeftArrowPointAtCenter = parseInt(
-        wrapper2.instance().getPopupDomNode().style.left,
-        10,
-      );
-      expect(popupLeftArrowPointAtCenter - popupLeftDefault).toBe(
-        triggerWidth / 2 - horizontalArrowShift - arrowWidth,
-      );
-    };
-
-    jest.dontMock('rc-trigger', suit);
+    fireEvent.click(screen.getByRole('button'));
+    expect((await screen.findByText('Centered tooltip')).closest('.c7n-tooltip')).toHaveClass('c7n-tooltip-placement-bottomLeft');
   });
 });

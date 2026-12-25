@@ -13,7 +13,7 @@ const invalidColors = ['#12', 'rgb(256, 0, 0)', 'rgba(1, 2, 3)', 'linear-gradien
 const getProp = key => ({ type: FieldType.color, defaultValidationMessages: { typeMismatch: '颜色格式错误' } }[key]);
 
 describe('公共颜色校验', () => {
-  it('DataSet 包入口、Pro 入口与颜色校验子路径均使用源码', () => {
+  it('DataSet 包入口、Pro 入口与颜色校验子路径解析到同一模块', () => {
     expect(PackageDataSet).toBe(DataSet);
     expect(ProDataSet).toBe(DataSet);
     expect(packageTypeMismatch).toBe(typeMismatch);

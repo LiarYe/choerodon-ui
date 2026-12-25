@@ -1,36 +1,16 @@
 import React from 'react';
-import { mount } from 'enzyme';
+import { render, screen } from '../../../tests/helpers/test-utils';
+import focusTest from '../../../tests/helpers/focusTest';
 import CheckBox from '..';
 import DataSet from '../../data-set';
-import focusTest from '../../../tests/shared/focusTest';
 
 focusTest(CheckBox);
 
-describe('checkBox-pro', () => {
-  beforeEach(() => {
-    jest.useFakeTimers();
+it('checks the option selected by its DataSet field', () => {
+  const dataSet = new DataSet({
+    fields: [{ name: 'bind', multiple: true }],
+    data: [{ bind: 'A' }],
   });
-
-  afterEach(() => {
-    jest.useRealTimers();
-  });
-
-  it('dataset set checked', () => {
-    const data = [
-      {
-        bind: 'A',
-      },
-    ];
-    const ds = new DataSet({
-      fields: [{ name: 'bind', multiple: true }],
-      data,
-    });
-    const wrapper = mount(
-      <CheckBox dataSet={ds} name="bind" value="A">
-        A
-      </CheckBox>,
-    );
-
-    expect(wrapper.find('input').prop('checked')).toBe(true);
-  });
+  render(<CheckBox dataSet={dataSet} name="bind" value="A">A</CheckBox>);
+  expect(screen.getByRole('checkbox', { name: 'A' })).toBeChecked();
 });

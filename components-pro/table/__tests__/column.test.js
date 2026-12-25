@@ -1,21 +1,14 @@
 import React from 'react';
-import { mount, render } from 'enzyme';
+import { fireEvent, render, waitFor } from '../../../tests/helpers/test-utils';
 import mock from 'xhr-mock';
 import Table from '..';
 import { columnDSObj, aggregationDSObj, queryFieldDSObj } from './DataSetStore';
-import { sleep } from './utils';
-import { setup } from '../../../tests/utils';
+import { setup } from '../../../tests/helpers/utils';
 import DataSet from '../../../components-dataset/data-set';
 import Form from '../../form';
 import Button from '../../button';
 
 const { Column, FilterBar } = Table;
-
-// 禁用Table中使用了useLayoutEffect, 在server端的警告
-jest.mock('react', () => ({
-  ...jest.requireActual('react'),
-  useLayoutEffect: jest.requireActual('react').useEffect,
-}));
 
 beforeEach(() => {
   setup();
@@ -26,13 +19,13 @@ afterEach(() => {
 });
 
 describe("Table Column", () => {
-  const columnDS = new DataSet(columnDSObj);
+  const columnDS = new DataSet({ ...columnDSObj, autoQuery: false, data: aggregationDSObj.data });
   const aggregationDS = new DataSet(aggregationDSObj);
 
   it("Columns render correctly and width correctly", async () => {
     await columnDS.ready();
 
-    const wrapper = mount(
+    const wrapper = render(
       <Table
         dataSet={columnDS}
       >
@@ -50,17 +43,18 @@ describe("Table Column", () => {
         </Column>
       </Table>
     );
-    expect(wrapper.find('col.c7n-pro-table-col').at(1).getDOMNode().getAttribute('style')).toContain('width: 1rem;');
-    expect(wrapper.find('col.c7n-pro-table-col').at(2).getDOMNode().getAttribute('style')).toContain('width: 1.5rem;');
-    expect(wrapper.find('col.c7n-pro-table-col').at(3).getDOMNode().getAttribute('style')).toContain('width: 1rem;');
-    expect(wrapper.render()).toMatchSnapshot();
+    expect(wrapper.container.querySelectorAll('col.c7n-pro-table-col')[1]).toHaveStyle('width: 1rem');
+    expect(wrapper.container.querySelectorAll('col.c7n-pro-table-col')[2]).toHaveStyle('width: 1.5rem');
+    expect(wrapper.container.querySelectorAll('col.c7n-pro-table-col')[3]).toHaveStyle('width: 1rem');
+    expect(wrapper.getByText('组合2')).toBeVisible();
+    expect(wrapper.getByText('组合3')).toBeVisible();
   });
 
   it("Columns test defaultWidth and minWidth", async () => {
     // 模拟不了横向滚动条，所以暂时测试不了 defaultWidth
     await columnDS.ready();
 
-    const wrapper = mount(
+    const wrapper = render(
       <Table
         dataSet={columnDS}
         style={{ width: '2rem' }}
@@ -73,11 +67,11 @@ describe("Table Column", () => {
         </Column>
       </Table>
     );
-    expect(wrapper.find('col.c7n-pro-table-col').at(1).getDOMNode().getAttribute('style')).toContain('min-width: 0.5rem;');
-    expect(wrapper.find('col.c7n-pro-table-col').at(2).getDOMNode().getAttribute('style')).toContain('min-width: 0.8rem;');
+    expect(wrapper.container.querySelectorAll('col.c7n-pro-table-col')[1]).toHaveStyle('min-width: 0.5rem');
+    expect(wrapper.container.querySelectorAll('col.c7n-pro-table-col')[2]).toHaveStyle('min-width: 0.8rem');
 
     // aggregation mode
-    const wrapper1 = mount(
+    const wrapper1 = render(
       <Table
         dataSet={columnDS}
         style={{ width: '3rem' }}
@@ -97,8 +91,8 @@ describe("Table Column", () => {
         </Column>
       </Table>
     );
-    expect(wrapper1.find('col.c7n-pro-table-col').at(2).getDOMNode().getAttribute('style')).toContain('min-width: 0.8rem;');
-    expect(wrapper1.find('col.c7n-pro-table-col').at(3).getDOMNode().getAttribute('style')).toContain('min-width: 0.5rem;');
+    expect(wrapper1.container.querySelectorAll('col.c7n-pro-table-col')[2]).toHaveStyle('min-width: 0.8rem');
+    expect(wrapper1.container.querySelectorAll('col.c7n-pro-table-col')[3]).toHaveStyle('min-width: 0.5rem');
   });
 
   it("Columns test aggregation", async () => {
@@ -116,7 +110,7 @@ describe("Table Column", () => {
         </Column>
       </Table>
     );
-    expect(wrapper.find(".c7n-pro-table-cell-aggregation").length).toBe(0);
+    expect(wrapper.container.querySelectorAll(".c7n-pro-table-cell-aggregation").length).toBe(0);
 
     // Table-columns-aggregation-该值为true-校验是聚合列
     const wrapper1 = render(
@@ -130,7 +124,7 @@ describe("Table Column", () => {
         </Column>
       </Table>
     );
-    expect(wrapper1.find(".c7n-pro-table-cell-aggregation").length).toBeGreaterThan(0);
+    expect(wrapper1.container.querySelectorAll(".c7n-pro-table-cell-aggregation").length).toBeGreaterThan(0);
 
     // Table-columns-aggregation-该值为false-校验不是聚合列
     const wrapper2 = render(
@@ -144,7 +138,7 @@ describe("Table Column", () => {
         </Column>
       </Table>
     );
-    expect(wrapper2.find(".c7n-pro-table-cell-aggregation").length).toBe(0);
+    expect(wrapper2.container.querySelectorAll(".c7n-pro-table-cell-aggregation").length).toBe(0);
   });
   
   it("Columns test aggregationLimit", async () => {
@@ -165,7 +159,7 @@ describe("Table Column", () => {
         </Column>
       </Table>
     );
-    expect(wrapper.find("button.c7n-pro-table-cell-expand-btn").length).toBeGreaterThan(0);
+    expect(wrapper.container.querySelectorAll("button.c7n-pro-table-cell-expand-btn").length).toBeGreaterThan(0);
     const wrapper1 = render(
       <Table
         dataSet={aggregationDS}
@@ -179,7 +173,7 @@ describe("Table Column", () => {
         </Column>
       </Table>
     );
-    expect(wrapper1.find("button.c7n-pro-table-cell-expand-btn").length).toBe(0);
+    expect(wrapper1.container.querySelectorAll("button.c7n-pro-table-cell-expand-btn").length).toBe(0);
 
     // Table-columns-aggregationLimit-配置为3-条目数为5时-校验会有展开按钮来显示
     const wrapper2 = render(
@@ -196,7 +190,7 @@ describe("Table Column", () => {
         </Column>
       </Table>
     );
-    expect(wrapper2.find("button.c7n-pro-table-cell-expand-btn").length).toBeGreaterThan(0);
+    expect(wrapper2.container.querySelectorAll("button.c7n-pro-table-cell-expand-btn").length).toBeGreaterThan(0);
 
     // Table-columns-aggregationLimit-配置为3-条目数为3时-校验不会有展开按钮来显示
     const wrapper3 = render(
@@ -211,7 +205,7 @@ describe("Table Column", () => {
         </Column>
       </Table>
     );
-    expect(wrapper3.find("button.c7n-pro-table-cell-expand-btn").length).toBe(0);
+    expect(wrapper3.container.querySelectorAll("button.c7n-pro-table-cell-expand-btn").length).toBe(0);
   });
 
   it("Columns test aggregation expand", async () => {
@@ -237,16 +231,8 @@ describe("Table Column", () => {
         </Column>
       </Table>
     );
-    expect(wrapper.find(".c7n-pro-table-cell-tree-node-content-wrapper-open")
-      .first()
-      .find(".c7n-pro-table-cell-tree-title")
-      .text()
-    ).toContain("基本组-分类1");
-    expect(wrapper.find(".c7n-pro-table-cell-tree-node-content-wrapper-close")
-      .first()
-      .find(".c7n-pro-table-cell-tree-title")
-      .text()
-    ).toContain("基本组-分类2");
+    expect(wrapper.container.querySelector(".c7n-pro-table-cell-tree-node-content-wrapper-open" + " " + ".c7n-pro-table-cell-tree-title")).toHaveTextContent("基本组-分类1");
+    expect(wrapper.container.querySelector(".c7n-pro-table-cell-tree-node-content-wrapper-close" + " " + ".c7n-pro-table-cell-tree-title")).toHaveTextContent("基本组-分类2");
 
     // Table-columns-aggregationDefaultExpandAll-值为true-校验默认展开所有聚合列下的树节点
     const wrapper1 = render(
@@ -267,7 +253,7 @@ describe("Table Column", () => {
         </Column>
       </Table>
     );
-    expect(wrapper1.find(".c7n-pro-table-cell-tree-node-content-wrapper-close").length).toBe(0);
+    expect(wrapper1.container.querySelectorAll(".c7n-pro-table-cell-tree-node-content-wrapper-close").length).toBe(0);
 
     // Table-columns-aggregationDefaultExpandAll-值为false-校验收起所有聚合列下的树节点
     const wrapper2 = render(
@@ -288,7 +274,7 @@ describe("Table Column", () => {
         </Column>
       </Table>
     );
-    expect(wrapper2.find(".c7n-pro-table-cell-tree-node-content-wrapper-open").length).toBe(0);
+    expect(wrapper2.container.querySelectorAll(".c7n-pro-table-cell-tree-node-content-wrapper-open").length).toBe(0);
 
     // Table-columns-aggregationDefaultExpandAll-值为false-aggregationDefaultExpandedKeys传的有值-校验除了传值的树节点，其他树节点全部收起
     const wrapper3 = render(
@@ -316,16 +302,8 @@ describe("Table Column", () => {
         </Column>
       </Table>
     );
-    expect(wrapper3.find(".c7n-pro-table-cell-tree-node-content-wrapper-open")
-      .first()
-      .find(".c7n-pro-table-cell-tree-title")
-      .text()
-    ).toContain("基本组-分类1");
-    expect(wrapper3.find(".c7n-pro-table-cell-tree-node-content-wrapper-close")
-      .first()
-      .find(".c7n-pro-table-cell-tree-title")
-      .text()
-    ).toContain("基本组-分类2");
+    expect(wrapper3.container.querySelector(".c7n-pro-table-cell-tree-node-content-wrapper-open" + " " + ".c7n-pro-table-cell-tree-title")).toHaveTextContent("基本组-分类1");
+    expect(wrapper3.container.querySelector(".c7n-pro-table-cell-tree-node-content-wrapper-close" + " " + ".c7n-pro-table-cell-tree-title")).toHaveTextContent("基本组-分类2");
   });
 });
 
@@ -344,18 +322,14 @@ describe("Table query", () => {
       </Table>
     );
 
-    expect(wrapper.find(".c7n-pro-table-query-bar")
-      .first()
-      .find(".c7n-pro-input-number-wrapper")
-      .length
-    ).toBeGreaterThan(0);
+    expect(wrapper.container.querySelector(".c7n-pro-table-query-bar .c7n-pro-input-number-wrapper")).toBeInTheDocument();
 
     // Table-queryFieldsLimit-校验默认值为1
     // children: 查询字段、查询按钮、展开按钮
-    expect(wrapper.find(".c7n-pro-table-query-bar").children()).toHaveLength(3);
+    expect(wrapper.container.querySelector(".c7n-pro-table-query-bar").children).toHaveLength(3);
 
     // Table-queryFieldsLimit-设置为3-共有5个头部查询字段-校验头部显示3个查询条件框-剩余的查询条件在弹出框中显示
-    const wrapper1 = mount(
+    const wrapper1 = render(
       <Table
         dataSet={queryFieldDS}
         queryFieldsLimit={3}
@@ -363,11 +337,11 @@ describe("Table query", () => {
         <Column name="age" />
       </Table>
     );
-    expect(wrapper1.find(".c7n-pro-table-query-bar").children()).toHaveLength(5);
+    expect(wrapper1.container.querySelector(".c7n-pro-table-query-bar").children).toHaveLength(5);
 
-    wrapper1.find(".c7n-pro-table-query-bar").first().find("button.c7n-pro-btn-wrapper").last().simulate("click");
-    await sleep(500);
-    expect(document.getElementsByClassName("c7n-pro-modal-body").item(0).getElementsByTagName("tr").length).toEqual(2);
+    const buttons = wrapper1.container.querySelectorAll(".c7n-pro-table-query-bar button.c7n-pro-btn-wrapper");
+    fireEvent.click(buttons[buttons.length - 1]);
+    await waitFor(() => expect(document.querySelectorAll(".c7n-pro-modal-body tr")).toHaveLength(2));
   });
 
   // Table-queryBar-校验可选值为钩子类型的查询条
@@ -415,7 +389,7 @@ describe("Table query", () => {
       </Table>
     );
 
-    expect(wrapper.find('.c7n-pro-form-wrapper.c7n-pro-form')).not.toBeNull();
+    expect(wrapper.container.querySelector('.c7n-pro-form-wrapper.c7n-pro-form')).toBeInTheDocument();
   });
 
   // Table-queryBar-filterBar-校验是无边框可动态配置筛选条，还可以为: professionalBar、advancedBar、normal、bar、comboBar、none
@@ -430,7 +404,7 @@ describe("Table query", () => {
         <Column name="age"/>
       </Table>
     );
-    expect(wrapper.find('.c7n-pro-table-dynamic-filter-bar')).not.toBeNull();
+    expect(wrapper.container.querySelector('.c7n-pro-table-dynamic-filter-bar')).toBeInTheDocument();
 
     const wrapper1 = render(
       <Table
@@ -440,7 +414,7 @@ describe("Table query", () => {
         <Column name="age"/>
       </Table>
     );
-    expect(wrapper1.find('.c7n-pro-table-professional-query-bar')).not.toBeNull();
+    expect(wrapper1.container.querySelector('.c7n-pro-table-professional-query-bar')).toBeInTheDocument();
 
     const wrapper2 = render(
       <Table
@@ -450,7 +424,7 @@ describe("Table query", () => {
         <Column name="age"/>
       </Table>
     );
-    expect(wrapper2.find('.c7n-pro-table-advanced-query-bar')).not.toBeNull();
+    expect(wrapper2.container.querySelector('.c7n-pro-table-advanced-query-bar')).toBeInTheDocument();
 
     const wrapper3 = render(
       <Table
@@ -460,7 +434,7 @@ describe("Table query", () => {
         <Column name="age"/>
       </Table>
     );
-    expect(wrapper3.find('.c7n-pro-table-query-bar')).not.toBeNull();
+    expect(wrapper3.container.querySelector('.c7n-pro-table-query-bar')).toBeInTheDocument();
 
     const wrapper4 = render(
       <Table
@@ -470,7 +444,7 @@ describe("Table query", () => {
         <Column name="age"/>
       </Table>
     );
-    expect(wrapper4.find('.c7n-pro-table-filter-select-wrapper')).not.toBeNull();
+    expect(wrapper4.container.querySelector('.c7n-pro-table-filter-select-wrapper')).toBeInTheDocument();
 
     const wrapper5 = render(
       <Table
@@ -488,9 +462,9 @@ describe("Table query", () => {
         <Column name="age"/>
       </Table>
     );
-    expect(wrapper5.find('.c7n-pro-table-combo-toolbar')).not.toBeNull();
+    expect(wrapper5.container.querySelector('.c7n-pro-table-combo-filter-bar')).toBeInTheDocument();
 
-    const wrapper6 = mount(
+    const wrapper6 = render(
       <Table
         dataSet={queryFieldDS}
         queryBar="none"
@@ -498,6 +472,7 @@ describe("Table query", () => {
         <Column name="age"/>
       </Table>
     );
-    expect(wrapper6.find('.c7n-pro-table-wrapper').render().children()).toHaveLength(3);
+    expect(wrapper6.container.querySelector('.c7n-pro-table-wrapper')).toBeInTheDocument();
+    expect(wrapper6.container.querySelector('.c7n-pro-table-query-bar')).not.toBeInTheDocument();
   });
 });

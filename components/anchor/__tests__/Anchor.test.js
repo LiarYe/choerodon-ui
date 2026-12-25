@@ -1,64 +1,41 @@
-import React from 'react';
-import { mount } from 'enzyme';
+import React, { createRef } from 'react';
+import { act, fireEvent, render, screen } from '../../../tests/helpers/test-utils';
 import Anchor from '..';
 
 const { Link } = Anchor;
+const activeClass = 'c7n-anchor-link-title-active';
 
-describe('Anchor Render', () => {
-  it('Anchor render perfectly', () => {
-    const wrapper = mount(
-      <Anchor>
-        <Link href="#API" title="API" />
-      </Anchor>,
-    );
-
-    wrapper.find('a[href="#API"]').simulate('click');
-
-    wrapper.instance().handleScroll();
-    expect(wrapper.instance().state).not.toBe(null);
+describe('Anchor', () => {
+  it.each(['#API', 'http://www.example.com/#API', '##API'])('activates the clicked link for %s', href => {
+    const onClick = jest.fn(event => event.preventDefault());
+    render(<Anchor affix={false} onClick={onClick}><Link href={href} title="API" /></Anchor>);
+    const link = screen.getByRole('link', { name: 'API' });
+    expect(link).toHaveAttribute('href', href);
+    expect(link).not.toHaveClass(activeClass);
+    fireEvent.click(link);
+    expect(link).toHaveClass(activeClass);
+    expect(onClick).toHaveBeenCalledWith(expect.anything(), { href, title: 'API' });
   });
 
-  it('Anchor render perfectly for complete href - click', () => {
-    const wrapper = mount(
-      <Anchor>
-        <Link href="http://www.example.com/#API" title="API" />
-      </Anchor>,
+  it('activates a full fragment URL when its target scrolls into bounds', () => {
+    const targetRef = createRef();
+    const attachTarget = target => {
+      targetRef.current = target;
+      if (target) {
+        target.getClientRects = () => [{ width: 100, height: 10 }];
+        target.getBoundingClientRect = () => ({ width: 100, height: 10, top: 100 });
+      }
+    };
+    render(
+      <>
+        <div ref={attachTarget} id="API">API contents</div>
+        <Anchor affix={false}><Link href="http://www.example.com/#API" title="API" /></Anchor>
+      </>,
     );
-    wrapper.find('a[href="http://www.example.com/#API"]').simulate('click');
-    expect(wrapper.instance().state.activeLink).toBe('http://www.example.com/#API');
-  });
-
-  it('Anchor render perfectly for complete href - scroll', () => {
-    let root = document.getElementById('root');
-    if (!root) {
-      root = document.createElement('div', { id: 'root' });
-      root.id = 'root';
-      document.body.appendChild(root);
-    }
-    mount(<div id="API">Hello</div>, { attachTo: root });
-    const wrapper = mount(
-      <Anchor>
-        <Link href="http://www.example.com/#API" title="API" />
-      </Anchor>,
-    );
-    wrapper.instance().handleScroll();
-    expect(wrapper.instance().state.activeLink).toBe('http://www.example.com/#API');
-  });
-
-  it('Anchor render perfectly for complete href - scollTo', () => {
-    let root = document.getElementById('root');
-    if (!root) {
-      root = document.createElement('div', { id: 'root' });
-      root.id = 'root';
-      document.body.appendChild(root);
-    }
-    mount(<div id="API">Hello</div>, { attachTo: root });
-    const wrapper = mount(
-      <Anchor>
-        <Link href="##API" title="API" />
-      </Anchor>,
-    );
-    wrapper.instance().handleScrollTo('##API');
-    expect(wrapper.instance().state.activeLink).toBe('##API');
+    const link = screen.getByRole('link', { name: 'API' });
+    expect(link).not.toHaveClass(activeClass);
+    targetRef.current.getBoundingClientRect = () => ({ width: 100, height: 10, top: 0 });
+    act(() => fireEvent.scroll(window));
+    expect(link).toHaveClass(activeClass);
   });
 });

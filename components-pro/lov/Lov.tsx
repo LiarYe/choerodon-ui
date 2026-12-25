@@ -11,6 +11,7 @@ import isObject from 'lodash/isObject';
 import isNil from 'lodash/isNil';
 import isPromise from 'is-promise';
 import { action, observable, runInAction, toJS, IReactionDisposer, reaction, makeObservable, override as mobxOverride } from 'mobx';
+import DataSetRequestError from 'choerodon-ui/dataset/data-set/DataSetRequestError';
 import isArrayLike from 'choerodon-ui/dataset/mobx-helper/isArrayLike';
 import { pxToRem, scaleSize, toPx } from 'choerodon-ui/lib/_util/UnitConvertor';
 import measureScrollbar from 'choerodon-ui/lib/_util/measureScrollbar';
@@ -123,6 +124,13 @@ export interface LovProps extends SelectProps, ButtonProps {
   popupSearchMode?: PopupSearchMode;
   showDetailWhenReadonly?: boolean;
   Modal?: ModalContextValue;
+}
+
+function handleBackgroundQueryError(error: unknown): void {
+  // DataSet already reports request failures through its loadFailed feedback.
+  if (!(error instanceof DataSetRequestError)) {
+    throw error;
+  }
 }
 
 @observer
@@ -822,11 +830,11 @@ export default class Lov extends Select<LovProps> {
           options.query(1, lovPara, true).finally(() => {
             options.setState('__LOV_QUERY_STATE__', undefined);
             options.paging = paging;
-          });
+          }).catch(handleBackgroundQueryError);
         }
       } else if (!this.multiple) {
         if (this.resetOptions(noCache) && fetchSingle !== true) {
-          options.query(1, undefined, true);
+          options.query(1, undefined, true).catch(handleBackgroundQueryError);
         }
         const { selectionMode } = this.getTableProps();
         if (selectionMode === SelectionMode.rowbox || selectionMode === SelectionMode.dblclick) {
@@ -835,7 +843,7 @@ export default class Lov extends Select<LovProps> {
         }
       } else if (this.multiple) {
         if (this.resetOptions(noCache)) {
-          options.query(1, undefined, true);
+          options.query(1, undefined, true).catch(handleBackgroundQueryError);
         }
         options.releaseCachedSelected();
       }
@@ -1198,7 +1206,7 @@ export default class Lov extends Select<LovProps> {
           } else if (length && fetchSingle) {
             this.openModal(fetchSingle);
           }
-        });
+        }).catch(handleBackgroundQueryError);
       } else if (!this.multiple || (this.multiple && this.observableProps.combo && !this.popupShowComboValue)) {
         super.syncValueOnBlur(value, event);
       } else if (this.getProp('required')) {
@@ -1285,7 +1293,7 @@ export default class Lov extends Select<LovProps> {
     if (this.showDetailWhenReadonly) {
       this.openModal();
     } else if (!this.disabled && !this.readOnly) {
-      return this.autoSelectSingle ? this.selectSingle() : this.openModal();
+      return this.autoSelectSingle ? this.selectSingle().catch(handleBackgroundQueryError) : this.openModal();
     }
   }
 

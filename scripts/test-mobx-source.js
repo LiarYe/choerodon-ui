@@ -3,12 +3,15 @@ const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 const glob = require('glob');
-const manifest = require('../tests/mobx-source-manifest.json');
+const manifest = require('../tests/mobx/source-manifest.json');
 
 const root = path.resolve(__dirname, '..');
-const output = path.join(root, 'output', 'mobx-source-gate');
+const output = path.join(root, '.jest-cache', 'mobx-source-gate');
 const components = [...manifest.legacy, ...manifest.added];
-const dataset = glob.sync('components-dataset/**/*.test.js', { cwd: root }).sort();
+const dataset = glob.sync('components-dataset/**/*.test.@(js|jsx|ts|tsx)', {
+  cwd: root,
+  ignore: 'components-dataset/**/*.node.test.*',
+}).sort();
 assert.strictEqual(manifest.legacy.length, 38);
 assert.strictEqual(new Set(components).size, components.length);
 assert(dataset.length > 0, 'No source dataset tests found');
@@ -19,14 +22,10 @@ manifest.cold.forEach(entry => assert(components.includes(entry.file), `Unlisted
 assert.strictEqual(manifest.cold.length, 2);
 fs.mkdirSync(output, { recursive: true });
 
-const legacy = require('../tests/legacy-renderer');
-const excluded = components.concat(dataset).filter(file => legacy.files.includes(file));
-process.stdout.write(`React 16 baseline only (${legacy.revision}):\n${excluded.join('\n')}\nRun node scripts/test-react16.js --list for reproduction.\n`);
-const onRoot = file => !excluded.includes(file);
 const stages = [
-  { name: 'aliases', files: ['tests/mobx-source-alias.test.js'] },
-  { name: 'dataset', files: dataset.filter(onRoot) },
-  { name: 'components', files: [...components.filter(onRoot), 'tests/mobx-observer.test.js'] },
+  { name: 'aliases', files: ['tests/mobx/mobx-source-alias.test.js'] },
+  { name: 'dataset', files: dataset },
+  { name: 'components', files: [...components, 'tests/mobx/mobx-observer.test.js'] },
   ...manifest.cold.map(entry => ({ ...entry, files: [entry.file] })),
 ];
 const results = stages.map(stage => {
@@ -44,7 +43,7 @@ const results = stages.map(stage => {
   try {
     child = spawnSync(process.execPath, args, {
       cwd: root,
-      env: { ...process.env, LIB_DIR: 'components', NODE_ENV: 'test' },
+      env: { ...process.env, CHOERODON_TEST_SCOPE: '', LIB_DIR: 'components', NODE_ENV: 'test' },
       stdio: ['ignore', log, log],
     });
   } finally {

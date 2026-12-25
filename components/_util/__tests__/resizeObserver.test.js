@@ -1,18 +1,22 @@
-import React from 'react';
-import { render, unmountComponentAtNode } from 'react-dom';
-import { act } from 'react-dom/test-utils';
+import React, { forwardRef, useState } from 'react';
 import ResizeObserver from 'resize-observer-polyfill';
-import ReactResizeObserver from '../resizeObserver';
+import { act, cleanup, fireEvent, render, screen } from '../../../tests/helpers/test-utils';
 
 jest.mock('resize-observer-polyfill', () => jest.fn());
 
+let ReactResizeObserver;
+jest.isolateModules(() => {
+  jest.doMock('react', () => React);
+  ReactResizeObserver = jest.requireActual('../resizeObserver').default;
+});
+
 let container;
+let view;
 let subscriptions;
 
 function update(element) {
-  act(() => {
-    render(element, container);
-  });
+  if (view) view.rerender(element);
+  else view = render(element, { container });
 }
 
 function emit(target, width, height, borderBoxSize) {
@@ -24,6 +28,7 @@ function emit(target, width, height, borderBoxSize) {
 beforeEach(() => {
   container = document.createElement('div');
   document.body.appendChild(container);
+  view = undefined;
   subscriptions = new Map();
   ResizeObserver.mockImplementation(notify => ({
     observe: target => { subscriptions.set(target, notify); },
@@ -37,9 +42,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  act(() => {
-    unmountComponentAtNode(container);
-  });
+  cleanup();
   container.remove();
   jest.restoreAllMocks();
 });
@@ -149,4 +152,120 @@ it.each([
   expect(onResize.mock.calls).toEqual([[10, 20, target]]);
   emit(target, width, height, border);
   expect(onResize.mock.calls).toEqual([[10, 20, target], [roundedWidth, roundedHeight, target]]);
+});
+
+function notify(callback, target, width, height) {
+  act(() => callback([{ target, borderBoxSize: [{ inlineSize: width, blockSize: height }] }]));
+}
+
+it('reports size changes on the same node and resumes observation after being disabled', () => {
+  const onResize = jest.fn();
+  const view = disabled => (
+    <ReactResizeObserver immediately disabled={disabled} onResize={onResize}><div /></ReactResizeObserver>
+  );
+  const { container: host, rerender, unmount } = render(view(false));
+  const node = host.firstChild;
+  const firstObserver = subscriptions.get(node);
+  expect(onResize.mock.calls).toEqual([[0, 0, node]]);
+  notify(firstObserver, node, 100, 40);
+  notify(firstObserver, node, 100, 60);
+  notify(firstObserver, node, 100, 60);
+  expect(onResize.mock.calls.slice(1)).toEqual([[100, 40, node], [100, 60, node]]);
+
+  onResize.mockClear();
+  rerender(view(true));
+  expect(host.firstChild).toBe(node);
+  expect(subscriptions.size).toBe(0);
+  notify(firstObserver, node, 120, 60);
+  expect(onResize).not.toHaveBeenCalled();
+
+  rerender(view(false));
+  expect(host.firstChild).toBe(node);
+  const resumed = subscriptions.get(node);
+  notify(resumed, node, 120, 60);
+  expect(onResize.mock.calls).toEqual([[0, 0, node], [120, 60, node]]);
+
+  unmount();
+  expect(subscriptions.size).toBe(0);
+  notify(resumed, node, 160, 60);
+  expect(onResize).toHaveBeenCalledTimes(2);
+});
+
+it('runs the original callback ref cleanup on replacement and unmount without sending null', () => {
+  const cleanupFirst = jest.fn();
+  const cleanupSecond = jest.fn();
+  const ref = jest.fn().mockReturnValueOnce(cleanupFirst).mockReturnValueOnce(cleanupSecond);
+  const view = key => <ReactResizeObserver><div key={key} ref={ref} /></ReactResizeObserver>;
+  const { container: host, rerender, unmount } = render(view('first'));
+  const first = host.firstChild;
+  expect(ref.mock.calls).toEqual([[first]]);
+  expect(Array.from(subscriptions.keys())).toEqual([first]);
+
+  rerender(view('second'));
+  const second = host.firstChild;
+  expect(second).not.toBe(first);
+  expect(ref.mock.calls).toEqual([[first], [second]]);
+  expect(cleanupFirst).toHaveBeenCalledTimes(1);
+  expect(cleanupSecond).not.toHaveBeenCalled();
+  expect(Array.from(subscriptions.keys())).toEqual([second]);
+
+  unmount();
+  expect(ref.mock.calls).toEqual([[first], [second]]);
+  expect(cleanupFirst).toHaveBeenCalledTimes(1);
+  expect(cleanupSecond).toHaveBeenCalledTimes(1);
+  expect(subscriptions.size).toBe(0);
+});
+
+const RefHost = ({ ref }) => <div ref={ref} />;
+const Opaque = () => <div />;
+class Instance extends React.Component {
+  host = React.createRef();
+
+  render() { return <div ref={this.host} />; }
+}
+
+it.each([RefHost, React.memo(RefHost)])('observes the DOM exposed via props.ref', Child => {
+  const ref = React.createRef();
+  const { container: host } = render(<ReactResizeObserver><Child ref={ref} /></ReactResizeObserver>);
+  expect(ref.current).toBe(host.firstChild);
+  expect(Array.from(subscriptions.keys())).toEqual([ref.current]);
+});
+
+it.each([Opaque, React.memo(Opaque), Instance, React.memo(Instance)])('does not observe an unexposed host or class instance', Child => {
+  render(<ReactResizeObserver><Child /></ReactResizeObserver>);
+  expect(subscriptions.size).toBe(0);
+});
+
+it('re-observes a same-size DOM replacement triggered only by forwardRef child state', () => {
+  const Child = forwardRef(function Child(_, ref) {
+    const [swapped, setSwapped] = useState(false);
+    return (
+      <button key={String(swapped)} ref={ref} type="button" onClick={() => setSwapped(true)}>
+        {swapped ? 'replacement' : 'original'}
+      </button>
+    );
+  });
+  const ref = React.createRef();
+  const onResize = jest.fn();
+  const { container: host, unmount } = render(
+    <ReactResizeObserver immediately onResize={onResize}>
+      <Child ref={ref} />
+    </ReactResizeObserver>,
+  );
+  const first = screen.getByRole('button', { name: 'original' });
+  expect(host.firstChild).toBe(first);
+  expect(ref.current).toBe(first);
+  expect(Array.from(subscriptions.keys())).toEqual([first]);
+
+  fireEvent.click(first);
+  const second = screen.getByRole('button', { name: 'replacement' });
+  expect(second).not.toBe(first);
+  expect(host.firstChild).toBe(second);
+  expect(ref.current).toBe(second);
+  expect(Array.from(subscriptions.keys())).toEqual([second]);
+  expect(onResize.mock.calls).toEqual([[0, 0, first], [0, 0, second]]);
+
+  unmount();
+  expect(ref.current).toBeNull();
+  expect(subscriptions.size).toBe(0);
 });

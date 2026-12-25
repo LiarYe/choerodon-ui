@@ -1,777 +1,454 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components/form/demo/advanced-search.md correctly 1`] = `
-<div>
-  <form
-    class="c7n-form c7n-form-horizontal c7n-advanced-search-form"
-  >
-    <div
-      class="c7n-row"
-      style="margin-left:-12px;margin-right:-12px"
+<DocumentFragment>
+  <div>
+    <form
+      class="c7n-form c7n-form-horizontal c7n-advanced-search-form"
     >
       <div
-        class="c7n-col-8"
-        style="padding-left:12px;padding-right:12px;display:block"
+        class="c7n-row"
+        style="margin-left:-12px;margin-right:-12px"
       >
         <div
-          class="c7n-form-item"
+          class="c7n-col-8"
+          style="display:block;padding-left:12px;padding-right:12px"
         >
           <div
-            class="c7n-form-item-control-wrapper"
+            class="c7n-form-item"
           >
             <div
-              class="c7n-form-item-control"
-            >
-              <span
-                class="c7n-form-item-children"
-              >
-                <span
-                  class="c7n-input-wrapper c7n-input-has-border"
-                >
-                  <div
-                    class="c7n-input-content"
-                  >
-                    <div
-                      class="c7n-input-rendered-wrapper"
-                    >
-                      <div
-                        class="c7n-input-rendered"
-                      >
-                        <input
-                          class="c7n-input"
-                          data-__field="[object Object]"
-                          data-__meta="[object Object]"
-                          id="field-0"
-                          type="text"
-                          value=""
-                        />
-                        <div
-                          class="c7n-input-label-wrapper"
-                        >
-                          <div
-                            class="c7n-input-label"
-                          >
-                            placeholder
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div
-        class="c7n-col-8"
-        style="padding-left:12px;padding-right:12px;display:block"
-      >
-        <div
-          class="c7n-form-item"
-        >
-          <div
-            class="c7n-form-item-control-wrapper"
-          >
-            <div
-              class="c7n-form-item-control"
-            >
-              <span
-                class="c7n-form-item-children"
-              >
-                <span
-                  class="c7n-input-wrapper c7n-input-has-border"
-                >
-                  <div
-                    class="c7n-input-content"
-                  >
-                    <div
-                      class="c7n-input-rendered-wrapper"
-                    >
-                      <div
-                        class="c7n-input-rendered"
-                      >
-                        <input
-                          class="c7n-input"
-                          data-__field="[object Object]"
-                          data-__meta="[object Object]"
-                          id="field-1"
-                          type="text"
-                          value=""
-                        />
-                        <div
-                          class="c7n-input-label-wrapper"
-                        >
-                          <div
-                            class="c7n-input-label"
-                          >
-                            placeholder
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div
-        class="c7n-col-8"
-        style="padding-left:12px;padding-right:12px;display:block"
-      >
-        <div
-          class="c7n-form-item"
-        >
-          <div
-            class="c7n-form-item-control-wrapper"
-          >
-            <div
-              class="c7n-form-item-control"
-            >
-              <span
-                class="c7n-form-item-children"
-              >
-                <span
-                  class="c7n-input-wrapper c7n-input-has-border"
-                >
-                  <div
-                    class="c7n-input-content"
-                  >
-                    <div
-                      class="c7n-input-rendered-wrapper"
-                    >
-                      <div
-                        class="c7n-input-rendered"
-                      >
-                        <input
-                          class="c7n-input"
-                          data-__field="[object Object]"
-                          data-__meta="[object Object]"
-                          id="field-2"
-                          type="text"
-                          value=""
-                        />
-                        <div
-                          class="c7n-input-label-wrapper"
-                        >
-                          <div
-                            class="c7n-input-label"
-                          >
-                            placeholder
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div
-        class="c7n-col-8"
-        style="padding-left:12px;padding-right:12px;display:block"
-      >
-        <div
-          class="c7n-form-item"
-        >
-          <div
-            class="c7n-form-item-control-wrapper"
-          >
-            <div
-              class="c7n-form-item-control"
-            >
-              <span
-                class="c7n-form-item-children"
-              >
-                <span
-                  class="c7n-input-wrapper c7n-input-has-border"
-                >
-                  <div
-                    class="c7n-input-content"
-                  >
-                    <div
-                      class="c7n-input-rendered-wrapper"
-                    >
-                      <div
-                        class="c7n-input-rendered"
-                      >
-                        <input
-                          class="c7n-input"
-                          data-__field="[object Object]"
-                          data-__meta="[object Object]"
-                          id="field-3"
-                          type="text"
-                          value=""
-                        />
-                        <div
-                          class="c7n-input-label-wrapper"
-                        >
-                          <div
-                            class="c7n-input-label"
-                          >
-                            placeholder
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div
-        class="c7n-col-8"
-        style="padding-left:12px;padding-right:12px;display:block"
-      >
-        <div
-          class="c7n-form-item"
-        >
-          <div
-            class="c7n-form-item-control-wrapper"
-          >
-            <div
-              class="c7n-form-item-control"
-            >
-              <span
-                class="c7n-form-item-children"
-              >
-                <span
-                  class="c7n-input-wrapper c7n-input-has-border"
-                >
-                  <div
-                    class="c7n-input-content"
-                  >
-                    <div
-                      class="c7n-input-rendered-wrapper"
-                    >
-                      <div
-                        class="c7n-input-rendered"
-                      >
-                        <input
-                          class="c7n-input"
-                          data-__field="[object Object]"
-                          data-__meta="[object Object]"
-                          id="field-4"
-                          type="text"
-                          value=""
-                        />
-                        <div
-                          class="c7n-input-label-wrapper"
-                        >
-                          <div
-                            class="c7n-input-label"
-                          >
-                            placeholder
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div
-        class="c7n-col-8"
-        style="padding-left:12px;padding-right:12px;display:block"
-      >
-        <div
-          class="c7n-form-item"
-        >
-          <div
-            class="c7n-form-item-control-wrapper"
-          >
-            <div
-              class="c7n-form-item-control"
-            >
-              <span
-                class="c7n-form-item-children"
-              >
-                <span
-                  class="c7n-input-wrapper c7n-input-has-border"
-                >
-                  <div
-                    class="c7n-input-content"
-                  >
-                    <div
-                      class="c7n-input-rendered-wrapper"
-                    >
-                      <div
-                        class="c7n-input-rendered"
-                      >
-                        <input
-                          class="c7n-input"
-                          data-__field="[object Object]"
-                          data-__meta="[object Object]"
-                          id="field-5"
-                          type="text"
-                          value=""
-                        />
-                        <div
-                          class="c7n-input-label-wrapper"
-                        >
-                          <div
-                            class="c7n-input-label"
-                          >
-                            placeholder
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div
-        class="c7n-col-8"
-        style="padding-left:12px;padding-right:12px;display:none"
-      >
-        <div
-          class="c7n-form-item"
-        >
-          <div
-            class="c7n-form-item-control-wrapper"
-          >
-            <div
-              class="c7n-form-item-control"
-            >
-              <span
-                class="c7n-form-item-children"
-              >
-                <span
-                  class="c7n-input-wrapper c7n-input-has-border"
-                >
-                  <div
-                    class="c7n-input-content"
-                  >
-                    <div
-                      class="c7n-input-rendered-wrapper"
-                    >
-                      <div
-                        class="c7n-input-rendered"
-                      >
-                        <input
-                          class="c7n-input"
-                          data-__field="[object Object]"
-                          data-__meta="[object Object]"
-                          id="field-6"
-                          type="text"
-                          value=""
-                        />
-                        <div
-                          class="c7n-input-label-wrapper"
-                        >
-                          <div
-                            class="c7n-input-label"
-                          >
-                            placeholder
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div
-        class="c7n-col-8"
-        style="padding-left:12px;padding-right:12px;display:none"
-      >
-        <div
-          class="c7n-form-item"
-        >
-          <div
-            class="c7n-form-item-control-wrapper"
-          >
-            <div
-              class="c7n-form-item-control"
-            >
-              <span
-                class="c7n-form-item-children"
-              >
-                <span
-                  class="c7n-input-wrapper c7n-input-has-border"
-                >
-                  <div
-                    class="c7n-input-content"
-                  >
-                    <div
-                      class="c7n-input-rendered-wrapper"
-                    >
-                      <div
-                        class="c7n-input-rendered"
-                      >
-                        <input
-                          class="c7n-input"
-                          data-__field="[object Object]"
-                          data-__meta="[object Object]"
-                          id="field-7"
-                          type="text"
-                          value=""
-                        />
-                        <div
-                          class="c7n-input-label-wrapper"
-                        >
-                          <div
-                            class="c7n-input-label"
-                          >
-                            placeholder
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div
-        class="c7n-col-8"
-        style="padding-left:12px;padding-right:12px;display:none"
-      >
-        <div
-          class="c7n-form-item"
-        >
-          <div
-            class="c7n-form-item-control-wrapper"
-          >
-            <div
-              class="c7n-form-item-control"
-            >
-              <span
-                class="c7n-form-item-children"
-              >
-                <span
-                  class="c7n-input-wrapper c7n-input-has-border"
-                >
-                  <div
-                    class="c7n-input-content"
-                  >
-                    <div
-                      class="c7n-input-rendered-wrapper"
-                    >
-                      <div
-                        class="c7n-input-rendered"
-                      >
-                        <input
-                          class="c7n-input"
-                          data-__field="[object Object]"
-                          data-__meta="[object Object]"
-                          id="field-8"
-                          type="text"
-                          value=""
-                        />
-                        <div
-                          class="c7n-input-label-wrapper"
-                        >
-                          <div
-                            class="c7n-input-label"
-                          >
-                            placeholder
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div
-        class="c7n-col-8"
-        style="padding-left:12px;padding-right:12px;display:none"
-      >
-        <div
-          class="c7n-form-item"
-        >
-          <div
-            class="c7n-form-item-control-wrapper"
-          >
-            <div
-              class="c7n-form-item-control"
-            >
-              <span
-                class="c7n-form-item-children"
-              >
-                <span
-                  class="c7n-input-wrapper c7n-input-has-border"
-                >
-                  <div
-                    class="c7n-input-content"
-                  >
-                    <div
-                      class="c7n-input-rendered-wrapper"
-                    >
-                      <div
-                        class="c7n-input-rendered"
-                      >
-                        <input
-                          class="c7n-input"
-                          data-__field="[object Object]"
-                          data-__meta="[object Object]"
-                          id="field-9"
-                          type="text"
-                          value=""
-                        />
-                        <div
-                          class="c7n-input-label-wrapper"
-                        >
-                          <div
-                            class="c7n-input-label"
-                          >
-                            placeholder
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </span>
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div
-      class="c7n-row"
-    >
-      <div
-        class="c7n-col-24"
-        style="text-align:right"
-      >
-        <button
-          class="c7n-btn c7n-btn-primary c7n-btn-flat"
-          type="submit"
-        >
-          <span>
-            Search
-          </span>
-          <div
-            class="c7n-ripple-wrapper"
-          />
-        </button>
-        <button
-          class="c7n-btn c7n-btn-flat"
-          style="margin-left:8px"
-          type="button"
-        >
-          <span>
-            Clear
-          </span>
-          <div
-            class="c7n-ripple-wrapper"
-          />
-        </button>
-        <a
-          style="margin-left:8px;font-size:12px"
-        >
-          Collapse 
-          <i
-            class="icon icon-down"
-          />
-        </a>
-      </div>
-    </div>
-  </form>
-  <div
-    class="search-result-list"
-  >
-    Search Result List
-  </div>
-</div>
-`;
-
-exports[`renders ./components/form/demo/coordinated.md correctly 1`] = `
-<form
-  class="c7n-form c7n-form-horizontal"
->
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper is-required"
-    >
-      <div
-        class="c7n-form-item-control"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <span
-            class="c7n-input-wrapper c7n-input-has-border"
-          >
-            <div
-              class="c7n-input-content"
+              class="c7n-form-item-control-wrapper"
             >
               <div
-                class="c7n-input-rendered-wrapper"
+                class="c7n-form-item-control"
               >
-                <div
-                  class="c7n-input-rendered"
-                >
-                  <input
-                    class="c7n-input"
-                    data-__field="[object Object]"
-                    data-__meta="[object Object]"
-                    id="note"
-                    type="text"
-                    value=""
-                  />
-                </div>
-              </div>
-            </div>
-          </span>
-        </span>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper is-required"
-    >
-      <div
-        class="c7n-form-item-control"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <div
-            class="c7n-select c7n-select-enabled c7n-select-has-border"
-          >
-            <div
-              aria-autocomplete="list"
-              aria-expanded="false"
-              aria-haspopup="true"
-              class="c7n-select-selection
-            c7n-select-selection--single"
-              role="combobox"
-              tabindex="0"
-            >
-              <div
-                class="c7n-select-selection__rendered"
-              >
-                <div
-                  class="c7n-select-selection-selected-value"
-                  style="opacity:1"
-                />
                 <span
-                  class="c7n-select-arrow"
-                  style="user-select:none;-webkit-user-select:none"
-                  unselectable="unselectable"
+                  class="c7n-form-item-children"
                 >
-                  <i
-                    class="icon icon-arrow_drop_down"
-                  />
-                  <b />
+                  <span
+                    class="c7n-input-has-border c7n-input-wrapper"
+                  >
+                    <input
+                      class="c7n-input"
+                      data-__field="[object Object]"
+                      data-__meta="[object Object]"
+                      id="field-0"
+                      placeholder="placeholder"
+                      type="text"
+                      value=""
+                    />
+                  </span>
                 </span>
-              </div>
-              <div
-                class="c7n-select-label-wrapper"
-              >
-                <div
-                  class="c7n-select-label"
-                >
-                  Select a option and change input text above
-                </div>
               </div>
             </div>
           </div>
-        </span>
+        </div>
+        <div
+          class="c7n-col-8"
+          style="display:block;padding-left:12px;padding-right:12px"
+        >
+          <div
+            class="c7n-form-item"
+          >
+            <div
+              class="c7n-form-item-control-wrapper"
+            >
+              <div
+                class="c7n-form-item-control"
+              >
+                <span
+                  class="c7n-form-item-children"
+                >
+                  <span
+                    class="c7n-input-has-border c7n-input-wrapper"
+                  >
+                    <input
+                      class="c7n-input"
+                      data-__field="[object Object]"
+                      data-__meta="[object Object]"
+                      id="field-1"
+                      placeholder="placeholder"
+                      type="text"
+                      value=""
+                    />
+                  </span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="c7n-col-8"
+          style="display:block;padding-left:12px;padding-right:12px"
+        >
+          <div
+            class="c7n-form-item"
+          >
+            <div
+              class="c7n-form-item-control-wrapper"
+            >
+              <div
+                class="c7n-form-item-control"
+              >
+                <span
+                  class="c7n-form-item-children"
+                >
+                  <span
+                    class="c7n-input-has-border c7n-input-wrapper"
+                  >
+                    <input
+                      class="c7n-input"
+                      data-__field="[object Object]"
+                      data-__meta="[object Object]"
+                      id="field-2"
+                      placeholder="placeholder"
+                      type="text"
+                      value=""
+                    />
+                  </span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="c7n-col-8"
+          style="display:block;padding-left:12px;padding-right:12px"
+        >
+          <div
+            class="c7n-form-item"
+          >
+            <div
+              class="c7n-form-item-control-wrapper"
+            >
+              <div
+                class="c7n-form-item-control"
+              >
+                <span
+                  class="c7n-form-item-children"
+                >
+                  <span
+                    class="c7n-input-has-border c7n-input-wrapper"
+                  >
+                    <input
+                      class="c7n-input"
+                      data-__field="[object Object]"
+                      data-__meta="[object Object]"
+                      id="field-3"
+                      placeholder="placeholder"
+                      type="text"
+                      value=""
+                    />
+                  </span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="c7n-col-8"
+          style="display:block;padding-left:12px;padding-right:12px"
+        >
+          <div
+            class="c7n-form-item"
+          >
+            <div
+              class="c7n-form-item-control-wrapper"
+            >
+              <div
+                class="c7n-form-item-control"
+              >
+                <span
+                  class="c7n-form-item-children"
+                >
+                  <span
+                    class="c7n-input-has-border c7n-input-wrapper"
+                  >
+                    <input
+                      class="c7n-input"
+                      data-__field="[object Object]"
+                      data-__meta="[object Object]"
+                      id="field-4"
+                      placeholder="placeholder"
+                      type="text"
+                      value=""
+                    />
+                  </span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="c7n-col-8"
+          style="display:block;padding-left:12px;padding-right:12px"
+        >
+          <div
+            class="c7n-form-item"
+          >
+            <div
+              class="c7n-form-item-control-wrapper"
+            >
+              <div
+                class="c7n-form-item-control"
+              >
+                <span
+                  class="c7n-form-item-children"
+                >
+                  <span
+                    class="c7n-input-has-border c7n-input-wrapper"
+                  >
+                    <input
+                      class="c7n-input"
+                      data-__field="[object Object]"
+                      data-__meta="[object Object]"
+                      id="field-5"
+                      placeholder="placeholder"
+                      type="text"
+                      value=""
+                    />
+                  </span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="c7n-col-8"
+          style="display:none;padding-left:12px;padding-right:12px"
+        >
+          <div
+            class="c7n-form-item"
+          >
+            <div
+              class="c7n-form-item-control-wrapper"
+            >
+              <div
+                class="c7n-form-item-control"
+              >
+                <span
+                  class="c7n-form-item-children"
+                >
+                  <span
+                    class="c7n-input-has-border c7n-input-wrapper"
+                  >
+                    <input
+                      class="c7n-input"
+                      data-__field="[object Object]"
+                      data-__meta="[object Object]"
+                      id="field-6"
+                      placeholder="placeholder"
+                      type="text"
+                      value=""
+                    />
+                  </span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="c7n-col-8"
+          style="display:none;padding-left:12px;padding-right:12px"
+        >
+          <div
+            class="c7n-form-item"
+          >
+            <div
+              class="c7n-form-item-control-wrapper"
+            >
+              <div
+                class="c7n-form-item-control"
+              >
+                <span
+                  class="c7n-form-item-children"
+                >
+                  <span
+                    class="c7n-input-has-border c7n-input-wrapper"
+                  >
+                    <input
+                      class="c7n-input"
+                      data-__field="[object Object]"
+                      data-__meta="[object Object]"
+                      id="field-7"
+                      placeholder="placeholder"
+                      type="text"
+                      value=""
+                    />
+                  </span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="c7n-col-8"
+          style="display:none;padding-left:12px;padding-right:12px"
+        >
+          <div
+            class="c7n-form-item"
+          >
+            <div
+              class="c7n-form-item-control-wrapper"
+            >
+              <div
+                class="c7n-form-item-control"
+              >
+                <span
+                  class="c7n-form-item-children"
+                >
+                  <span
+                    class="c7n-input-has-border c7n-input-wrapper"
+                  >
+                    <input
+                      class="c7n-input"
+                      data-__field="[object Object]"
+                      data-__meta="[object Object]"
+                      id="field-8"
+                      placeholder="placeholder"
+                      type="text"
+                      value=""
+                    />
+                  </span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="c7n-col-8"
+          style="display:none;padding-left:12px;padding-right:12px"
+        >
+          <div
+            class="c7n-form-item"
+          >
+            <div
+              class="c7n-form-item-control-wrapper"
+            >
+              <div
+                class="c7n-form-item-control"
+              >
+                <span
+                  class="c7n-form-item-children"
+                >
+                  <span
+                    class="c7n-input-has-border c7n-input-wrapper"
+                  >
+                    <input
+                      class="c7n-input"
+                      data-__field="[object Object]"
+                      data-__meta="[object Object]"
+                      id="field-9"
+                      placeholder="placeholder"
+                      type="text"
+                      value=""
+                    />
+                  </span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper"
-    >
       <div
-        class="c7n-form-item-control"
+        class="c7n-row"
       >
-        <span
-          class="c7n-form-item-children"
+        <div
+          class="c7n-col-24"
+          style="text-align:right"
         >
           <button
             class="c7n-btn c7n-btn-primary c7n-btn-flat"
             type="submit"
           >
             <span>
-              Submit
+              Search
             </span>
             <div
               class="c7n-ripple-wrapper"
             />
           </button>
-        </span>
-      </div>
-    </div>
-  </div>
-</form>
-`;
-
-exports[`renders ./components/form/demo/customized-form-controls.md correctly 1`] = `
-<form
-  class="c7n-form c7n-form-inline"
->
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper"
-    >
-      <div
-        class="c7n-form-item-control has-success"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <span>
-            <span
-              class="c7n-input-wrapper c7n-input-has-border"
-              style="width:65%;margin-right:3%;line-height:1.7"
-            >
-              <div
-                class="c7n-input-content"
-              >
-                <div
-                  class="c7n-input-rendered-wrapper"
-                >
-                  <div
-                    class="c7n-input-rendered"
-                  >
-                    <input
-                      class="c7n-input"
-                      type="text"
-                      value="0"
-                    />
-                  </div>
-                </div>
-              </div>
+          <button
+            class="c7n-btn c7n-btn-flat"
+            style="margin-left:8px"
+            type="button"
+          >
+            <span>
+              Clear
             </span>
             <div
-              class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
-              style="width:32%"
+              class="c7n-ripple-wrapper"
+            />
+          </button>
+          <a
+            style="margin-left:8px;font-size:12px"
+          >
+            Collapse 
+            <i
+              class="icon icon-down"
+            />
+          </a>
+        </div>
+      </div>
+    </form>
+    <div
+      class="search-result-list"
+    >
+      Search Result List
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/form/demo/coordinated.md correctly 1`] = `
+<DocumentFragment>
+  <form
+    class="c7n-form c7n-form-horizontal"
+  >
+    <div
+      class="c7n-form-item"
+    >
+      <div
+        class="c7n-form-item-control-wrapper is-required"
+      >
+        <div
+          class="c7n-form-item-control c7n-form-item-required"
+        >
+          <span
+            class="c7n-form-item-children"
+          >
+            <span
+              class="c7n-input-has-border c7n-input-wrapper"
+            >
+              <input
+                class="c7n-input"
+                data-__field="[object Object]"
+                data-__meta="[object Object]"
+                id="note"
+                type="text"
+                value=""
+              />
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-form-item"
+    >
+      <div
+        class="c7n-form-item-control-wrapper is-required"
+      >
+        <div
+          class="c7n-form-item-control c7n-form-item-required"
+        >
+          <span
+            class="c7n-form-item-children"
+          >
+            <div
+              class="c7n-select c7n-select-enabled c7n-select-has-border"
+              id="gender"
             >
               <div
                 aria-autocomplete="list"
@@ -779,6 +456,8 @@ exports[`renders ./components/form/demo/customized-form-controls.md correctly 1`
                 aria-haspopup="true"
                 class="c7n-select-selection
             c7n-select-selection--single"
+                data-__field="[object Object]"
+                data-__meta="[object Object]"
                 role="combobox"
                 tabindex="0"
               >
@@ -786,16 +465,19 @@ exports[`renders ./components/form/demo/customized-form-controls.md correctly 1`
                   class="c7n-select-selection__rendered"
                 >
                   <div
-                    class="c7n-select-selection-selected-value"
-                    style="opacity:1"
-                    title="RMB"
+                    class="c7n-select-selection__placeholder"
+                    style="display:block;user-select:none;-webkit-user-select:none"
+                    unselectable="on"
                   >
-                    RMB
+                    Select a option and change input text above
                   </div>
+                  <div
+                    class="c7n-select-selection-selected-value"
+                  />
                   <span
                     class="c7n-select-arrow"
                     style="user-select:none;-webkit-user-select:none"
-                    unselectable="unselectable"
+                    unselectable="on"
                   >
                     <i
                       class="icon icon-arrow_drop_down"
@@ -806,288 +488,42 @@ exports[`renders ./components/form/demo/customized-form-controls.md correctly 1`
               </div>
             </div>
           </span>
-        </span>
+        </div>
       </div>
     </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
     <div
-      class="c7n-form-item-control-wrapper"
+      class="c7n-form-item"
     >
       <div
-        class="c7n-form-item-control"
+        class="c7n-form-item-control-wrapper"
       >
-        <span
-          class="c7n-form-item-children"
-        >
-          <button
-            class="c7n-btn c7n-btn-primary c7n-btn-flat"
-            type="submit"
-          >
-            <span>
-              Submit
-            </span>
-            <div
-              class="c7n-ripple-wrapper"
-            />
-          </button>
-        </span>
-      </div>
-    </div>
-  </div>
-</form>
-`;
-
-exports[`renders ./components/form/demo/dynamic-form-item.md correctly 1`] = `
-<form
-  class="c7n-form c7n-form-horizontal"
->
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper"
-    >
-      <div
-        class="c7n-form-item-control"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <button
-            class="c7n-btn c7n-btn-dashed c7n-btn-flat"
-            style="width:60%"
-            type="button"
-          >
-            <i
-              class="icon icon-plus"
-            />
-            <span>
-               Add field
-            </span>
-            <div
-              class="c7n-ripple-wrapper"
-            />
-          </button>
-        </span>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper"
-    >
-      <div
-        class="c7n-form-item-control"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <button
-            class="c7n-btn c7n-btn-primary c7n-btn-flat"
-            type="submit"
-          >
-            <span>
-              Submit
-            </span>
-            <div
-              class="c7n-ripple-wrapper"
-            />
-          </button>
-        </span>
-      </div>
-    </div>
-  </div>
-</form>
-`;
-
-exports[`renders ./components/form/demo/dynamic-rule.md correctly 1`] = `
-<div>
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper is-required"
-    >
-      <div
-        class="c7n-form-item-control"
-      >
-        <span
-          class="c7n-form-item-children"
+        <div
+          class="c7n-form-item-control"
         >
           <span
-            class="c7n-input-wrapper c7n-input-has-border"
+            class="c7n-form-item-children"
           >
-            <div
-              class="c7n-input-content"
+            <button
+              class="c7n-btn c7n-btn-primary c7n-btn-flat"
+              type="submit"
             >
+              <span>
+                Submit
+              </span>
               <div
-                class="c7n-input-rendered-wrapper"
-              >
-                <div
-                  class="c7n-input-rendered"
-                >
-                  <input
-                    class="c7n-input"
-                    data-__field="[object Object]"
-                    data-__meta="[object Object]"
-                    id="username"
-                    type="text"
-                    value=""
-                  />
-                  <div
-                    class="c7n-input-label-wrapper"
-                  >
-                    <div
-                      class="c7n-input-label"
-                    >
-                      Please input your name
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </span>
-        </span>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper"
-    >
-      <div
-        class="c7n-form-item-control"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <span
-            class="c7n-input-wrapper c7n-input-has-border"
-          >
-            <div
-              class="c7n-input-content"
-            >
-              <div
-                class="c7n-input-rendered-wrapper"
-              >
-                <div
-                  class="c7n-input-rendered"
-                >
-                  <input
-                    class="c7n-input"
-                    data-__field="[object Object]"
-                    data-__meta="[object Object]"
-                    id="nickname"
-                    type="text"
-                    value=""
-                  />
-                  <div
-                    class="c7n-input-label-wrapper"
-                  >
-                    <div
-                      class="c7n-input-label"
-                    >
-                      Please input your nickname
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </span>
-        </span>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper"
-    >
-      <div
-        class="c7n-form-item-control"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <label
-            class="c7n-checkbox-wrapper"
-          >
-            <span
-              class="c7n-checkbox"
-            >
-              <input
-                class="c7n-checkbox-input"
-                type="checkbox"
-                value="false"
+                class="c7n-ripple-wrapper"
               />
-              <span
-                class="c7n-checkbox-inner"
-              />
-            </span>
-            <span>
-              Nickname is required
-            </span>
-          </label>
-        </span>
+            </button>
+          </span>
+        </div>
       </div>
     </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper"
-    >
-      <div
-        class="c7n-form-item-control"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <button
-            class="c7n-btn c7n-btn-primary c7n-btn-flat"
-            type="button"
-          >
-            <span>
-              Check
-            </span>
-            <div
-              class="c7n-ripple-wrapper"
-            />
-          </button>
-        </span>
-      </div>
-    </div>
-  </div>
-</div>
+  </form>
+</DocumentFragment>
 `;
 
-exports[`renders ./components/form/demo/form-in-modal.md correctly 1`] = `
-<div>
-  <button
-    class="c7n-btn c7n-btn-primary c7n-btn-flat"
-    type="button"
-  >
-    <span>
-      New Collection
-    </span>
-    <div
-      class="c7n-ripple-wrapper"
-    />
-  </button>
-</div>
-`;
-
-exports[`renders ./components/form/demo/global-state.md correctly 1`] = `
-<div>
+exports[`renders ./components/form/demo/customized-form-controls.md correctly 1`] = `
+<DocumentFragment>
   <form
     class="c7n-form c7n-form-inline"
   >
@@ -1095,7 +531,7 @@ exports[`renders ./components/form/demo/global-state.md correctly 1`] = `
       class="c7n-form-item"
     >
       <div
-        class="c7n-form-item-control-wrapper is-required"
+        class="c7n-form-item-control-wrapper"
       >
         <div
           class="c7n-form-item-control has-success"
@@ -1103,26 +539,50 @@ exports[`renders ./components/form/demo/global-state.md correctly 1`] = `
           <span
             class="c7n-form-item-children"
           >
-            <span
-              class="c7n-input-wrapper c7n-input-has-value c7n-input-has-border"
-            >
+            <span>
+              <span
+                class="c7n-input-has-border c7n-input-wrapper"
+                style="width:65%;margin-right:3%;line-height:1.7"
+              >
+                <input
+                  class="c7n-input"
+                  type="text"
+                  value="0"
+                />
+              </span>
               <div
-                class="c7n-input-content"
+                class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
+                style="width:32%"
               >
                 <div
-                  class="c7n-input-rendered-wrapper"
+                  aria-autocomplete="list"
+                  aria-expanded="false"
+                  aria-haspopup="true"
+                  class="c7n-select-selection
+            c7n-select-selection--single"
+                  role="combobox"
+                  tabindex="0"
                 >
                   <div
-                    class="c7n-input-rendered"
+                    class="c7n-select-selection__rendered"
                   >
-                    <input
-                      class="c7n-input"
-                      data-__field="[object Object]"
-                      data-__meta="[object Object]"
-                      id="username"
-                      type="text"
-                      value="benjycui"
-                    />
+                    <div
+                      class="c7n-select-selection-selected-value"
+                      style="display:block;opacity:1"
+                      title="RMB"
+                    >
+                      RMB
+                    </div>
+                    <span
+                      class="c7n-select-arrow"
+                      style="user-select:none;-webkit-user-select:none"
+                      unselectable="on"
+                    >
+                      <i
+                        class="icon icon-arrow_drop_down"
+                      />
+                      <b />
+                    </span>
                   </div>
                 </div>
               </div>
@@ -1131,169 +591,39 @@ exports[`renders ./components/form/demo/global-state.md correctly 1`] = `
         </div>
       </div>
     </div>
+    <div
+      class="c7n-form-item"
+    >
+      <div
+        class="c7n-form-item-control-wrapper"
+      >
+        <div
+          class="c7n-form-item-control"
+        >
+          <span
+            class="c7n-form-item-children"
+          >
+            <button
+              class="c7n-btn c7n-btn-primary c7n-btn-flat"
+              type="submit"
+            >
+              <span>
+                Submit
+              </span>
+              <div
+                class="c7n-ripple-wrapper"
+              />
+            </button>
+          </span>
+        </div>
+      </div>
+    </div>
   </form>
-  <pre
-    class="language-bash"
-  >
-    {
-  "username": {
-    "value": "benjycui"
-  }
-}
-  </pre>
-</div>
+</DocumentFragment>
 `;
 
-exports[`renders ./components/form/demo/horizontal-login.md correctly 1`] = `
-<form
-  class="c7n-form c7n-form-inline"
->
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper is-required"
-    >
-      <div
-        class="c7n-form-item-control"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <span
-            class="c7n-input-wrapper c7n-input-has-prefix c7n-input-has-border"
-          >
-            <div
-              class="c7n-input-content"
-            >
-              <div
-                class="c7n-input-rendered-wrapper"
-              >
-                <span
-                  class="c7n-input-prefix"
-                >
-                  <i
-                    class="icon icon-person_outline"
-                    style="color:rgba(0,0,0,.25)"
-                  />
-                </span>
-                <div
-                  class="c7n-input-rendered"
-                >
-                  <input
-                    class="c7n-input"
-                    data-__field="[object Object]"
-                    data-__meta="[object Object]"
-                    id="userName"
-                    type="text"
-                    value=""
-                  />
-                  <div
-                    class="c7n-input-label-wrapper"
-                  >
-                    <div
-                      class="c7n-input-label"
-                    >
-                      Username
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </span>
-        </span>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper is-required"
-    >
-      <div
-        class="c7n-form-item-control"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <span
-            class="c7n-input-wrapper c7n-input-has-prefix c7n-input-has-border"
-          >
-            <div
-              class="c7n-input-content"
-            >
-              <div
-                class="c7n-input-rendered-wrapper"
-              >
-                <span
-                  class="c7n-input-prefix"
-                >
-                  <i
-                    class="icon icon-lock_outline"
-                    style="color:rgba(0,0,0,.25)"
-                  />
-                </span>
-                <div
-                  class="c7n-input-rendered"
-                >
-                  <input
-                    class="c7n-input"
-                    data-__field="[object Object]"
-                    data-__meta="[object Object]"
-                    id="password"
-                    type="password"
-                    value=""
-                  />
-                  <div
-                    class="c7n-input-label-wrapper"
-                  >
-                    <div
-                      class="c7n-input-label"
-                    >
-                      Password
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </span>
-        </span>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper"
-    >
-      <div
-        class="c7n-form-item-control"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <button
-            class="c7n-btn c7n-btn-primary c7n-btn-flat"
-            type="submit"
-          >
-            <span>
-              Log in
-            </span>
-            <div
-              class="c7n-ripple-wrapper"
-            />
-          </button>
-        </span>
-      </div>
-    </div>
-  </div>
-</form>
-`;
-
-exports[`renders ./components/form/demo/layout.md correctly 1`] = `
-<div>
+exports[`renders ./components/form/demo/dynamic-form-item.md correctly 1`] = `
+<DocumentFragment>
   <form
     class="c7n-form c7n-form-horizontal"
   >
@@ -1309,11 +639,379 @@ exports[`renders ./components/form/demo/layout.md correctly 1`] = `
           <span
             class="c7n-form-item-children"
           >
-            <div
-              class="c7n-radio-group-wrapper"
+            <button
+              class="c7n-btn c7n-btn-dashed c7n-btn-flat"
+              style="width:60%"
+              type="button"
+            >
+              <i
+                class="icon icon-plus"
+              />
+              <span>
+                 Add field
+              </span>
+              <div
+                class="c7n-ripple-wrapper"
+              />
+            </button>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-form-item"
+    >
+      <div
+        class="c7n-form-item-control-wrapper"
+      >
+        <div
+          class="c7n-form-item-control"
+        >
+          <span
+            class="c7n-form-item-children"
+          >
+            <button
+              class="c7n-btn c7n-btn-primary c7n-btn-flat"
+              type="submit"
+            >
+              <span>
+                Submit
+              </span>
+              <div
+                class="c7n-ripple-wrapper"
+              />
+            </button>
+          </span>
+        </div>
+      </div>
+    </div>
+  </form>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/form/demo/dynamic-rule.md correctly 1`] = `
+<DocumentFragment>
+  <div>
+    <div
+      class="c7n-form-item"
+    >
+      <div
+        class="c7n-form-item-control-wrapper is-required"
+      >
+        <div
+          class="c7n-form-item-control c7n-form-item-required"
+        >
+          <span
+            class="c7n-form-item-children"
+          >
+            <span
+              class="c7n-input-has-border c7n-input-wrapper"
+            >
+              <input
+                class="c7n-input"
+                data-__field="[object Object]"
+                data-__meta="[object Object]"
+                id="username"
+                placeholder="Please input your name"
+                type="text"
+                value=""
+              />
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-form-item"
+    >
+      <div
+        class="c7n-form-item-control-wrapper"
+      >
+        <div
+          class="c7n-form-item-control"
+        >
+          <span
+            class="c7n-form-item-children"
+          >
+            <span
+              class="c7n-input-has-border c7n-input-wrapper"
+            >
+              <input
+                class="c7n-input"
+                data-__field="[object Object]"
+                data-__meta="[object Object]"
+                id="nickname"
+                placeholder="Please input your nickname"
+                type="text"
+                value=""
+              />
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-form-item"
+    >
+      <div
+        class="c7n-form-item-control-wrapper"
+      >
+        <div
+          class="c7n-form-item-control"
+        >
+          <span
+            class="c7n-form-item-children"
+          >
+            <label
+              class="c7n-checkbox-wrapper"
+            >
+              <span
+                class="c7n-checkbox"
+              >
+                <input
+                  class="c7n-checkbox-input"
+                  type="checkbox"
+                  value="false"
+                />
+                <span
+                  class="c7n-checkbox-inner"
+                />
+              </span>
+              <span>
+                Nickname is required
+              </span>
+            </label>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-form-item"
+    >
+      <div
+        class="c7n-form-item-control-wrapper"
+      >
+        <div
+          class="c7n-form-item-control"
+        >
+          <span
+            class="c7n-form-item-children"
+          >
+            <button
+              class="c7n-btn c7n-btn-primary c7n-btn-flat"
+              type="button"
+            >
+              <span>
+                Check
+              </span>
+              <div
+                class="c7n-ripple-wrapper"
+              />
+            </button>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/form/demo/form-in-modal.md correctly 1`] = `
+<DocumentFragment>
+  <div>
+    <button
+      class="c7n-btn c7n-btn-primary c7n-btn-flat"
+      type="button"
+    >
+      <span>
+        New Collection
+      </span>
+      <div
+        class="c7n-ripple-wrapper"
+      />
+    </button>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/form/demo/global-state.md correctly 1`] = `
+<DocumentFragment>
+  <div>
+    <form
+      class="c7n-form c7n-form-inline"
+    >
+      <div
+        class="c7n-form-item"
+      >
+        <div
+          class="c7n-form-item-control-wrapper is-required"
+        >
+          <div
+            class="c7n-form-item-control has-success c7n-form-item-required"
+          >
+            <span
+              class="c7n-form-item-children"
+            >
+              <span
+                class="c7n-input-has-border c7n-input-wrapper c7n-input-has-value"
+              >
+                <input
+                  class="c7n-input"
+                  data-__field="[object Object]"
+                  data-__meta="[object Object]"
+                  id="username"
+                  type="text"
+                  value="benjycui"
+                />
+              </span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </form>
+    <pre
+      class="language-bash"
+    >
+      {
+  "username": {
+    "value": "benjycui"
+  }
+}
+    </pre>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/form/demo/horizontal-login.md correctly 1`] = `
+<DocumentFragment>
+  <form
+    class="c7n-form c7n-form-inline"
+  >
+    <div
+      class="c7n-form-item"
+    >
+      <div
+        class="c7n-form-item-control-wrapper is-required"
+      >
+        <div
+          class="c7n-form-item-control c7n-form-item-required"
+        >
+          <span
+            class="c7n-form-item-children"
+          >
+            <span
+              class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-prefix"
+            >
+              <span
+                class="c7n-input-prefix"
+              >
+                <i
+                  class="icon icon-person_outline"
+                  style="color:rgba(0,0,0,.25)"
+                />
+              </span>
+              <input
+                class="c7n-input"
+                data-__field="[object Object]"
+                data-__meta="[object Object]"
+                id="userName"
+                placeholder="Username"
+                type="text"
+                value=""
+              />
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-form-item"
+    >
+      <div
+        class="c7n-form-item-control-wrapper is-required"
+      >
+        <div
+          class="c7n-form-item-control c7n-form-item-required"
+        >
+          <span
+            class="c7n-form-item-children"
+          >
+            <span
+              class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-prefix"
+            >
+              <span
+                class="c7n-input-prefix"
+              >
+                <i
+                  class="icon icon-lock_outline"
+                  style="color:rgba(0,0,0,.25)"
+                />
+              </span>
+              <input
+                class="c7n-input"
+                data-__field="[object Object]"
+                data-__meta="[object Object]"
+                id="password"
+                placeholder="Password"
+                type="password"
+                value=""
+              />
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-form-item"
+    >
+      <div
+        class="c7n-form-item-control-wrapper"
+      >
+        <div
+          class="c7n-form-item-control"
+        >
+          <span
+            class="c7n-form-item-children"
+          >
+            <button
+              class="c7n-btn c7n-btn-primary c7n-btn-flat"
+              type="submit"
+            >
+              <span>
+                Log in
+              </span>
+              <div
+                class="c7n-ripple-wrapper"
+              />
+            </button>
+          </span>
+        </div>
+      </div>
+    </div>
+  </form>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/form/demo/layout.md correctly 1`] = `
+<DocumentFragment>
+  <div>
+    <form
+      class="c7n-form c7n-form-horizontal"
+    >
+      <div
+        class="c7n-form-item"
+      >
+        <div
+          class="c7n-form-item-control-wrapper"
+        >
+          <div
+            class="c7n-form-item-control"
+          >
+            <span
+              class="c7n-form-item-children"
             >
               <div
-                class="c7n-radio-group"
+                class="c7n-radio-group c7n-radio-group-outline"
               >
                 <label
                   class="c7n-radio-button-wrapper c7n-radio-button-wrapper-checked"
@@ -1374,7 +1072,132 @@ exports[`renders ./components/form/demo/layout.md correctly 1`] = `
                   </span>
                 </label>
               </div>
-            </div>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div
+        class="c7n-form-item"
+      >
+        <div
+          class="c7n-form-item-control-wrapper"
+        >
+          <div
+            class="c7n-form-item-control"
+          >
+            <span
+              class="c7n-form-item-children"
+            >
+              <span
+                class="c7n-input-has-border c7n-input-wrapper"
+              >
+                <input
+                  class="c7n-input"
+                  placeholder="input placeholder"
+                  type="text"
+                  value=""
+                />
+              </span>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div
+        class="c7n-form-item"
+      >
+        <div
+          class="c7n-form-item-control-wrapper"
+        >
+          <div
+            class="c7n-form-item-control"
+          >
+            <span
+              class="c7n-form-item-children"
+            >
+              <span
+                class="c7n-input-has-border c7n-input-wrapper"
+              >
+                <input
+                  class="c7n-input"
+                  placeholder="input placeholder"
+                  type="text"
+                  value=""
+                />
+              </span>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div
+        class="c7n-form-item"
+      >
+        <div
+          class="c7n-form-item-control-wrapper"
+        >
+          <div
+            class="c7n-form-item-control"
+          >
+            <span
+              class="c7n-form-item-children"
+            >
+              <button
+                class="c7n-btn c7n-btn-primary c7n-btn-flat"
+                type="button"
+              >
+                <span>
+                  Submit
+                </span>
+                <div
+                  class="c7n-ripple-wrapper"
+                />
+              </button>
+            </span>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/form/demo/normal-login.md correctly 1`] = `
+<DocumentFragment>
+  <form
+    class="c7n-form c7n-form-horizontal login-form"
+  >
+    <div
+      class="c7n-form-item"
+    >
+      <div
+        class="c7n-form-item-control-wrapper is-required"
+      >
+        <div
+          class="c7n-form-item-control c7n-form-item-required"
+        >
+          <span
+            class="c7n-form-item-children"
+          >
+            <span
+              class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-prefix"
+            >
+              <span
+                class="c7n-input-prefix"
+              >
+                <i
+                  class="icon icon-person_outline"
+                  style="color:rgba(0,0,0,.25)"
+                />
+              </span>
+              <input
+                class="c7n-input"
+                data-__field="[object Object]"
+                data-__meta="[object Object]"
+                id="userName"
+                placeholder="Username"
+                type="text"
+                value=""
+              />
+            </span>
           </span>
         </div>
       </div>
@@ -1383,43 +1206,34 @@ exports[`renders ./components/form/demo/layout.md correctly 1`] = `
       class="c7n-form-item"
     >
       <div
-        class="c7n-form-item-control-wrapper"
+        class="c7n-form-item-control-wrapper is-required"
       >
         <div
-          class="c7n-form-item-control"
+          class="c7n-form-item-control c7n-form-item-required"
         >
           <span
             class="c7n-form-item-children"
           >
             <span
-              class="c7n-input-wrapper c7n-input-has-border"
+              class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-prefix"
             >
-              <div
-                class="c7n-input-content"
+              <span
+                class="c7n-input-prefix"
               >
-                <div
-                  class="c7n-input-rendered-wrapper"
-                >
-                  <div
-                    class="c7n-input-rendered"
-                  >
-                    <input
-                      class="c7n-input"
-                      type="text"
-                      value=""
-                    />
-                    <div
-                      class="c7n-input-label-wrapper"
-                    >
-                      <div
-                        class="c7n-input-label"
-                      >
-                        input placeholder
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+                <i
+                  class="icon icon-lock_outline"
+                  style="color:rgba(0,0,0,.25)"
+                />
+              </span>
+              <input
+                class="c7n-input"
+                data-__field="[object Object]"
+                data-__meta="[object Object]"
+                id="password"
+                placeholder="Password"
+                type="password"
+                value=""
+              />
             </span>
           </span>
         </div>
@@ -1432,443 +1246,223 @@ exports[`renders ./components/form/demo/layout.md correctly 1`] = `
         class="c7n-form-item-control-wrapper"
       >
         <div
-          class="c7n-form-item-control"
+          class="c7n-form-item-control has-success"
         >
           <span
             class="c7n-form-item-children"
           >
-            <span
-              class="c7n-input-wrapper c7n-input-has-border"
+            <label
+              class="c7n-checkbox-wrapper"
             >
-              <div
-                class="c7n-input-content"
+              <span
+                class="c7n-checkbox c7n-checkbox-checked"
               >
-                <div
-                  class="c7n-input-rendered-wrapper"
-                >
-                  <div
-                    class="c7n-input-rendered"
-                  >
-                    <input
-                      class="c7n-input"
-                      type="text"
-                      value=""
-                    />
-                    <div
-                      class="c7n-input-label-wrapper"
-                    >
-                      <div
-                        class="c7n-input-label"
-                      >
-                        input placeholder
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </span>
-          </span>
-        </div>
-      </div>
-    </div>
-    <div
-      class="c7n-form-item"
-    >
-      <div
-        class="c7n-form-item-control-wrapper"
-      >
-        <div
-          class="c7n-form-item-control"
-        >
-          <span
-            class="c7n-form-item-children"
-          >
+                <input
+                  checked=""
+                  class="c7n-checkbox-input"
+                  data-__field="[object Object]"
+                  data-__meta="[object Object]"
+                  id="remember"
+                  type="checkbox"
+                />
+                <span
+                  class="c7n-checkbox-inner"
+                />
+              </span>
+              <span>
+                Remember me
+              </span>
+            </label>
+            <a
+              class="login-form-forgot"
+              href=""
+            >
+              Forgot password
+            </a>
             <button
-              class="c7n-btn c7n-btn-primary c7n-btn-flat"
-              type="button"
+              class="c7n-btn login-form-button c7n-btn-primary c7n-btn-raised"
+              type="submit"
             >
               <span>
-                Submit
+                Log in
               </span>
               <div
                 class="c7n-ripple-wrapper"
               />
             </button>
+            Or 
+            <a
+              href=""
+            >
+              register now!
+            </a>
           </span>
         </div>
       </div>
     </div>
   </form>
-</div>
-`;
-
-exports[`renders ./components/form/demo/normal-login.md correctly 1`] = `
-<form
-  class="c7n-form c7n-form-horizontal login-form"
->
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper is-required"
-    >
-      <div
-        class="c7n-form-item-control"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <span
-            class="c7n-input-wrapper c7n-input-has-prefix c7n-input-has-border"
-          >
-            <div
-              class="c7n-input-content"
-            >
-              <div
-                class="c7n-input-rendered-wrapper"
-              >
-                <span
-                  class="c7n-input-prefix"
-                >
-                  <i
-                    class="icon icon-person_outline"
-                    style="color:rgba(0,0,0,.25)"
-                  />
-                </span>
-                <div
-                  class="c7n-input-rendered"
-                >
-                  <input
-                    class="c7n-input"
-                    data-__field="[object Object]"
-                    data-__meta="[object Object]"
-                    id="userName"
-                    type="text"
-                    value=""
-                  />
-                  <div
-                    class="c7n-input-label-wrapper"
-                  >
-                    <div
-                      class="c7n-input-label"
-                    >
-                      Username
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </span>
-        </span>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper is-required"
-    >
-      <div
-        class="c7n-form-item-control"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <span
-            class="c7n-input-wrapper c7n-input-has-prefix c7n-input-has-border"
-          >
-            <div
-              class="c7n-input-content"
-            >
-              <div
-                class="c7n-input-rendered-wrapper"
-              >
-                <span
-                  class="c7n-input-prefix"
-                >
-                  <i
-                    class="icon icon-lock_outline"
-                    style="color:rgba(0,0,0,.25)"
-                  />
-                </span>
-                <div
-                  class="c7n-input-rendered"
-                >
-                  <input
-                    class="c7n-input"
-                    data-__field="[object Object]"
-                    data-__meta="[object Object]"
-                    id="password"
-                    type="password"
-                    value=""
-                  />
-                  <div
-                    class="c7n-input-label-wrapper"
-                  >
-                    <div
-                      class="c7n-input-label"
-                    >
-                      Password
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </span>
-        </span>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper"
-    >
-      <div
-        class="c7n-form-item-control has-success"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <label
-            class="c7n-checkbox-wrapper"
-          >
-            <span
-              class="c7n-checkbox c7n-checkbox-checked"
-            >
-              <input
-                checked=""
-                class="c7n-checkbox-input"
-                data-__field="[object Object]"
-                data-__meta="[object Object]"
-                id="remember"
-                type="checkbox"
-              />
-              <span
-                class="c7n-checkbox-inner"
-              />
-            </span>
-            <span>
-              Remember me
-            </span>
-          </label>
-          <a
-            class="login-form-forgot"
-            href=""
-          >
-            Forgot password
-          </a>
-          <button
-            class="c7n-btn login-form-button c7n-btn-primary c7n-btn-raised"
-            type="submit"
-          >
-            <span>
-              Log in
-            </span>
-            <div
-              class="c7n-ripple-wrapper"
-            />
-          </button>
-          Or 
-          <a
-            href=""
-          >
-            register now!
-          </a>
-        </span>
-      </div>
-    </div>
-  </div>
-</form>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/form/demo/register.md correctly 1`] = `
-<form
-  class="c7n-form c7n-form-horizontal"
->
-  <div
-    class="c7n-form-item"
+<DocumentFragment>
+  <form
+    class="c7n-form c7n-form-horizontal"
   >
     <div
-      class="c7n-form-item-control-wrapper is-required"
+      class="c7n-form-item"
     >
       <div
-        class="c7n-form-item-control"
+        class="c7n-form-item-control-wrapper is-required"
       >
-        <span
-          class="c7n-form-item-children"
+        <div
+          class="c7n-form-item-control c7n-form-item-required"
         >
           <span
-            class="c7n-input-wrapper c7n-input-has-label c7n-input-has-border"
+            class="c7n-form-item-children"
           >
-            <div
-              class="c7n-input-content"
+            <span
+              class="c7n-input-has-border c7n-input-wrapper c7n-input-has-label"
             >
               <div
-                class="c7n-input-rendered-wrapper"
+                class="c7n-input-rendered"
               >
+                <input
+                  class="c7n-input"
+                  data-__field="[object Object]"
+                  data-__meta="[object Object]"
+                  id="email"
+                  type="text"
+                  value=""
+                />
                 <div
-                  class="c7n-input-rendered"
+                  class="c7n-input-label-wrapper"
                 >
-                  <input
-                    class="c7n-input"
-                    data-__field="[object Object]"
-                    data-__meta="[object Object]"
-                    id="email"
-                    type="text"
-                    value=""
-                  />
                   <div
-                    class="c7n-input-label-wrapper"
+                    class="c7n-input-label"
                   >
-                    <div
-                      class="c7n-input-label"
-                    >
-                      email
-                    </div>
+                    email
                   </div>
                 </div>
               </div>
-            </div>
+            </span>
           </span>
-        </span>
+        </div>
       </div>
     </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
     <div
-      class="c7n-form-item-control-wrapper is-required"
+      class="c7n-form-item"
     >
       <div
-        class="c7n-form-item-control"
+        class="c7n-form-item-control-wrapper is-required"
       >
-        <span
-          class="c7n-form-item-children"
+        <div
+          class="c7n-form-item-control c7n-form-item-required"
         >
           <span
-            class="c7n-input-wrapper c7n-input-has-label c7n-input-has-border"
+            class="c7n-form-item-children"
           >
-            <div
-              class="c7n-input-content"
+            <span
+              class="c7n-input-has-border c7n-input-wrapper c7n-input-has-label"
             >
               <div
-                class="c7n-input-rendered-wrapper"
+                class="c7n-input-rendered"
               >
+                <input
+                  class="c7n-input c7n-input-has-eye"
+                  data-__field="[object Object]"
+                  data-__meta="[object Object]"
+                  id="password"
+                  type="password"
+                  value=""
+                />
                 <div
-                  class="c7n-input-rendered"
+                  class="c7n-input-label-wrapper"
                 >
-                  <input
-                    class="c7n-input"
-                    data-__field="[object Object]"
-                    data-__meta="[object Object]"
-                    id="password"
-                    type="password"
-                    value=""
-                  />
                   <div
-                    class="c7n-input-label-wrapper"
+                    class="c7n-input-label"
                   >
-                    <div
-                      class="c7n-input-label"
-                    >
-                      password
-                    </div>
+                    password
                   </div>
-                  <span
-                    class="c7n-input-icon"
-                  >
-                    <i
-                      class="icon icon-visibility_off c7n-input-icon-copy"
-                    />
-                  </span>
                 </div>
+                <span
+                  class="c7n-input-icon c7n-input-icon-eye"
+                >
+                  <i
+                    class="icon icon-visibility_off c7n-input-icon-copy"
+                  />
+                </span>
               </div>
-            </div>
+            </span>
           </span>
-        </span>
+        </div>
       </div>
     </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
     <div
-      class="c7n-form-item-control-wrapper is-required"
+      class="c7n-form-item"
     >
       <div
-        class="c7n-form-item-control"
+        class="c7n-form-item-control-wrapper is-required"
       >
-        <span
-          class="c7n-form-item-children"
+        <div
+          class="c7n-form-item-control c7n-form-item-required"
         >
           <span
-            class="c7n-input-wrapper c7n-input-has-label c7n-input-has-border"
+            class="c7n-form-item-children"
           >
-            <div
-              class="c7n-input-content"
+            <span
+              class="c7n-input-has-border c7n-input-wrapper c7n-input-has-label"
             >
               <div
-                class="c7n-input-rendered-wrapper"
+                class="c7n-input-rendered"
               >
+                <input
+                  class="c7n-input c7n-input-has-eye"
+                  data-__field="[object Object]"
+                  data-__meta="[object Object]"
+                  id="confirm"
+                  type="password"
+                  value=""
+                />
                 <div
-                  class="c7n-input-rendered"
+                  class="c7n-input-label-wrapper"
                 >
-                  <input
-                    class="c7n-input"
-                    data-__field="[object Object]"
-                    data-__meta="[object Object]"
-                    id="confirm"
-                    type="password"
-                    value=""
-                  />
                   <div
-                    class="c7n-input-label-wrapper"
+                    class="c7n-input-label"
                   >
-                    <div
-                      class="c7n-input-label"
-                    >
-                      password
-                    </div>
+                    password
                   </div>
-                  <span
-                    class="c7n-input-icon"
-                  >
-                    <i
-                      class="icon icon-visibility_off c7n-input-icon-copy"
-                    />
-                  </span>
                 </div>
+                <span
+                  class="c7n-input-icon c7n-input-icon-eye"
+                >
+                  <i
+                    class="icon icon-visibility_off c7n-input-icon-copy"
+                  />
+                </span>
               </div>
-            </div>
+            </span>
           </span>
-        </span>
+        </div>
       </div>
     </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
     <div
-      class="c7n-form-item-control-wrapper is-required"
+      class="c7n-form-item"
     >
       <div
-        class="c7n-form-item-control"
+        class="c7n-form-item-control-wrapper is-required"
       >
-        <span
-          class="c7n-form-item-children"
+        <div
+          class="c7n-form-item-control c7n-form-item-required"
         >
           <span
-            class="c7n-input-wrapper c7n-input-has-label c7n-input-has-border"
+            class="c7n-form-item-children"
           >
-            <div
-              class="c7n-input-content"
+            <span
+              class="c7n-input-wrapper c7n-input-has-label"
             >
-              <div
-                class="c7n-input-rendered-wrapper"
+              <span
+                class="c7n-input-has-border"
               >
                 <div
                   class="c7n-input-rendered"
@@ -1892,51 +1486,53 @@ exports[`renders ./components/form/demo/register.md correctly 1`] = `
                     </div>
                   </div>
                 </div>
-              </div>
+              </span>
               <div
                 class="c7n-input-length-info"
               >
                 0/20
               </div>
-            </div>
+            </span>
           </span>
-        </span>
+        </div>
       </div>
     </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
     <div
-      class="c7n-form-item-control-wrapper is-required"
+      class="c7n-form-item"
     >
       <div
-        class="c7n-form-item-control has-success"
+        class="c7n-form-item-control-wrapper is-required"
       >
-        <span
-          class="c7n-form-item-children"
+        <div
+          class="c7n-form-item-control has-success c7n-form-item-required"
         >
-          <div
-            class="c7n-input-number"
+          <span
+            class="c7n-form-item-children"
           >
-            <span
-              class="c7n-input-wrapper c7n-input-has-value c7n-input-has-label c7n-input-has-suffix c7n-input-has-border"
+            <div
+              class="c7n-input-number"
             >
               <div
-                class="c7n-input-content"
+                class="c7n-input-number-input-wrap"
               >
-                <div
-                  class="c7n-input-rendered-wrapper"
+                <span
+                  class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-value c7n-input-has-label c7n-input-has-suffix"
                 >
                   <div
                     class="c7n-input-rendered"
                   >
                     <input
+                      aria-valuemax="100"
+                      aria-valuemin="1"
+                      aria-valuenow="20"
                       autocomplete="off"
-                      class="c7n-input"
+                      class="c7n-input c7n-input-number-input"
+                      data-__field="[object Object]"
+                      data-__meta="[object Object]"
                       id="age"
                       max="100"
                       min="1"
+                      role="spinbutton"
                       step="1"
                       type="text"
                       value="20"
@@ -1983,899 +1579,792 @@ exports[`renders ./components/form/demo/register.md correctly 1`] = `
                       </span>
                     </div>
                   </span>
-                </div>
+                </span>
               </div>
-            </span>
-          </div>
-        </span>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper is-required"
-    >
-      <div
-        class="c7n-form-item-control has-success"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <span
-            class="c7n-cascader-picker c7n-input-has-value"
-            tabindex="0"
-          >
-            <span
-              class="c7n-cascader-picker-label"
-            >
-              Zhejiang / Hangzhou / West Lake
-            </span>
-            <span
-              class="c7n-input-wrapper c7n-input-has-border"
-            >
-              <div
-                class="c7n-input-content"
-              >
-                <div
-                  class="c7n-input-rendered-wrapper"
-                >
-                  <div
-                    class="c7n-input-rendered"
-                  >
-                    <input
-                      autocomplete="off"
-                      class="c7n-input c7n-cascader-input "
-                      data-__field="[object Object]"
-                      data-__meta="[object Object]"
-                      id="residence"
-                      readonly=""
-                      type="text"
-                      value=""
-                    />
-                  </div>
-                </div>
-              </div>
-            </span>
-            <i
-              class="icon icon-close c7n-cascader-picker-clear"
-            />
-            <i
-              class="icon icon-arrow_drop_down c7n-cascader-picker-arrow"
-            />
+            </div>
           </span>
-        </span>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper is-required"
-    >
-      <div
-        class="c7n-form-item-control"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <div
-            class="c7n-select-show-search c7n-select-auto-complete c7n-select c7n-select-has-label c7n-select-combobox c7n-select-enabled c7n-select-has-border"
-          >
-            <div
-              aria-autocomplete="list"
-              aria-expanded="false"
-              aria-haspopup="true"
-              class="c7n-select-selection
-            c7n-select-selection--single"
-              role="combobox"
-            >
-              <div
-                class="c7n-select-selection__rendered"
-              >
-                <div
-                  class="c7n-select-search c7n-select-search--inline"
-                  style="display:inline-block"
-                >
-                  <div
-                    class="c7n-select-search__field__wrap"
-                  >
-                    <span
-                      class="c7n-input-wrapper"
-                    >
-                      <div
-                        class="c7n-input-content"
-                      >
-                        <div
-                          class="c7n-input-rendered-wrapper"
-                        >
-                          <div
-                            class="c7n-input-rendered"
-                          >
-                            <input
-                              class="c7n-input c7n-select-search__field"
-                              type="text"
-                              value=""
-                            />
-                          </div>
-                        </div>
-                      </div>
-                    </span>
-                    <span
-                      class="c7n-select-search__field__mirror"
-                    >
-                       
-                    </span>
-                  </div>
-                </div>
-                <span
-                  class="c7n-select-arrow"
-                  style="user-select:none;-webkit-user-select:none"
-                  unselectable="unselectable"
-                >
-                  <i
-                    class="icon icon-arrow_drop_down"
-                  />
-                  <b />
-                </span>
-              </div>
-              <div
-                class="c7n-select-label-wrapper"
-              >
-                <div
-                  class="c7n-select-label"
-                >
-                  website
-                </div>
-              </div>
-            </div>
-          </div>
-        </span>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper is-required"
-    >
-      <div
-        class="c7n-form-item-control"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <div
-            class="c7n-row"
-            style="margin-left:-4px;margin-right:-4px"
-          >
-            <div
-              class="c7n-col-12"
-              style="padding-left:4px;padding-right:4px"
-            >
-              <span
-                class="c7n-input-wrapper c7n-input-has-label c7n-input-has-border"
-              >
-                <div
-                  class="c7n-input-content"
-                >
-                  <div
-                    class="c7n-input-rendered-wrapper"
-                  >
-                    <div
-                      class="c7n-input-rendered"
-                    >
-                      <input
-                        class="c7n-input"
-                        data-__field="[object Object]"
-                        data-__meta="[object Object]"
-                        id="captcha"
-                        type="text"
-                        value=""
-                      />
-                      <div
-                        class="c7n-input-label-wrapper"
-                      >
-                        <div
-                          class="c7n-input-label"
-                        >
-                          Captcha
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </span>
-            </div>
-            <div
-              class="c7n-col-12"
-              style="padding-left:4px;padding-right:4px"
-            >
-              <button
-                class="c7n-btn c7n-btn-raised"
-                type="button"
-              >
-                <span>
-                  Get captcha
-                </span>
-                <div
-                  class="c7n-ripple-wrapper"
-                />
-              </button>
-            </div>
-          </div>
-        </span>
-        <div
-          class="c7n-form-extra"
-        >
-          We must make sure that your are a human.
         </div>
       </div>
     </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
     <div
-      class="c7n-form-item-control-wrapper"
+      class="c7n-form-item"
     >
       <div
-        class="c7n-form-item-control"
+        class="c7n-form-item-control-wrapper is-required"
       >
-        <span
-          class="c7n-form-item-children"
+        <div
+          class="c7n-form-item-control has-success c7n-form-item-required"
         >
-          <label
-            class="c7n-checkbox-wrapper"
+          <span
+            class="c7n-form-item-children"
           >
             <span
-              class="c7n-checkbox"
+              class="c7n-cascader-picker c7n-input-has-value"
+              tabindex="0"
             >
-              <input
-                class="c7n-checkbox-input"
-                data-__field="[object Object]"
-                data-__meta="[object Object]"
-                id="agreement"
-                type="checkbox"
-              />
               <span
-                class="c7n-checkbox-inner"
+                class="c7n-cascader-picker-label"
+              >
+                Zhejiang / Hangzhou / West Lake
+              </span>
+              <span
+                class="c7n-input-has-border c7n-input-wrapper"
+              >
+                <input
+                  autocomplete="off"
+                  class="c7n-input c7n-cascader-input"
+                  data-__field="[object Object]"
+                  data-__meta="[object Object]"
+                  id="residence"
+                  readonly=""
+                  type="text"
+                  value=""
+                />
+              </span>
+              <i
+                class="icon icon-close c7n-cascader-picker-clear"
+              />
+              <i
+                class="icon icon-arrow_drop_down c7n-cascader-picker-arrow"
               />
             </span>
-            <span>
-              I have read the 
-              <a
-                href=""
-              >
-                agreement
-              </a>
-            </span>
-          </label>
-        </span>
+          </span>
+        </div>
       </div>
     </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
     <div
-      class="c7n-form-item-control-wrapper"
+      class="c7n-form-item"
     >
       <div
-        class="c7n-form-item-control"
+        class="c7n-form-item-control-wrapper is-required"
       >
-        <span
-          class="c7n-form-item-children"
+        <div
+          class="c7n-form-item-control c7n-form-item-required"
         >
-          <button
-            class="c7n-btn c7n-btn-primary c7n-btn-raised"
-            type="submit"
+          <span
+            class="c7n-form-item-children"
           >
-            <span>
-              Register
-            </span>
             <div
-              class="c7n-ripple-wrapper"
-            />
-          </button>
-        </span>
+              class="c7n-select-show-search c7n-select-auto-complete c7n-select c7n-select-has-label c7n-select-combobox c7n-select-enabled c7n-select-has-border"
+              id="website"
+            >
+              <div
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-haspopup="true"
+                class="c7n-select-selection
+            c7n-select-selection--single"
+                data-__field="[object Object]"
+                data-__meta="[object Object]"
+                role="combobox"
+              >
+                <div
+                  class="c7n-select-selection__rendered"
+                >
+                  <ul>
+                    <li
+                      class="c7n-select-search c7n-select-search--inline"
+                    >
+                      <div
+                        class="c7n-select-search__field__wrap"
+                      >
+                        <input
+                          class="c7n-select-search__field c7n-input c7n-input-wrapper"
+                          type="text"
+                          value=""
+                        />
+                        <span
+                          class="c7n-select-search__field__mirror"
+                        >
+                           
+                        </span>
+                      </div>
+                    </li>
+                  </ul>
+                  <span
+                    class="c7n-select-arrow"
+                    style="user-select:none;-webkit-user-select:none"
+                    unselectable="on"
+                  >
+                    <i
+                      class="icon icon-arrow_drop_down"
+                    />
+                    <b />
+                  </span>
+                </div>
+                <div
+                  class="c7n-select-label-wrapper"
+                >
+                  <div
+                    class="c7n-select-label"
+                  >
+                    Website
+                  </div>
+                </div>
+              </div>
+            </div>
+          </span>
+        </div>
       </div>
     </div>
-  </div>
-</form>
+    <div
+      class="c7n-form-item"
+    >
+      <div
+        class="c7n-form-item-control-wrapper is-required"
+      >
+        <div
+          class="c7n-form-item-control c7n-form-item-required"
+        >
+          <span
+            class="c7n-form-item-children"
+          >
+            <div
+              class="c7n-row"
+              style="margin-left:-4px;margin-right:-4px"
+            >
+              <div
+                class="c7n-col-12"
+                style="padding-left:4px;padding-right:4px"
+              >
+                <span
+                  class="c7n-input-has-border c7n-input-wrapper c7n-input-has-label"
+                >
+                  <div
+                    class="c7n-input-rendered"
+                  >
+                    <input
+                      class="c7n-input"
+                      data-__field="[object Object]"
+                      data-__meta="[object Object]"
+                      id="captcha"
+                      type="text"
+                      value=""
+                    />
+                    <div
+                      class="c7n-input-label-wrapper"
+                    >
+                      <div
+                        class="c7n-input-label"
+                      >
+                        Captcha
+                      </div>
+                    </div>
+                  </div>
+                </span>
+              </div>
+              <div
+                class="c7n-col-12"
+                style="padding-left:4px;padding-right:4px"
+              >
+                <button
+                  class="c7n-btn c7n-btn-raised"
+                  type="button"
+                >
+                  <span>
+                    Get captcha
+                  </span>
+                  <div
+                    class="c7n-ripple-wrapper"
+                  />
+                </button>
+              </div>
+            </div>
+          </span>
+          <div
+            class="c7n-form-extra"
+          >
+            We must make sure that your are a human.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-form-item"
+    >
+      <div
+        class="c7n-form-item-control-wrapper"
+      >
+        <div
+          class="c7n-form-item-control"
+        >
+          <span
+            class="c7n-form-item-children"
+          >
+            <label
+              class="c7n-checkbox-wrapper"
+            >
+              <span
+                class="c7n-checkbox"
+              >
+                <input
+                  class="c7n-checkbox-input"
+                  data-__field="[object Object]"
+                  data-__meta="[object Object]"
+                  id="agreement"
+                  type="checkbox"
+                />
+                <span
+                  class="c7n-checkbox-inner"
+                />
+              </span>
+              <span>
+                I have read the 
+                <a
+                  href=""
+                >
+                  agreement
+                </a>
+              </span>
+            </label>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-form-item"
+    >
+      <div
+        class="c7n-form-item-control-wrapper"
+      >
+        <div
+          class="c7n-form-item-control"
+        >
+          <span
+            class="c7n-form-item-children"
+          >
+            <button
+              class="c7n-btn c7n-btn-primary c7n-btn-raised"
+              type="submit"
+            >
+              <span>
+                Register
+              </span>
+              <div
+                class="c7n-ripple-wrapper"
+              />
+            </button>
+          </span>
+        </div>
+      </div>
+    </div>
+  </form>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/form/demo/time-related-controls.md correctly 1`] = `
-<form
-  class="c7n-form c7n-form-horizontal"
->
-  <div
-    class="c7n-form-item"
+<DocumentFragment>
+  <form
+    class="c7n-form c7n-form-horizontal"
   >
     <div
-      class="c7n-form-item-control-wrapper is-required"
+      class="c7n-form-item"
     >
       <div
-        class="c7n-form-item-control"
+        class="c7n-form-item-control-wrapper is-required"
       >
-        <span
-          class="c7n-form-item-children"
+        <div
+          class="c7n-form-item-control c7n-form-item-required"
         >
           <span
-            class="c7n-calendar-picker"
-            id="date-picker"
+            class="c7n-form-item-children"
           >
             <span
-              class="c7n-input-wrapper c7n-input-has-suffix c7n-input-has-border"
-            >
-              <div
-                class="c7n-input-content"
-              >
-                <div
-                  class="c7n-input-rendered-wrapper"
-                >
-                  <div
-                    class="c7n-input-rendered"
-                  >
-                    <input
-                      class="c7n-input c7n-calendar-picker-input c7n-input"
-                      readonly=""
-                      type="text"
-                      value=""
-                    />
-                    <div
-                      class="c7n-input-label-wrapper"
-                    >
-                      <div
-                        class="c7n-input-label"
-                      >
-                        Select date
-                      </div>
-                    </div>
-                  </div>
-                  <span
-                    class="c7n-input-suffix"
-                  >
-                    <span
-                      class="c7n-calendar-picker-icon-wrapper"
-                    >
-                      <i
-                        class="icon icon-date_range c7n-calendar-picker-icon"
-                      />
-                    </span>
-                  </span>
-                </div>
-              </div>
-            </span>
-          </span>
-        </span>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper is-required"
-    >
-      <div
-        class="c7n-form-item-control"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <span
-            class="c7n-calendar-picker"
-            id="date-time-picker"
-          >
-            <span
-              class="c7n-input-wrapper c7n-input-has-suffix c7n-input-has-border"
-            >
-              <div
-                class="c7n-input-content"
-              >
-                <div
-                  class="c7n-input-rendered-wrapper"
-                >
-                  <div
-                    class="c7n-input-rendered"
-                  >
-                    <input
-                      class="c7n-input c7n-calendar-picker-input c7n-input"
-                      readonly=""
-                      type="text"
-                      value=""
-                    />
-                    <div
-                      class="c7n-input-label-wrapper"
-                    >
-                      <div
-                        class="c7n-input-label"
-                      >
-                        Select date
-                      </div>
-                    </div>
-                  </div>
-                  <span
-                    class="c7n-input-suffix"
-                  >
-                    <span
-                      class="c7n-calendar-picker-icon-wrapper"
-                    >
-                      <i
-                        class="icon icon-date_range c7n-calendar-picker-icon"
-                      />
-                    </span>
-                  </span>
-                </div>
-              </div>
-            </span>
-          </span>
-        </span>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper is-required"
-    >
-      <div
-        class="c7n-form-item-control"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <span
-            class="c7n-calendar-picker"
-            id="month-picker"
-          >
-            <span
-              class="c7n-input-wrapper c7n-input-has-suffix c7n-input-has-border"
-            >
-              <div
-                class="c7n-input-content"
-              >
-                <div
-                  class="c7n-input-rendered-wrapper"
-                >
-                  <div
-                    class="c7n-input-rendered"
-                  >
-                    <input
-                      class="c7n-input c7n-calendar-picker-input c7n-input"
-                      readonly=""
-                      type="text"
-                      value=""
-                    />
-                    <div
-                      class="c7n-input-label-wrapper"
-                    >
-                      <div
-                        class="c7n-input-label"
-                      >
-                        Select date
-                      </div>
-                    </div>
-                  </div>
-                  <span
-                    class="c7n-input-suffix"
-                  >
-                    <span
-                      class="c7n-calendar-picker-icon-wrapper"
-                    >
-                      <i
-                        class="icon icon-date_range c7n-calendar-picker-icon"
-                      />
-                    </span>
-                  </span>
-                </div>
-              </div>
-            </span>
-          </span>
-        </span>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper is-required"
-    >
-      <div
-        class="c7n-form-item-control"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <span
-            class="c7n-calendar-picker"
-            id="range-picker"
-            tabindex="0"
-          >
-            <span
-              class="c7n-calendar-range-picker c7n-input-wrapper c7n-input-has-border"
+              class="c7n-calendar-picker"
+              id="date-picker"
             >
               <span
-                class="c7n-calendar-picker-input c7n-input"
+                class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-suffix"
               >
                 <input
-                  class="c7n-calendar-range-picker-input"
-                  placeholder="Start date"
+                  class="c7n-input c7n-calendar-picker-input c7n-input"
+                  placeholder="Select date"
                   readonly=""
-                  tabindex="-1"
-                  value=""
-                />
-                <span
-                  class="c7n-calendar-range-picker-separator"
-                >
-                   ~ 
-                </span>
-                <input
-                  class="c7n-calendar-range-picker-input"
-                  placeholder="End date"
-                  readonly=""
-                  tabindex="-1"
+                  type="text"
                   value=""
                 />
                 <span
                   class="c7n-input-suffix"
                 >
-                  <i
-                    class="icon icon-date_range c7n-calendar-picker-icon"
-                  />
-                </span>
-              </span>
-            </span>
-          </span>
-        </span>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper is-required"
-    >
-      <div
-        class="c7n-form-item-control"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <span
-            class="c7n-calendar-picker"
-            id="range-time-picker"
-            style="width:350px"
-            tabindex="0"
-          >
-            <span
-              class="c7n-calendar-range-picker c7n-input-wrapper c7n-input-has-border"
-            >
-              <span
-                class="c7n-calendar-picker-input c7n-input"
-              >
-                <input
-                  class="c7n-calendar-range-picker-input"
-                  placeholder="Start date"
-                  readonly=""
-                  tabindex="-1"
-                  value=""
-                />
-                <span
-                  class="c7n-calendar-range-picker-separator"
-                >
-                   ~ 
-                </span>
-                <input
-                  class="c7n-calendar-range-picker-input"
-                  placeholder="End date"
-                  readonly=""
-                  tabindex="-1"
-                  value=""
-                />
-                <span
-                  class="c7n-input-suffix"
-                >
-                  <i
-                    class="icon icon-date_range c7n-calendar-picker-icon"
-                  />
-                </span>
-              </span>
-            </span>
-          </span>
-        </span>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper is-required"
-    >
-      <div
-        class="c7n-form-item-control"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <span
-            class="c7n-time-picker "
-          >
-            <span
-              class="c7n-input-wrapper c7n-input-has-suffix c7n-input-has-border"
-            >
-              <div
-                class="c7n-input-content"
-              >
-                <div
-                  class="c7n-input-rendered-wrapper"
-                >
-                  <div
-                    class="c7n-input-rendered"
-                  >
-                    <input
-                      class="c7n-input c7n-time-picker-input"
-                      id="time-picker"
-                      readonly=""
-                      type="text"
-                      value=""
-                    />
-                    <div
-                      class="c7n-input-label-wrapper"
-                    >
-                      <div
-                        class="c7n-input-label"
-                      >
-                        Select time
-                      </div>
-                    </div>
-                  </div>
                   <span
-                    class="c7n-input-suffix"
+                    class="c7n-calendar-picker-icon-wrapper"
                   >
                     <i
-                      class="icon icon-av_timer c7n-time-picker-icon"
+                      class="icon icon-date_range c7n-calendar-picker-icon"
                     />
                   </span>
-                </div>
-              </div>
+                </span>
+              </span>
             </span>
           </span>
-        </span>
+        </div>
       </div>
     </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
     <div
-      class="c7n-form-item-control-wrapper"
+      class="c7n-form-item"
     >
       <div
-        class="c7n-form-item-control"
+        class="c7n-form-item-control-wrapper is-required"
       >
-        <span
-          class="c7n-form-item-children"
+        <div
+          class="c7n-form-item-control c7n-form-item-required"
         >
-          <button
-            class="c7n-btn c7n-btn-primary c7n-btn-flat"
-            type="submit"
+          <span
+            class="c7n-form-item-children"
           >
-            <span>
-              Submit
+            <span
+              class="c7n-calendar-picker"
+              id="date-time-picker"
+            >
+              <span
+                class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-suffix"
+              >
+                <input
+                  class="c7n-input c7n-calendar-picker-input c7n-input"
+                  placeholder="Select date"
+                  readonly=""
+                  type="text"
+                  value=""
+                />
+                <span
+                  class="c7n-input-suffix"
+                >
+                  <span
+                    class="c7n-calendar-picker-icon-wrapper"
+                  >
+                    <i
+                      class="icon icon-date_range c7n-calendar-picker-icon"
+                    />
+                  </span>
+                </span>
+              </span>
             </span>
-            <div
-              class="c7n-ripple-wrapper"
-            />
-          </button>
-        </span>
+          </span>
+        </div>
       </div>
     </div>
-  </div>
-</form>
+    <div
+      class="c7n-form-item"
+    >
+      <div
+        class="c7n-form-item-control-wrapper is-required"
+      >
+        <div
+          class="c7n-form-item-control c7n-form-item-required"
+        >
+          <span
+            class="c7n-form-item-children"
+          >
+            <span
+              class="c7n-calendar-picker"
+              id="month-picker"
+            >
+              <span
+                class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-suffix"
+              >
+                <input
+                  class="c7n-input c7n-calendar-picker-input c7n-input"
+                  placeholder="Select date"
+                  readonly=""
+                  type="text"
+                  value=""
+                />
+                <span
+                  class="c7n-input-suffix"
+                >
+                  <span
+                    class="c7n-calendar-picker-icon-wrapper"
+                  >
+                    <i
+                      class="icon icon-date_range c7n-calendar-picker-icon"
+                    />
+                  </span>
+                </span>
+              </span>
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-form-item"
+    >
+      <div
+        class="c7n-form-item-control-wrapper is-required"
+      >
+        <div
+          class="c7n-form-item-control c7n-form-item-required"
+        >
+          <span
+            class="c7n-form-item-children"
+          >
+            <span
+              class="c7n-calendar-picker"
+              id="range-picker"
+              tabindex="0"
+            >
+              <span
+                class="c7n-calendar-range-picker c7n-input-wrapper c7n-input-has-border"
+              >
+                <span
+                  class="c7n-calendar-picker-input c7n-input"
+                >
+                  <input
+                    class="c7n-calendar-range-picker-input"
+                    placeholder="Start date"
+                    readonly=""
+                    tabindex="-1"
+                    value=""
+                  />
+                  <span
+                    class="c7n-calendar-range-picker-separator"
+                  >
+                     ~ 
+                  </span>
+                  <input
+                    class="c7n-calendar-range-picker-input"
+                    placeholder="End date"
+                    readonly=""
+                    tabindex="-1"
+                    value=""
+                  />
+                  <span
+                    class="undefined-suffix"
+                  >
+                    <i
+                      class="icon icon-date_range c7n-calendar-picker-icon"
+                    />
+                  </span>
+                </span>
+              </span>
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-form-item"
+    >
+      <div
+        class="c7n-form-item-control-wrapper is-required"
+      >
+        <div
+          class="c7n-form-item-control c7n-form-item-required"
+        >
+          <span
+            class="c7n-form-item-children"
+          >
+            <span
+              class="c7n-calendar-picker"
+              id="range-time-picker"
+              style="width:350px"
+              tabindex="0"
+            >
+              <span
+                class="c7n-calendar-range-picker c7n-input-wrapper c7n-input-has-border"
+              >
+                <span
+                  class="c7n-calendar-picker-input c7n-input"
+                >
+                  <input
+                    class="c7n-calendar-range-picker-input"
+                    placeholder="Start date"
+                    readonly=""
+                    tabindex="-1"
+                    value=""
+                  />
+                  <span
+                    class="c7n-calendar-range-picker-separator"
+                  >
+                     ~ 
+                  </span>
+                  <input
+                    class="c7n-calendar-range-picker-input"
+                    placeholder="End date"
+                    readonly=""
+                    tabindex="-1"
+                    value=""
+                  />
+                  <span
+                    class="undefined-suffix"
+                  >
+                    <i
+                      class="icon icon-date_range c7n-calendar-picker-icon"
+                    />
+                  </span>
+                </span>
+              </span>
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-form-item"
+    >
+      <div
+        class="c7n-form-item-control-wrapper is-required"
+      >
+        <div
+          class="c7n-form-item-control c7n-form-item-required"
+        >
+          <span
+            class="c7n-form-item-children"
+          >
+            <span
+              class="c7n-time-picker "
+            >
+              <span
+                class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-suffix"
+              >
+                <input
+                  class="c7n-input c7n-time-picker-input"
+                  id="time-picker"
+                  placeholder="Select time"
+                  type="text"
+                  value=""
+                />
+                <span
+                  class="c7n-input-suffix"
+                >
+                  <i
+                    class="icon icon-av_timer c7n-time-picker-icon"
+                  />
+                </span>
+              </span>
+              <span
+                class="c7n-time-picker-icon"
+              />
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-form-item"
+    >
+      <div
+        class="c7n-form-item-control-wrapper"
+      >
+        <div
+          class="c7n-form-item-control"
+        >
+          <span
+            class="c7n-form-item-children"
+          >
+            <button
+              class="c7n-btn c7n-btn-primary c7n-btn-flat"
+              type="submit"
+            >
+              <span>
+                Submit
+              </span>
+              <div
+                class="c7n-ripple-wrapper"
+              />
+            </button>
+          </span>
+        </div>
+      </div>
+    </div>
+  </form>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/form/demo/validate-other.md correctly 1`] = `
-<form
-  class="c7n-form c7n-form-horizontal"
->
-  <div
-    class="c7n-form-item"
+<DocumentFragment>
+  <form
+    class="c7n-form c7n-form-horizontal"
   >
     <div
-      class="c7n-form-item-control-wrapper"
+      class="c7n-form-item"
     >
       <div
-        class="c7n-form-item-control"
+        class="c7n-form-item-control-wrapper"
       >
-        <span
-          class="c7n-form-item-children"
+        <div
+          class="c7n-form-item-control"
         >
           <span
-            class="c7n-form-text"
-          >
-            China
-          </span>
-        </span>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper is-required"
-    >
-      <div
-        class="c7n-form-item-control"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <div
-            class="c7n-select c7n-select-enabled c7n-select-has-border"
-          >
-            <div
-              aria-autocomplete="list"
-              aria-expanded="false"
-              aria-haspopup="true"
-              class="c7n-select-selection
-            c7n-select-selection--single"
-              role="combobox"
-              tabindex="0"
-            >
-              <div
-                class="c7n-select-selection__rendered"
-              >
-                <div
-                  class="c7n-select-selection-selected-value"
-                  style="opacity:1"
-                />
-                <span
-                  class="c7n-select-arrow"
-                  style="user-select:none;-webkit-user-select:none"
-                  unselectable="unselectable"
-                >
-                  <i
-                    class="icon icon-arrow_drop_down"
-                  />
-                  <b />
-                </span>
-              </div>
-              <div
-                class="c7n-select-label-wrapper"
-              >
-                <div
-                  class="c7n-select-label"
-                >
-                  Please select a country
-                </div>
-              </div>
-            </div>
-          </div>
-        </span>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper is-required"
-    >
-      <div
-        class="c7n-form-item-control"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <div
-            class="c7n-select c7n-select-enabled c7n-select-multiple c7n-select-has-border"
-          >
-            <div
-              aria-autocomplete="list"
-              aria-expanded="false"
-              aria-haspopup="true"
-              class="c7n-select-selection
-            c7n-select-selection--multiple"
-              role="combobox"
-            >
-              <div
-                class="c7n-select-selection__rendered"
-              >
-                <ul>
-                  <li
-                    class="c7n-select-search c7n-select-search--inline"
-                  >
-                    <div
-                      class="c7n-select-search__field__wrap"
-                    >
-                      <input
-                        autocomplete="off"
-                        class="c7n-select-search__field"
-                        id="select-multiple"
-                        value=""
-                      />
-                      <span
-                        class="c7n-select-search__field__mirror"
-                      >
-                         
-                      </span>
-                    </div>
-                  </li>
-                </ul>
-                <span
-                  class="c7n-select-arrow"
-                  style="user-select:none;-webkit-user-select:none"
-                  unselectable="unselectable"
-                >
-                  <i
-                    class="icon icon-arrow_drop_down"
-                  />
-                  <b />
-                </span>
-              </div>
-              <div
-                class="c7n-select-label-wrapper"
-              >
-                <div
-                  class="c7n-select-label"
-                >
-                  Please select favourite colors
-                </div>
-              </div>
-            </div>
-          </div>
-        </span>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper"
-    >
-      <div
-        class="c7n-form-item-control has-success"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <div
-            class="c7n-input-number"
+            class="c7n-form-item-children"
           >
             <span
-              class="c7n-input-wrapper c7n-input-has-value c7n-input-has-suffix c7n-input-has-border"
+              class="c7n-form-text"
+            >
+              China
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-form-item"
+    >
+      <div
+        class="c7n-form-item-control-wrapper is-required"
+      >
+        <div
+          class="c7n-form-item-control c7n-form-item-required"
+        >
+          <span
+            class="c7n-form-item-children"
+          >
+            <div
+              class="c7n-select c7n-select-enabled c7n-select-has-border"
+              id="select"
             >
               <div
-                class="c7n-input-content"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-haspopup="true"
+                class="c7n-select-selection
+            c7n-select-selection--single"
+                data-__field="[object Object]"
+                data-__meta="[object Object]"
+                role="combobox"
+                tabindex="0"
               >
                 <div
-                  class="c7n-input-rendered-wrapper"
+                  class="c7n-select-selection__rendered"
                 >
                   <div
-                    class="c7n-input-rendered"
+                    class="c7n-select-selection__placeholder"
+                    style="display:block;user-select:none;-webkit-user-select:none"
+                    unselectable="on"
                   >
-                    <input
-                      autocomplete="off"
-                      class="c7n-input"
-                      id="input-number"
-                      max="10"
-                      min="1"
-                      step="1"
-                      type="text"
-                      value="3"
-                    />
+                    Please select a country
                   </div>
+                  <div
+                    class="c7n-select-selection-selected-value"
+                  />
+                  <span
+                    class="c7n-select-arrow"
+                    style="user-select:none;-webkit-user-select:none"
+                    unselectable="on"
+                  >
+                    <i
+                      class="icon icon-arrow_drop_down"
+                    />
+                    <b />
+                  </span>
+                </div>
+              </div>
+            </div>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-form-item"
+    >
+      <div
+        class="c7n-form-item-control-wrapper is-required"
+      >
+        <div
+          class="c7n-form-item-control c7n-form-item-required"
+        >
+          <span
+            class="c7n-form-item-children"
+          >
+            <div
+              class="c7n-select c7n-select-enabled c7n-select-multiple c7n-select-has-border"
+              id="select-multiple"
+            >
+              <div
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-haspopup="true"
+                class="c7n-select-selection
+            c7n-select-selection--multiple"
+                data-__field="[object Object]"
+                data-__meta="[object Object]"
+                role="combobox"
+              >
+                <div
+                  class="c7n-select-selection__rendered"
+                >
+                  <div
+                    class="c7n-select-selection__placeholder"
+                    style="display:block;user-select:none;-webkit-user-select:none"
+                    unselectable="on"
+                  >
+                    Please select favourite colors
+                  </div>
+                  <ul>
+                    <li
+                      class="c7n-select-search c7n-select-search--inline"
+                    >
+                      <div
+                        class="c7n-select-search__field__wrap"
+                      >
+                        <input
+                          autocomplete="off"
+                          class="c7n-select-search__field"
+                          id="select-multiple"
+                          value=""
+                        />
+                        <span
+                          class="c7n-select-search__field__mirror"
+                        >
+                           
+                        </span>
+                      </div>
+                    </li>
+                  </ul>
+                  <span
+                    class="c7n-select-arrow"
+                    style="user-select:none;-webkit-user-select:none"
+                    unselectable="on"
+                  >
+                    <i
+                      class="icon icon-arrow_drop_down"
+                    />
+                    <b />
+                  </span>
+                </div>
+              </div>
+            </div>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-form-item"
+    >
+      <div
+        class="c7n-form-item-control-wrapper"
+      >
+        <div
+          class="c7n-form-item-control has-success"
+        >
+          <span
+            class="c7n-form-item-children"
+          >
+            <div
+              class="c7n-input-number"
+            >
+              <div
+                class="c7n-input-number-input-wrap"
+              >
+                <span
+                  class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-value c7n-input-has-suffix"
+                >
+                  <input
+                    aria-valuemax="10"
+                    aria-valuemin="1"
+                    aria-valuenow="3"
+                    autocomplete="off"
+                    class="c7n-input c7n-input-number-input"
+                    data-__field="[object Object]"
+                    data-__meta="[object Object]"
+                    id="input-number"
+                    max="10"
+                    min="1"
+                    role="spinbutton"
+                    step="1"
+                    type="text"
+                    value="3"
+                  />
                   <span
                     class="c7n-input-suffix"
                   >
@@ -2908,168 +2397,177 @@ exports[`renders ./components/form/demo/validate-other.md correctly 1`] = `
                       </span>
                     </div>
                   </span>
-                </div>
+                </span>
               </div>
+            </div>
+            <span
+              class="c7n-form-text"
+            >
+               machines
             </span>
-          </div>
-          <span
-            class="c7n-form-text"
-          >
-             machines
           </span>
-        </span>
+        </div>
       </div>
     </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
     <div
-      class="c7n-form-item-control-wrapper"
+      class="c7n-form-item"
     >
       <div
-        class="c7n-form-item-control"
+        class="c7n-form-item-control-wrapper"
       >
-        <span
-          class="c7n-form-item-children"
+        <div
+          class="c7n-form-item-control"
         >
           <span
-            class="c7n-switch"
-            data-__field="[object Object]"
-            data-__meta="[object Object]"
-            id="switch"
-            tabindex="0"
+            class="c7n-form-item-children"
           >
             <span
-              class="c7n-switch-inner"
-            />
-          </span>
-        </span>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper"
-    >
-      <div
-        class="c7n-form-item-control"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <div
-            class="c7n-slider c7n-slider-with-marks"
-          >
-            <div
-              class="c7n-slider-rail"
-            />
-            <div
-              class="c7n-slider-track"
-              style="left:0%;width:0%"
-            />
-            <div
-              class="c7n-slider-step"
-            >
-              <span
-                class="c7n-slider-dot c7n-slider-dot-active"
-                style="left:0%"
-              />
-              <span
-                class="c7n-slider-dot"
-                style="left:20%"
-              />
-              <span
-                class="c7n-slider-dot"
-                style="left:40%"
-              />
-              <span
-                class="c7n-slider-dot"
-                style="left:60%"
-              />
-              <span
-                class="c7n-slider-dot"
-                style="left:80%"
-              />
-              <span
-                class="c7n-slider-dot"
-                style="left:100%"
-              />
-            </div>
-            <div
-              aria-disabled="false"
-              aria-valuemax="100"
-              aria-valuemin="0"
-              aria-valuenow="0"
-              class="c7n-slider-handle"
-              role="slider"
-              style="left:0%"
+              class="c7n-switch"
+              data-__field="[object Object]"
+              data-__meta="[object Object]"
+              form="[object Object]"
+              id="switch"
               tabindex="0"
-            />
-            <div
-              class="c7n-slider-mark"
             >
               <span
-                class="c7n-slider-mark-text c7n-slider-mark-text-active"
-                style="width:18%;margin-left:-9%;left:0%"
-              >
-                A
-              </span>
-              <span
-                class="c7n-slider-mark-text"
-                style="width:18%;margin-left:-9%;left:20%"
-              >
-                B
-              </span>
-              <span
-                class="c7n-slider-mark-text"
-                style="width:18%;margin-left:-9%;left:40%"
-              >
-                C
-              </span>
-              <span
-                class="c7n-slider-mark-text"
-                style="width:18%;margin-left:-9%;left:60%"
-              >
-                D
-              </span>
-              <span
-                class="c7n-slider-mark-text"
-                style="width:18%;margin-left:-9%;left:80%"
-              >
-                E
-              </span>
-              <span
-                class="c7n-slider-mark-text"
-                style="width:18%;margin-left:-9%;left:100%"
-              >
-                F
-              </span>
-            </div>
-          </div>
-        </span>
+                class="c7n-switch-inner"
+              />
+            </span>
+          </span>
+        </div>
       </div>
     </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
     <div
-      class="c7n-form-item-control-wrapper"
+      class="c7n-form-item"
     >
       <div
-        class="c7n-form-item-control"
+        class="c7n-form-item-control-wrapper"
       >
-        <span
-          class="c7n-form-item-children"
+        <div
+          class="c7n-form-item-control"
         >
-          <div
-            class="c7n-radio-group-wrapper"
+          <span
+            class="c7n-form-item-children"
           >
             <div
-              class="c7n-radio-group"
+              class="c7n-slider c7n-slider-with-marks"
+            >
+              <div
+                class="c7n-slider-rail"
+              />
+              <div
+                class="c7n-slider-track"
+                style="left:0%;width:0%"
+              />
+              <div
+                class="c7n-slider-step"
+              >
+                <span
+                  class="c7n-slider-dot c7n-slider-dot-active"
+                  style="left:0%"
+                />
+                <span
+                  class="c7n-slider-dot"
+                  style="left:20%"
+                />
+                <span
+                  class="c7n-slider-dot"
+                  style="left:40%"
+                />
+                <span
+                  class="c7n-slider-dot"
+                  style="left:60%"
+                />
+                <span
+                  class="c7n-slider-dot"
+                  style="left:80%"
+                />
+                <span
+                  class="c7n-slider-dot"
+                  style="left:100%"
+                />
+              </div>
+              <div
+                aria-disabled="false"
+                aria-valuemax="100"
+                aria-valuemin="0"
+                aria-valuenow="0"
+                class="c7n-slider-handle"
+                role="slider"
+                style="left:0%"
+                tabindex="0"
+              />
+              <div
+                class="c7n-slider-mark"
+              >
+                <span
+                  class="c7n-slider-mark-text c7n-slider-mark-text-active"
+                  style="margin-left:-4px;left:0%"
+                >
+                  <span>
+                    A
+                  </span>
+                </span>
+                <span
+                  class="c7n-slider-mark-text"
+                  style="margin-left:-4px;left:20%"
+                >
+                  <span>
+                    B
+                  </span>
+                </span>
+                <span
+                  class="c7n-slider-mark-text"
+                  style="margin-left:-4px;left:40%"
+                >
+                  <span>
+                    C
+                  </span>
+                </span>
+                <span
+                  class="c7n-slider-mark-text"
+                  style="margin-left:-4px;left:60%"
+                >
+                  <span>
+                    D
+                  </span>
+                </span>
+                <span
+                  class="c7n-slider-mark-text"
+                  style="margin-left:-4px;left:80%"
+                >
+                  <span>
+                    E
+                  </span>
+                </span>
+                <span
+                  class="c7n-slider-mark-text"
+                  style="margin-left:-4px;left:100%"
+                >
+                  <span>
+                    F
+                  </span>
+                </span>
+              </div>
+            </div>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-form-item"
+    >
+      <div
+        class="c7n-form-item-control-wrapper"
+      >
+        <div
+          class="c7n-form-item-control"
+        >
+          <span
+            class="c7n-form-item-children"
+          >
+            <div
+              class="c7n-radio-group c7n-radio-group-outline"
               id="radio-group"
             >
               <label
@@ -3130,28 +2628,24 @@ exports[`renders ./components/form/demo/validate-other.md correctly 1`] = `
                 </span>
               </label>
             </div>
-          </div>
-        </span>
+          </span>
+        </div>
       </div>
     </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
     <div
-      class="c7n-form-item-control-wrapper"
+      class="c7n-form-item"
     >
       <div
-        class="c7n-form-item-control"
+        class="c7n-form-item-control-wrapper"
       >
-        <span
-          class="c7n-form-item-children"
+        <div
+          class="c7n-form-item-control"
         >
-          <div
-            class="c7n-radio-group-wrapper"
+          <span
+            class="c7n-form-item-children"
           >
             <div
-              class="c7n-radio-group"
+              class="c7n-radio-group c7n-radio-group-outline"
               id="radio-button"
             >
               <label
@@ -3212,1030 +2706,841 @@ exports[`renders ./components/form/demo/validate-other.md correctly 1`] = `
                 </span>
               </label>
             </div>
-          </div>
-        </span>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper"
-    >
-      <div
-        class="c7n-form-item-control has-success"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <ul
-            class="c7n-rate"
-            tabindex="0"
-          >
-            <li
-              class="c7n-rate-star c7n-rate-star-full"
-            >
-              <div
-                class="c7n-rate-star-first"
-              >
-                <i
-                  class="icon icon-star"
-                />
-              </div>
-              <div
-                class="c7n-rate-star-second"
-              >
-                <i
-                  class="icon icon-star"
-                />
-              </div>
-            </li>
-            <li
-              class="c7n-rate-star c7n-rate-star-full"
-            >
-              <div
-                class="c7n-rate-star-first"
-              >
-                <i
-                  class="icon icon-star"
-                />
-              </div>
-              <div
-                class="c7n-rate-star-second"
-              >
-                <i
-                  class="icon icon-star"
-                />
-              </div>
-            </li>
-            <li
-              class="c7n-rate-star c7n-rate-star-full"
-            >
-              <div
-                class="c7n-rate-star-first"
-              >
-                <i
-                  class="icon icon-star"
-                />
-              </div>
-              <div
-                class="c7n-rate-star-second"
-              >
-                <i
-                  class="icon icon-star"
-                />
-              </div>
-            </li>
-            <li
-              class="c7n-rate-star c7n-rate-star-zero"
-            >
-              <div
-                class="c7n-rate-star-first"
-              >
-                <i
-                  class="icon icon-star"
-                />
-              </div>
-              <div
-                class="c7n-rate-star-second"
-              >
-                <i
-                  class="icon icon-star"
-                />
-              </div>
-            </li>
-            <li
-              class="c7n-rate-star c7n-rate-star-zero"
-            >
-              <div
-                class="c7n-rate-star-first"
-              >
-                <i
-                  class="icon icon-star"
-                />
-              </div>
-              <div
-                class="c7n-rate-star-second"
-              >
-                <i
-                  class="icon icon-star"
-                />
-              </div>
-            </li>
-          </ul>
-        </span>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper"
-    >
-      <div
-        class="c7n-form-item-control"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <span
-            class=""
-          >
-            <div
-              class="c7n-upload c7n-upload-select c7n-upload-select-picture"
-              style="display:"
-            />
-            <div
-              class="c7n-upload-list c7n-upload-list-picture"
-            />
           </span>
-        </span>
-        <div
-          class="c7n-form-extra"
-        >
-          longgggggggggggggggggggggggggggggggggg
         </div>
       </div>
     </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
     <div
-      class="c7n-form-item-control-wrapper"
+      class="c7n-form-item"
     >
       <div
-        class="c7n-form-item-control"
+        class="c7n-form-item-control-wrapper"
       >
-        <span
-          class="c7n-form-item-children"
+        <div
+          class="c7n-form-item-control has-success"
         >
-          <div
-            class="dropbox"
+          <span
+            class="c7n-form-item-children"
+          >
+            <ul
+              class="c7n-rate"
+              role="radiogroup"
+              tabindex="0"
+            >
+              <li
+                aria-checked="true"
+                aria-posinset="1"
+                aria-setsize="5"
+                class="c7n-rate-star c7n-rate-star-full"
+                role="radio"
+                tabindex="0"
+              >
+                <div
+                  class="c7n-rate-star-first"
+                >
+                  <i
+                    class="icon icon-star"
+                  />
+                </div>
+                <div
+                  class="c7n-rate-star-second"
+                >
+                  <i
+                    class="icon icon-star"
+                  />
+                </div>
+              </li>
+              <li
+                aria-checked="true"
+                aria-posinset="2"
+                aria-setsize="5"
+                class="c7n-rate-star c7n-rate-star-full"
+                role="radio"
+                tabindex="0"
+              >
+                <div
+                  class="c7n-rate-star-first"
+                >
+                  <i
+                    class="icon icon-star"
+                  />
+                </div>
+                <div
+                  class="c7n-rate-star-second"
+                >
+                  <i
+                    class="icon icon-star"
+                  />
+                </div>
+              </li>
+              <li
+                aria-checked="true"
+                aria-posinset="3"
+                aria-setsize="5"
+                class="c7n-rate-star c7n-rate-star-full"
+                role="radio"
+                tabindex="0"
+              >
+                <div
+                  class="c7n-rate-star-first"
+                >
+                  <i
+                    class="icon icon-star"
+                  />
+                </div>
+                <div
+                  class="c7n-rate-star-second"
+                >
+                  <i
+                    class="icon icon-star"
+                  />
+                </div>
+              </li>
+              <li
+                aria-checked="true"
+                aria-posinset="4"
+                aria-setsize="5"
+                class="c7n-rate-star c7n-rate-star-zero"
+                role="radio"
+                tabindex="0"
+              >
+                <div
+                  class="c7n-rate-star-first"
+                >
+                  <i
+                    class="icon icon-star"
+                  />
+                </div>
+                <div
+                  class="c7n-rate-star-second"
+                >
+                  <i
+                    class="icon icon-star"
+                  />
+                </div>
+              </li>
+              <li
+                aria-checked="false"
+                aria-posinset="5"
+                aria-setsize="5"
+                class="c7n-rate-star c7n-rate-star-zero"
+                role="radio"
+                tabindex="0"
+              >
+                <div
+                  class="c7n-rate-star-first"
+                >
+                  <i
+                    class="icon icon-star"
+                  />
+                </div>
+                <div
+                  class="c7n-rate-star-second"
+                >
+                  <i
+                    class="icon icon-star"
+                  />
+                </div>
+              </li>
+            </ul>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-form-item"
+    >
+      <div
+        class="c7n-form-item-control-wrapper"
+      >
+        <div
+          class="c7n-form-item-control"
+        >
+          <span
+            class="c7n-form-item-children"
           >
             <span
               class=""
             >
               <div
-                class="c7n-upload c7n-upload-drag"
+                class="c7n-upload c7n-upload-select c7n-upload-select-picture"
               />
               <div
-                class="c7n-upload-list c7n-upload-list-text"
+                class="c7n-upload-list c7n-upload-list-picture"
               />
             </span>
+          </span>
+          <div
+            class="c7n-form-extra"
+          >
+            longgggggggggggggggggggggggggggggggggg
           </div>
-        </span>
+        </div>
       </div>
     </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
     <div
-      class="c7n-form-item-control-wrapper"
+      class="c7n-form-item"
     >
       <div
-        class="c7n-form-item-control"
+        class="c7n-form-item-control-wrapper"
       >
-        <span
-          class="c7n-form-item-children"
+        <div
+          class="c7n-form-item-control"
         >
-          <button
-            class="c7n-btn c7n-btn-primary c7n-btn-flat"
-            type="submit"
+          <span
+            class="c7n-form-item-children"
           >
-            <span>
-              Submit
-            </span>
             <div
-              class="c7n-ripple-wrapper"
-            />
-          </button>
-        </span>
+              class="dropbox"
+            >
+              <span
+                class=""
+              >
+                <div
+                  class="c7n-upload c7n-upload-drag"
+                />
+                <div
+                  class="c7n-upload-list c7n-upload-list-text"
+                />
+              </span>
+            </div>
+          </span>
+        </div>
       </div>
     </div>
-  </div>
-</form>
+    <div
+      class="c7n-form-item"
+    >
+      <div
+        class="c7n-form-item-control-wrapper"
+      >
+        <div
+          class="c7n-form-item-control"
+        >
+          <span
+            class="c7n-form-item-children"
+          >
+            <button
+              class="c7n-btn c7n-btn-primary c7n-btn-flat"
+              type="submit"
+            >
+              <span>
+                Submit
+              </span>
+              <div
+                class="c7n-ripple-wrapper"
+              />
+            </button>
+          </span>
+        </div>
+      </div>
+    </div>
+  </form>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/form/demo/validate-static.md correctly 1`] = `
-<form
-  class="c7n-form c7n-form-horizontal"
->
-  <div
-    class="c7n-form-item c7n-form-item-with-help"
+<DocumentFragment>
+  <form
+    class="c7n-form c7n-form-horizontal"
   >
     <div
-      class="c7n-form-item-control-wrapper"
+      class="c7n-form-item c7n-form-item-with-help"
     >
       <div
-        class="c7n-form-item-control has-error"
+        class="c7n-form-item-control-wrapper"
       >
-        <span
-          class="c7n-form-item-children"
-        >
-          <span
-            class="c7n-input-wrapper c7n-input-has-border"
-          >
-            <div
-              class="c7n-input-content"
-            >
-              <div
-                class="c7n-input-rendered-wrapper"
-              >
-                <div
-                  class="c7n-input-rendered"
-                >
-                  <input
-                    class="c7n-input"
-                    id="error"
-                    type="text"
-                    value=""
-                  />
-                  <div
-                    class="c7n-input-label-wrapper"
-                  >
-                    <div
-                      class="c7n-input-label"
-                    >
-                      unavailable choice
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </span>
-        </span>
         <div
-          class="c7n-form-explain"
-        >
-          Should be combination of numbers & alphabets
-        </div>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper"
-    >
-      <div
-        class="c7n-form-item-control has-warning"
-      >
-        <span
-          class="c7n-form-item-children"
+          class="c7n-form-item-control has-error"
         >
           <span
-            class="c7n-input-wrapper c7n-input-has-border"
-          >
-            <div
-              class="c7n-input-content"
-            >
-              <div
-                class="c7n-input-rendered-wrapper"
-              >
-                <div
-                  class="c7n-input-rendered"
-                >
-                  <input
-                    class="c7n-input"
-                    id="warning"
-                    type="text"
-                    value=""
-                  />
-                  <div
-                    class="c7n-input-label-wrapper"
-                  >
-                    <div
-                      class="c7n-input-label"
-                    >
-                      Warning
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </span>
-        </span>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-form-item c7n-form-item-with-help"
-  >
-    <div
-      class="c7n-form-item-control-wrapper"
-    >
-      <div
-        class="c7n-form-item-control has-feedback is-validating"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <span
-            class="c7n-input-wrapper c7n-input-has-border"
-          >
-            <div
-              class="c7n-input-content"
-            >
-              <div
-                class="c7n-input-rendered-wrapper"
-              >
-                <div
-                  class="c7n-input-rendered"
-                >
-                  <input
-                    class="c7n-input"
-                    id="validating"
-                    type="text"
-                    value=""
-                  />
-                  <div
-                    class="c7n-input-label-wrapper"
-                  >
-                    <div
-                      class="c7n-input-label"
-                    >
-                      I'm the content is being validated
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </span>
-        </span>
-        <div
-          class="c7n-form-explain"
-        >
-          The information is being validated...
-        </div>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper"
-    >
-      <div
-        class="c7n-form-item-control has-feedback has-success"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <span
-            class="c7n-input-wrapper c7n-input-has-border"
-          >
-            <div
-              class="c7n-input-content"
-            >
-              <div
-                class="c7n-input-rendered-wrapper"
-              >
-                <div
-                  class="c7n-input-rendered"
-                >
-                  <input
-                    class="c7n-input"
-                    id="success"
-                    type="text"
-                    value=""
-                  />
-                  <div
-                    class="c7n-input-label-wrapper"
-                  >
-                    <div
-                      class="c7n-input-label"
-                    >
-                      I'm the content
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </span>
-        </span>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper"
-    >
-      <div
-        class="c7n-form-item-control has-feedback has-warning"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <span
-            class="c7n-input-wrapper c7n-input-has-border"
-          >
-            <div
-              class="c7n-input-content"
-            >
-              <div
-                class="c7n-input-rendered-wrapper"
-              >
-                <div
-                  class="c7n-input-rendered"
-                >
-                  <input
-                    class="c7n-input"
-                    id="warning"
-                    type="text"
-                    value=""
-                  />
-                  <div
-                    class="c7n-input-label-wrapper"
-                  >
-                    <div
-                      class="c7n-input-label"
-                    >
-                      Warning
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </span>
-        </span>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-form-item c7n-form-item-with-help"
-  >
-    <div
-      class="c7n-form-item-control-wrapper"
-    >
-      <div
-        class="c7n-form-item-control has-feedback has-error"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <span
-            class="c7n-input-wrapper c7n-input-has-border"
-          >
-            <div
-              class="c7n-input-content"
-            >
-              <div
-                class="c7n-input-rendered-wrapper"
-              >
-                <div
-                  class="c7n-input-rendered"
-                >
-                  <input
-                    class="c7n-input"
-                    id="error"
-                    type="text"
-                    value=""
-                  />
-                  <div
-                    class="c7n-input-label-wrapper"
-                  >
-                    <div
-                      class="c7n-input-label"
-                    >
-                      unavailable choice
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </span>
-        </span>
-        <div
-          class="c7n-form-explain"
-        >
-          Should be combination of numbers & alphabets
-        </div>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper"
-    >
-      <div
-        class="c7n-form-item-control has-feedback has-success"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <span
-            class="c7n-calendar-picker"
-            style="width:100%"
+            class="c7n-form-item-children"
           >
             <span
-              class="c7n-input-wrapper c7n-input-has-suffix c7n-input-has-border"
+              class="c7n-input-has-border c7n-input-wrapper"
             >
-              <div
-                class="c7n-input-content"
-              >
-                <div
-                  class="c7n-input-rendered-wrapper"
-                >
-                  <div
-                    class="c7n-input-rendered"
-                  >
-                    <input
-                      class="c7n-input c7n-calendar-picker-input c7n-input"
-                      readonly=""
-                      type="text"
-                      value=""
-                    />
-                    <div
-                      class="c7n-input-label-wrapper"
-                    >
-                      <div
-                        class="c7n-input-label"
-                      >
-                        Select date
-                      </div>
-                    </div>
-                  </div>
-                  <span
-                    class="c7n-input-suffix"
-                  >
-                    <span
-                      class="c7n-calendar-picker-icon-wrapper"
-                    >
-                      <i
-                        class="icon icon-date_range c7n-calendar-picker-icon"
-                      />
-                    </span>
-                  </span>
-                </div>
-              </div>
+              <input
+                class="c7n-input"
+                id="error"
+                placeholder="unavailable choice"
+                type="text"
+                value=""
+              />
             </span>
           </span>
-        </span>
+          <div
+            class="c7n-form-explain"
+          >
+            Should be combination of numbers & alphabets
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
     <div
-      class="c7n-form-item-control-wrapper"
+      class="c7n-form-item"
     >
       <div
-        class="c7n-form-item-control has-feedback has-warning"
+        class="c7n-form-item-control-wrapper"
       >
-        <span
-          class="c7n-form-item-children"
+        <div
+          class="c7n-form-item-control has-warning"
         >
           <span
-            class="c7n-time-picker "
-            style="width:100%"
+            class="c7n-form-item-children"
           >
             <span
-              class="c7n-input-wrapper c7n-input-has-suffix c7n-input-has-border"
+              class="c7n-input-has-border c7n-input-wrapper"
             >
-              <div
-                class="c7n-input-content"
+              <input
+                class="c7n-input"
+                id="warning"
+                placeholder="Warning"
+                type="text"
+                value=""
+              />
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-form-item c7n-form-item-with-help"
+    >
+      <div
+        class="c7n-form-item-control-wrapper"
+      >
+        <div
+          class="c7n-form-item-control has-feedback is-validating"
+        >
+          <span
+            class="c7n-form-item-children"
+          >
+            <span
+              class="c7n-input-has-border c7n-input-wrapper"
+            >
+              <input
+                class="c7n-input"
+                id="validating"
+                placeholder="I'm the content is being validated"
+                type="text"
+                value=""
+              />
+            </span>
+          </span>
+          <div
+            class="c7n-form-explain"
+          >
+            The information is being validated...
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-form-item"
+    >
+      <div
+        class="c7n-form-item-control-wrapper"
+      >
+        <div
+          class="c7n-form-item-control has-feedback has-success"
+        >
+          <span
+            class="c7n-form-item-children"
+          >
+            <span
+              class="c7n-input-has-border c7n-input-wrapper"
+            >
+              <input
+                class="c7n-input"
+                id="success"
+                placeholder="I'm the content"
+                type="text"
+                value=""
+              />
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-form-item"
+    >
+      <div
+        class="c7n-form-item-control-wrapper"
+      >
+        <div
+          class="c7n-form-item-control has-feedback has-warning"
+        >
+          <span
+            class="c7n-form-item-children"
+          >
+            <span
+              class="c7n-input-has-border c7n-input-wrapper"
+            >
+              <input
+                class="c7n-input"
+                id="warning"
+                placeholder="Warning"
+                type="text"
+                value=""
+              />
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-form-item c7n-form-item-with-help"
+    >
+      <div
+        class="c7n-form-item-control-wrapper"
+      >
+        <div
+          class="c7n-form-item-control has-feedback has-error"
+        >
+          <span
+            class="c7n-form-item-children"
+          >
+            <span
+              class="c7n-input-has-border c7n-input-wrapper"
+            >
+              <input
+                class="c7n-input"
+                id="error"
+                placeholder="unavailable choice"
+                type="text"
+                value=""
+              />
+            </span>
+          </span>
+          <div
+            class="c7n-form-explain"
+          >
+            Should be combination of numbers & alphabets
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-form-item"
+    >
+      <div
+        class="c7n-form-item-control-wrapper"
+      >
+        <div
+          class="c7n-form-item-control has-feedback has-success"
+        >
+          <span
+            class="c7n-form-item-children"
+          >
+            <span
+              class="c7n-calendar-picker"
+              style="width:100%"
+            >
+              <span
+                class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-suffix"
               >
-                <div
-                  class="c7n-input-rendered-wrapper"
+                <input
+                  class="c7n-input c7n-calendar-picker-input c7n-input"
+                  placeholder="Select date"
+                  readonly=""
+                  type="text"
+                  value=""
+                />
+                <span
+                  class="c7n-input-suffix"
                 >
-                  <div
-                    class="c7n-input-rendered"
-                  >
-                    <input
-                      class="c7n-input c7n-time-picker-input"
-                      id=""
-                      readonly=""
-                      type="text"
-                      value=""
-                    />
-                    <div
-                      class="c7n-input-label-wrapper"
-                    >
-                      <div
-                        class="c7n-input-label"
-                      >
-                        Select time
-                      </div>
-                    </div>
-                  </div>
                   <span
-                    class="c7n-input-suffix"
+                    class="c7n-calendar-picker-icon-wrapper"
                   >
                     <i
-                      class="icon icon-av_timer c7n-time-picker-icon"
+                      class="icon icon-date_range c7n-calendar-picker-icon"
                     />
+                  </span>
+                </span>
+              </span>
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-form-item"
+    >
+      <div
+        class="c7n-form-item-control-wrapper"
+      >
+        <div
+          class="c7n-form-item-control has-feedback has-warning"
+        >
+          <span
+            class="c7n-form-item-children"
+          >
+            <span
+              class="c7n-time-picker "
+              style="width:100%"
+            >
+              <span
+                class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-suffix"
+              >
+                <input
+                  class="c7n-input c7n-time-picker-input"
+                  id=""
+                  placeholder="Select time"
+                  type="text"
+                  value=""
+                />
+                <span
+                  class="c7n-input-suffix"
+                >
+                  <i
+                    class="icon icon-av_timer c7n-time-picker-icon"
+                  />
+                </span>
+              </span>
+              <span
+                class="c7n-time-picker-icon"
+              />
+            </span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-form-item"
+    >
+      <div
+        class="c7n-form-item-control-wrapper"
+      >
+        <div
+          class="c7n-form-item-control has-feedback has-error"
+        >
+          <span
+            class="c7n-form-item-children"
+          >
+            <div
+              class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
+            >
+              <div
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-haspopup="true"
+                class="c7n-select-selection
+            c7n-select-selection--single"
+                role="combobox"
+                tabindex="0"
+              >
+                <div
+                  class="c7n-select-selection__rendered"
+                >
+                  <div
+                    class="c7n-select-selection-selected-value"
+                    style="display:block;opacity:1"
+                    title="Option 1"
+                  >
+                    Option 1
+                  </div>
+                  <span
+                    class="c7n-select-arrow"
+                    style="user-select:none;-webkit-user-select:none"
+                    unselectable="on"
+                  >
+                    <i
+                      class="icon icon-arrow_drop_down"
+                    />
+                    <b />
                   </span>
                 </div>
               </div>
-            </span>
+            </div>
           </span>
-        </span>
+        </div>
       </div>
     </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
     <div
-      class="c7n-form-item-control-wrapper"
+      class="c7n-form-item c7n-form-item-with-help"
     >
       <div
-        class="c7n-form-item-control has-feedback has-error"
+        class="c7n-form-item-control-wrapper"
       >
-        <span
-          class="c7n-form-item-children"
+        <div
+          class="c7n-form-item-control has-feedback is-validating"
         >
-          <div
-            class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
+          <span
+            class="c7n-form-item-children"
           >
-            <div
-              aria-autocomplete="list"
-              aria-expanded="false"
-              aria-haspopup="true"
-              class="c7n-select-selection
-            c7n-select-selection--single"
-              role="combobox"
+            <span
+              class="c7n-cascader-picker c7n-input-has-value"
               tabindex="0"
             >
+              <span
+                class="c7n-cascader-picker-label"
+              />
+              <span
+                class="c7n-input-has-border c7n-input-wrapper"
+              >
+                <input
+                  autocomplete="off"
+                  class="c7n-input c7n-cascader-input"
+                  readonly=""
+                  type="text"
+                  value=""
+                />
+              </span>
+              <i
+                class="icon icon-close c7n-cascader-picker-clear"
+              />
+              <i
+                class="icon icon-arrow_drop_down c7n-cascader-picker-arrow"
+              />
+            </span>
+          </span>
+          <div
+            class="c7n-form-explain"
+          >
+            The information is being validated...
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-form-item"
+    >
+      <div
+        class="c7n-form-item-control-wrapper"
+      >
+        <div
+          class="c7n-form-item-control"
+        >
+          <span
+            class="c7n-form-item-children"
+          >
+            <div
+              class="c7n-col-11"
+            >
               <div
-                class="c7n-select-selection__rendered"
+                class="c7n-form-item c7n-form-item-with-help"
               >
                 <div
-                  class="c7n-select-selection-selected-value"
-                  style="opacity:1"
-                  title="Option 1"
+                  class="c7n-form-item-control-wrapper"
                 >
-                  Option 1
+                  <div
+                    class="c7n-form-item-control has-error"
+                  >
+                    <span
+                      class="c7n-form-item-children"
+                    >
+                      <span
+                        class="c7n-calendar-picker"
+                      >
+                        <span
+                          class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-suffix"
+                        >
+                          <input
+                            class="c7n-input c7n-calendar-picker-input c7n-input"
+                            placeholder="Select date"
+                            readonly=""
+                            type="text"
+                            value=""
+                          />
+                          <span
+                            class="c7n-input-suffix"
+                          >
+                            <span
+                              class="c7n-calendar-picker-icon-wrapper"
+                            >
+                              <i
+                                class="icon icon-date_range c7n-calendar-picker-icon"
+                              />
+                            </span>
+                          </span>
+                        </span>
+                      </span>
+                    </span>
+                    <div
+                      class="c7n-form-explain"
+                    >
+                      Please select the correct date
+                    </div>
+                  </div>
                 </div>
-                <span
-                  class="c7n-select-arrow"
-                  style="user-select:none;-webkit-user-select:none"
-                  unselectable="unselectable"
+              </div>
+            </div>
+            <div
+              class="c7n-col-2"
+            >
+              <span
+                style="display:inline-block;width:100%;text-align:center"
+              >
+                -
+              </span>
+            </div>
+            <div
+              class="c7n-col-11"
+            >
+              <div
+                class="c7n-form-item"
+              >
+                <div
+                  class="c7n-form-item-control-wrapper"
                 >
-                  <i
-                    class="icon icon-arrow_drop_down"
+                  <div
+                    class="c7n-form-item-control"
+                  >
+                    <span
+                      class="c7n-form-item-children"
+                    >
+                      <span
+                        class="c7n-calendar-picker"
+                      >
+                        <span
+                          class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-suffix"
+                        >
+                          <input
+                            class="c7n-input c7n-calendar-picker-input c7n-input"
+                            placeholder="Select date"
+                            readonly=""
+                            type="text"
+                            value=""
+                          />
+                          <span
+                            class="c7n-input-suffix"
+                          >
+                            <span
+                              class="c7n-calendar-picker-icon-wrapper"
+                            >
+                              <i
+                                class="icon icon-date_range c7n-calendar-picker-icon"
+                              />
+                            </span>
+                          </span>
+                        </span>
+                      </span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-form-item"
+    >
+      <div
+        class="c7n-form-item-control-wrapper"
+      >
+        <div
+          class="c7n-form-item-control has-feedback has-success"
+        >
+          <span
+            class="c7n-form-item-children"
+          >
+            <div
+              class="c7n-input-number"
+              style="width:100%"
+            >
+              <div
+                class="c7n-input-number-input-wrap"
+              >
+                <span
+                  class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-suffix"
+                >
+                  <input
+                    aria-valuemax="Infinity"
+                    aria-valuemin="-Infinity"
+                    autocomplete="off"
+                    class="c7n-input c7n-input-number-input"
+                    max="Infinity"
+                    min="-Infinity"
+                    role="spinbutton"
+                    step="1"
+                    type="text"
+                    value=""
                   />
-                  <b />
+                  <span
+                    class="c7n-input-suffix"
+                  >
+                    <div
+                      class="c7n-input-number-handler-wrap"
+                    >
+                      <span
+                        aria-disabled="false"
+                        aria-label="Increase Value"
+                        class="c7n-input-number-handler c7n-input-number-handler-up "
+                        role="button"
+                        unselectable="unselectable"
+                      >
+                        <i
+                          class="icon icon-baseline-arrow_drop_up c7n-input-number-handler-up-inner"
+                          unselectable="unselectable"
+                        />
+                      </span>
+                      <span
+                        aria-disabled="false"
+                        aria-label="Decrease Value"
+                        class="c7n-input-number-handler c7n-input-number-handler-down "
+                        role="button"
+                        unselectable="unselectable"
+                      >
+                        <i
+                          class="icon icon-baseline-arrow_drop_down c7n-input-number-handler-down-inner"
+                          unselectable="unselectable"
+                        />
+                      </span>
+                    </div>
+                  </span>
                 </span>
               </div>
             </div>
-          </div>
-        </span>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-form-item c7n-form-item-with-help"
-  >
-    <div
-      class="c7n-form-item-control-wrapper"
-    >
-      <div
-        class="c7n-form-item-control has-feedback is-validating"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <span
-            class="c7n-cascader-picker c7n-input-has-value"
-            tabindex="0"
-          >
-            <span
-              class="c7n-cascader-picker-label"
-            />
-            <span
-              class="c7n-input-wrapper c7n-input-has-border"
-            >
-              <div
-                class="c7n-input-content"
-              >
-                <div
-                  class="c7n-input-rendered-wrapper"
-                >
-                  <div
-                    class="c7n-input-rendered"
-                  >
-                    <input
-                      autocomplete="off"
-                      class="c7n-input c7n-cascader-input "
-                      readonly=""
-                      type="text"
-                      value=""
-                    />
-                  </div>
-                </div>
-              </div>
-            </span>
-            <i
-              class="icon icon-close c7n-cascader-picker-clear"
-            />
-            <i
-              class="icon icon-arrow_drop_down c7n-cascader-picker-arrow"
-            />
           </span>
-        </span>
-        <div
-          class="c7n-form-explain"
-        >
-          The information is being validated...
         </div>
       </div>
     </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper"
-    >
-      <div
-        class="c7n-form-item-control"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <div
-            class="c7n-col-11"
-          >
-            <div
-              class="c7n-form-item c7n-form-item-with-help"
-            >
-              <div
-                class="c7n-form-item-control-wrapper"
-              >
-                <div
-                  class="c7n-form-item-control has-error"
-                >
-                  <span
-                    class="c7n-form-item-children"
-                  >
-                    <span
-                      class="c7n-calendar-picker"
-                    >
-                      <span
-                        class="c7n-input-wrapper c7n-input-has-suffix c7n-input-has-border"
-                      >
-                        <div
-                          class="c7n-input-content"
-                        >
-                          <div
-                            class="c7n-input-rendered-wrapper"
-                          >
-                            <div
-                              class="c7n-input-rendered"
-                            >
-                              <input
-                                class="c7n-input c7n-calendar-picker-input c7n-input"
-                                readonly=""
-                                type="text"
-                                value=""
-                              />
-                              <div
-                                class="c7n-input-label-wrapper"
-                              >
-                                <div
-                                  class="c7n-input-label"
-                                >
-                                  Select date
-                                </div>
-                              </div>
-                            </div>
-                            <span
-                              class="c7n-input-suffix"
-                            >
-                              <span
-                                class="c7n-calendar-picker-icon-wrapper"
-                              >
-                                <i
-                                  class="icon icon-date_range c7n-calendar-picker-icon"
-                                />
-                              </span>
-                            </span>
-                          </div>
-                        </div>
-                      </span>
-                    </span>
-                  </span>
-                  <div
-                    class="c7n-form-explain"
-                  >
-                    Please select the correct date
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div
-            class="c7n-col-2"
-          >
-            <span
-              style="display:inline-block;width:100%;text-align:center"
-            >
-              -
-            </span>
-          </div>
-          <div
-            class="c7n-col-11"
-          >
-            <div
-              class="c7n-form-item"
-            >
-              <div
-                class="c7n-form-item-control-wrapper"
-              >
-                <div
-                  class="c7n-form-item-control"
-                >
-                  <span
-                    class="c7n-form-item-children"
-                  >
-                    <span
-                      class="c7n-calendar-picker"
-                    >
-                      <span
-                        class="c7n-input-wrapper c7n-input-has-suffix c7n-input-has-border"
-                      >
-                        <div
-                          class="c7n-input-content"
-                        >
-                          <div
-                            class="c7n-input-rendered-wrapper"
-                          >
-                            <div
-                              class="c7n-input-rendered"
-                            >
-                              <input
-                                class="c7n-input c7n-calendar-picker-input c7n-input"
-                                readonly=""
-                                type="text"
-                                value=""
-                              />
-                              <div
-                                class="c7n-input-label-wrapper"
-                              >
-                                <div
-                                  class="c7n-input-label"
-                                >
-                                  Select date
-                                </div>
-                              </div>
-                            </div>
-                            <span
-                              class="c7n-input-suffix"
-                            >
-                              <span
-                                class="c7n-calendar-picker-icon-wrapper"
-                              >
-                                <i
-                                  class="icon icon-date_range c7n-calendar-picker-icon"
-                                />
-                              </span>
-                            </span>
-                          </div>
-                        </div>
-                      </span>
-                    </span>
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </span>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-form-item"
-  >
-    <div
-      class="c7n-form-item-control-wrapper"
-    >
-      <div
-        class="c7n-form-item-control has-feedback has-success"
-      >
-        <span
-          class="c7n-form-item-children"
-        >
-          <div
-            class="c7n-input-number"
-            style="width:100%"
-          >
-            <span
-              class="c7n-input-wrapper c7n-input-has-suffix c7n-input-has-border"
-            >
-              <div
-                class="c7n-input-content"
-              >
-                <div
-                  class="c7n-input-rendered-wrapper"
-                >
-                  <div
-                    class="c7n-input-rendered"
-                  >
-                    <input
-                      autocomplete="off"
-                      class="c7n-input"
-                      min="-9007199254740991"
-                      step="1"
-                      type="text"
-                      value=""
-                    />
-                  </div>
-                  <span
-                    class="c7n-input-suffix"
-                  >
-                    <div
-                      class="c7n-input-number-handler-wrap"
-                    >
-                      <span
-                        aria-disabled="false"
-                        aria-label="Increase Value"
-                        class="c7n-input-number-handler c7n-input-number-handler-up "
-                        role="button"
-                        unselectable="unselectable"
-                      >
-                        <i
-                          class="icon icon-baseline-arrow_drop_up c7n-input-number-handler-up-inner"
-                          unselectable="unselectable"
-                        />
-                      </span>
-                      <span
-                        aria-disabled="false"
-                        aria-label="Decrease Value"
-                        class="c7n-input-number-handler c7n-input-number-handler-down "
-                        role="button"
-                        unselectable="unselectable"
-                      >
-                        <i
-                          class="icon icon-baseline-arrow_drop_down c7n-input-number-handler-down-inner"
-                          unselectable="unselectable"
-                        />
-                      </span>
-                    </div>
-                  </span>
-                </div>
-              </div>
-            </span>
-          </div>
-        </span>
-      </div>
-    </div>
-  </div>
-</form>
+  </form>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/form/demo/without-form-create.md correctly 1`] = `
-<form
-  class="c7n-form c7n-form-horizontal"
->
-  <div
-    class="c7n-form-item c7n-form-item-with-help"
+<DocumentFragment>
+  <form
+    class="c7n-form c7n-form-horizontal"
   >
     <div
-      class="c7n-form-item-control-wrapper"
+      class="c7n-form-item c7n-form-item-with-help"
     >
       <div
-        class="c7n-form-item-control"
+        class="c7n-form-item-control-wrapper"
       >
-        <span
-          class="c7n-form-item-children"
+        <div
+          class="c7n-form-item-control"
         >
-          <div
-            class="c7n-input-number"
+          <span
+            class="c7n-form-item-children"
           >
-            <span
-              class="c7n-input-wrapper c7n-input-has-value c7n-input-has-suffix c7n-input-has-border"
+            <div
+              class="c7n-input-number"
             >
               <div
-                class="c7n-input-content"
+                class="c7n-input-number-input-wrap"
               >
-                <div
-                  class="c7n-input-rendered-wrapper"
+                <span
+                  class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-value c7n-input-has-suffix"
                 >
-                  <div
-                    class="c7n-input-rendered"
-                  >
-                    <input
-                      autocomplete="off"
-                      class="c7n-input"
-                      max="12"
-                      min="8"
-                      step="1"
-                      type="text"
-                      value="11"
-                    />
-                  </div>
+                  <input
+                    aria-valuemax="12"
+                    aria-valuemin="8"
+                    aria-valuenow="11"
+                    autocomplete="off"
+                    class="c7n-input c7n-input-number-input"
+                    max="12"
+                    min="8"
+                    role="spinbutton"
+                    step="1"
+                    type="text"
+                    value="11"
+                  />
                   <span
                     class="c7n-input-suffix"
                   >
@@ -4268,18 +3573,18 @@ exports[`renders ./components/form/demo/without-form-create.md correctly 1`] = `
                       </span>
                     </div>
                   </span>
-                </div>
+                </span>
               </div>
-            </span>
+            </div>
+          </span>
+          <div
+            class="c7n-form-explain"
+          >
+            A prime is a natural number greater than 1 that has no positive divisors other than 1 and itself.
           </div>
-        </span>
-        <div
-          class="c7n-form-explain"
-        >
-          A prime is a natural number greater than 1 that has no positive divisors other than 1 and itself.
         </div>
       </div>
     </div>
-  </div>
-</form>
+  </form>
+</DocumentFragment>
 `;

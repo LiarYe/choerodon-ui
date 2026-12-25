@@ -1,100 +1,64 @@
 import React from 'react';
-import { shallow, mount } from 'enzyme';
+import { render, screen, userEvent } from '../../../tests/helpers/test-utils';
 import Radio from '../radio';
 import RadioGroup from '../group';
 
-describe('Radio', () => {
-  function createRadioGroup(props) {
-    return (
-      <RadioGroup {...props}>
-        <Radio value="A">A</Radio>
-        <Radio value="B">B</Radio>
-        <Radio value="C">C</Radio>
-      </RadioGroup>
-    );
-  }
+const values = ['A', 'B', 'C'];
 
-  function createRadioGroupByOption(props) {
-    const options = [
-      { label: 'A', value: 'A' },
-      { label: 'B', value: 'B' },
-      { label: 'C', value: 'C' },
-    ];
+function Group(props) {
+  return <RadioGroup {...props}>{values.map(value => <Radio key={value} value={value}>{value}</Radio>)}</RadioGroup>;
+}
 
-    return <RadioGroup {...props} options={options} />;
-  }
+const radio = name => screen.getByRole('radio', { name });
 
-  it('responses hover events', () => {
+describe('Radio.Group', () => {
+  it('responds to pointer entry and exit on the group', async () => {
+    const user = userEvent.setup();
     const onMouseEnter = jest.fn();
     const onMouseLeave = jest.fn();
-
-    const wrapper = shallow(
-      <RadioGroup className="radiogroup" onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave}>
-        <Radio />
-      </RadioGroup>,
-    );
-    wrapper.find('.radiogroup').simulate('mouseenter');
-    expect(onMouseEnter).toHaveBeenCalled();
-
-    wrapper.find('.radiogroup').simulate('mouseleave');
-    expect(onMouseLeave).toHaveBeenCalled();
+    render(<Group onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave} />);
+    await user.hover(radio('A'));
+    expect(onMouseEnter).toHaveBeenCalledTimes(1);
+    await user.unhover(radio('A'));
+    expect(onMouseLeave).toHaveBeenCalledTimes(1);
   });
 
-  it('fire change events when value changes', () => {
+  it('reports only new selections and updates the uncontrolled selection', async () => {
+    const user = userEvent.setup();
     const onChange = jest.fn();
-
-    const wrapper = mount(
-      createRadioGroup({
-        onChange,
-      }),
-    );
-    const radios = wrapper.find('input');
-
-    // uncontrolled component
-    wrapper.setState({ value: 'B' });
-    radios.at(0).simulate('change');
-    expect(onChange.mock.calls.length).toBe(1);
-
-    // controlled component
-    wrapper.setProps({ value: 'A' });
-    radios.at(1).simulate('change');
-    expect(onChange.mock.calls.length).toBe(2);
+    render(<Group defaultValue="B" onChange={onChange} />);
+    expect(radio('B')).toBeChecked();
+    await user.click(radio('B'));
+    expect(onChange).not.toHaveBeenCalled();
+    await user.click(radio('A'));
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(onChange.mock.calls[0][0].target.value).toBe('A');
+    expect(radio('A')).toBeChecked();
+    expect(radio('B')).not.toBeChecked();
   });
 
-  it("won't fire change events when value not changes", () => {
+  it('reports a different selection while the controlled value stays checked', async () => {
+    const user = userEvent.setup();
     const onChange = jest.fn();
-
-    const wrapper = mount(
-      createRadioGroup({
-        onChange,
-      }),
-    );
-    const radios = wrapper.find('input');
-
-    // uncontrolled component
-    wrapper.setState({ value: 'B' });
-    radios.at(1).simulate('change');
-    expect(onChange.mock.calls.length).toBe(0);
-
-    // controlled component
-    wrapper.setProps({ value: 'A' });
-    radios.at(0).simulate('change');
-    expect(onChange.mock.calls.length).toBe(0);
+    const { rerender } = render(<Group value="A" onChange={onChange} />);
+    await user.click(radio('A'));
+    expect(onChange).not.toHaveBeenCalled();
+    await user.click(radio('B'));
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(onChange.mock.calls[0][0].target.value).toBe('B');
+    expect(radio('A')).toBeChecked();
+    rerender(<Group value="B" onChange={onChange} />);
+    expect(radio('B')).toBeChecked();
   });
 
-  it('optional should correct render', () => {
-    const wrapper = mount(createRadioGroupByOption());
-    const radios = wrapper.find('input');
-
-    expect(radios.length).toBe(3);
+  it('renders options as named radios', () => {
+    render(<RadioGroup name="choices" options={values.map(value => ({ label: value, value }))} />);
+    expect(screen.getAllByRole('radio')).toHaveLength(3);
+    values.forEach(name => expect(radio(name)).toHaveAttribute('name', 'choices'));
   });
 
-  it('all children should have a name property', () => {
-    const GROUP_NAME = 'radiogroup';
-    const wrapper = mount(createRadioGroup({ name: GROUP_NAME }));
-
-    wrapper.find('input[type="radio"]').forEach(el => {
-      expect(el.props().name).toEqual(GROUP_NAME);
-    });
+  it('sets the group name on each radio child', () => {
+    render(<Group name="child-choices" />);
+    values.forEach(name => expect(radio(name)).toHaveAttribute('name', 'child-choices'));
   });
 });

@@ -74,6 +74,19 @@ $ npm start
 
 Open the address printed by `npm start`. Use `npm run site` to build the static documentation site into `_site-new`. See the [documentation site guide](site-new/README.md) for local development and preview commands.
 
+## Unit tests
+
+The test suite uses Jest and React Testing Library with React 19. Run `npm test` for the main suite or `npm test -- --scope=components/button` for one component. The [unit test guide](tests/README.md) covers test locations, commands, coverage, snapshot updates, and troubleshooting.
+
+```bash
+npm test
+npm test -- --scope=components-pro
+npm test -- --target=node
+npm run test:mobx-source
+```
+
+Use `npm run test-all` for the build, lint and release checks. The [unit test migration plan](report/UNIT-TEST-MIGRATION-PLAN.md) records the migration and verification status.
+
 ## Deployment
 
 On a fresh checkout, follow the steps above to install the root and site dependencies before deploying. The deployment command builds and publishes `_site-new`. The legacy `site/` directory will be removed once the new site is stable.

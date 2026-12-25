@@ -1,0 +1,40 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`renders ./components-pro/modal-provider/demo/basic.md correctly 1`] = `
+<DocumentFragment>
+  <button
+    class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
+    type="button"
+  >
+    <span>
+      <span>
+        Open outer modal
+      </span>
+    </span>
+    <div
+      class="c7n-ripple-wrapper"
+    />
+  </button>
+  <button
+    class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
+    type="button"
+  >
+    <span>
+      <span>
+        Open inner modal
+      </span>
+    </span>
+    <div
+      class="c7n-ripple-wrapper"
+    />
+  </button>
+  <div
+    class="c7n-pro-modal-container"
+  >
+    <div
+      class="c7n-pro-mask-wrapper c7n-pro-mask"
+      hidden=""
+    />
+  </div>
+</DocumentFragment>
+`;

@@ -1,88 +1,10 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components/auto-complete/demo/basic.md correctly 1`] = `
-<div
-  class="c7n-select-show-search c7n-select-auto-complete c7n-select c7n-select-combobox c7n-select-enabled c7n-select-has-border"
-  style="width:200px"
->
+<DocumentFragment>
   <div
-    aria-autocomplete="list"
-    aria-expanded="false"
-    aria-haspopup="true"
-    class="c7n-select-selection
-            c7n-select-selection--single"
-    role="combobox"
-  >
-    <div
-      class="c7n-select-selection__rendered"
-    >
-      <div
-        class="c7n-select-search c7n-select-search--inline"
-        style="display:inline-block"
-      >
-        <div
-          class="c7n-select-search__field__wrap"
-        >
-          <span
-            class="c7n-input-wrapper"
-          >
-            <div
-              class="c7n-input-content"
-            >
-              <div
-                class="c7n-input-rendered-wrapper"
-              >
-                <div
-                  class="c7n-input-rendered"
-                >
-                  <input
-                    class="c7n-input c7n-select-search__field"
-                    type="text"
-                    value=""
-                  />
-                </div>
-              </div>
-            </div>
-          </span>
-          <span
-            class="c7n-select-search__field__mirror"
-          >
-             
-          </span>
-        </div>
-      </div>
-      <span
-        class="c7n-select-arrow"
-        style="user-select:none;-webkit-user-select:none"
-        unselectable="unselectable"
-      >
-        <i
-          class="icon icon-arrow_drop_down"
-        />
-        <b />
-      </span>
-    </div>
-    <div
-      class="c7n-select-label-wrapper"
-    >
-      <div
-        class="c7n-select-label"
-      >
-        input here
-      </div>
-    </div>
-  </div>
-</div>
-`;
-
-exports[`renders ./components/auto-complete/demo/certain-category.md correctly 1`] = `
-<div
-  class="certain-category-search-wrapper"
-  style="width:250px"
->
-  <div
-    class="certain-category-search c7n-select-show-search c7n-select-auto-complete c7n-select c7n-select-combobox c7n-select-enabled c7n-select-has-border"
-    style="width:100%"
+    class="c7n-select-show-search c7n-select-auto-complete c7n-select c7n-select-combobox c7n-select-enabled c7n-select-has-border"
+    style="width:200px"
   >
     <div
       aria-autocomplete="list"
@@ -96,30 +18,91 @@ exports[`renders ./components/auto-complete/demo/certain-category.md correctly 1
         class="c7n-select-selection__rendered"
       >
         <div
-          class="c7n-select-search c7n-select-search--inline"
-          style="display:inline-block"
+          class="c7n-select-selection__placeholder"
+          style="display:block;user-select:none;-webkit-user-select:none"
+          unselectable="on"
+        >
+          input here
+        </div>
+        <ul>
+          <li
+            class="c7n-select-search c7n-select-search--inline"
+          >
+            <div
+              class="c7n-select-search__field__wrap"
+            >
+              <input
+                class="c7n-select-search__field c7n-input c7n-input-wrapper"
+                type="text"
+                value=""
+              />
+              <span
+                class="c7n-select-search__field__mirror"
+              >
+                 
+              </span>
+            </div>
+          </li>
+        </ul>
+        <span
+          class="c7n-select-arrow"
+          style="user-select:none;-webkit-user-select:none"
+          unselectable="on"
+        >
+          <i
+            class="icon icon-arrow_drop_down"
+          />
+          <b />
+        </span>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/auto-complete/demo/certain-category.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="certain-category-search-wrapper"
+    style="width:250px"
+  >
+    <div
+      class="certain-category-search c7n-select-show-search c7n-select-auto-complete c7n-select c7n-select-combobox c7n-select-enabled c7n-select-has-border"
+      style="width:100%"
+    >
+      <div
+        aria-autocomplete="list"
+        aria-expanded="false"
+        aria-haspopup="true"
+        class="c7n-select-selection
+            c7n-select-selection--single"
+        role="combobox"
+      >
+        <div
+          class="c7n-select-selection__rendered"
         >
           <div
-            class="c7n-select-search__field__wrap"
+            class="c7n-select-selection__placeholder"
+            style="display:block;user-select:none;-webkit-user-select:none"
+            unselectable="on"
           >
-            <span
-              class="c7n-input-wrapper c7n-input-has-suffix c7n-input-has-border"
+            input here
+          </div>
+          <ul>
+            <li
+              class="c7n-select-search c7n-select-search--inline"
             >
               <div
-                class="c7n-input-content"
+                class="c7n-select-search__field__wrap"
               >
-                <div
-                  class="c7n-input-rendered-wrapper"
+                <span
+                  class="c7n-input-affix-wrapper c7n-select-search__field c7n-input-wrapper c7n-input-has-suffix"
                 >
-                  <div
-                    class="c7n-input-rendered"
-                  >
-                    <input
-                      class="c7n-input c7n-select-search__field"
-                      type="text"
-                      value=""
-                    />
-                  </div>
+                  <input
+                    class="c7n-input"
+                    type="text"
+                    value=""
+                  />
                   <span
                     class="c7n-input-suffix"
                   >
@@ -135,20 +118,72 @@ exports[`renders ./components/auto-complete/demo/certain-category.md correctly 1
                       />
                     </button>
                   </span>
-                </div>
+                </span>
+                <span
+                  class="c7n-select-search__field__mirror"
+                >
+                   
+                </span>
               </div>
-            </span>
-            <span
-              class="c7n-select-search__field__mirror"
-            >
-               
-            </span>
-          </div>
+            </li>
+          </ul>
+          <span
+            class="c7n-select-arrow"
+            style="user-select:none;-webkit-user-select:none"
+            unselectable="on"
+          >
+            <i
+              class="icon icon-arrow_drop_down"
+            />
+            <b />
+          </span>
         </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/auto-complete/demo/custom.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="c7n-select-show-search c7n-select-auto-complete c7n-select c7n-select-combobox c7n-select-enabled c7n-select-has-border"
+    style="width:200px"
+  >
+    <div
+      aria-autocomplete="list"
+      aria-expanded="false"
+      aria-haspopup="true"
+      class="c7n-select-selection
+            c7n-select-selection--single"
+      role="combobox"
+    >
+      <div
+        class="c7n-select-selection__rendered"
+      >
+        <ul>
+          <li
+            class="c7n-select-search c7n-select-search--inline"
+          >
+            <div
+              class="c7n-select-search__field__wrap"
+            >
+              <textarea
+                class="c7n-input custom c7n-select-search__field c7n-input-textarea-element"
+                placeholder="input here"
+              />
+              <span
+                class="c7n-select-search__field__mirror"
+              >
+                 
+              </span>
+            </div>
+          </li>
+        </ul>
         <span
           class="c7n-select-arrow"
           style="user-select:none;-webkit-user-select:none"
-          unselectable="unselectable"
+          unselectable="on"
         >
           <i
             class="icon icon-arrow_drop_down"
@@ -156,243 +191,16 @@ exports[`renders ./components/auto-complete/demo/certain-category.md correctly 1
           <b />
         </span>
       </div>
-      <div
-        class="c7n-select-label-wrapper"
-      >
-        <div
-          class="c7n-select-label"
-        >
-          input here
-        </div>
-      </div>
     </div>
   </div>
-</div>
-`;
-
-exports[`renders ./components/auto-complete/demo/custom.md correctly 1`] = `
-<div
-  class="c7n-select-show-search c7n-select-auto-complete c7n-select c7n-select-combobox c7n-select-enabled c7n-select-has-border"
-  style="width:200px"
->
-  <div
-    aria-autocomplete="list"
-    aria-expanded="false"
-    aria-haspopup="true"
-    class="c7n-select-selection
-            c7n-select-selection--single"
-    role="combobox"
-  >
-    <div
-      class="c7n-select-selection__rendered"
-    >
-      <div
-        class="c7n-select-search c7n-select-search--inline"
-        style="display:inline-block"
-      >
-        <div
-          class="c7n-select-search__field__wrap"
-        >
-          <span
-            class="c7n-input-wrapper c7n-input-textarea c7n-input-has-border"
-          >
-            <div
-              class="c7n-input-rendered-wrapper"
-            >
-              <textarea
-                class="c7n-input c7n-input-textarea-element custom c7n-select-search__field"
-              />
-              <div
-                class="c7n-input-label-wrapper"
-              >
-                <div
-                  class="c7n-input-label"
-                >
-                  input here
-                </div>
-              </div>
-            </div>
-          </span>
-          <span
-            class="c7n-select-search__field__mirror"
-          >
-             
-          </span>
-        </div>
-      </div>
-      <span
-        class="c7n-select-arrow"
-        style="user-select:none;-webkit-user-select:none"
-        unselectable="unselectable"
-      >
-        <i
-          class="icon icon-arrow_drop_down"
-        />
-        <b />
-      </span>
-    </div>
-  </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/auto-complete/demo/non-case-sensitive.md correctly 1`] = `
-<div
-  class="c7n-select-show-search c7n-select-auto-complete c7n-select c7n-select-combobox c7n-select-enabled c7n-select-has-border"
-  style="width:200px"
->
+<DocumentFragment>
   <div
-    aria-autocomplete="list"
-    aria-expanded="false"
-    aria-haspopup="true"
-    class="c7n-select-selection
-            c7n-select-selection--single"
-    role="combobox"
-  >
-    <div
-      class="c7n-select-selection__rendered"
-    >
-      <div
-        class="c7n-select-search c7n-select-search--inline"
-        style="display:inline-block"
-      >
-        <div
-          class="c7n-select-search__field__wrap"
-        >
-          <span
-            class="c7n-input-wrapper"
-          >
-            <div
-              class="c7n-input-content"
-            >
-              <div
-                class="c7n-input-rendered-wrapper"
-              >
-                <div
-                  class="c7n-input-rendered"
-                >
-                  <input
-                    class="c7n-input c7n-select-search__field"
-                    type="text"
-                    value=""
-                  />
-                </div>
-              </div>
-            </div>
-          </span>
-          <span
-            class="c7n-select-search__field__mirror"
-          >
-             
-          </span>
-        </div>
-      </div>
-      <span
-        class="c7n-select-arrow"
-        style="user-select:none;-webkit-user-select:none"
-        unselectable="unselectable"
-      >
-        <i
-          class="icon icon-arrow_drop_down"
-        />
-        <b />
-      </span>
-    </div>
-    <div
-      class="c7n-select-label-wrapper"
-    >
-      <div
-        class="c7n-select-label"
-      >
-        try to type \`b\`
-      </div>
-    </div>
-  </div>
-</div>
-`;
-
-exports[`renders ./components/auto-complete/demo/options.md correctly 1`] = `
-<div
-  class="c7n-select-show-search c7n-select-auto-complete c7n-select c7n-select-combobox c7n-select-enabled c7n-select-has-border"
-  style="width:200px"
->
-  <div
-    aria-autocomplete="list"
-    aria-expanded="false"
-    aria-haspopup="true"
-    class="c7n-select-selection
-            c7n-select-selection--single"
-    role="combobox"
-  >
-    <div
-      class="c7n-select-selection__rendered"
-    >
-      <div
-        class="c7n-select-search c7n-select-search--inline"
-        style="display:inline-block"
-      >
-        <div
-          class="c7n-select-search__field__wrap"
-        >
-          <span
-            class="c7n-input-wrapper"
-          >
-            <div
-              class="c7n-input-content"
-            >
-              <div
-                class="c7n-input-rendered-wrapper"
-              >
-                <div
-                  class="c7n-input-rendered"
-                >
-                  <input
-                    class="c7n-input c7n-select-search__field"
-                    type="text"
-                    value=""
-                  />
-                </div>
-              </div>
-            </div>
-          </span>
-          <span
-            class="c7n-select-search__field__mirror"
-          >
-             
-          </span>
-        </div>
-      </div>
-      <span
-        class="c7n-select-arrow"
-        style="user-select:none;-webkit-user-select:none"
-        unselectable="unselectable"
-      >
-        <i
-          class="icon icon-arrow_drop_down"
-        />
-        <b />
-      </span>
-    </div>
-    <div
-      class="c7n-select-label-wrapper"
-    >
-      <div
-        class="c7n-select-label"
-      >
-        input here
-      </div>
-    </div>
-  </div>
-</div>
-`;
-
-exports[`renders ./components/auto-complete/demo/uncertain-category.md correctly 1`] = `
-<div
-  class="global-search-wrapper"
-  style="width:300px"
->
-  <div
-    class="global-search c7n-select-show-search c7n-select-auto-complete c7n-select c7n-select-combobox c7n-select-enabled c7n-select-has-border"
-    style="width:100%"
+    class="c7n-select-show-search c7n-select-auto-complete c7n-select c7n-select-combobox c7n-select-enabled c7n-select-has-border"
+    style="width:200px"
   >
     <div
       aria-autocomplete="list"
@@ -406,30 +214,151 @@ exports[`renders ./components/auto-complete/demo/uncertain-category.md correctly
         class="c7n-select-selection__rendered"
       >
         <div
-          class="c7n-select-search c7n-select-search--inline"
-          style="display:inline-block"
+          class="c7n-select-selection__placeholder"
+          style="display:block;user-select:none;-webkit-user-select:none"
+          unselectable="on"
+        >
+          try to type \`b\`
+        </div>
+        <ul>
+          <li
+            class="c7n-select-search c7n-select-search--inline"
+          >
+            <div
+              class="c7n-select-search__field__wrap"
+            >
+              <input
+                class="c7n-select-search__field c7n-input c7n-input-wrapper"
+                type="text"
+                value=""
+              />
+              <span
+                class="c7n-select-search__field__mirror"
+              >
+                 
+              </span>
+            </div>
+          </li>
+        </ul>
+        <span
+          class="c7n-select-arrow"
+          style="user-select:none;-webkit-user-select:none"
+          unselectable="on"
+        >
+          <i
+            class="icon icon-arrow_drop_down"
+          />
+          <b />
+        </span>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/auto-complete/demo/options.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="c7n-select-show-search c7n-select-auto-complete c7n-select c7n-select-combobox c7n-select-enabled c7n-select-has-border"
+    style="width:200px"
+  >
+    <div
+      aria-autocomplete="list"
+      aria-expanded="false"
+      aria-haspopup="true"
+      class="c7n-select-selection
+            c7n-select-selection--single"
+      role="combobox"
+    >
+      <div
+        class="c7n-select-selection__rendered"
+      >
+        <div
+          class="c7n-select-selection__placeholder"
+          style="display:block;user-select:none;-webkit-user-select:none"
+          unselectable="on"
+        >
+          input here
+        </div>
+        <ul>
+          <li
+            class="c7n-select-search c7n-select-search--inline"
+          >
+            <div
+              class="c7n-select-search__field__wrap"
+            >
+              <input
+                class="c7n-select-search__field c7n-input c7n-input-wrapper"
+                type="text"
+                value=""
+              />
+              <span
+                class="c7n-select-search__field__mirror"
+              >
+                 
+              </span>
+            </div>
+          </li>
+        </ul>
+        <span
+          class="c7n-select-arrow"
+          style="user-select:none;-webkit-user-select:none"
+          unselectable="on"
+        >
+          <i
+            class="icon icon-arrow_drop_down"
+          />
+          <b />
+        </span>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/auto-complete/demo/uncertain-category.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="global-search-wrapper"
+    style="width:300px"
+  >
+    <div
+      class="global-search c7n-select-show-search c7n-select-auto-complete c7n-select c7n-select-combobox c7n-select-enabled c7n-select-has-border"
+      style="width:100%"
+    >
+      <div
+        aria-autocomplete="list"
+        aria-expanded="false"
+        aria-haspopup="true"
+        class="c7n-select-selection
+            c7n-select-selection--single"
+        role="combobox"
+      >
+        <div
+          class="c7n-select-selection__rendered"
         >
           <div
-            class="c7n-select-search__field__wrap"
+            class="c7n-select-selection__placeholder"
+            style="display:block;user-select:none;-webkit-user-select:none"
+            unselectable="on"
           >
-            <span
-              class="c7n-input-wrapper c7n-input-has-suffix c7n-input-has-border"
+            input here
+          </div>
+          <ul>
+            <li
+              class="c7n-select-search c7n-select-search--inline"
             >
               <div
-                class="c7n-input-content"
+                class="c7n-select-search__field__wrap"
               >
-                <div
-                  class="c7n-input-rendered-wrapper"
+                <span
+                  class="c7n-input-affix-wrapper c7n-select-search__field c7n-input-wrapper c7n-input-has-suffix"
                 >
-                  <div
-                    class="c7n-input-rendered"
-                  >
-                    <input
-                      class="c7n-input c7n-select-search__field"
-                      type="text"
-                      value=""
-                    />
-                  </div>
+                  <input
+                    class="c7n-input"
+                    type="text"
+                    value=""
+                  />
                   <span
                     class="c7n-input-suffix"
                   >
@@ -445,37 +374,28 @@ exports[`renders ./components/auto-complete/demo/uncertain-category.md correctly
                       />
                     </button>
                   </span>
-                </div>
+                </span>
+                <span
+                  class="c7n-select-search__field__mirror"
+                >
+                   
+                </span>
               </div>
-            </span>
-            <span
-              class="c7n-select-search__field__mirror"
-            >
-               
-            </span>
-          </div>
-        </div>
-        <span
-          class="c7n-select-arrow"
-          style="user-select:none;-webkit-user-select:none"
-          unselectable="unselectable"
-        >
-          <i
-            class="icon icon-arrow_drop_down"
-          />
-          <b />
-        </span>
-      </div>
-      <div
-        class="c7n-select-label-wrapper"
-      >
-        <div
-          class="c7n-select-label"
-        >
-          input here
+            </li>
+          </ul>
+          <span
+            class="c7n-select-arrow"
+            style="user-select:none;-webkit-user-select:none"
+            unselectable="on"
+          >
+            <i
+              class="icon icon-arrow_drop_down"
+            />
+            <b />
+          </span>
         </div>
       </div>
     </div>
   </div>
-</div>
+</DocumentFragment>
 `;

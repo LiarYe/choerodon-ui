@@ -1,4 +1,4 @@
 import InputNumber from '..';
-import focusTest from '../../../tests/shared/focusTest';
+import focusTest from '../../../tests/helpers/focusTest';
 
 focusTest(InputNumber);

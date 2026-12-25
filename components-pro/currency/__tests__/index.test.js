@@ -1,5 +1,5 @@
 import React from 'react';
-import { mount } from 'enzyme';
+import { render } from '../../../tests/helpers/test-utils';
 import Currency from '..';
 import DataSet from '../../data-set';
 
@@ -21,8 +21,8 @@ describe('Currency', () => {
         update: handleDataSetChange,
       },
     });
-    const wrapper = mount(<Currency dataSet={ds} name="money" />);
-    expect(wrapper.find('input').prop('value')).toEqual(expect.stringContaining('$100,000,000,000,000.00'));
+    const { getByRole } = render(<Currency dataSet={ds} name="money" />);
+    expect(getByRole('textbox').value).toEqual(expect.stringContaining('$100,000,000,000,000.00'));
   });
   it('should show ￥ in a input value', () => {
     const handleDataSetChange = jest.fn();
@@ -41,8 +41,8 @@ describe('Currency', () => {
         update: handleDataSetChange,
       },
     });
-    const wrapper = mount(<Currency dataSet={ds} name="money" />);
-    expect(wrapper.find('input').prop('value')).toEqual(expect.stringContaining('¥'));
-    expect(wrapper.find('input').prop('value')).toEqual(expect.stringContaining('200'));
+    const { getByRole } = render(<Currency dataSet={ds} name="money" />);
+    expect(getByRole('textbox').value).toEqual(expect.stringContaining('¥'));
+    expect(getByRole('textbox').value).toEqual(expect.stringContaining('200'));
   });
 });

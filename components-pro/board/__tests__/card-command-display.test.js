@@ -1,11 +1,8 @@
 import React from 'react';
-import { mount } from 'enzyme';
-import { act } from 'react-dom/test-utils';
 import { observable, runInAction } from 'mobx';
+import { act, fireEvent, render, screen, within } from '../../../tests/helpers/test-utils';
 import CardCommand from '../CardCommand';
 import DataSet from '../../data-set';
-import Button from '../../button';
-import Dropdown from '../../dropdown';
 import { ViewMode } from '../enum';
 
 const deferred = () => {
@@ -15,60 +12,59 @@ const deferred = () => {
 };
 
 describe('CardCommand display lifecycle', () => {
-  let wrapper;
+  let view;
+  let currentProps;
   const mountCommand = async props => {
     const dataSet = new DataSet({ data: [{ name: 'first' }, { name: 'second' }] });
-    await act(async () => {
-      wrapper = mount(<CardCommand prefixCls="card" buttonDisplay="limit" dataSet={dataSet} record={dataSet.get(0)} {...props} />);
-    });
-    wrapper.update();
+    currentProps = { prefixCls: 'card', buttonDisplay: 'limit', dataSet, record: dataSet.get(0), ...props };
+    await act(async () => { view = render(<CardCommand {...currentProps} />); });
     return dataSet;
   };
-  afterEach(() => {
-    if (wrapper) wrapper.unmount();
-    wrapper = undefined;
-  });
+  const update = async props => {
+    currentProps = { ...currentProps, ...props };
+    await act(async () => { view.rerender(<CardCommand {...currentProps} />); });
+  };
+  const buttons = (selector = 'button') => Array.from(view.container.querySelectorAll(selector));
+  const names = () => buttons('button.card-command').map(button => button.textContent);
+  const openMenu = async () => {
+    const icon = view.container.querySelector('.icon-more_horiz');
+    fireEvent.mouseEnter(icon.closest('button'));
+    return screen.findByRole('menu');
+  };
 
   it('updates visible commands after observable record and render props change', async () => {
     const command = ({ record }) => [{ children: record.get('name') }];
     const dataSet = await mountCommand({ command });
-    expect(wrapper.text()).toContain('first');
+    expect(view.container.textContent).toContain('first');
     await act(async () => { runInAction(() => dataSet.get(0).set('name', 'edited')); });
-    wrapper.update();
-    expect(wrapper.text()).toContain('edited');
-    await act(async () => { wrapper.setProps({ record: dataSet.get(1), prefixCls: 'updated' }); });
-    wrapper.update();
-    expect(wrapper.text()).toContain('second');
-    expect(wrapper.find('button.updated-command')).toHaveLength(1);
-    await act(async () => { wrapper.setProps({ command: undefined }); });
-    wrapper.update();
-    expect(wrapper.find(Button)).toHaveLength(0);
+    expect(view.container.textContent).toContain('edited');
+    await update({ record: dataSet.get(1), prefixCls: 'updated' });
+    expect(view.container.textContent).toContain('second');
+    expect(buttons('button.updated-command')).toHaveLength(1);
+    await update({ command: undefined });
+    expect(buttons()).toHaveLength(0);
   });
 
   it.each(['limit', 'more'])('handles missing and async undefined commands in %s mode', async buttonDisplay => {
     await mountCommand({ buttonDisplay });
-    expect(wrapper.find(Button)).toHaveLength(0);
+    expect(buttons()).toHaveLength(0);
     const pending = deferred();
-    await act(async () => { wrapper.setProps({ renderCommand: () => pending.promise }); });
-    expect(wrapper.find(Button)).toHaveLength(0);
+    await update({ renderCommand: () => pending.promise });
+    expect(buttons()).toHaveLength(0);
     await act(async () => { pending.resolve(undefined); });
-    wrapper.update();
-    expect(wrapper.find(Button)).toHaveLength(0);
-    await act(async () => { wrapper.setProps({ renderCommand: () => [{ children: 'restored' }] }); });
-    wrapper.update();
-    expect(wrapper.find(Button).length).toBeGreaterThan(0);
-    await act(async () => { wrapper.setProps({ renderCommand: () => undefined }); });
-    wrapper.update();
-    expect(wrapper.find(Button)).toHaveLength(0);
+    expect(buttons()).toHaveLength(0);
+    await update({ renderCommand: () => [{ children: 'restored' }] });
+    expect(buttons().length).toBeGreaterThan(0);
+    await update({ renderCommand: () => undefined });
+    expect(buttons()).toHaveLength(0);
   });
 
   it('renders the latest viewMode result rather than only recomputing it', async () => {
     const renderCommand = ({ viewMode }) => [{ children: viewMode }];
     await mountCommand({ command: [], renderCommand, viewMode: ViewMode.card });
-    expect(wrapper.text()).toContain(ViewMode.card);
-    await act(async () => { wrapper.setProps({ viewMode: ViewMode.kanban }); });
-    wrapper.update();
-    expect(wrapper.text()).toContain(ViewMode.kanban);
+    expect(view.container.textContent).toContain(ViewMode.card);
+    await update({ viewMode: ViewMode.kanban });
+    expect(view.container.textContent).toContain(ViewMode.kanban);
   });
 
   it.each(['array', 'function', 'renderCommand'])('tracks push and splice on the same %s observable result', async kind => {
@@ -77,29 +73,24 @@ describe('CardCommand display lifecycle', () => {
       command: kind === 'function' ? () => commands : commands,
     };
     await mountCommand({ ...props, commandsLimit: 3 });
-    expect(wrapper.find('button.card-command').map(button => button.text())).toEqual(['one']);
+    expect(names()).toEqual(['one']);
     await act(async () => { runInAction(() => commands.push({ children: 'two' })); });
-    wrapper.update();
-    expect(wrapper.find('button.card-command').map(button => button.text())).toEqual(['one', 'two']);
+    expect(names()).toEqual(['one', 'two']);
     await act(async () => { runInAction(() => commands.splice(0, 1, { children: 'replacement' })); });
-    wrapper.update();
-    expect(wrapper.find('button.card-command').map(button => button.text())).toEqual(['replacement', 'two']);
+    expect(names()).toEqual(['replacement', 'two']);
     await act(async () => { runInAction(() => commands.splice(0)); });
-    wrapper.update();
-    expect(wrapper.find('button')).toHaveLength(0);
+    expect(buttons()).toHaveLength(0);
   });
 
   it.each(['object', 'tuple'])('tracks disabled changes on the same observable %s button', async kind => {
     const buttonProps = observable({ children: 'action', disabled: false });
     const commands = observable([kind === 'tuple' ? ['delete', buttonProps] : buttonProps]);
     await mountCommand({ command: commands });
-    expect(wrapper.find('button.card-command').prop('disabled')).toBe(false);
+    expect(buttons('button.card-command')[0]).toBeEnabled();
     await act(async () => { runInAction(() => { buttonProps.disabled = true; }); });
-    wrapper.update();
-    expect(wrapper.find('button.card-command').prop('disabled')).toBe(true);
+    expect(buttons('button.card-command')[0]).toBeDisabled();
     await act(async () => { runInAction(() => { buttonProps.disabled = false; }); });
-    wrapper.update();
-    expect(wrapper.find('button.card-command').prop('disabled')).toBe(false);
+    expect(buttons('button.card-command')[0]).toBeEnabled();
   });
 
   it('tracks observable async result contents without resolving the promise again', async () => {
@@ -108,8 +99,7 @@ describe('CardCommand display lifecycle', () => {
     const renderCommand = jest.fn(() => pending.promise);
     await mountCommand({ renderCommand, commandsLimit: 3 });
     await act(async () => { pending.resolve(commands); });
-    wrapper.update();
-    expect(wrapper.find('button.card-command').text()).toBe('resolved');
+    expect(buttons('button.card-command')[0].textContent).toBe('resolved');
     await act(async () => {
       runInAction(() => {
         commands[0].children = 'edited';
@@ -117,12 +107,10 @@ describe('CardCommand display lifecycle', () => {
         commands.push({ children: 'added' });
       });
     });
-    wrapper.update();
-    expect(wrapper.find('button.card-command').map(button => button.text())).toEqual(['edited', 'added']);
-    expect(wrapper.find('button.card-command').at(0).prop('disabled')).toBe(true);
+    expect(names()).toEqual(['edited', 'added']);
+    expect(buttons('button.card-command')[0]).toBeDisabled();
     await act(async () => { runInAction(() => commands.splice(0, 1)); });
-    wrapper.update();
-    expect(wrapper.find('button.card-command').map(button => button.text())).toEqual(['added']);
+    expect(names()).toEqual(['added']);
     expect(renderCommand).toHaveBeenCalledTimes(1);
   });
 
@@ -135,49 +123,43 @@ describe('CardCommand display lifecycle', () => {
     ));
     const dataSet = await mountCommand({ buttonDisplay, command, renderCommand });
     await act(async () => { first.resolve([{ children: 'first action' }]); });
-    wrapper.update();
     if (buttonDisplay === 'limit') {
-      expect(wrapper.find('button.card-command').text()).toBe('first action');
+      expect(buttons('button.card-command')[0].textContent).toBe('first action');
     } else {
-      expect(wrapper.find(Dropdown).prop('overlay')().props.children[0].props.children.props.children).toBe('first action');
+      expect(within(await openMenu()).getByText('first action')).toBeVisible();
     }
-    await act(async () => { wrapper.setProps({ record: dataSet.get(1) }); });
-    wrapper.update();
+    await update({ record: dataSet.get(1) });
     expect(command).toHaveBeenLastCalledWith({ dataSet, record: dataSet.get(1) });
     expect(renderCommand).toHaveBeenLastCalledWith({
       command: [{ children: 'second' }], dataSet, record: dataSet.get(1), viewMode: undefined,
     });
-    expect(wrapper.find(Button)).toHaveLength(0);
-    expect(wrapper.find(Dropdown)).toHaveLength(0);
+    expect(buttons()).toHaveLength(0);
+    expect(view.container.querySelector('.icon-more_horiz')).not.toBeInTheDocument();
     await act(async () => { second.resolve([{ children: 'second action' }]); });
-    wrapper.update();
     if (buttonDisplay === 'limit') {
-      expect(wrapper.find('button.card-command').text()).toBe('second action');
+      expect(buttons('button.card-command')[0].textContent).toBe('second action');
     } else {
-      expect(wrapper.find(Dropdown).prop('overlay')().props.children[0].props.children.props.children).toBe('second action');
+      expect(within(await openMenu()).getByText('second action')).toBeVisible();
     }
-    expect(wrapper.text()).not.toContain('first action');
+    expect(view.container.textContent).not.toContain('first action');
   });
 
   it('does not let an older async result overwrite newer commands', async () => {
     const older = deferred();
     const newer = deferred();
     await mountCommand({ renderCommand: () => older.promise });
-    await act(async () => { wrapper.setProps({ renderCommand: () => newer.promise }); });
+    await update({ renderCommand: () => newer.promise });
     await act(async () => { newer.resolve([{ children: 'newer' }]); });
-    wrapper.update();
-    expect(wrapper.text()).toContain('newer');
+    expect(view.container.textContent).toContain('newer');
     await act(async () => { older.resolve([{ children: 'older' }]); });
-    wrapper.update();
-    expect(wrapper.text()).toContain('newer');
-    expect(wrapper.text()).not.toContain('older');
+    expect(view.container.textContent).toContain('newer');
+    expect(view.container.textContent).not.toContain('older');
   });
 
   it('ignores a pending result after unmount', async () => {
     const pending = deferred();
     await mountCommand({ renderCommand: () => pending.promise });
-    wrapper.unmount();
-    wrapper = undefined;
+    view.unmount();
     const error = jest.spyOn(console, 'error');
     try {
       await act(async () => { pending.resolve([{ children: 'late' }]); });
@@ -192,9 +174,8 @@ describe('CardCommand display lifecycle', () => {
     const second = new DataSet({ data: [{ name: 'replacement' }] });
     const deleteFirst = jest.spyOn(first, 'delete').mockResolvedValue(true);
     const deleteSecond = jest.spyOn(second, 'delete').mockResolvedValue(true);
-    await act(async () => { wrapper.setProps({ dataSet: second, record: second.get(0) }); });
-    wrapper.update();
-    wrapper.find('button').simulate('click');
+    await update({ dataSet: second, record: second.get(0) });
+    fireEvent.click(buttons()[0]);
     expect(deleteSecond).toHaveBeenCalledWith(second.get(0));
     expect(deleteFirst).not.toHaveBeenCalled();
   });
@@ -203,9 +184,8 @@ describe('CardCommand display lifecycle', () => {
     const command = [{ children: 'one' }, { children: 'two' }];
     const renderCommand = ({ command: commands }) => commands;
     await mountCommand({ command, renderCommand });
-    expect(wrapper.find(Dropdown).prop('overlay')().props.children).toHaveLength(1);
-    await act(async () => { wrapper.setProps({ buttonDisplay: 'more' }); });
-    wrapper.update();
-    expect(wrapper.find(Dropdown).prop('overlay')().props.children).toHaveLength(2);
+    expect(within(await openMenu()).getAllByRole('menuitem')).toHaveLength(1);
+    await update({ buttonDisplay: 'more' });
+    expect(within(await openMenu()).getAllByRole('menuitem')).toHaveLength(2);
   });
 });

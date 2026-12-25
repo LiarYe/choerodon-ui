@@ -19,12 +19,16 @@ const eslintrc = {
   },
   settings: {
     react: {
-      version: '16.9',
+      version: 'detect',
     },
   },
   parser: '@typescript-eslint/parser',
   plugins: ['markdown', 'react', 'babel', 'jest', '@typescript-eslint'],
   overrides: [
+    {
+      files: ['**/*.test.tsx'],
+      extends: ['plugin:react/jsx-runtime'],
+    },
     {
       files: ['{components,components-pro,components-dataset,components-shared}/**/*.{js,jsx,ts,tsx}', 'site-new/src/**/*.tsx'],
       excludedFiles: ['**/__tests__/**', '**/demo/**'],

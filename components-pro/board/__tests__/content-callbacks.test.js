@@ -1,6 +1,5 @@
 import React from 'react';
-import { mount } from 'enzyme';
-import { act } from 'react-dom/test-utils';
+import { act, render } from '../../../tests/helpers/test-utils';
 import List from 'choerodon-ui/lib/list';
 import { DragDropContext } from 'choerodon-ui/lib/drag-drop-context';
 import DataSet from '../../data-set';
@@ -8,8 +7,8 @@ import BoardContext from '../BoardContext';
 import CardContent from '../CardContent';
 import KanbanContent from '../KanbanContent';
 
-jest.mock('choerodon-ui/lib/list', () => Object.assign(() => null, { Item: 'div' }));
-jest.mock('choerodon-ui/lib/drag-drop-context', () => ({ DragDropContext: () => null }));
+jest.mock('choerodon-ui/lib/list', () => Object.assign(jest.fn(() => null), { Item: 'div' }));
+jest.mock('choerodon-ui/lib/drag-drop-context', () => ({ DragDropContext: jest.fn(() => null) }));
 jest.mock('../../table/query-bar/TableDynamicFilterBar', () => () => null);
 jest.mock('../../table/utils', () => ({}));
 jest.mock('../../table/interface', () => ({}));
@@ -29,34 +28,32 @@ function setup(Content, props) {
       <Content tableBtns={[]} dataSet={dataSet} {...childProps} />
     </BoardContext.Provider>
   );
-  return { wrapper: mount(<Host {...props} />), dataSet };
+  const { rerender } = render(<Host {...props} />);
+  return { update: next => rerender(<Host {...next} />), dataSet };
 }
 
 it('shares each measurement with the current card callback without shrinking minHeight', () => {
   const first = jest.fn();
   const next = jest.fn();
-  const { wrapper } = setup(CardContent, { cardProps: { onHeightChange: first } });
-  const card = () => wrapper.find(List).prop('renderItem')({ record: { id: 1 } }).props.children.props;
+  const { update } = setup(CardContent, { cardProps: { onHeightChange: first } });
+  const card = () => List.mock.lastCall[0].renderItem({ record: { id: 1 } }).props.children.props;
   const target = document.createElement('div');
   act(() => { card().onHeightChange(200, 80, target); });
-  wrapper.update();
   expect(card().style.minHeight).toBe(81);
-  wrapper.setProps({ cardProps: { onHeightChange: next } });
+  update({ cardProps: { onHeightChange: next } });
   act(() => { card().onHeightChange(180, 60, target); });
   expect(card().style.minHeight).toBe(81);
   expect(first.mock.calls).toEqual([[200, 80, target]]);
   expect(next.mock.calls).toEqual([[180, 60, target]]);
-  wrapper.unmount();
 });
 
 it('resolves replacement drag context props against the current datasets', () => {
   const first = jest.fn();
   const next = jest.fn();
-  const { wrapper, dataSet } = setup(KanbanContent, { kanbanProps: { dragDropContext: { onDragEnd: first } } });
-  expect(wrapper.find(DragDropContext).prop('onDragEnd')).toBe(first);
+  const { update, dataSet } = setup(KanbanContent, { kanbanProps: { dragDropContext: { onDragEnd: first } } });
+  expect(DragDropContext.mock.lastCall[0].onDragEnd).toBe(first);
   const factory = jest.fn(() => ({ onDragEnd: next }));
-  wrapper.setProps({ kanbanProps: { dragDropContext: factory } });
+  update({ kanbanProps: { dragDropContext: factory } });
   expect(factory).toHaveBeenCalledWith({ kanbanDS: expect.any(DataSet), dataSet });
-  expect(wrapper.find(DragDropContext).prop('onDragEnd')).toBe(next);
-  wrapper.unmount();
+  expect(DragDropContext.mock.lastCall[0].onDragEnd).toBe(next);
 });

@@ -1,8 +1,7 @@
 import React, { memo, useContext } from 'react';
-import { mount } from 'enzyme';
-import { act } from 'react-dom/test-utils';
 import { autorun, computed, runInAction } from 'mobx';
 import { observer } from 'mobx-react';
+import { act, fireEvent, render } from '../../../tests/helpers/test-utils';
 import ConfigProvider from '../ConfigProvider';
 import ConfigContext from '../ConfigContext';
 import DataSet from '../../../components-dataset';
@@ -17,7 +16,7 @@ const consumers = [
 describe('useDataSet committed configuration updates', () => {
   it.each(consumers.reduce((cases, [name, wrap]) => cases.concat(
     [undefined, []].map(deps => [name, wrap, deps]),
-  ), []))('preserves business state and visible output for %s with wrapper %p and dependencies %p', (name, wrap, deps) => {
+  ), []))('preserves business state and visible output for %s with view %p and dependencies %p', (name, wrap, deps) => {
     let dataSet;
     let context;
     let rendering = false;
@@ -40,12 +39,10 @@ describe('useDataSet committed configuration updates', () => {
       rendering = false;
       return content;
     });
-    let wrapper;
+    let view;
     let dispose;
     try {
-      act(() => {
-        wrapper = mount(<ConfigProvider buttonTooltip="always"><Consumer label="first" /></ConfigProvider>);
-      });
+      view = render(<ConfigProvider buttonTooltip="always"><Consumer label="first" /></ConfigProvider>);
       const previousContext = context;
       const previousDataSet = dataSet;
       const record = dataSet.current;
@@ -65,10 +62,8 @@ describe('useDataSet committed configuration updates', () => {
         values.push(tooltip.get());
         renderUpdates.push(rendering);
       });
-      act(() => {
-        wrapper.setProps({ buttonTooltip: 'overflow', children: <Consumer label="next" /> });
-      });
-      wrapper.update();
+      view.rerender(<ConfigProvider buttonTooltip="overflow"><Consumer label="next" /></ConfigProvider>);
+
       expect(dataSet).toBe(previousDataSet);
       expect(dataSet.current).toBe(record);
       expect(record.get('name')).toBe('edited');
@@ -79,8 +74,8 @@ describe('useDataSet committed configuration updates', () => {
       expect(dataSet.pageSize).toBe(20);
       expect(dataSet.events).toBe(events);
       expect(dataSet.getConfig('buttonTooltip')).toBe('overflow');
-      expect(wrapper.text()).toBe('next:overflow');
-      wrapper.find('button').simulate('click');
+      expect(view.container.textContent).toBe('next:overflow');
+      fireEvent.click(view.getByRole('button', { name: 'next:overflow' }));
       expect(reads).toEqual(['overflow']);
       expect(values).toEqual(['always', 'overflow']);
       expect(renderUpdates).toEqual([false, false]);
@@ -91,7 +86,7 @@ describe('useDataSet committed configuration updates', () => {
       expect(update).toHaveBeenCalledTimes(2);
     } finally {
       if (dispose) dispose();
-      if (wrapper) wrapper.unmount();
+      if (view) view.unmount();
       query.mockRestore();
     }
   });
@@ -109,29 +104,29 @@ describe('useDataSet committed configuration updates', () => {
       <ConfigProvider {...config}><Consumer id="nested" /></ConfigProvider>
       <ConfigProvider><Consumer id="sibling" /></ConfigProvider>
     </>;
-    const wrapper = mount(<ConfigProvider buttonTooltip="always">{children({ buttonTooltip: 'overflow' })}</ConfigProvider>);
+    const view = render(<ConfigProvider buttonTooltip="always">{children({ buttonTooltip: 'overflow' })}</ConfigProvider>);
     const nested = dataSets.nested;
     const sibling = dataSets.sibling;
     const previousContext = contexts.nested;
     const values = [];
     const dispose = autorun(() => values.push([nested.getConfig('buttonTooltip'), sibling.getConfig('buttonTooltip')]));
     try {
-      act(() => { wrapper.setProps({ children: children({ buttonTooltip: undefined }) }); });
+      view.rerender(<ConfigProvider buttonTooltip="always">{children({ buttonTooltip: undefined })}</ConfigProvider>);
       expect(nested.getConfig('buttonTooltip')).toBeUndefined();
       expect(sibling.getConfig('buttonTooltip')).toBe('always');
-      wrapper.update();
-      expect(wrapper.find('span[data-id="nested"]').text()).toBe('undefined');
-      expect(wrapper.find('span[data-id="sibling"]').text()).toBe('always');
-      act(() => { wrapper.setProps({ children: children({}) }); });
+
+      expect(view.container.querySelector('span[data-id="nested"]').textContent).toBe('undefined');
+      expect(view.container.querySelector('span[data-id="sibling"]').textContent).toBe('always');
+      view.rerender(<ConfigProvider buttonTooltip="always">{children({})}</ConfigProvider>);
       expect(nested.getConfig('buttonTooltip')).toBe('always');
-      wrapper.update();
-      expect(wrapper.find('span[data-id="nested"]').text()).toBe('always');
-      act(() => { wrapper.setProps({ buttonTooltip: 'none' }); });
+
+      expect(view.container.querySelector('span[data-id="nested"]').textContent).toBe('always');
+      view.rerender(<ConfigProvider buttonTooltip="none">{children({})}</ConfigProvider>);
       expect(nested.getConfig('buttonTooltip')).toBe('none');
       expect(sibling.getConfig('buttonTooltip')).toBe('none');
-      wrapper.update();
-      expect(wrapper.find('span[data-id="nested"]').text()).toBe('none');
-      expect(wrapper.find('span[data-id="sibling"]').text()).toBe('none');
+
+      expect(view.container.querySelector('span[data-id="nested"]').textContent).toBe('none');
+      expect(view.container.querySelector('span[data-id="sibling"]').textContent).toBe('none');
       expect(values[values.length - 1]).toEqual(['none', 'none']);
       expect(previousContext.getConfig('buttonTooltip')).toBe('overflow');
       expect(dataSets.nested).toBe(nested);
@@ -139,7 +134,7 @@ describe('useDataSet committed configuration updates', () => {
       expect(factory).toHaveBeenCalledTimes(2);
     } finally {
       dispose();
-      wrapper.unmount();
+      view.unmount();
     }
   });
 
@@ -150,28 +145,28 @@ describe('useDataSet committed configuration updates', () => {
       dataSet = useDataSet(() => factory(value), [value]);
       return <span>{dataSet.current.get('value')}:{dataSet.getConfig('buttonTooltip')}</span>;
     });
-    const wrapper = mount(<ConfigProvider buttonTooltip="always"><Consumer value={1} /></ConfigProvider>);
+    const view = render(<ConfigProvider buttonTooltip="always"><Consumer value={1} /></ConfigProvider>);
     const first = dataSet;
     try {
-      act(() => { wrapper.setProps({ buttonTooltip: 'overflow' }); });
+      view.rerender(<ConfigProvider buttonTooltip="overflow"><Consumer value={1} /></ConfigProvider>);
       expect(dataSet).toBe(first);
-      wrapper.update();
-      expect(wrapper.text()).toBe('1:overflow');
-      act(() => { wrapper.setProps({ children: <Consumer value={2} /> }); });
+
+      expect(view.container.textContent).toBe('1:overflow');
+      view.rerender(<ConfigProvider buttonTooltip="overflow"><Consumer value={2} /></ConfigProvider>);
       const second = dataSet;
       expect(second).not.toBe(first);
       expect(second.current.get('value')).toBe(2);
-      wrapper.update();
-      expect(wrapper.text()).toBe('2:overflow');
-      act(() => { wrapper.setProps({ buttonTooltip: 'none' }); });
+
+      expect(view.container.textContent).toBe('2:overflow');
+      view.rerender(<ConfigProvider buttonTooltip="none"><Consumer value={2} /></ConfigProvider>);
       expect(dataSet).toBe(second);
       expect(second.getConfig('buttonTooltip')).toBe('none');
       expect(first.getConfig('buttonTooltip')).toBe('overflow');
-      wrapper.update();
-      expect(wrapper.text()).toBe('2:none');
+
+      expect(view.container.textContent).toBe('2:none');
       expect(factory).toHaveBeenCalledTimes(2);
     } finally {
-      wrapper.unmount();
+      view.unmount();
     }
   });
 });

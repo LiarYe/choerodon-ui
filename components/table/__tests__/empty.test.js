@@ -1,5 +1,5 @@
 import React from 'react';
-import { render } from 'enzyme';
+import { render, screen } from '../../../tests/helpers/test-utils';
 import Table from '..';
 
 const columns = [
@@ -47,12 +47,15 @@ const columnsFixed = [
 describe('Table', () => {
   it('renders empty table', () => {
     const wrapper = render(<Table dataSource={[]} columns={columns} pagination={false} />);
-    expect(wrapper).toMatchSnapshot();
+    expect(wrapper.container.querySelector('.c7n-table-placeholder')).toBeVisible();
+    expect(screen.getAllByRole('columnheader')).toHaveLength(8);
   });
 
   it('renders empty table with fixed columns', () => {
     const wrapper = render(<Table dataSource={[]} columns={columnsFixed} pagination={false} />);
-    expect(wrapper).toMatchSnapshot();
+    expect(wrapper.container.querySelector('.c7n-table-placeholder')).toBeVisible();
+    expect(screen.getAllByText('Full Name').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Action').length).toBeGreaterThan(0);
   });
 
   it('renders empty table with custom emptyText', () => {
@@ -64,11 +67,12 @@ describe('Table', () => {
         locale={{ emptyText: 'custom empty text ' }}
       />,
     );
-    expect(wrapper).toMatchSnapshot();
+    expect(wrapper.getByText('custom empty text')).toBeVisible();
   });
 
   it('renders empty table without emptyText when loading', () => {
     const wrapper = render(<Table dataSource={[]} columns={columns} loading />);
-    expect(wrapper).toMatchSnapshot();
+    expect(wrapper.container.querySelector('.c7n-table-placeholder')).toBeEmptyDOMElement();
+    expect(wrapper.container.querySelector('.c7n-spin')).toBeInTheDocument();
   });
 });

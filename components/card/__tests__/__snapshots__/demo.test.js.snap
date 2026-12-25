@@ -1,558 +1,10 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components/card/demo/basic.md correctly 1`] = `
-<div
-  class="c7n-card c7n-card-bordered"
-  style="width:300px"
->
+<DocumentFragment>
   <div
-    class="c7n-card-head"
-  >
-    <div
-      class="c7n-card-head-wrapper"
-    >
-      <div
-        class="c7n-card-head-title"
-      >
-        Card title
-      </div>
-      <div
-        class="c7n-card-extra"
-      >
-        <a
-          href="#"
-        >
-          More
-        </a>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-card-body"
-  >
-    <p>
-      Card content
-    </p>
-    <p>
-      Card content
-    </p>
-    <p>
-      Card content
-    </p>
-  </div>
-</div>
-`;
-
-exports[`renders ./components/card/demo/border-less.md correctly 1`] = `
-<div
-  style="background:#ECECEC;padding:30px"
->
-  <div
-    class="c7n-card"
+    class="c7n-card c7n-card-bordered"
     style="width:300px"
-  >
-    <div
-      class="c7n-card-head"
-    >
-      <div
-        class="c7n-card-head-wrapper"
-      >
-        <div
-          class="c7n-card-head-title"
-        >
-          Card title
-        </div>
-      </div>
-    </div>
-    <div
-      class="c7n-card-body"
-    >
-      <p>
-        Card content
-      </p>
-      <p>
-        Card content
-      </p>
-      <p>
-        Card content
-      </p>
-    </div>
-  </div>
-</div>
-`;
-
-exports[`renders ./components/card/demo/flexible-content.md correctly 1`] = `
-<div
-  class="c7n-card c7n-card-bordered c7n-card-hoverable"
-  style="width:240px"
->
-  <div
-    class="c7n-card-cover"
-  >
-    <img
-      alt="example"
-      src="https://os.alipayobjects.com/rmsportal/QBnOOoLaAfKPirc.png"
-    />
-  </div>
-  <div
-    class="c7n-card-body"
-  >
-    <div
-      class="c7n-card-meta"
-    >
-      <div
-        class="c7n-card-meta-detail"
-      >
-        <div
-          class="c7n-card-meta-title"
-        >
-          Europe Street beat
-        </div>
-        <div
-          class="c7n-card-meta-description"
-        >
-          www.instagram.com
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-`;
-
-exports[`renders ./components/card/demo/grid-card.md correctly 1`] = `
-<div
-  class="c7n-card c7n-card-bordered c7n-card-contain-grid"
->
-  <div
-    class="c7n-card-head"
-  >
-    <div
-      class="c7n-card-head-wrapper"
-    >
-      <div
-        class="c7n-card-head-title"
-      >
-        Card Title
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-card-body"
-  >
-    <div
-      class="c7n-card-grid"
-      style="width:25%;text-align:center"
-    >
-      Content
-    </div>
-    <div
-      class="c7n-card-grid"
-      style="width:25%;text-align:center"
-    >
-      Content
-    </div>
-    <div
-      class="c7n-card-grid"
-      style="width:25%;text-align:center"
-    >
-      Content
-    </div>
-    <div
-      class="c7n-card-grid"
-      style="width:25%;text-align:center"
-    >
-      Content
-    </div>
-    <div
-      class="c7n-card-grid"
-      style="width:25%;text-align:center"
-    >
-      Content
-    </div>
-    <div
-      class="c7n-card-grid"
-      style="width:25%;text-align:center"
-    >
-      Content
-    </div>
-    <div
-      class="c7n-card-grid"
-      style="width:25%;text-align:center"
-    >
-      Content
-    </div>
-  </div>
-</div>
-`;
-
-exports[`renders ./components/card/demo/in-column.md correctly 1`] = `
-<div
-  style="background:#ECECEC;padding:30px"
->
-  <div
-    class="c7n-row"
-    style="margin-left:-8px;margin-right:-8px"
-  >
-    <div
-      class="c7n-col-8"
-      style="padding-left:8px;padding-right:8px"
-    >
-      <div
-        class="c7n-card"
-      >
-        <div
-          class="c7n-card-head"
-        >
-          <div
-            class="c7n-card-head-wrapper"
-          >
-            <div
-              class="c7n-card-head-title"
-            >
-              Card title
-            </div>
-          </div>
-        </div>
-        <div
-          class="c7n-card-body"
-        >
-          Card content
-        </div>
-      </div>
-    </div>
-    <div
-      class="c7n-col-8"
-      style="padding-left:8px;padding-right:8px"
-    >
-      <div
-        class="c7n-card"
-      >
-        <div
-          class="c7n-card-head"
-        >
-          <div
-            class="c7n-card-head-wrapper"
-          >
-            <div
-              class="c7n-card-head-title"
-            >
-              Card title
-            </div>
-          </div>
-        </div>
-        <div
-          class="c7n-card-body"
-        >
-          Card content
-        </div>
-      </div>
-    </div>
-    <div
-      class="c7n-col-8"
-      style="padding-left:8px;padding-right:8px"
-    >
-      <div
-        class="c7n-card"
-      >
-        <div
-          class="c7n-card-head"
-        >
-          <div
-            class="c7n-card-head-wrapper"
-          >
-            <div
-              class="c7n-card-head-title"
-            >
-              Card title
-            </div>
-          </div>
-        </div>
-        <div
-          class="c7n-card-body"
-        >
-          Card content
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-`;
-
-exports[`renders ./components/card/demo/inner.md correctly 1`] = `
-<div
-  class="c7n-card c7n-card-bordered"
->
-  <div
-    class="c7n-card-head"
-  >
-    <div
-      class="c7n-card-head-wrapper"
-    >
-      <div
-        class="c7n-card-head-title"
-      >
-        Card title
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-card-body"
-  >
-    <p
-      style="font-size:14px;color:rgba(0, 0, 0, 0.85);margin-bottom:16px;font-weight:500"
-    >
-      Group title
-    </p>
-    <div
-      class="c7n-card c7n-card-bordered c7n-card-type-inner"
-    >
-      <div
-        class="c7n-card-head"
-      >
-        <div
-          class="c7n-card-head-wrapper"
-        >
-          <div
-            class="c7n-card-head-title"
-          >
-            Inner Card title
-          </div>
-          <div
-            class="c7n-card-extra"
-          >
-            <a
-              href="#"
-            >
-              More
-            </a>
-          </div>
-        </div>
-      </div>
-      <div
-        class="c7n-card-body"
-      >
-        Inner Card content
-      </div>
-    </div>
-    <div
-      class="c7n-card c7n-card-bordered c7n-card-type-inner"
-      style="margin-top:16px"
-    >
-      <div
-        class="c7n-card-head"
-      >
-        <div
-          class="c7n-card-head-wrapper"
-        >
-          <div
-            class="c7n-card-head-title"
-          >
-            Inner Card title
-          </div>
-          <div
-            class="c7n-card-extra"
-          >
-            <a
-              href="#"
-            >
-              More
-            </a>
-          </div>
-        </div>
-      </div>
-      <div
-        class="c7n-card-body"
-      >
-        Inner Card content
-      </div>
-    </div>
-  </div>
-</div>
-`;
-
-exports[`renders ./components/card/demo/loading.md correctly 1`] = `
-<div
-  class="c7n-card c7n-card-loading c7n-card-bordered"
-  style="width:34%"
->
-  <div
-    class="c7n-card-head"
-  >
-    <div
-      class="c7n-card-head-wrapper"
-    >
-      <div
-        class="c7n-card-head-title"
-      >
-        Card title
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-card-body"
-  >
-    <div
-      class="c7n-card-loading-content"
-    >
-      <p
-        class="c7n-card-loading-block"
-        style="width:94%"
-      />
-      <p>
-        <span
-          class="c7n-card-loading-block"
-          style="width:28%"
-        />
-        <span
-          class="c7n-card-loading-block"
-          style="width:62%"
-        />
-      </p>
-      <p>
-        <span
-          class="c7n-card-loading-block"
-          style="width:22%"
-        />
-        <span
-          class="c7n-card-loading-block"
-          style="width:66%"
-        />
-      </p>
-      <p>
-        <span
-          class="c7n-card-loading-block"
-          style="width:56%"
-        />
-        <span
-          class="c7n-card-loading-block"
-          style="width:39%"
-        />
-      </p>
-      <p>
-        <span
-          class="c7n-card-loading-block"
-          style="width:21%"
-        />
-        <span
-          class="c7n-card-loading-block"
-          style="width:15%"
-        />
-        <span
-          class="c7n-card-loading-block"
-          style="width:40%"
-        />
-      </p>
-    </div>
-  </div>
-</div>
-`;
-
-exports[`renders ./components/card/demo/meta.md correctly 1`] = `
-<div
-  class="c7n-card c7n-card-bordered"
-  style="width:300px"
->
-  <div
-    class="c7n-card-cover"
-  >
-    <img
-      alt="example"
-      src="https://gw.alipayobjects.com/zos/rmsportal/JiqGstEfoWAOHiTxclqi.png"
-    />
-  </div>
-  <div
-    class="c7n-card-body"
-  >
-    <div
-      class="c7n-card-meta"
-    >
-      <div
-        class="c7n-card-meta-avatar"
-      >
-        <span
-          class="c7n-avatar c7n-avatar-circle c7n-avatar-image"
-        >
-          <img
-            src="https://zos.alipayobjects.com/rmsportal/ODTLcjxAfvqbxHnVXCYX.png"
-          />
-        </span>
-      </div>
-      <div
-        class="c7n-card-meta-detail"
-      >
-        <div
-          class="c7n-card-meta-title"
-        >
-          Card title
-        </div>
-        <div
-          class="c7n-card-meta-description"
-        >
-          This is the description
-        </div>
-      </div>
-    </div>
-  </div>
-  <ul
-    class="c7n-card-actions"
-  >
-    <li
-      style="width:33.333333333333336%"
-    >
-      <span>
-        <i
-          class="icon icon-setting"
-        />
-      </span>
-    </li>
-    <li
-      style="width:33.333333333333336%"
-    >
-      <span>
-        <i
-          class="icon icon-edit"
-        />
-      </span>
-    </li>
-    <li
-      style="width:33.333333333333336%"
-    >
-      <span>
-        <i
-          class="icon icon-ellipsis"
-        />
-      </span>
-    </li>
-  </ul>
-</div>
-`;
-
-exports[`renders ./components/card/demo/simple.md correctly 1`] = `
-<div
-  class="c7n-card c7n-card-bordered"
-  style="width:300px"
->
-  <div
-    class="c7n-card-body"
-  >
-    <p>
-      Card content
-    </p>
-    <p>
-      Card content
-    </p>
-    <p>
-      Card content
-    </p>
-  </div>
-</div>
-`;
-
-exports[`renders ./components/card/demo/tabs.md correctly 1`] = `
-<div>
-  <div
-    class="c7n-card c7n-card-bordered c7n-card-contain-tabs"
-    style="width:100%"
   >
     <div
       class="c7n-card-head"
@@ -575,215 +27,994 @@ exports[`renders ./components/card/demo/tabs.md correctly 1`] = `
           </a>
         </div>
       </div>
-      <div
-        class="c7n-tabs c7n-tabs-top c7n-card-head-tabs c7n-tabs-line c7n-tabs-large"
-      >
-        <div
-          class="c7n-tabs-bar"
-          role="tablist"
-          tabindex="0"
-        >
-          <div
-            class="c7n-tabs-nav-container"
-          >
-            <span
-              class="c7n-tabs-tab-prev c7n-tabs-tab-btn-disabled"
-              unselectable="unselectable"
-            >
-              <span
-                class="c7n-tabs-tab-prev-icon"
-              />
-            </span>
-            <span
-              class="c7n-tabs-tab-next c7n-tabs-tab-btn-disabled"
-              unselectable="unselectable"
-            >
-              <span
-                class="c7n-tabs-tab-next-icon"
-              />
-            </span>
-            <div
-              class="c7n-tabs-nav-wrap"
-            >
-              <div
-                class="c7n-tabs-nav-scroll"
-              >
-                <div
-                  class="c7n-tabs-nav c7n-tabs-nav-animated"
-                >
-                  <div
-                    class="c7n-tabs-ink-bar c7n-tabs-ink-bar-animated"
-                  />
-                  <div
-                    aria-disabled="false"
-                    aria-selected="false"
-                    class=" c7n-tabs-tab"
-                    role="tab"
-                  >
-                    tab1
-                    <div
-                      class="c7n-ripple-wrapper"
-                    />
-                  </div>
-                  <div
-                    aria-disabled="false"
-                    aria-selected="false"
-                    class=" c7n-tabs-tab"
-                    role="tab"
-                  >
-                    tab2
-                    <div
-                      class="c7n-ripple-wrapper"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div
-          class="c7n-tabs-content c7n-tabs-content-animated"
-          style="display:none"
-        >
-          <div
-            aria-hidden="true"
-            class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
-            role="tabpanel"
-          />
-          <div
-            aria-hidden="true"
-            class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
-            role="tabpanel"
-          />
-        </div>
-      </div>
     </div>
     <div
       class="c7n-card-body"
+      style="cursor:pointer"
     >
       <p>
-        content1
+        Card content
+      </p>
+      <p>
+        Card content
+      </p>
+      <p>
+        Card content
       </p>
     </div>
   </div>
-  <br />
-  <br />
+</DocumentFragment>
+`;
+
+exports[`renders ./components/card/demo/border-less.md correctly 1`] = `
+<DocumentFragment>
   <div
-    class="c7n-card c7n-card-bordered c7n-card-contain-tabs"
-    style="width:100%"
+    style="background:#ECECEC;padding:30px"
+  >
+    <div
+      class="c7n-card"
+      style="width:300px"
+    >
+      <div
+        class="c7n-card-head"
+      >
+        <div
+          class="c7n-card-head-wrapper"
+        >
+          <div
+            class="c7n-card-head-title"
+          >
+            Card title
+          </div>
+        </div>
+      </div>
+      <div
+        class="c7n-card-body"
+        style="cursor:pointer"
+      >
+        <p>
+          Card content
+        </p>
+        <p>
+          Card content
+        </p>
+        <p>
+          Card content
+        </p>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/card/demo/flexible-content.md correctly 1`] = `
+<DocumentFragment>
+  <link
+    as="image"
+    href="https://os.alipayobjects.com/rmsportal/QBnOOoLaAfKPirc.png"
+    rel="preload"
+  />
+  <div
+    class="c7n-card c7n-card-bordered c7n-card-hoverable c7n-card-only-body"
+    style="width:240px"
+  >
+    <div
+      class="c7n-card-cover"
+    >
+      <img
+        alt="example"
+        src="https://os.alipayobjects.com/rmsportal/QBnOOoLaAfKPirc.png"
+      />
+    </div>
+    <div
+      class="c7n-card-body"
+      style="cursor:pointer"
+    >
+      <div
+        class="c7n-card-meta"
+      >
+        <div
+          class="c7n-card-meta-detail"
+        >
+          <div
+            class="c7n-card-meta-title"
+          >
+            Europe Street beat
+          </div>
+          <div
+            class="c7n-card-meta-description"
+          >
+            www.instagram.com
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/card/demo/grid-card.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="c7n-card c7n-card-bordered c7n-card-contain-grid"
   >
     <div
       class="c7n-card-head"
     >
       <div
         class="c7n-card-head-wrapper"
-      />
-      <div
-        class="c7n-tabs c7n-tabs-top c7n-card-head-tabs c7n-tabs-line c7n-tabs-large"
       >
         <div
-          class="c7n-tabs-bar"
-          role="tablist"
-          tabindex="0"
+          class="c7n-card-head-title"
         >
-          <div
-            class="c7n-tabs-nav-container"
-          >
-            <span
-              class="c7n-tabs-tab-prev c7n-tabs-tab-btn-disabled"
-              unselectable="unselectable"
-            >
-              <span
-                class="c7n-tabs-tab-prev-icon"
-              />
-            </span>
-            <span
-              class="c7n-tabs-tab-next c7n-tabs-tab-btn-disabled"
-              unselectable="unselectable"
-            >
-              <span
-                class="c7n-tabs-tab-next-icon"
-              />
-            </span>
-            <div
-              class="c7n-tabs-nav-wrap"
-            >
-              <div
-                class="c7n-tabs-nav-scroll"
-              >
-                <div
-                  class="c7n-tabs-nav c7n-tabs-nav-animated"
-                >
-                  <div
-                    class="c7n-tabs-ink-bar c7n-tabs-ink-bar-animated"
-                  />
-                  <div
-                    aria-disabled="false"
-                    aria-selected="false"
-                    class=" c7n-tabs-tab"
-                    role="tab"
-                  >
-                    article
-                    <div
-                      class="c7n-ripple-wrapper"
-                    />
-                  </div>
-                  <div
-                    aria-disabled="false"
-                    aria-selected="true"
-                    class="c7n-tabs-tab-active c7n-tabs-tab"
-                    role="tab"
-                  >
-                    app
-                    <div
-                      class="c7n-ripple-wrapper"
-                    />
-                  </div>
-                  <div
-                    aria-disabled="false"
-                    aria-selected="false"
-                    class=" c7n-tabs-tab"
-                    role="tab"
-                  >
-                    project
-                    <div
-                      class="c7n-ripple-wrapper"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div
-          class="c7n-tabs-content c7n-tabs-content-animated"
-          style="margin-left:-100%"
-        >
-          <div
-            aria-hidden="true"
-            class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
-            role="tabpanel"
-          />
-          <div
-            aria-hidden="false"
-            class="c7n-tabs-tabpane c7n-tabs-tabpane-active"
-            role="tabpanel"
-          />
-          <div
-            aria-hidden="true"
-            class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
-            role="tabpanel"
-          />
+          Card Title
         </div>
       </div>
     </div>
     <div
       class="c7n-card-body"
+      style="cursor:pointer"
+    >
+      <div
+        class="c7n-card-grid"
+        style="width:25%;text-align:center"
+      >
+        Content
+      </div>
+      <div
+        class="c7n-card-grid"
+        style="width:25%;text-align:center"
+      >
+        Content
+      </div>
+      <div
+        class="c7n-card-grid"
+        style="width:25%;text-align:center"
+      >
+        Content
+      </div>
+      <div
+        class="c7n-card-grid"
+        style="width:25%;text-align:center"
+      >
+        Content
+      </div>
+      <div
+        class="c7n-card-grid"
+        style="width:25%;text-align:center"
+      >
+        Content
+      </div>
+      <div
+        class="c7n-card-grid"
+        style="width:25%;text-align:center"
+      >
+        Content
+      </div>
+      <div
+        class="c7n-card-grid"
+        style="width:25%;text-align:center"
+      >
+        Content
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/card/demo/in-column.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    style="background:#ECECEC;padding:30px"
+  >
+    <div
+      class="c7n-row"
+      style="margin-left:-8px;margin-right:-8px"
+    >
+      <div
+        class="c7n-col-8"
+        style="padding-left:8px;padding-right:8px"
+      >
+        <div
+          class="c7n-card"
+        >
+          <div
+            class="c7n-card-head"
+          >
+            <div
+              class="c7n-card-head-wrapper"
+            >
+              <div
+                class="c7n-card-head-title"
+              >
+                Card title
+              </div>
+            </div>
+          </div>
+          <div
+            class="c7n-card-body"
+            style="cursor:pointer"
+          >
+            Card content
+          </div>
+        </div>
+      </div>
+      <div
+        class="c7n-col-8"
+        style="padding-left:8px;padding-right:8px"
+      >
+        <div
+          class="c7n-card"
+        >
+          <div
+            class="c7n-card-head"
+          >
+            <div
+              class="c7n-card-head-wrapper"
+            >
+              <div
+                class="c7n-card-head-title"
+              >
+                Card title
+              </div>
+            </div>
+          </div>
+          <div
+            class="c7n-card-body"
+            style="cursor:pointer"
+          >
+            Card content
+          </div>
+        </div>
+      </div>
+      <div
+        class="c7n-col-8"
+        style="padding-left:8px;padding-right:8px"
+      >
+        <div
+          class="c7n-card"
+        >
+          <div
+            class="c7n-card-head"
+          >
+            <div
+              class="c7n-card-head-wrapper"
+            >
+              <div
+                class="c7n-card-head-title"
+              >
+                Card title
+              </div>
+            </div>
+          </div>
+          <div
+            class="c7n-card-body"
+            style="cursor:pointer"
+          >
+            Card content
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/card/demo/inner.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="c7n-card c7n-card-bordered"
+  >
+    <div
+      class="c7n-card-head"
+    >
+      <div
+        class="c7n-card-head-wrapper"
+      >
+        <div
+          class="c7n-card-head-title"
+        >
+          Card title
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-card-body"
+      style="cursor:pointer"
+    >
+      <p
+        style="font-size:14px;color:rgba(0, 0, 0, 0.85);margin-bottom:16px;font-weight:500"
+      >
+        Group title
+      </p>
+      <div
+        class="c7n-card c7n-card-bordered c7n-card-type-inner"
+      >
+        <div
+          class="c7n-card-head"
+        >
+          <div
+            class="c7n-card-head-wrapper"
+          >
+            <div
+              class="c7n-card-head-title"
+            >
+              Inner Card title
+            </div>
+            <div
+              class="c7n-card-extra"
+            >
+              <a
+                href="#"
+              >
+                More
+              </a>
+            </div>
+          </div>
+        </div>
+        <div
+          class="c7n-card-body"
+          style="cursor:pointer"
+        >
+          Inner Card content
+        </div>
+      </div>
+      <div
+        class="c7n-card c7n-card-bordered c7n-card-type-inner"
+        style="margin-top:16px"
+      >
+        <div
+          class="c7n-card-head"
+        >
+          <div
+            class="c7n-card-head-wrapper"
+          >
+            <div
+              class="c7n-card-head-title"
+            >
+              Inner Card title
+            </div>
+            <div
+              class="c7n-card-extra"
+            >
+              <a
+                href="#"
+              >
+                More
+              </a>
+            </div>
+          </div>
+        </div>
+        <div
+          class="c7n-card-body"
+          style="cursor:pointer"
+        >
+          Inner Card content
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/card/demo/loading.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="c7n-card c7n-card-loading c7n-card-bordered"
+    style="width:34%"
+  >
+    <div
+      class="c7n-card-head"
+    >
+      <div
+        class="c7n-card-head-wrapper"
+      >
+        <div
+          class="c7n-card-head-title"
+        >
+          Card title
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-card-body"
+      style="cursor:pointer"
+    >
+      <div
+        class="c7n-card-loading-content"
+      >
+        <p
+          class="c7n-card-loading-block"
+          style="width:94%"
+        />
+        <p>
+          <span
+            class="c7n-card-loading-block"
+            style="width:28%"
+          />
+          <span
+            class="c7n-card-loading-block"
+            style="width:62%"
+          />
+        </p>
+        <p>
+          <span
+            class="c7n-card-loading-block"
+            style="width:22%"
+          />
+          <span
+            class="c7n-card-loading-block"
+            style="width:66%"
+          />
+        </p>
+        <p>
+          <span
+            class="c7n-card-loading-block"
+            style="width:56%"
+          />
+          <span
+            class="c7n-card-loading-block"
+            style="width:39%"
+          />
+        </p>
+        <p>
+          <span
+            class="c7n-card-loading-block"
+            style="width:21%"
+          />
+          <span
+            class="c7n-card-loading-block"
+            style="width:15%"
+          />
+          <span
+            class="c7n-card-loading-block"
+            style="width:40%"
+          />
+        </p>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/card/demo/meta.md correctly 1`] = `
+<DocumentFragment>
+  <link
+    as="image"
+    href="https://gw.alipayobjects.com/zos/rmsportal/JiqGstEfoWAOHiTxclqi.png"
+    rel="preload"
+  />
+  <link
+    as="image"
+    href="https://zos.alipayobjects.com/rmsportal/ODTLcjxAfvqbxHnVXCYX.png"
+    rel="preload"
+  />
+  <div
+    class="c7n-card c7n-card-bordered c7n-card-only-body"
+    style="width:300px"
+  >
+    <div
+      class="c7n-card-cover"
+    >
+      <img
+        alt="example"
+        src="https://gw.alipayobjects.com/zos/rmsportal/JiqGstEfoWAOHiTxclqi.png"
+      />
+    </div>
+    <div
+      class="c7n-card-body"
+      style="cursor:pointer"
+    >
+      <div
+        class="c7n-card-meta"
+      >
+        <div
+          class="c7n-card-meta-avatar"
+        >
+          <span
+            class="c7n-avatar c7n-avatar-circle c7n-avatar-image"
+          >
+            <img
+              src="https://zos.alipayobjects.com/rmsportal/ODTLcjxAfvqbxHnVXCYX.png"
+            />
+          </span>
+        </div>
+        <div
+          class="c7n-card-meta-detail"
+        >
+          <div
+            class="c7n-card-meta-title"
+          >
+            Card title
+          </div>
+          <div
+            class="c7n-card-meta-description"
+          >
+            This is the description
+          </div>
+        </div>
+      </div>
+    </div>
+    <ul
+      class="c7n-card-actions"
+    >
+      <li
+        style="width:33.333333333333336%"
+      >
+        <span>
+          <i
+            class="icon icon-setting"
+          />
+        </span>
+      </li>
+      <li
+        style="width:33.333333333333336%"
+      >
+        <span>
+          <i
+            class="icon icon-edit"
+          />
+        </span>
+      </li>
+      <li
+        style="width:33.333333333333336%"
+      >
+        <span>
+          <i
+            class="icon icon-ellipsis"
+          />
+        </span>
+      </li>
+    </ul>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/card/demo/selected.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    style="display:flex;justify-content:space-around"
+  >
+    <div
+      class="c7n-card c7n-card-bordered c7n-card-selected c7n-card-selected-bottomRight c7n-card-selected-xl"
+      style="width:300px"
+    >
+      <div
+        class="c7n-card-head"
+      >
+        <div
+          class="c7n-card-head-wrapper"
+        >
+          <div
+            class="c7n-card-head-title"
+          >
+            Title
+          </div>
+        </div>
+      </div>
+      <div
+        class="c7n-card-body"
+        style="cursor:pointer"
+      >
+        <p>
+          Card content
+        </p>
+        <p>
+          Card content
+        </p>
+        <p>
+          Card content
+        </p>
+      </div>
+    </div>
+    <div
+      class="c7n-card c7n-card-bordered c7n-card-selected c7n-card-selected-topRight c7n-card-selected-xl"
+      style="width:300px"
+    >
+      <div
+        class="c7n-card-head"
+      >
+        <div
+          class="c7n-card-head-wrapper"
+        >
+          <div
+            class="c7n-card-head-title"
+          >
+            Title
+          </div>
+        </div>
+      </div>
+      <div
+        class="c7n-card-body"
+        style="cursor:pointer"
+      >
+        <p>
+          Card content
+        </p>
+        <p>
+          Card content
+        </p>
+        <p>
+          Card content
+        </p>
+      </div>
+    </div>
+    <div
+      class="c7n-card c7n-card-bordered c7n-card-selected c7n-card-selected-topLeft c7n-card-selected-xl"
+      style="width:300px"
+    >
+      <div
+        class="c7n-card-head"
+      >
+        <div
+          class="c7n-card-head-wrapper"
+        >
+          <div
+            class="c7n-card-head-title"
+          >
+            Title
+          </div>
+        </div>
+      </div>
+      <div
+        class="c7n-card-body"
+        style="cursor:pointer"
+      >
+        <p>
+          Card content
+        </p>
+        <p>
+          Card content
+        </p>
+        <p>
+          Card content
+        </p>
+      </div>
+    </div>
+    <div
+      class="c7n-card c7n-card-bordered c7n-card-selected c7n-card-selected-bottomLeft c7n-card-selected-xl"
+      style="width:300px"
+    >
+      <div
+        class="c7n-card-head"
+      >
+        <div
+          class="c7n-card-head-wrapper"
+        >
+          <div
+            class="c7n-card-head-title"
+          >
+            Title
+          </div>
+        </div>
+      </div>
+      <div
+        class="c7n-card-body"
+        style="cursor:pointer"
+      >
+        <p>
+          Card content
+        </p>
+        <p>
+          Card content
+        </p>
+        <p>
+          Card content
+        </p>
+      </div>
+    </div>
+    <div
+      class="c7n-card c7n-card-bordered c7n-card-selected c7n-card-selected-bottomLeft c7n-card-selected-xl c7n-card-only-body"
+      style="height:50px"
+    >
+      <div
+        class="c7n-card-body"
+        style="cursor:pointer"
+      >
+        <p>
+          small card
+        </p>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/card/demo/simple.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="c7n-card c7n-card-bordered c7n-card-only-body"
+    style="width:300px"
+  >
+    <div
+      class="c7n-card-body"
+      style="cursor:pointer"
     >
       <p>
-        app content
+        Card content
+      </p>
+      <p>
+        Card content
+      </p>
+      <p>
+        Card content
       </p>
     </div>
   </div>
-</div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/card/demo/tabs.md correctly 1`] = `
+<DocumentFragment>
+  <div>
+    <div
+      class="c7n-card c7n-card-bordered c7n-card-contain-tabs"
+      style="width:100%"
+    >
+      <div
+        class="c7n-card-head"
+      >
+        <div
+          class="c7n-card-head-wrapper"
+        >
+          <div
+            class="c7n-card-head-title"
+          >
+            Card title
+          </div>
+          <div
+            class="c7n-card-extra"
+          >
+            <a
+              href="#"
+            >
+              More
+            </a>
+          </div>
+        </div>
+        <div
+          class="c7n-tabs c7n-tabs-top c7n-tabs-line c7n-tabs-horizontal c7n-tabs-large c7n-card-head-tabs"
+          tabindex="-1"
+        >
+          <div
+            class="c7n-tabs-bar"
+            role="tablist"
+            tabindex="0"
+          >
+            <div
+              class="c7n-tabs-bar-inner"
+            >
+              <div
+                class="c7n-tabs-nav-container"
+              >
+                <span
+                  class="c7n-tabs-tab-prev c7n-tabs-tab-btn-disabled"
+                  unselectable="on"
+                >
+                  <span
+                    class="c7n-tabs-tab-prev-icon"
+                  />
+                </span>
+                <span
+                  class="c7n-tabs-tab-next c7n-tabs-tab-btn-disabled"
+                  unselectable="on"
+                >
+                  <span
+                    class="c7n-tabs-tab-next-icon"
+                  />
+                </span>
+                <div
+                  class="c7n-tabs-nav-wrap"
+                >
+                  <div
+                    class="c7n-tabs-nav-scroll"
+                  >
+                    <div
+                      class="c7n-tabs-nav c7n-tabs-nav-animated"
+                    >
+                      <div
+                        class="c7n-tabs-ink-bar c7n-tabs-ink-bar-animated"
+                      />
+                      <div
+                        aria-disabled="false"
+                        aria-selected="true"
+                        class="c7n-tabs-tab c7n-tabs-tab-active"
+                        data-node-key="tab1"
+                        role="tab"
+                      >
+                        tab1
+                        <div
+                          class="c7n-ripple-wrapper"
+                        />
+                      </div>
+                      <div
+                        aria-disabled="false"
+                        aria-selected="false"
+                        class="c7n-tabs-tab"
+                        data-node-key="tab2"
+                        role="tab"
+                      >
+                        tab2
+                        <div
+                          class="c7n-ripple-wrapper"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="c7n-tabs-extra-content"
+              />
+            </div>
+          </div>
+          <div
+            class="c7n-tabs-content c7n-tabs-content-animated"
+            style="display:none"
+          >
+            <div
+              aria-hidden="false"
+              class="c7n-tabs-tabpane c7n-tabs-tabpane-active"
+              data-node-key="tab1"
+              role="tabpanel"
+              tabindex="-1"
+            />
+            <div
+              aria-hidden="true"
+              class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+              data-node-key="tab2"
+              role="tabpanel"
+              tabindex="-1"
+            />
+          </div>
+        </div>
+      </div>
+      <div
+        class="c7n-card-body"
+        style="cursor:pointer"
+      >
+        <p>
+          content1
+        </p>
+      </div>
+    </div>
+    <br />
+    <br />
+    <div
+      class="c7n-card c7n-card-bordered c7n-card-contain-tabs c7n-card-only-body"
+      style="width:100%"
+    >
+      <div
+        class="c7n-card-head"
+      >
+        <div
+          class="c7n-card-head-wrapper"
+        />
+        <div
+          class="c7n-tabs c7n-tabs-top c7n-tabs-line c7n-tabs-horizontal c7n-tabs-large c7n-card-head-tabs"
+          tabindex="-1"
+        >
+          <div
+            class="c7n-tabs-bar"
+            role="tablist"
+            tabindex="0"
+          >
+            <div
+              class="c7n-tabs-bar-inner"
+            >
+              <div
+                class="c7n-tabs-nav-container"
+              >
+                <span
+                  class="c7n-tabs-tab-prev c7n-tabs-tab-btn-disabled"
+                  unselectable="on"
+                >
+                  <span
+                    class="c7n-tabs-tab-prev-icon"
+                  />
+                </span>
+                <span
+                  class="c7n-tabs-tab-next c7n-tabs-tab-btn-disabled"
+                  unselectable="on"
+                >
+                  <span
+                    class="c7n-tabs-tab-next-icon"
+                  />
+                </span>
+                <div
+                  class="c7n-tabs-nav-wrap"
+                >
+                  <div
+                    class="c7n-tabs-nav-scroll"
+                  >
+                    <div
+                      class="c7n-tabs-nav c7n-tabs-nav-animated"
+                    >
+                      <div
+                        class="c7n-tabs-ink-bar c7n-tabs-ink-bar-animated"
+                      />
+                      <div
+                        aria-disabled="false"
+                        aria-selected="false"
+                        class="c7n-tabs-tab"
+                        data-node-key="article"
+                        role="tab"
+                      >
+                        article
+                        <div
+                          class="c7n-ripple-wrapper"
+                        />
+                      </div>
+                      <div
+                        aria-disabled="false"
+                        aria-selected="true"
+                        class="c7n-tabs-tab c7n-tabs-tab-active"
+                        data-node-key="app"
+                        role="tab"
+                      >
+                        app
+                        <div
+                          class="c7n-ripple-wrapper"
+                        />
+                      </div>
+                      <div
+                        aria-disabled="false"
+                        aria-selected="false"
+                        class="c7n-tabs-tab"
+                        data-node-key="project"
+                        role="tab"
+                      >
+                        project
+                        <div
+                          class="c7n-ripple-wrapper"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="c7n-tabs-extra-content"
+              />
+            </div>
+          </div>
+          <div
+            class="c7n-tabs-content c7n-tabs-content-animated"
+            style="display:none"
+          >
+            <div
+              aria-hidden="true"
+              class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+              data-node-key="article"
+              role="tabpanel"
+              tabindex="-1"
+            />
+            <div
+              aria-hidden="false"
+              class="c7n-tabs-tabpane c7n-tabs-tabpane-active"
+              data-node-key="app"
+              role="tabpanel"
+              tabindex="-1"
+            />
+            <div
+              aria-hidden="true"
+              class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+              data-node-key="project"
+              role="tabpanel"
+              tabindex="-1"
+            />
+          </div>
+        </div>
+      </div>
+      <div
+        class="c7n-card-body"
+        style="cursor:pointer"
+      >
+        <p>
+          app content
+        </p>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
 `;

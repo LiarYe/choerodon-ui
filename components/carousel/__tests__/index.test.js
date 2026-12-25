@@ -1,13 +1,26 @@
-import React from 'react';
-import { mount } from 'enzyme';
+import React, { createRef } from 'react';
+import { act, render } from '../../../tests/helpers/test-utils';
 import Carousel from '..';
 
 describe('Carousel', () => {
-  it('should has innerSlider', () => {
-    const wrapper = mount(<Carousel><div /></Carousel>);
-    const { innerSlider } = wrapper.instance();
-    const innerSliderFromRefs = wrapper.instance().slick.innerSlider;
-    expect(innerSlider).toBe(innerSliderFromRefs);
-    expect(typeof innerSlider.slickNext).toBe('function');
+  it('exposes a live innerSlider through the Carousel ref', () => {
+    jest.useFakeTimers();
+    try {
+      const ref = createRef();
+      const { container } = render(
+        <Carousel ref={ref} infinite={false} useCSS={false}>
+          <div>First</div>
+          <div>Second</div>
+        </Carousel>,
+      );
+      expect(container.querySelector('.slick-current')).toHaveTextContent('First');
+      act(() => {
+        ref.current.innerSlider.slickNext();
+        jest.advanceTimersByTime(20);
+      });
+      expect(container.querySelector('.slick-current')).toHaveTextContent('Second');
+    } finally {
+      jest.useRealTimers();
+    }
   });
 });

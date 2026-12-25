@@ -1,11 +1,6 @@
 import React from 'react';
-import { mount } from 'enzyme';
 import { runInAction } from 'mobx';
-import C7nSkeleton from 'choerodon-ui/lib/skeleton';
-import C7nAvatar from 'choerodon-ui/lib/skeleton/Avatar';
-import C7nButton from 'choerodon-ui/lib/skeleton/Button';
-import C7nInput from 'choerodon-ui/lib/skeleton/Input';
-import C7nSpin from 'choerodon-ui/lib/spin';
+import { act, render, screen, waitFor } from '../../../tests/helpers/test-utils';
 import Skeleton from '../../skeleton';
 import Spin from '../../spin';
 import Typography from '../../typography';
@@ -13,45 +8,41 @@ import DataSet from '../../data-set';
 
 describe('render-only props', () => {
   it.each([
-    [Skeleton, C7nSkeleton],
-    [Skeleton.Avatar, C7nAvatar],
-    [Skeleton.Button, C7nButton],
-    [Skeleton.Input, C7nInput],
-    [Spin, C7nSpin],
-  ])('forwards current props through %p', (Component, BaseComponent) => {
-    const wrapper = mount(<Component className="first" />);
-    expect(wrapper.find(BaseComponent).prop('className')).toBe('first');
-    wrapper.setProps({ className: 'second' });
-    expect(wrapper.find(BaseComponent).prop('className')).toBe('second');
-    wrapper.unmount();
+    ['Skeleton', Skeleton, { loading: true }],
+    ['Skeleton.Avatar', Skeleton.Avatar, {}],
+    ['Skeleton.Button', Skeleton.Button, {}],
+    ['Skeleton.Input', Skeleton.Input, {}],
+    ['Spin', Spin, { spinning: true }],
+  ])('updates the DOM class for %s', (name, Component, props) => {
+    const { container, rerender } = render(<Component {...props} className="first" />);
+    expect(container.querySelector('.first')).toBeVisible();
+    rerender(<Component {...props} className="second" />);
+    expect(container.querySelector('.first')).not.toBeInTheDocument();
+    expect(container.querySelector('.second')).toBeVisible();
   });
 
   it.each([
-    [Skeleton, C7nSkeleton, 'loading'],
-    [Spin, C7nSpin, 'spinning'],
-  ])('tracks observable dataset status through %p', (Component, BaseComponent, prop) => {
+    ['Skeleton', Skeleton, 'loading', '.c7n-skeleton'],
+    ['Spin', Spin, 'spinning', '.c7n-spin-spinning'],
+  ])('tracks observable DataSet status in %s', async (name, Component, prop, indicator) => {
     const dataSet = new DataSet();
-    const wrapper = mount(<Component dataSet={dataSet} {...{ [prop]: false }} />);
-    expect(wrapper.find(BaseComponent).prop(prop)).toBe(false);
-    runInAction(() => { dataSet.status = 'loading'; });
-    wrapper.update();
-    expect(wrapper.find(BaseComponent).prop(prop)).toBe(true);
-    wrapper.setProps({ dataSet: undefined });
-    expect(wrapper.find(BaseComponent).prop(prop)).toBe(false);
-    wrapper.unmount();
+    const show = props => <Component {...{ [prop]: false }} {...props}><span>Content</span></Component>;
+    const { container, rerender } = render(show({ dataSet }));
+    expect(container.querySelector(indicator)).not.toBeInTheDocument();
+    act(() => runInAction(() => { dataSet.status = 'loading'; }));
+    expect(container.querySelector(indicator)).toBeInTheDocument();
+    rerender(show({}));
+    await waitFor(() => expect(container.querySelector(indicator)).not.toBeInTheDocument());
+    expect(screen.getByText('Content')).toBeVisible();
   });
 
   it.each([
-    Typography.Text,
-    Typography.Link,
-    Typography.Title,
-    Typography.Paragraph,
-  ])('renders updated children through %p', Component => {
-    const wrapper = mount(<Component>first</Component>);
-    expect(wrapper.text()).toContain('first');
-    wrapper.setProps({ children: 'second' });
-    expect(wrapper.text()).toContain('second');
-    expect(wrapper.text()).not.toContain('first');
-    wrapper.unmount();
+    ['Text', Typography.Text], ['Link', Typography.Link], ['Title', Typography.Title], ['Paragraph', Typography.Paragraph],
+  ])('renders updated children in Typography.%s', (name, Component) => {
+    const { rerender } = render(<Component>First content</Component>);
+    expect(screen.getByText('First content')).toBeVisible();
+    rerender(<Component>Second content</Component>);
+    expect(screen.getByText('Second content')).toBeVisible();
+    expect(screen.queryByText('First content')).not.toBeInTheDocument();
   });
 });

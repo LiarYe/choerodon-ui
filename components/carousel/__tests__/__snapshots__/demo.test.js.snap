@@ -1,775 +1,1176 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components/carousel/demo/autoplay.md correctly 1`] = `
-<div
-  class="c7n-carousel"
->
+<DocumentFragment>
   <div
-    class="slick-slider slick-initialized"
-    dir="ltr"
+    class="c7n-carousel"
   >
     <div
-      class="slick-list"
+      class="slick-slider c7n-slick-slide slick-initialized"
+      dir="ltr"
     >
       <div
-        class="slick-track"
-        style="width:900%;left:-100%"
+        class="slick-list"
       >
         <div
-          aria-hidden="true"
-          class="slick-slide slick-cloned"
-          data-index="-1"
-          style="width:11.11111111111111%"
-          tabindex="-1"
+          class="slick-track"
+          style="width:600%;left:-100%"
         >
-          <div>
-            <div
-              style="width:100%;display:inline-block"
-              tabindex="-1"
-            >
-              <h3>
-                4
-              </h3>
+          <div
+            aria-hidden="true"
+            class="slick-slide slick-cloned"
+            data-index="-1"
+            style="width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <h3>
+                  4
+                </h3>
+              </div>
             </div>
           </div>
-        </div>
-        <div
-          aria-hidden="false"
-          class="slick-slide slick-active slick-current"
-          data-index="0"
-          style="outline:none;width:11.11111111111111%"
-          tabindex="-1"
-        >
-          <div>
-            <div
-              style="width:100%;display:inline-block"
-              tabindex="-1"
-            >
-              <h3>
-                1
-              </h3>
+          <div
+            aria-hidden="false"
+            class="slick-slide slick-active slick-current"
+            data-index="0"
+            style="outline:none;width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <h3>
+                  1
+                </h3>
+              </div>
             </div>
           </div>
-        </div>
-        <div
-          aria-hidden="true"
-          class="slick-slide"
-          data-index="1"
-          style="outline:none;width:11.11111111111111%"
-          tabindex="-1"
-        >
-          <div>
-            <div
-              style="width:100%;display:inline-block"
-              tabindex="-1"
-            >
-              <h3>
-                2
-              </h3>
+          <div
+            aria-hidden="true"
+            class="slick-slide"
+            data-index="1"
+            style="outline:none;width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <h3>
+                  2
+                </h3>
+              </div>
             </div>
           </div>
-        </div>
-        <div
-          aria-hidden="true"
-          class="slick-slide"
-          data-index="2"
-          style="outline:none;width:11.11111111111111%"
-          tabindex="-1"
-        >
-          <div>
-            <div
-              style="width:100%;display:inline-block"
-              tabindex="-1"
-            >
-              <h3>
-                3
-              </h3>
+          <div
+            aria-hidden="true"
+            class="slick-slide"
+            data-index="2"
+            style="outline:none;width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <h3>
+                  3
+                </h3>
+              </div>
             </div>
           </div>
-        </div>
-        <div
-          aria-hidden="true"
-          class="slick-slide"
-          data-index="3"
-          style="outline:none;width:11.11111111111111%"
-          tabindex="-1"
-        >
-          <div>
-            <div
-              style="width:100%;display:inline-block"
-              tabindex="-1"
-            >
-              <h3>
-                4
-              </h3>
+          <div
+            aria-hidden="true"
+            class="slick-slide"
+            data-index="3"
+            style="outline:none;width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <h3>
+                  4
+                </h3>
+              </div>
             </div>
           </div>
-        </div>
-        <div
-          aria-hidden="true"
-          class="slick-slide slick-cloned"
-          data-index="4"
-          style="width:11.11111111111111%"
-          tabindex="-1"
-        >
-          <div>
-            <div
-              style="width:100%;display:inline-block"
-              tabindex="-1"
-            >
-              <h3>
-                1
-              </h3>
-            </div>
-          </div>
-        </div>
-        <div
-          aria-hidden="true"
-          class="slick-slide slick-cloned"
-          data-index="5"
-          style="width:11.11111111111111%"
-          tabindex="-1"
-        >
-          <div>
-            <div
-              style="width:100%;display:inline-block"
-              tabindex="-1"
-            >
-              <h3>
-                2
-              </h3>
-            </div>
-          </div>
-        </div>
-        <div
-          aria-hidden="true"
-          class="slick-slide slick-cloned"
-          data-index="6"
-          style="width:11.11111111111111%"
-          tabindex="-1"
-        >
-          <div>
-            <div
-              style="width:100%;display:inline-block"
-              tabindex="-1"
-            >
-              <h3>
-                3
-              </h3>
-            </div>
-          </div>
-        </div>
-        <div
-          aria-hidden="true"
-          class="slick-slide slick-cloned"
-          data-index="7"
-          style="width:11.11111111111111%"
-          tabindex="-1"
-        >
-          <div>
-            <div
-              style="width:100%;display:inline-block"
-              tabindex="-1"
-            >
-              <h3>
-                4
-              </h3>
+          <div
+            aria-hidden="true"
+            class="slick-slide slick-cloned"
+            data-index="4"
+            style="width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <h3>
+                  1
+                </h3>
+              </div>
             </div>
           </div>
         </div>
       </div>
+      <ul
+        class="slick-dots"
+        style="display:block"
+      >
+        <li
+          class="slick-active"
+        >
+          <button>
+            1
+          </button>
+        </li>
+        <li
+          class=""
+        >
+          <button>
+            2
+          </button>
+        </li>
+        <li
+          class=""
+        >
+          <button>
+            3
+          </button>
+        </li>
+        <li
+          class=""
+        >
+          <button>
+            4
+          </button>
+        </li>
+      </ul>
     </div>
-    <ul
-      class="slick-dots"
-      style="display:block"
-    >
-      <li
-        class="slick-active"
-      >
-        <button>
-          1
-        </button>
-      </li>
-      <li
-        class=""
-      >
-        <button>
-          2
-        </button>
-      </li>
-      <li
-        class=""
-      >
-        <button>
-          3
-        </button>
-      </li>
-      <li
-        class=""
-      >
-        <button>
-          4
-        </button>
-      </li>
-    </ul>
   </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/carousel/demo/basic.md correctly 1`] = `
-<div
-  class="c7n-carousel"
->
+<DocumentFragment>
   <div
-    class="slick-slider slick-initialized"
-    dir="ltr"
+    class="c7n-carousel"
   >
     <div
-      class="slick-list"
+      class="slick-slider c7n-slick-slide slick-initialized"
+      dir="ltr"
     >
+      <button
+        class="slick-arrow slick-prev"
+        data-role="none"
+        style="display:block"
+        type="button"
+      >
+         Previous
+      </button>
       <div
-        class="slick-track"
-        style="width:900%;left:-100%"
+        class="slick-list"
       >
         <div
-          aria-hidden="true"
-          class="slick-slide slick-cloned"
-          data-index="-1"
-          style="width:11.11111111111111%"
-          tabindex="-1"
+          class="slick-track"
+          style="width:600%;left:-100%"
         >
-          <div>
-            <div
-              style="width:100%;display:inline-block"
-              tabindex="-1"
-            >
-              <h3>
-                4
-              </h3>
+          <div
+            aria-hidden="true"
+            class="slick-slide slick-cloned"
+            data-index="-1"
+            style="width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <h3>
+                  4
+                </h3>
+              </div>
             </div>
           </div>
-        </div>
-        <div
-          aria-hidden="false"
-          class="slick-slide slick-active slick-current"
-          data-index="0"
-          style="outline:none;width:11.11111111111111%"
-          tabindex="-1"
-        >
-          <div>
-            <div
-              style="width:100%;display:inline-block"
-              tabindex="-1"
-            >
-              <h3>
-                1
-              </h3>
+          <div
+            aria-hidden="false"
+            class="slick-slide slick-active slick-current"
+            data-index="0"
+            style="outline:none;width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <h3>
+                  1
+                </h3>
+              </div>
             </div>
           </div>
-        </div>
-        <div
-          aria-hidden="true"
-          class="slick-slide"
-          data-index="1"
-          style="outline:none;width:11.11111111111111%"
-          tabindex="-1"
-        >
-          <div>
-            <div
-              style="width:100%;display:inline-block"
-              tabindex="-1"
-            >
-              <h3>
-                2
-              </h3>
+          <div
+            aria-hidden="true"
+            class="slick-slide"
+            data-index="1"
+            style="outline:none;width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <h3>
+                  2
+                </h3>
+              </div>
             </div>
           </div>
-        </div>
-        <div
-          aria-hidden="true"
-          class="slick-slide"
-          data-index="2"
-          style="outline:none;width:11.11111111111111%"
-          tabindex="-1"
-        >
-          <div>
-            <div
-              style="width:100%;display:inline-block"
-              tabindex="-1"
-            >
-              <h3>
-                3
-              </h3>
+          <div
+            aria-hidden="true"
+            class="slick-slide"
+            data-index="2"
+            style="outline:none;width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <h3>
+                  3
+                </h3>
+              </div>
             </div>
           </div>
-        </div>
-        <div
-          aria-hidden="true"
-          class="slick-slide"
-          data-index="3"
-          style="outline:none;width:11.11111111111111%"
-          tabindex="-1"
-        >
-          <div>
-            <div
-              style="width:100%;display:inline-block"
-              tabindex="-1"
-            >
-              <h3>
-                4
-              </h3>
+          <div
+            aria-hidden="true"
+            class="slick-slide"
+            data-index="3"
+            style="outline:none;width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <h3>
+                  4
+                </h3>
+              </div>
             </div>
           </div>
-        </div>
-        <div
-          aria-hidden="true"
-          class="slick-slide slick-cloned"
-          data-index="4"
-          style="width:11.11111111111111%"
-          tabindex="-1"
-        >
-          <div>
-            <div
-              style="width:100%;display:inline-block"
-              tabindex="-1"
-            >
-              <h3>
-                1
-              </h3>
-            </div>
-          </div>
-        </div>
-        <div
-          aria-hidden="true"
-          class="slick-slide slick-cloned"
-          data-index="5"
-          style="width:11.11111111111111%"
-          tabindex="-1"
-        >
-          <div>
-            <div
-              style="width:100%;display:inline-block"
-              tabindex="-1"
-            >
-              <h3>
-                2
-              </h3>
-            </div>
-          </div>
-        </div>
-        <div
-          aria-hidden="true"
-          class="slick-slide slick-cloned"
-          data-index="6"
-          style="width:11.11111111111111%"
-          tabindex="-1"
-        >
-          <div>
-            <div
-              style="width:100%;display:inline-block"
-              tabindex="-1"
-            >
-              <h3>
-                3
-              </h3>
-            </div>
-          </div>
-        </div>
-        <div
-          aria-hidden="true"
-          class="slick-slide slick-cloned"
-          data-index="7"
-          style="width:11.11111111111111%"
-          tabindex="-1"
-        >
-          <div>
-            <div
-              style="width:100%;display:inline-block"
-              tabindex="-1"
-            >
-              <h3>
-                4
-              </h3>
+          <div
+            aria-hidden="true"
+            class="slick-slide slick-cloned"
+            data-index="4"
+            style="width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <h3>
+                  1
+                </h3>
+              </div>
             </div>
           </div>
         </div>
       </div>
+      <button
+        class="slick-arrow slick-next"
+        data-role="none"
+        style="display:block"
+        type="button"
+      >
+         Next
+      </button>
+      <ul
+        class="slick-dots"
+        style="display:block"
+      >
+        <li
+          class="slick-active"
+        >
+          <button>
+            1
+          </button>
+        </li>
+        <li
+          class=""
+        >
+          <button>
+            2
+          </button>
+        </li>
+        <li
+          class=""
+        >
+          <button>
+            3
+          </button>
+        </li>
+        <li
+          class=""
+        >
+          <button>
+            4
+          </button>
+        </li>
+      </ul>
     </div>
-    <ul
-      class="slick-dots"
-      style="display:block"
-    >
-      <li
-        class="slick-active"
-      >
-        <button>
-          1
-        </button>
-      </li>
-      <li
-        class=""
-      >
-        <button>
-          2
-        </button>
-      </li>
-      <li
-        class=""
-      >
-        <button>
-          3
-        </button>
-      </li>
-      <li
-        class=""
-      >
-        <button>
-          4
-        </button>
-      </li>
-    </ul>
   </div>
-</div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/carousel/demo/customArrows.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="c7n-carousel"
+  >
+    <div
+      class="slick-slider my-class slick-initialized"
+      dir="ltr"
+    >
+      <div
+        class="slick-arrow slick-prev"
+        style="display:block;background:green"
+      />
+      <div
+        class="slick-list"
+      >
+        <div
+          class="slick-track"
+          style="width:600%;left:-100%"
+        >
+          <div
+            aria-hidden="true"
+            class="slick-slide slick-cloned"
+            data-index="-1"
+            style="width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <h3>
+                  4
+                </h3>
+              </div>
+            </div>
+          </div>
+          <div
+            aria-hidden="false"
+            class="slick-slide slick-active slick-current"
+            data-index="0"
+            style="outline:none;width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <h3>
+                  1
+                </h3>
+              </div>
+            </div>
+          </div>
+          <div
+            aria-hidden="true"
+            class="slick-slide"
+            data-index="1"
+            style="outline:none;width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <h3>
+                  2
+                </h3>
+              </div>
+            </div>
+          </div>
+          <div
+            aria-hidden="true"
+            class="slick-slide"
+            data-index="2"
+            style="outline:none;width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <h3>
+                  3
+                </h3>
+              </div>
+            </div>
+          </div>
+          <div
+            aria-hidden="true"
+            class="slick-slide"
+            data-index="3"
+            style="outline:none;width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <h3>
+                  4
+                </h3>
+              </div>
+            </div>
+          </div>
+          <div
+            aria-hidden="true"
+            class="slick-slide slick-cloned"
+            data-index="4"
+            style="width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <h3>
+                  1
+                </h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="slick-arrow slick-next"
+        style="display:block;background:red"
+      />
+      <ul
+        class="slick-dots"
+        style="display:block"
+      >
+        <li
+          class="slick-active"
+        >
+          <button>
+            1
+          </button>
+        </li>
+        <li
+          class=""
+        >
+          <button>
+            2
+          </button>
+        </li>
+        <li
+          class=""
+        >
+          <button>
+            3
+          </button>
+        </li>
+        <li
+          class=""
+        >
+          <button>
+            4
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/carousel/demo/customDots.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="c7n-carousel"
+  >
+    <div
+      class="slick-slider c7n-slick-slide slick-initialized"
+      dir="ltr"
+    >
+      <div
+        class="slick-list"
+      >
+        <div
+          class="slick-track"
+          style="width:600%;left:-100%"
+        >
+          <div
+            aria-hidden="true"
+            class="slick-slide slick-cloned"
+            data-index="-1"
+            style="width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <h3>
+                  4
+                </h3>
+              </div>
+            </div>
+          </div>
+          <div
+            aria-hidden="false"
+            class="slick-slide slick-active slick-current"
+            data-index="0"
+            style="outline:none;width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <h3>
+                  1
+                </h3>
+              </div>
+            </div>
+          </div>
+          <div
+            aria-hidden="true"
+            class="slick-slide"
+            data-index="1"
+            style="outline:none;width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <h3>
+                  2
+                </h3>
+              </div>
+            </div>
+          </div>
+          <div
+            aria-hidden="true"
+            class="slick-slide"
+            data-index="2"
+            style="outline:none;width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <h3>
+                  3
+                </h3>
+              </div>
+            </div>
+          </div>
+          <div
+            aria-hidden="true"
+            class="slick-slide"
+            data-index="3"
+            style="outline:none;width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <h3>
+                  4
+                </h3>
+              </div>
+            </div>
+          </div>
+          <div
+            aria-hidden="true"
+            class="slick-slide slick-cloned"
+            data-index="4"
+            style="width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <h3>
+                  1
+                </h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ul
+        class="slick-dots mydot-class"
+        style="display:block"
+      >
+        <li
+          class="slick-active"
+        >
+          <button>
+            1
+          </button>
+        </li>
+        <li
+          class=""
+        >
+          <button>
+            2
+          </button>
+        </li>
+        <li
+          class=""
+        >
+          <button>
+            3
+          </button>
+        </li>
+        <li
+          class=""
+        >
+          <button>
+            4
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/carousel/demo/fade.md correctly 1`] = `
-<div
-  class="c7n-carousel"
->
+<DocumentFragment>
   <div
-    class="slick-slider slick-initialized"
-    dir="ltr"
+    class="c7n-carousel"
   >
     <div
-      class="slick-list"
+      class="slick-slider c7n-slick-slide slick-initialized"
+      dir="ltr"
     >
       <div
-        class="slick-track"
-        style="width:900%;left:-100%"
+        class="slick-list"
       >
         <div
-          aria-hidden="false"
-          class="slick-slide slick-active slick-current"
-          data-index="0"
-          style="outline:none;width:11.11111111111111%;position:relative;left:0;opacity:1;transition:opacity 500ms ease, visibility 500ms ease;-webkit-transition:opacity 500ms ease, visibility 500ms ease"
-          tabindex="-1"
+          class="slick-track"
+          style="width:600%;left:-100%"
         >
-          <div>
-            <div
-              style="width:100%;display:inline-block"
-              tabindex="-1"
-            >
-              <h3>
-                1
-              </h3>
+          <div
+            aria-hidden="false"
+            class="slick-slide slick-active slick-current"
+            data-index="0"
+            style="outline:none;width:16.666666666666668%;position:relative;left:0;opacity:1;z-index:999;transition:opacity 500ms ease, visibility 500ms ease"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <h3>
+                  1
+                </h3>
+              </div>
             </div>
           </div>
-        </div>
-        <div
-          aria-hidden="true"
-          class="slick-slide"
-          data-index="1"
-          style="outline:none;width:11.11111111111111%;position:relative;left:-11px;opacity:0;transition:opacity 500ms ease, visibility 500ms ease;-webkit-transition:opacity 500ms ease, visibility 500ms ease"
-          tabindex="-1"
-        >
-          <div>
-            <div
-              style="width:100%;display:inline-block"
-              tabindex="-1"
-            >
-              <h3>
-                2
-              </h3>
+          <div
+            aria-hidden="true"
+            class="slick-slide"
+            data-index="1"
+            style="outline:none;width:16.666666666666668%;position:relative;left:-16px;opacity:0;z-index:998;transition:opacity 500ms ease, visibility 500ms ease"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <h3>
+                  2
+                </h3>
+              </div>
             </div>
           </div>
-        </div>
-        <div
-          aria-hidden="true"
-          class="slick-slide"
-          data-index="2"
-          style="outline:none;width:11.11111111111111%;position:relative;left:-22px;opacity:0;transition:opacity 500ms ease, visibility 500ms ease;-webkit-transition:opacity 500ms ease, visibility 500ms ease"
-          tabindex="-1"
-        >
-          <div>
-            <div
-              style="width:100%;display:inline-block"
-              tabindex="-1"
-            >
-              <h3>
-                3
-              </h3>
+          <div
+            aria-hidden="true"
+            class="slick-slide"
+            data-index="2"
+            style="outline:none;width:16.666666666666668%;position:relative;left:-32px;opacity:0;z-index:998;transition:opacity 500ms ease, visibility 500ms ease"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <h3>
+                  3
+                </h3>
+              </div>
             </div>
           </div>
-        </div>
-        <div
-          aria-hidden="true"
-          class="slick-slide"
-          data-index="3"
-          style="outline:none;width:11.11111111111111%;position:relative;left:-33px;opacity:0;transition:opacity 500ms ease, visibility 500ms ease;-webkit-transition:opacity 500ms ease, visibility 500ms ease"
-          tabindex="-1"
-        >
-          <div>
-            <div
-              style="width:100%;display:inline-block"
-              tabindex="-1"
-            >
-              <h3>
-                4
-              </h3>
+          <div
+            aria-hidden="true"
+            class="slick-slide"
+            data-index="3"
+            style="outline:none;width:16.666666666666668%;position:relative;left:-48px;opacity:0;z-index:998;transition:opacity 500ms ease, visibility 500ms ease"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <h3>
+                  4
+                </h3>
+              </div>
             </div>
           </div>
         </div>
       </div>
+      <ul
+        class="slick-dots"
+        style="display:block"
+      >
+        <li
+          class="slick-active"
+        >
+          <button>
+            1
+          </button>
+        </li>
+        <li
+          class=""
+        >
+          <button>
+            2
+          </button>
+        </li>
+        <li
+          class=""
+        >
+          <button>
+            3
+          </button>
+        </li>
+        <li
+          class=""
+        >
+          <button>
+            4
+          </button>
+        </li>
+      </ul>
     </div>
-    <ul
-      class="slick-dots"
-      style="display:block"
-    >
-      <li
-        class="slick-active"
-      >
-        <button>
-          1
-        </button>
-      </li>
-      <li
-        class=""
-      >
-        <button>
-          2
-        </button>
-      </li>
-      <li
-        class=""
-      >
-        <button>
-          3
-        </button>
-      </li>
-      <li
-        class=""
-      >
-        <button>
-          4
-        </button>
-      </li>
-    </ul>
   </div>
-</div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/carousel/demo/theme.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="c7n-carousel c7n-carousel-theme-dark"
+  >
+    <div
+      class="slick-slider c7n-dark-slick-slide slick-initialized"
+      dir="ltr"
+    >
+      <button
+        class="slick-arrow slick-prev"
+        data-role="none"
+        style="display:block"
+        type="button"
+      >
+         Previous
+      </button>
+      <div
+        class="slick-list"
+      >
+        <div
+          class="slick-track"
+          style="width:600%;left:-100%"
+        >
+          <div
+            aria-hidden="true"
+            class="slick-slide slick-cloned"
+            data-index="-1"
+            style="width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <h3>
+                  4
+                </h3>
+              </div>
+            </div>
+          </div>
+          <div
+            aria-hidden="false"
+            class="slick-slide slick-active slick-current"
+            data-index="0"
+            style="outline:none;width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <h3>
+                  1
+                </h3>
+              </div>
+            </div>
+          </div>
+          <div
+            aria-hidden="true"
+            class="slick-slide"
+            data-index="1"
+            style="outline:none;width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <h3>
+                  2
+                </h3>
+              </div>
+            </div>
+          </div>
+          <div
+            aria-hidden="true"
+            class="slick-slide"
+            data-index="2"
+            style="outline:none;width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <h3>
+                  3
+                </h3>
+              </div>
+            </div>
+          </div>
+          <div
+            aria-hidden="true"
+            class="slick-slide"
+            data-index="3"
+            style="outline:none;width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <h3>
+                  4
+                </h3>
+              </div>
+            </div>
+          </div>
+          <div
+            aria-hidden="true"
+            class="slick-slide slick-cloned"
+            data-index="4"
+            style="width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <h3>
+                  1
+                </h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button
+        class="slick-arrow slick-next"
+        data-role="none"
+        style="display:block"
+        type="button"
+      >
+         Next
+      </button>
+      <ul
+        class="slick-dots"
+        style="display:block"
+      >
+        <li
+          class="slick-active"
+        >
+          <button>
+            1
+          </button>
+        </li>
+        <li
+          class=""
+        >
+          <button>
+            2
+          </button>
+        </li>
+        <li
+          class=""
+        >
+          <button>
+            3
+          </button>
+        </li>
+        <li
+          class=""
+        >
+          <button>
+            4
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/carousel/demo/vertical.md correctly 1`] = `
-<div
-  class="c7n-carousel c7n-carousel-vertical"
->
+<DocumentFragment>
+  <link
+    as="image"
+    href="http://placekitten.com/g/400/200"
+    rel="preload"
+  />
   <div
-    class="slick-slider slick-vertical slick-initialized"
-    dir="ltr"
+    class="c7n-carousel c7n-carousel-vertical c7n-carousel-theme-dark"
   >
     <div
-      class="slick-list"
+      class="slick-slider slick-vertical slick-initialized"
+      dir="ltr"
     >
       <div
-        class="slick-track"
-        style="width:900%;left:-100%"
+        class="slick-list"
       >
         <div
-          aria-hidden="true"
-          class="slick-slide slick-cloned"
-          data-index="-1"
-          style="width:11.11111111111111%"
-          tabindex="-1"
+          class="slick-track"
+          style="width:600%;left:-100%"
         >
-          <div>
-            <div
-              style="width:100%;display:inline-block"
-              tabindex="-1"
-            >
-              <h3>
-                4
-              </h3>
+          <div
+            aria-hidden="true"
+            class="slick-slide slick-cloned"
+            data-index="-1"
+            style="width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <div>
+                  <img
+                    alt="4"
+                    src="http://placekitten.com/g/400/200"
+                  />
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-        <div
-          aria-hidden="false"
-          class="slick-slide slick-active slick-current"
-          data-index="0"
-          style="outline:none;width:11.11111111111111%"
-          tabindex="-1"
-        >
-          <div>
-            <div
-              style="width:100%;display:inline-block"
-              tabindex="-1"
-            >
-              <h3>
-                1
-              </h3>
+          <div
+            aria-hidden="false"
+            class="slick-slide slick-active slick-current"
+            data-index="0"
+            style="outline:none;width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <div>
+                  <img
+                    alt="1"
+                    src="http://placekitten.com/g/400/200"
+                  />
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-        <div
-          aria-hidden="true"
-          class="slick-slide"
-          data-index="1"
-          style="outline:none;width:11.11111111111111%"
-          tabindex="-1"
-        >
-          <div>
-            <div
-              style="width:100%;display:inline-block"
-              tabindex="-1"
-            >
-              <h3>
-                2
-              </h3>
+          <div
+            aria-hidden="true"
+            class="slick-slide"
+            data-index="1"
+            style="outline:none;width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <div>
+                  <img
+                    alt="2"
+                    src="http://placekitten.com/g/400/200"
+                  />
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-        <div
-          aria-hidden="true"
-          class="slick-slide"
-          data-index="2"
-          style="outline:none;width:11.11111111111111%"
-          tabindex="-1"
-        >
-          <div>
-            <div
-              style="width:100%;display:inline-block"
-              tabindex="-1"
-            >
-              <h3>
-                3
-              </h3>
+          <div
+            aria-hidden="true"
+            class="slick-slide"
+            data-index="2"
+            style="outline:none;width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <div>
+                  <img
+                    alt="3"
+                    src="http://placekitten.com/g/400/200"
+                  />
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-        <div
-          aria-hidden="true"
-          class="slick-slide"
-          data-index="3"
-          style="outline:none;width:11.11111111111111%"
-          tabindex="-1"
-        >
-          <div>
-            <div
-              style="width:100%;display:inline-block"
-              tabindex="-1"
-            >
-              <h3>
-                4
-              </h3>
+          <div
+            aria-hidden="true"
+            class="slick-slide"
+            data-index="3"
+            style="outline:none;width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <div>
+                  <img
+                    alt="4"
+                    src="http://placekitten.com/g/400/200"
+                  />
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-        <div
-          aria-hidden="true"
-          class="slick-slide slick-cloned"
-          data-index="4"
-          style="width:11.11111111111111%"
-          tabindex="-1"
-        >
-          <div>
-            <div
-              style="width:100%;display:inline-block"
-              tabindex="-1"
-            >
-              <h3>
-                1
-              </h3>
-            </div>
-          </div>
-        </div>
-        <div
-          aria-hidden="true"
-          class="slick-slide slick-cloned"
-          data-index="5"
-          style="width:11.11111111111111%"
-          tabindex="-1"
-        >
-          <div>
-            <div
-              style="width:100%;display:inline-block"
-              tabindex="-1"
-            >
-              <h3>
-                2
-              </h3>
-            </div>
-          </div>
-        </div>
-        <div
-          aria-hidden="true"
-          class="slick-slide slick-cloned"
-          data-index="6"
-          style="width:11.11111111111111%"
-          tabindex="-1"
-        >
-          <div>
-            <div
-              style="width:100%;display:inline-block"
-              tabindex="-1"
-            >
-              <h3>
-                3
-              </h3>
-            </div>
-          </div>
-        </div>
-        <div
-          aria-hidden="true"
-          class="slick-slide slick-cloned"
-          data-index="7"
-          style="width:11.11111111111111%"
-          tabindex="-1"
-        >
-          <div>
-            <div
-              style="width:100%;display:inline-block"
-              tabindex="-1"
-            >
-              <h3>
-                4
-              </h3>
+          <div
+            aria-hidden="true"
+            class="slick-slide slick-cloned"
+            data-index="4"
+            style="width:16.666666666666668%"
+            tabindex="-1"
+          >
+            <div>
+              <div
+                style="width:100%;display:inline-block"
+                tabindex="-1"
+              >
+                <div>
+                  <img
+                    alt="1"
+                    src="http://placekitten.com/g/400/200"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
+      <ul
+        class="slick-dots"
+        style="display:block"
+      >
+        <li
+          class="slick-active"
+        >
+          <button>
+            1
+          </button>
+        </li>
+        <li
+          class=""
+        >
+          <button>
+            2
+          </button>
+        </li>
+        <li
+          class=""
+        >
+          <button>
+            3
+          </button>
+        </li>
+        <li
+          class=""
+        >
+          <button>
+            4
+          </button>
+        </li>
+      </ul>
     </div>
-    <ul
-      class="slick-dots"
-      style="display:block"
-    >
-      <li
-        class="slick-active"
-      >
-        <button>
-          1
-        </button>
-      </li>
-      <li
-        class=""
-      >
-        <button>
-          2
-        </button>
-      </li>
-      <li
-        class=""
-      >
-        <button>
-          3
-        </button>
-      </li>
-      <li
-        class=""
-      >
-        <button>
-          4
-        </button>
-      </li>
-    </ul>
   </div>
-</div>
+</DocumentFragment>
 `;

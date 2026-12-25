@@ -1,31 +1,18 @@
 import React from 'react';
-import { mount } from 'enzyme';
+import { act, render, screen } from '../../../tests/helpers/test-utils';
 import Lov from '..';
 import DataSet from '../../data-set';
 
 describe('Lov host DOM', () => {
-  let wrapper;
-
-  beforeEach(() => {
-    jest.useFakeTimers();
-  });
-
-  afterEach(() => {
-    if (wrapper) wrapper.unmount();
-    jest.clearAllTimers();
-    jest.useRealTimers();
-  });
-
   it('renders the empty editable input and search affordance', () => {
-    wrapper = mount(<Lov />);
-    const host = wrapper.getDOMNode();
-    const input = host.querySelector('input[type="text"]');
-    expect(input.value).toBe('');
-    expect(input.readOnly).toBe(false);
-    expect(input.disabled).toBe(false);
-    expect(host.querySelectorAll('input[type="hidden"]')).toHaveLength(1);
-    expect(host.querySelectorAll('.icon-search')).toHaveLength(1);
-    expect(host.classList.contains('c7n-pro-select-lov')).toBe(true);
+    const { container } = render(<Lov />);
+    const input = screen.getByRole('textbox');
+    expect(input).toHaveValue('');
+    expect(input).not.toHaveAttribute('readonly');
+    expect(input).toBeEnabled();
+    expect(container.querySelectorAll('input[type="hidden"]')).toHaveLength(1);
+    expect(container.querySelectorAll('.icon-search')).toHaveLength(1);
+    expect(container.firstElementChild).toHaveClass('c7n-pro-select-lov');
   });
 
   it('renders two buttons without changing records and preserves bound object values', () => {
@@ -39,17 +26,17 @@ describe('Lov host DOM', () => {
     });
     const record = dataSet.current;
     const before = record.toData();
-    wrapper = mount(<Lov dataSet={dataSet} name="code" mode="button" />);
-    expect(wrapper.find('button').hostNodes()).toHaveLength(2);
-    expect(wrapper.find('button').hostNodes().map(button => button.getDOMNode().tagName)).toEqual(['BUTTON', 'BUTTON']);
+    render(<Lov dataSet={dataSet} name="code" mode="button" />);
+    const buttons = screen.getAllByRole('button');
+    expect(buttons).toHaveLength(2);
+    buttons.forEach(button => expect(button).toBeInstanceOf(HTMLButtonElement));
     expect(dataSet.records).toHaveLength(1);
     expect(record.toData()).toEqual(before);
-    record.set('code', { code: 'A', description: 'Alpha' });
-    wrapper.update();
+    act(() => { record.set('code', { code: 'A', description: 'Alpha' }); });
     expect(record.get('code_code')).toBe('A');
     expect(record.get('code_description')).toBe('Alpha');
     expect(record.toData().code).toEqual({ code: 'A', description: 'Alpha' });
-    expect(wrapper.find('button').hostNodes()).toHaveLength(2);
+    expect(screen.getAllByRole('button')).toHaveLength(2);
     expect(dataSet.current).toBe(record);
   });
 });

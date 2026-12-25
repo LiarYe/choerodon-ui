@@ -1,38 +1,37 @@
 import React from 'react';
-import { shallow, mount } from 'enzyme';
+import { render } from '../../../tests/helpers/test-utils';
 import Form from '..';
 
 describe('Form', () => {
-  it('hideRequiredMark', () => {
-    const wrapper = shallow(<Form hideRequiredMark />);
-    expect(wrapper.hasClass('c7n-form-hide-required-mark')).toBe(true);
+  it('applies the class that hides required marks', () => {
+    const { container } = render(<Form hideRequiredMark />);
+    expect(container.querySelector('form')).toHaveClass('c7n-form-hide-required-mark');
   });
 
   describe('wrappedComponentRef', () => {
-    it('warns on functional component', () => {
-      if (process.env.REACT === '15') {
-        return;
-      }
-      const spy = jest.spyOn(console, 'error').mockImplementation(() => {});
-      const TestForm = () => <Form />;
+    it('lets a function component forward its ref to a DOM node', () => {
+      const TestForm = ({ ref }) => <div ref={ref}><Form /></div>;
       const Wrapped = Form.create()(TestForm);
-      mount(<Wrapped wrappedComponentRef={() => {}} />);
-      expect(spy).toHaveBeenCalled();
-      spy.mockReset();
-      spy.mockRestore();
+      const wrappedComponentRef = jest.fn();
+      const { container, unmount } = render(<Wrapped wrappedComponentRef={wrappedComponentRef} />);
+      expect(wrappedComponentRef).toHaveBeenCalledWith(container.firstChild);
+      unmount();
+      expect(wrappedComponentRef.mock.lastCall[0]).toBeNull();
     });
 
-    it('get component ref', () => {
-      // eslint-disable-next-line
+    it('returns the wrapped class instance', () => {
+      // eslint-disable-next-line react/prefer-stateless-function -- The class instance is the contract.
       class TestForm extends React.Component {
         render() {
           return <Form />;
         }
       }
       const Wrapped = Form.create()(TestForm);
-      let form;
-      mount(<Wrapped wrappedComponentRef={node => (form = node)} />);
-      expect(form).toBeInstanceOf(TestForm);
+      const wrappedComponentRef = jest.fn();
+      const { unmount } = render(<Wrapped wrappedComponentRef={wrappedComponentRef} />);
+      expect(wrappedComponentRef).toHaveBeenCalledWith(expect.any(TestForm));
+      unmount();
+      expect(wrappedComponentRef.mock.lastCall[0]).toBeNull();
     });
   });
 });

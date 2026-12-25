@@ -1,90 +1,163 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components-pro/intl-field/demo/dataset.md correctly 1`] = `
-<div
-  class="c7n-row"
-  style="margin-left:-5px;margin-right:-5px"
->
+<DocumentFragment>
   <div
-    class="c7n-col-8"
-    style="padding-left:5px;padding-right:5px"
+    class="c7n-row"
+    style="margin-left:-5px;margin-right:-5px"
   >
-    <span
-      class="c7n-pro-input-wrapper c7n-pro-input-required c7n-pro-input-suffix-button"
+    <div
+      class="c7n-col-8"
+      style="padding-left:5px;padding-right:5px"
     >
-      <label>
-        <input
-          autocomplete="off"
-          class="c7n-pro-input"
-          name="first-name"
-          type="text"
-          value="吴"
-        />
-        <div
-          class="c7n-pro-input-suffix"
-        >
-          <i
-            class="icon icon-language"
+      <span
+        class="c7n-pro-input-wrapper c7n-pro-input-required c7n-pro-input-required-colors c7n-pro-input-suffix-button c7n-pro-input-border c7n-pro-input-intl"
+      >
+        <label>
+          <input
+            autocomplete="off"
+            class="c7n-pro-input"
+            name="first-name"
+            type="text"
+            value="吴"
           />
-        </div>
-      </label>
-    </span>
-    <span />
+          <div
+            class="c7n-pro-input-suffix"
+          >
+            <i
+              class="icon icon-language c7n-pro-input-intl"
+            />
+          </div>
+        </label>
+      </span>
+    </div>
+    <div
+      class="c7n-col-8"
+      style="padding-left:5px;padding-right:5px"
+    >
+      <span
+        class="c7n-pro-input-wrapper c7n-pro-input-required c7n-pro-input-required-colors c7n-pro-input-empty c7n-pro-input-suffix-button c7n-pro-input-border c7n-pro-input-intl"
+      >
+        <label>
+          <input
+            autocomplete="off"
+            class="c7n-pro-input"
+            maxlength="5"
+            name="first-name"
+            placeholder="默认英文"
+            type="text"
+            value=""
+          />
+          <div
+            class="c7n-pro-input-suffix"
+          >
+            <i
+              class="icon icon-language c7n-pro-input-intl"
+            />
+          </div>
+        </label>
+      </span>
+    </div>
+    <div
+      class="c7n-col-8"
+      style="padding-left:5px;padding-right:5px"
+    >
+      <span
+        class="c7n-pro-input-wrapper c7n-pro-input-required c7n-pro-input-required-colors c7n-pro-input-empty c7n-pro-input-suffix-button c7n-pro-input-border c7n-pro-input-intl"
+      >
+        <label>
+          <input
+            autocomplete="off"
+            class="c7n-pro-input"
+            maxlength="5"
+            name="last-name"
+            placeholder="限制输入长度"
+            type="text"
+            value=""
+          />
+          <div
+            class="c7n-pro-input-suffix"
+          >
+            <i
+              class="icon icon-language c7n-pro-input-intl"
+            />
+          </div>
+        </label>
+      </span>
+    </div>
   </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/intl-field/demo/langFieldProps.md correctly 1`] = `
+<DocumentFragment>
   <div
-    class="c7n-col-8"
-    style="padding-left:5px;padding-right:5px"
+    class="c7n-row"
+    style="margin-left:-5px;margin-right:-5px"
   >
-    <span
-      class="c7n-pro-input-wrapper c7n-pro-input-required c7n-pro-input-empty c7n-pro-input-suffix-button"
+    <div
+      class="c7n-col-8"
+      style="padding-left:5px;padding-right:5px"
     >
-      <label>
-        <input
-          autocomplete="off"
-          class="c7n-pro-input"
-          name="first-name"
-          placeholder="默认英文"
-          type="text"
-          value=""
-        />
-        <div
-          class="c7n-pro-input-suffix"
-        >
-          <i
-            class="icon icon-language"
+      <span
+        class="c7n-pro-input-wrapper c7n-pro-input-required c7n-pro-input-required-colors c7n-pro-input-suffix-button c7n-pro-input-border c7n-pro-input-intl"
+      >
+        <label>
+          <input
+            autocomplete="off"
+            class="c7n-pro-input"
+            name="first-name"
+            type="text"
+            value="吴"
           />
-        </div>
-      </label>
-    </span>
-    <span />
+          <div
+            class="c7n-pro-input-suffix"
+          >
+            <i
+              class="icon icon-language c7n-pro-input-intl"
+            />
+          </div>
+        </label>
+      </span>
+    </div>
   </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/intl-field/demo/multiple.md correctly 1`] = `
+<DocumentFragment>
   <div
-    class="c7n-col-8"
-    style="padding-left:5px;padding-right:5px"
+    class="c7n-row"
+    style="margin-left:-5px;margin-right:-5px"
   >
-    <span
-      class="c7n-pro-input-wrapper c7n-pro-input-required c7n-pro-input-empty c7n-pro-input-suffix-button"
+    <div
+      class="c7n-col-8"
+      style="padding-left:5px;padding-right:5px"
     >
-      <label>
-        <input
-          autocomplete="off"
-          class="c7n-pro-input"
-          maxlength="5"
-          name="last-name"
-          placeholder="限制输入长度"
-          type="text"
-          value=""
-        />
-        <div
-          class="c7n-pro-input-suffix"
-        >
-          <i
-            class="icon icon-language"
-          />
-        </div>
-      </label>
-    </span>
-    <span />
+      <div
+        class="c7n-pro-textarea-wrapper c7n-pro-textarea-required c7n-pro-textarea-required-colors c7n-pro-textarea-suffix-button c7n-pro-textarea-border c7n-pro-textarea-intl"
+      >
+        <label>
+          <textarea
+            autocomplete="off"
+            class="c7n-pro-textarea"
+            name="first-name"
+            rows="3"
+            style="resize:vertical;transition:none"
+            type="text"
+          >
+            吴
+          </textarea>
+          <div
+            class="c7n-pro-textarea-suffix"
+          >
+            <i
+              class="icon icon-language c7n-pro-textarea-intl"
+            />
+          </div>
+        </label>
+      </div>
+    </div>
   </div>
-</div>
+</DocumentFragment>
 `;

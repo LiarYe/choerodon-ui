@@ -1,10 +1,10 @@
 import React from 'react';
-import { mount } from 'enzyme';
 import { observer } from 'mobx-react';
-import ObserverFormField from '..';
+import { fireEvent, render, screen } from '../../../tests/helpers/test-utils';
+import { FormField } from '../FormField';
 
 @observer
-class TestFiledForm extends ObserverFormField {
+class TestField extends FormField {
   renderWrapper() {
     return (
       <div>
@@ -14,24 +14,15 @@ class TestFiledForm extends ObserverFormField {
   }
 }
 
-describe('Select', () => {
-  beforeEach(() => {
-    jest.useFakeTimers();
+describe('FormField', () => {
+  it('renders the widget supplied by an observed field subclass', () => {
+    render(<TestField />);
+    expect(screen.getByRole('textbox')).toBeInTheDocument();
   });
-
-  afterEach(() => {
-    jest.useRealTimers();
-  });
-
-  it('observer component reder right', () => {
-    const wrapper = mount(<TestFiledForm />);
-    jest.runAllTimers();
-    expect(wrapper.exists('input')).toMatchSnapshot();
-  });
-  it('onclick should tobe call', () => {
+  it('handles clicks on the subclass widget', () => {
     const mockFn = jest.fn();
     @observer
-    class TestFiledForm1 extends ObserverFormField {
+    class ClickableField extends FormField {
       renderWrapper() {
         return (
           <div onClick={this.props.onClick}>
@@ -40,9 +31,8 @@ describe('Select', () => {
         );
       }
     }
-    const wrapper = mount(<TestFiledForm1 onClick={mockFn} />);
-    wrapper.simulate('click');
-    jest.runAllTimers();
+    render(<ClickableField onClick={mockFn} />);
+    fireEvent.click(screen.getByRole('textbox'));
     expect(mockFn).toHaveBeenCalled();
   });
 });

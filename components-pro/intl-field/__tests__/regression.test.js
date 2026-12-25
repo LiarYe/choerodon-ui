@@ -1,16 +1,18 @@
-import React from 'react';
-import { mount } from 'enzyme';
-import { unmountComponentAtNode } from 'react-dom';
-import { act } from 'react-dom/test-utils';
+import React, { createRef } from 'react';
+import { act, fireEvent, render, screen, waitFor } from '../../../tests/helpers/test-utils';
 import IntlField from '..';
 import IntlList from '../IntlList';
 import DataSet from '../../data-set';
-import ModalManager from '../../modal-manager';
+import ModalContainer from '../../modal-container/ModalContainer';
 import localeContext from '../../locale-context';
 import { getConfig } from '../../../components/configure';
 
 describe('IntlField regressions', () => {
-  let wrapper;
+  let view;
+  const ref = createRef();
+  const mountField = element => {
+    view = render(<><ModalContainer getContainer={false} />{element}</>);
+  };
   let clock;
 
   const settle = async callback => {
@@ -18,7 +20,6 @@ describe('IntlField regressions', () => {
       await callback();
       await new Promise(resolve => setTimeout(resolve, 250));
     });
-    wrapper.update();
   };
 
   const button = selector => document.body.querySelector(`.c7n-pro-modal-footer ${selector}`);
@@ -32,39 +33,34 @@ describe('IntlField regressions', () => {
     clock = undefined;
     jest.useRealTimers();
     await act(async () => {
-      if (wrapper) wrapper.unmount();
+      if (view) view.unmount();
       await Promise.resolve();
       await Promise.resolve();
     });
-    if (ModalManager.root) {
-      unmountComponentAtNode(ModalManager.root);
-      ModalManager.root.remove();
-      delete ModalManager.root;
-    }
-    wrapper = undefined;
+    view = undefined;
   });
 
-  it('uses the supplied tls key and puts the active language first', () => {
+  it('uses the supplied tls key and puts the active language first', async () => {
     const lang = Object.keys(localeContext.supports).slice(-1)[0];
     const config = jest.fn(key => (key === 'tlsKey' ? 'translations' : getConfig(key)));
-    wrapper = mount(<IntlList name="title" lang={lang} getConfig={config} />);
+    mountField(<IntlList name="title" lang={lang} getConfig={config} />);
     expect(config).toHaveBeenCalledWith('tlsKey');
-    expect(wrapper.find('input')).toHaveLength(Object.keys(localeContext.supports).length);
-    expect(wrapper.find('input').first().prop('name')).toBe(`translations.title.${lang}`);
-    expect(wrapper.find('TextField').first().prop('autoFocus')).toBe(true);
+    expect(screen.getAllByRole('textbox')).toHaveLength(Object.keys(localeContext.supports).length);
+    expect(screen.getAllByRole('textbox')[0]).toHaveAttribute('name', `translations.title.${lang}`);
+    await waitFor(() => expect(screen.getAllByRole('textbox')[0]).toHaveFocus());
   });
 
   it('debounces suffix clicks against an advancing clock', async () => {
     jest.useFakeTimers();
     let now = Date.now();
     clock = jest.spyOn(Date, 'now').mockImplementation(() => now);
-    wrapper = mount(<IntlField />);
+    mountField(<IntlField ref={ref} />);
     act(() => {
-      wrapper.find('.c7n-pro-input-suffix').simulate('click');
+      fireEvent.click(view.container.querySelector('.c7n-pro-input-suffix'));
       now += 199;
       jest.advanceTimersByTime(199);
     });
-    expect(wrapper.instance().modal).toBeUndefined();
+    expect(ref.current.modal).toBeUndefined();
     act(() => {
       now += 1;
       jest.advanceTimersByTime(1);
@@ -72,8 +68,9 @@ describe('IntlField regressions', () => {
     await act(async () => {
       await Promise.resolve();
     });
-    expect(wrapper.instance().modal).toBeDefined();
+    expect(ref.current.modal).toBeDefined();
     expect(document.body.querySelectorAll('.c7n-pro-modal')).toHaveLength(1);
+    await act(async () => { await ref.current.modal.close(true); });
   });
 
   it('validates translations on OK and restores them on cancel after reopening', async () => {
@@ -86,26 +83,26 @@ describe('IntlField regressions', () => {
         { name: `${tlsKey}.title.${lang}`, type: 'string', required: true },
       ],
     });
-    wrapper = mount(<IntlField dataSet={dataSet} name="title" />);
-    await settle(() => wrapper.instance().openModal());
+    mountField(<IntlField ref={ref} dataSet={dataSet} name="title" />);
+    await settle(() => ref.current.openModal());
     expect(button('.c7n-pro-btn-primary')).not.toBeNull();
     const field = dataSet.getField(`${tlsKey}.title.${lang}`);
     const validity = jest.spyOn(field, 'checkValidity').mockResolvedValue(false);
     await settle(() => button('.c7n-pro-btn-primary').click());
     expect(validity).toHaveBeenCalledWith(dataSet.current);
-    expect(wrapper.instance().modal).toBeDefined();
+    expect(ref.current.modal).toBeDefined();
     validity.mockResolvedValue(true);
     await settle(() => dataSet.current.set(`${tlsKey}.title.${lang}`, 'Saved'));
     await settle(() => button('.c7n-pro-btn-primary').click());
     validity.mockRestore();
-    expect(wrapper.instance().modal).toBeUndefined();
+    expect(ref.current.modal).toBeUndefined();
     expect(dataSet.current.get('title')).toBe('Saved');
-    await settle(() => wrapper.instance().openModal());
+    await settle(() => ref.current.openModal());
     await settle(() => dataSet.current.set(`${tlsKey}.title.${lang}`, 'Discarded'));
     await settle(() => button('.c7n-pro-btn-default').click());
-    expect(wrapper.instance().modal).toBeUndefined();
+    expect(ref.current.modal).toBeUndefined();
     expect(dataSet.current.get('title')).toBe('Saved');
     expect(dataSet.current.get(`${tlsKey}.title.${lang}`)).toBe('Saved');
-    expect(wrapper.find('input').prop('value')).toBe('Saved');
+    expect(view.container.querySelector('input[name="title"]')).toHaveValue('Saved');
   });
 });

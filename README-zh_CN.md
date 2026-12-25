@@ -74,6 +74,19 @@ $ npm start
 
 启动后访问 `npm start` 在终端显示的地址。运行 `npm run site` 将文档站构建到 `_site-new`。开发与本地预览命令见[文档站使用说明](site-new/README.md)。
 
+## 单元测试
+
+React 19 单测使用 Jest 和 React Testing Library。运行 `npm test` 执行主套件，或用 `npm test -- --scope=components/button` 单独验证组件。目录约定、测试写法、覆盖率、快照和排查方法见[单测维护指南](tests/README.md)。
+
+```bash
+npm test
+npm test -- --scope=components-pro
+npm test -- --target=node
+npm run test:mobx-source
+```
+
+运行 `npm run test-all` 检查构建、lint 和发布产物。迁移进度和复验记录见[单元测试迁移计划](report/UNIT-TEST-MIGRATION-PLAN.md)。
+
 ## 部署
 
 首次部署前，按上面的步骤安装根目录及新站依赖。部署命令会构建并发布 `_site-new`。旧站 `site/` 暂时保留，待新站稳定后删除。

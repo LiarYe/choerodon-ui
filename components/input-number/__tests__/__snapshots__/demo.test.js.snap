@@ -1,26 +1,28 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components/input-number/demo/basic.md correctly 1`] = `
-<div
-  class="c7n-input-number"
->
-  <span
-    class="c7n-input-wrapper c7n-input-has-value c7n-input-has-label c7n-input-has-suffix c7n-input-has-border"
+<DocumentFragment>
+  <div
+    class="c7n-input-number"
   >
     <div
-      class="c7n-input-content"
+      class="c7n-input-number-input-wrap"
     >
-      <div
-        class="c7n-input-rendered-wrapper"
+      <span
+        class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-value c7n-input-has-label c7n-input-has-suffix"
       >
         <div
           class="c7n-input-rendered"
         >
           <input
+            aria-valuemax="10"
+            aria-valuemin="1"
+            aria-valuenow="3"
             autocomplete="off"
-            class="c7n-input"
+            class="c7n-input c7n-input-number-input"
             max="10"
             min="1"
+            role="spinbutton"
             step="1"
             type="text"
             value="3"
@@ -67,33 +69,109 @@ exports[`renders ./components/input-number/demo/basic.md correctly 1`] = `
             </span>
           </div>
         </span>
-      </div>
+      </span>
     </div>
-  </span>
-</div>
+  </div>
+</DocumentFragment>
 `;
 
-exports[`renders ./components/input-number/demo/digit.md correctly 1`] = `
-<div
-  class="c7n-input-number"
->
-  <span
-    class="c7n-input-wrapper c7n-input-has-label c7n-input-has-suffix c7n-input-has-border"
+exports[`renders ./components/input-number/demo/big-number.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="c7n-input-number"
   >
     <div
-      class="c7n-input-content"
+      class="c7n-input-number-input-wrap"
     >
-      <div
-        class="c7n-input-rendered-wrapper"
+      <span
+        class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-value c7n-input-has-label c7n-input-has-suffix"
       >
         <div
           class="c7n-input-rendered"
         >
           <input
+            aria-valuemax="Infinity"
+            aria-valuemin="-Infinity"
+            aria-valuenow="123456789.123456789"
             autocomplete="off"
-            class="c7n-input"
+            class="c7n-input c7n-input-number-input"
+            max="Infinity"
+            min="-Infinity"
+            role="spinbutton"
+            step="1"
+            type="text"
+            value="123456789.123456789"
+          />
+          <div
+            class="c7n-input-label-wrapper"
+          >
+            <div
+              class="c7n-input-label"
+            >
+              数字
+            </div>
+          </div>
+        </div>
+        <span
+          class="c7n-input-suffix"
+        >
+          <div
+            class="c7n-input-number-handler-wrap"
+          >
+            <span
+              aria-disabled="false"
+              aria-label="Increase Value"
+              class="c7n-input-number-handler c7n-input-number-handler-up "
+              role="button"
+              unselectable="unselectable"
+            >
+              <i
+                class="icon icon-baseline-arrow_drop_up c7n-input-number-handler-up-inner"
+                unselectable="unselectable"
+              />
+            </span>
+            <span
+              aria-disabled="false"
+              aria-label="Decrease Value"
+              class="c7n-input-number-handler c7n-input-number-handler-down "
+              role="button"
+              unselectable="unselectable"
+            >
+              <i
+                class="icon icon-baseline-arrow_drop_down c7n-input-number-handler-down-inner"
+                unselectable="unselectable"
+              />
+            </span>
+          </div>
+        </span>
+      </span>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/input-number/demo/digit.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="c7n-input-number"
+  >
+    <div
+      class="c7n-input-number-input-wrap"
+    >
+      <span
+        class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-label c7n-input-has-suffix"
+      >
+        <div
+          class="c7n-input-rendered"
+        >
+          <input
+            aria-valuemax="10"
+            aria-valuemin="0"
+            autocomplete="off"
+            class="c7n-input c7n-input-number-input"
             max="10"
             min="0"
+            role="spinbutton"
             step="0.1"
             type="text"
             value=""
@@ -140,35 +218,37 @@ exports[`renders ./components/input-number/demo/digit.md correctly 1`] = `
             </span>
           </div>
         </span>
-      </div>
+      </span>
     </div>
-  </span>
-</div>
+  </div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/input-number/demo/disabled.md correctly 1`] = `
-<div>
-  <div
-    class="c7n-input-number"
-  >
-    <span
-      class="c7n-input-wrapper c7n-input-has-value c7n-input-disabled c7n-input-has-label c7n-input-has-suffix c7n-input-has-border"
+<DocumentFragment>
+  <div>
+    <div
+      class="c7n-input-number c7n-input-number-disabled"
     >
       <div
-        class="c7n-input-content"
+        class="c7n-input-number-input-wrap"
       >
-        <div
-          class="c7n-input-rendered-wrapper"
+        <span
+          class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-value c7n-input-disabled c7n-input-has-label c7n-input-has-suffix"
         >
           <div
             class="c7n-input-rendered"
           >
             <input
+              aria-valuemax="10"
+              aria-valuemin="1"
+              aria-valuenow="3"
               autocomplete="off"
-              class="c7n-input"
+              class="c7n-input c7n-input-disabled c7n-input-number-input"
               disabled=""
               max="10"
               min="1"
+              role="spinbutton"
               step="1"
               type="text"
               value="3"
@@ -215,49 +295,52 @@ exports[`renders ./components/input-number/demo/disabled.md correctly 1`] = `
               </span>
             </div>
           </span>
-        </div>
+        </span>
       </div>
-    </span>
-  </div>
-  <div
-    style="margin-top:20px"
-  >
-    <button
-      class="c7n-btn c7n-btn-primary c7n-btn-flat"
-      type="button"
+    </div>
+    <div
+      style="margin-top:20px"
     >
-      <span>
-        Toggle disabled
-      </span>
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
+      <button
+        class="c7n-btn c7n-btn-primary c7n-btn-flat"
+        type="button"
+      >
+        <span>
+          Toggle disabled
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+    </div>
   </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/input-number/demo/formatter.md correctly 1`] = `
-<div>
-  <div
-    class="c7n-input-number"
-  >
-    <span
-      class="c7n-input-wrapper c7n-input-has-value c7n-input-has-label c7n-input-has-suffix c7n-input-has-border"
+<DocumentFragment>
+  <div>
+    <div
+      class="c7n-input-number"
     >
       <div
-        class="c7n-input-content"
+        class="c7n-input-number-input-wrap"
       >
-        <div
-          class="c7n-input-rendered-wrapper"
+        <span
+          class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-value c7n-input-has-label c7n-input-has-suffix"
         >
           <div
             class="c7n-input-rendered"
           >
             <input
+              aria-valuemax="Infinity"
+              aria-valuemin="-Infinity"
+              aria-valuenow="1000"
               autocomplete="off"
-              class="c7n-input"
-              min="-9007199254740991"
+              class="c7n-input c7n-input-number-input"
+              max="Infinity"
+              min="-Infinity"
+              role="spinbutton"
               step="1"
               type="text"
               value="$ 1,000"
@@ -304,30 +387,30 @@ exports[`renders ./components/input-number/demo/formatter.md correctly 1`] = `
               </span>
             </div>
           </span>
-        </div>
+        </span>
       </div>
-    </span>
-  </div>
-  <div
-    class="c7n-input-number"
-  >
-    <span
-      class="c7n-input-wrapper c7n-input-has-value c7n-input-has-label c7n-input-has-suffix c7n-input-has-border"
+    </div>
+    <div
+      class="c7n-input-number"
     >
       <div
-        class="c7n-input-content"
+        class="c7n-input-number-input-wrap"
       >
-        <div
-          class="c7n-input-rendered-wrapper"
+        <span
+          class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-value c7n-input-has-label c7n-input-has-suffix"
         >
           <div
             class="c7n-input-rendered"
           >
             <input
+              aria-valuemax="100"
+              aria-valuemin="0"
+              aria-valuenow="100"
               autocomplete="off"
-              class="c7n-input"
+              class="c7n-input c7n-input-number-input"
               max="100"
               min="0"
+              role="spinbutton"
               step="1"
               type="text"
               value="100%"
@@ -374,9 +457,9 @@ exports[`renders ./components/input-number/demo/formatter.md correctly 1`] = `
               </span>
             </div>
           </span>
-        </div>
+        </span>
       </div>
-    </span>
+    </div>
   </div>
-</div>
+</DocumentFragment>
 `;

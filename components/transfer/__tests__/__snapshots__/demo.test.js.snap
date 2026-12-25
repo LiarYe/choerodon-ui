@@ -1,896 +1,1055 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components/transfer/demo/advanced.md correctly 1`] = `
-<div
-  class="c7n-transfer"
->
+<DocumentFragment>
   <div
-    class="c7n-transfer-list c7n-transfer-list-with-footer"
-    style="width:250px;height:300px"
+    class="c7n-transfer"
   >
     <div
-      class="c7n-transfer-list-header"
-    >
-      <label
-        class="c7n-checkbox-wrapper"
-      >
-        <span
-          class="c7n-checkbox"
-        >
-          <input
-            class="c7n-checkbox-input"
-            type="checkbox"
-          />
-          <span
-            class="c7n-checkbox-inner"
-          />
-        </span>
-      </label>
-      <span
-        class="c7n-transfer-list-header-selected"
-      >
-        <span>
-          0 item
-        </span>
-        <span
-          class="c7n-transfer-list-header-title"
-        />
-      </span>
-    </div>
-    <div
-      class="c7n-transfer-list-body c7n-transfer-list-body-with-search"
+      class="c7n-transfer-list c7n-transfer-list-with-footer"
+      style="width:250px;height:300px"
     >
       <div
-        class="c7n-transfer-list-body-search-wrapper"
+        class="c7n-transfer-list-header"
       >
-        <div>
+        <label
+          class="c7n-checkbox-wrapper"
+        >
           <span
-            class="c7n-input-wrapper c7n-input-has-border"
+            class="c7n-checkbox"
           >
-            <div
-              class="c7n-input-content"
-            >
-              <div
-                class="c7n-input-rendered-wrapper"
-              >
-                <div
-                  class="c7n-input-rendered"
-                >
-                  <input
-                    class="c7n-input c7n-transfer-list-search"
-                    type="text"
-                    value=""
-                  />
-                  <div
-                    class="c7n-input-label-wrapper"
-                  >
-                    <div
-                      class="c7n-input-label"
-                    >
-                      Search here
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </span>
-          <span
-            class="c7n-transfer-list-search-action"
-          >
-            <i
-              class="icon icon-search"
+            <input
+              class="c7n-checkbox-input"
+              type="checkbox"
+            />
+            <span
+              class="c7n-checkbox-inner"
             />
           </span>
-        </div>
-      </div>
-      <ul
-        class="c7n-transfer-list-content"
-      />
-      <div
-        class="c7n-transfer-list-body-not-found"
-      >
-        Not Found
-      </div>
-    </div>
-    <div
-      class="c7n-transfer-list-footer"
-    >
-      <button
-        class="c7n-btn c7n-btn-sm c7n-btn-flat"
-        style="float:right;margin:5px"
-        type="button"
-      >
-        <span>
-          reload
-        </span>
-        <div
-          class="c7n-ripple-wrapper"
-        />
-      </button>
-    </div>
-  </div>
-  <div
-    class="c7n-transfer-operation"
-  >
-    <button
-      class="c7n-btn c7n-btn-primary c7n-btn-sm c7n-btn-flat"
-      disabled=""
-      type="button"
-    >
-      <i
-        class="icon icon-keyboard_arrow_left"
-      />
-      <span>
-        to left
-      </span>
-    </button>
-    <button
-      class="c7n-btn c7n-btn-primary c7n-btn-sm c7n-btn-flat"
-      disabled=""
-      type="button"
-    >
-      <i
-        class="icon icon-keyboard_arrow_right"
-      />
-      <span>
-        to right
-      </span>
-    </button>
-  </div>
-  <div
-    class="c7n-transfer-list c7n-transfer-list-with-footer"
-    style="width:250px;height:300px"
-  >
-    <div
-      class="c7n-transfer-list-header"
-    >
-      <label
-        class="c7n-checkbox-wrapper"
-      >
+        </label>
         <span
-          class="c7n-checkbox"
+          class="c7n-transfer-list-header-selected"
         >
-          <input
-            class="c7n-checkbox-input"
-            type="checkbox"
-          />
-          <span
-            class="c7n-checkbox-inner"
-          />
-        </span>
-      </label>
-      <span
-        class="c7n-transfer-list-header-selected"
-      >
-        <span>
-          0 item
-        </span>
-        <span
-          class="c7n-transfer-list-header-title"
-        />
-      </span>
-    </div>
-    <div
-      class="c7n-transfer-list-body c7n-transfer-list-body-with-search"
-    >
-      <div
-        class="c7n-transfer-list-body-search-wrapper"
-      >
-        <div>
-          <span
-            class="c7n-input-wrapper c7n-input-has-border"
-          >
-            <div
-              class="c7n-input-content"
-            >
-              <div
-                class="c7n-input-rendered-wrapper"
-              >
-                <div
-                  class="c7n-input-rendered"
-                >
-                  <input
-                    class="c7n-input c7n-transfer-list-search"
-                    type="text"
-                    value=""
-                  />
-                  <div
-                    class="c7n-input-label-wrapper"
-                  >
-                    <div
-                      class="c7n-input-label"
-                    >
-                      Search here
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <span>
+            0 item
           </span>
           <span
-            class="c7n-transfer-list-search-action"
+            class="c7n-transfer-list-header-title"
+          />
+        </span>
+      </div>
+      <div
+        class="c7n-transfer-list-body c7n-transfer-list-body-with-search"
+      >
+        <div
+          class="c7n-transfer-list-body-search-wrapper"
+        >
+          <div>
+            <span
+              class="c7n-input-has-border c7n-input-wrapper"
+            >
+              <input
+                class="c7n-input c7n-transfer-list-search"
+                placeholder="Search here"
+                type="text"
+                value=""
+              />
+            </span>
+            <span
+              class="c7n-transfer-list-search-action"
+            >
+              <i
+                class="icon icon-search"
+              />
+            </span>
+          </div>
+        </div>
+        <ul
+          class="c7n-transfer-list-content"
+        />
+        <div
+          class="c7n-transfer-list-body-not-found"
+        >
+          Not Found
+        </div>
+      </div>
+      <div
+        class="c7n-transfer-list-footer"
+      >
+        <button
+          class="c7n-btn c7n-btn-sm c7n-btn-flat"
+          style="float:right;margin:5px"
+          type="button"
+        >
+          <span>
+            reload
+          </span>
+          <div
+            class="c7n-ripple-wrapper"
+          />
+        </button>
+      </div>
+    </div>
+    <div
+      class="c7n-transfer-operation"
+    >
+      <button
+        class="c7n-btn c7n-btn-primary c7n-btn-sm c7n-btn-flat"
+        disabled=""
+        type="button"
+      >
+        <i
+          class="icon icon-keyboard_arrow_left"
+        />
+        <span>
+          to left
+        </span>
+      </button>
+      <button
+        class="c7n-btn c7n-btn-primary c7n-btn-sm c7n-btn-flat"
+        disabled=""
+        type="button"
+      >
+        <i
+          class="icon icon-keyboard_arrow_right"
+        />
+        <span>
+          to right
+        </span>
+      </button>
+    </div>
+    <div
+      class="c7n-transfer-list c7n-transfer-list-with-footer"
+      style="width:250px;height:300px"
+    >
+      <div
+        class="c7n-transfer-list-header"
+      >
+        <label
+          class="c7n-checkbox-wrapper"
+        >
+          <span
+            class="c7n-checkbox"
           >
-            <i
-              class="icon icon-search"
+            <input
+              class="c7n-checkbox-input"
+              type="checkbox"
+            />
+            <span
+              class="c7n-checkbox-inner"
             />
           </span>
+        </label>
+        <span
+          class="c7n-transfer-list-header-selected"
+        >
+          <span>
+            0 item
+          </span>
+          <span
+            class="c7n-transfer-list-header-title"
+          />
+        </span>
+      </div>
+      <div
+        class="c7n-transfer-list-body c7n-transfer-list-body-with-search"
+      >
+        <div
+          class="c7n-transfer-list-body-search-wrapper"
+        >
+          <div>
+            <span
+              class="c7n-input-has-border c7n-input-wrapper"
+            >
+              <input
+                class="c7n-input c7n-transfer-list-search"
+                placeholder="Search here"
+                type="text"
+                value=""
+              />
+            </span>
+            <span
+              class="c7n-transfer-list-search-action"
+            >
+              <i
+                class="icon icon-search"
+              />
+            </span>
+          </div>
+        </div>
+        <ul
+          class="c7n-transfer-list-content"
+        />
+        <div
+          class="c7n-transfer-list-body-not-found"
+        >
+          Not Found
         </div>
       </div>
-      <ul
-        class="c7n-transfer-list-content"
-      />
       <div
-        class="c7n-transfer-list-body-not-found"
+        class="c7n-transfer-list-footer"
       >
-        Not Found
+        <button
+          class="c7n-btn c7n-btn-sm c7n-btn-flat"
+          style="float:right;margin:5px"
+          type="button"
+        >
+          <span>
+            reload
+          </span>
+          <div
+            class="c7n-ripple-wrapper"
+          />
+        </button>
       </div>
     </div>
-    <div
-      class="c7n-transfer-list-footer"
-    >
-      <button
-        class="c7n-btn c7n-btn-sm c7n-btn-flat"
-        style="float:right;margin:5px"
-        type="button"
-      >
-        <span>
-          reload
-        </span>
-        <div
-          class="c7n-ripple-wrapper"
-        />
-      </button>
-    </div>
   </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/transfer/demo/basic.md correctly 1`] = `
-<div
-  class="c7n-transfer"
->
+<DocumentFragment>
   <div
-    class="c7n-transfer-list"
+    class="c7n-transfer"
   >
     <div
-      class="c7n-transfer-list-header"
+      class="c7n-transfer-list"
     >
-      <label
-        class="c7n-checkbox-wrapper"
+      <div
+        class="c7n-transfer-list-header"
       >
-        <span
-          class="c7n-checkbox"
+        <label
+          class="c7n-checkbox-wrapper"
         >
-          <input
-            class="c7n-checkbox-input"
-            type="checkbox"
-          />
           <span
-            class="c7n-checkbox-inner"
-          />
-        </span>
-      </label>
-      <span
-        class="c7n-transfer-list-header-selected"
-      >
-        <span>
-          14 items
-        </span>
+            class="c7n-checkbox"
+          >
+            <input
+              class="c7n-checkbox-input"
+              type="checkbox"
+            />
+            <span
+              class="c7n-checkbox-inner"
+            />
+          </span>
+        </label>
         <span
-          class="c7n-transfer-list-header-title"
+          class="c7n-transfer-list-header-selected"
         >
-          Source
+          <span>
+            14 items
+          </span>
+          <span
+            class="c7n-transfer-list-header-title"
+          >
+            Source
+          </span>
         </span>
-      </span>
+      </div>
+      <div
+        class="c7n-transfer-list-body"
+      >
+        <ul
+          class="c7n-transfer-list-content"
+        >
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+        </ul>
+        <div
+          class="c7n-transfer-list-body-not-found"
+        >
+          Not Found
+        </div>
+      </div>
     </div>
     <div
-      class="c7n-transfer-list-body"
+      class="c7n-transfer-operation"
     >
-      <ul
-        class="c7n-transfer-list-content"
+      <button
+        class="c7n-btn c7n-btn-primary c7n-btn-sm c7n-btn-icon-only c7n-btn-flat"
+        disabled=""
+        type="button"
       >
-        <div
-          class="LazyLoad"
-          style="height:32px"
+        <i
+          class="icon icon-keyboard_arrow_left"
         />
-        <div
-          class="LazyLoad"
-          style="height:32px"
+      </button>
+      <button
+        class="c7n-btn c7n-btn-primary c7n-btn-sm c7n-btn-icon-only c7n-btn-flat"
+        disabled=""
+        type="button"
+      >
+        <i
+          class="icon icon-keyboard_arrow_right"
         />
-        <div
-          class="LazyLoad"
-          style="height:32px"
-        />
-        <div
-          class="LazyLoad"
-          style="height:32px"
-        />
-        <div
-          class="LazyLoad"
-          style="height:32px"
-        />
-        <div
-          class="LazyLoad"
-          style="height:32px"
-        />
-        <div
-          class="LazyLoad"
-          style="height:32px"
-        />
-        <div
-          class="LazyLoad"
-          style="height:32px"
-        />
-        <div
-          class="LazyLoad"
-          style="height:32px"
-        />
-        <div
-          class="LazyLoad"
-          style="height:32px"
-        />
-        <div
-          class="LazyLoad"
-          style="height:32px"
-        />
-        <div
-          class="LazyLoad"
-          style="height:32px"
-        />
-        <div
-          class="LazyLoad"
-          style="height:32px"
-        />
-        <div
-          class="LazyLoad"
-          style="height:32px"
-        />
-      </ul>
+      </button>
+    </div>
+    <div
+      class="c7n-transfer-list"
+    >
       <div
-        class="c7n-transfer-list-body-not-found"
+        class="c7n-transfer-list-header"
       >
-        Not Found
+        <label
+          class="c7n-checkbox-wrapper"
+        >
+          <span
+            class="c7n-checkbox"
+          >
+            <input
+              class="c7n-checkbox-input"
+              type="checkbox"
+            />
+            <span
+              class="c7n-checkbox-inner"
+            />
+          </span>
+        </label>
+        <span
+          class="c7n-transfer-list-header-selected"
+        >
+          <span>
+            6 items
+          </span>
+          <span
+            class="c7n-transfer-list-header-title"
+          >
+            Target
+          </span>
+        </span>
+      </div>
+      <div
+        class="c7n-transfer-list-body"
+      >
+        <ul
+          class="c7n-transfer-list-content"
+        >
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+        </ul>
+        <div
+          class="c7n-transfer-list-body-not-found"
+        >
+          Not Found
+        </div>
       </div>
     </div>
   </div>
-  <div
-    class="c7n-transfer-operation"
-  >
-    <button
-      class="c7n-btn c7n-btn-primary c7n-btn-sm c7n-btn-icon-only c7n-btn-flat"
-      disabled=""
-      type="button"
-    >
-      <i
-        class="icon icon-keyboard_arrow_left"
-      />
-    </button>
-    <button
-      class="c7n-btn c7n-btn-primary c7n-btn-sm c7n-btn-icon-only c7n-btn-flat"
-      disabled=""
-      type="button"
-    >
-      <i
-        class="icon icon-keyboard_arrow_right"
-      />
-    </button>
-  </div>
-  <div
-    class="c7n-transfer-list"
-  >
-    <div
-      class="c7n-transfer-list-header"
-    >
-      <label
-        class="c7n-checkbox-wrapper"
-      >
-        <span
-          class="c7n-checkbox"
-        >
-          <input
-            class="c7n-checkbox-input"
-            type="checkbox"
-          />
-          <span
-            class="c7n-checkbox-inner"
-          />
-        </span>
-      </label>
-      <span
-        class="c7n-transfer-list-header-selected"
-      >
-        <span>
-          6 items
-        </span>
-        <span
-          class="c7n-transfer-list-header-title"
-        >
-          Target
-        </span>
-      </span>
-    </div>
-    <div
-      class="c7n-transfer-list-body"
-    >
-      <ul
-        class="c7n-transfer-list-content"
-      >
-        <div
-          class="LazyLoad"
-          style="height:32px"
-        />
-        <div
-          class="LazyLoad"
-          style="height:32px"
-        />
-        <div
-          class="LazyLoad"
-          style="height:32px"
-        />
-        <div
-          class="LazyLoad"
-          style="height:32px"
-        />
-        <div
-          class="LazyLoad"
-          style="height:32px"
-        />
-        <div
-          class="LazyLoad"
-          style="height:32px"
-        />
-      </ul>
-      <div
-        class="c7n-transfer-list-body-not-found"
-      >
-        Not Found
-      </div>
-    </div>
-  </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/transfer/demo/custom-item.md correctly 1`] = `
-<div
-  class="c7n-transfer"
->
+<DocumentFragment>
   <div
-    class="c7n-transfer-list"
-    style="width:300px;height:300px"
+    class="c7n-transfer"
   >
     <div
-      class="c7n-transfer-list-header"
+      class="c7n-transfer-list"
+      style="width:300px;height:300px"
     >
-      <label
-        class="c7n-checkbox-wrapper"
+      <div
+        class="c7n-transfer-list-header"
       >
-        <span
-          class="c7n-checkbox"
+        <label
+          class="c7n-checkbox-wrapper"
         >
-          <input
-            class="c7n-checkbox-input"
-            type="checkbox"
-          />
           <span
-            class="c7n-checkbox-inner"
+            class="c7n-checkbox"
+          >
+            <input
+              class="c7n-checkbox-input"
+              type="checkbox"
+            />
+            <span
+              class="c7n-checkbox-inner"
+            />
+          </span>
+        </label>
+        <span
+          class="c7n-transfer-list-header-selected"
+        >
+          <span>
+            0 item
+          </span>
+          <span
+            class="c7n-transfer-list-header-title"
           />
         </span>
-      </label>
-      <span
-        class="c7n-transfer-list-header-selected"
+      </div>
+      <div
+        class="c7n-transfer-list-body"
       >
-        <span>
-          0 item
-        </span>
-        <span
-          class="c7n-transfer-list-header-title"
+        <ul
+          class="c7n-transfer-list-content"
         />
-      </span>
+        <div
+          class="c7n-transfer-list-body-not-found"
+        >
+          Not Found
+        </div>
+      </div>
     </div>
     <div
-      class="c7n-transfer-list-body"
+      class="c7n-transfer-operation"
     >
-      <ul
-        class="c7n-transfer-list-content"
-      />
-      <div
-        class="c7n-transfer-list-body-not-found"
+      <button
+        class="c7n-btn c7n-btn-primary c7n-btn-sm c7n-btn-icon-only c7n-btn-flat"
+        disabled=""
+        type="button"
       >
-        Not Found
+        <i
+          class="icon icon-keyboard_arrow_left"
+        />
+      </button>
+      <button
+        class="c7n-btn c7n-btn-primary c7n-btn-sm c7n-btn-icon-only c7n-btn-flat"
+        disabled=""
+        type="button"
+      >
+        <i
+          class="icon icon-keyboard_arrow_right"
+        />
+      </button>
+    </div>
+    <div
+      class="c7n-transfer-list"
+      style="width:300px;height:300px"
+    >
+      <div
+        class="c7n-transfer-list-header"
+      >
+        <label
+          class="c7n-checkbox-wrapper"
+        >
+          <span
+            class="c7n-checkbox"
+          >
+            <input
+              class="c7n-checkbox-input"
+              type="checkbox"
+            />
+            <span
+              class="c7n-checkbox-inner"
+            />
+          </span>
+        </label>
+        <span
+          class="c7n-transfer-list-header-selected"
+        >
+          <span>
+            0 item
+          </span>
+          <span
+            class="c7n-transfer-list-header-title"
+          />
+        </span>
+      </div>
+      <div
+        class="c7n-transfer-list-body"
+      >
+        <ul
+          class="c7n-transfer-list-content"
+        />
+        <div
+          class="c7n-transfer-list-body-not-found"
+        >
+          Not Found
+        </div>
       </div>
     </div>
   </div>
-  <div
-    class="c7n-transfer-operation"
-  >
-    <button
-      class="c7n-btn c7n-btn-primary c7n-btn-sm c7n-btn-icon-only c7n-btn-flat"
-      disabled=""
-      type="button"
-    >
-      <i
-        class="icon icon-keyboard_arrow_left"
-      />
-    </button>
-    <button
-      class="c7n-btn c7n-btn-primary c7n-btn-sm c7n-btn-icon-only c7n-btn-flat"
-      disabled=""
-      type="button"
-    >
-      <i
-        class="icon icon-keyboard_arrow_right"
-      />
-    </button>
-  </div>
-  <div
-    class="c7n-transfer-list"
-    style="width:300px;height:300px"
-  >
-    <div
-      class="c7n-transfer-list-header"
-    >
-      <label
-        class="c7n-checkbox-wrapper"
-      >
-        <span
-          class="c7n-checkbox"
-        >
-          <input
-            class="c7n-checkbox-input"
-            type="checkbox"
-          />
-          <span
-            class="c7n-checkbox-inner"
-          />
-        </span>
-      </label>
-      <span
-        class="c7n-transfer-list-header-selected"
-      >
-        <span>
-          0 item
-        </span>
-        <span
-          class="c7n-transfer-list-header-title"
-        />
-      </span>
-    </div>
-    <div
-      class="c7n-transfer-list-body"
-    >
-      <ul
-        class="c7n-transfer-list-content"
-      />
-      <div
-        class="c7n-transfer-list-body-not-found"
-      >
-        Not Found
-      </div>
-    </div>
-  </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/transfer/demo/large-data.md correctly 1`] = `
-<div
-  class="c7n-transfer"
->
+<DocumentFragment>
   <div
-    class="c7n-transfer-list"
+    class="c7n-transfer"
   >
     <div
-      class="c7n-transfer-list-header"
+      class="c7n-transfer-list"
     >
-      <label
-        class="c7n-checkbox-wrapper"
+      <div
+        class="c7n-transfer-list-header"
       >
-        <span
-          class="c7n-checkbox"
+        <label
+          class="c7n-checkbox-wrapper"
         >
-          <input
-            class="c7n-checkbox-input"
-            type="checkbox"
-          />
           <span
-            class="c7n-checkbox-inner"
+            class="c7n-checkbox"
+          >
+            <input
+              class="c7n-checkbox-input"
+              type="checkbox"
+            />
+            <span
+              class="c7n-checkbox-inner"
+            />
+          </span>
+        </label>
+        <span
+          class="c7n-transfer-list-header-selected"
+        >
+          <span>
+            0 item
+          </span>
+          <span
+            class="c7n-transfer-list-header-title"
           />
         </span>
-      </label>
-      <span
-        class="c7n-transfer-list-header-selected"
+      </div>
+      <div
+        class="c7n-transfer-list-body"
       >
-        <span>
-          0 item
-        </span>
-        <span
-          class="c7n-transfer-list-header-title"
+        <ul
+          class="c7n-transfer-list-content"
         />
-      </span>
+        <div
+          class="c7n-transfer-list-body-not-found"
+        >
+          Not Found
+        </div>
+      </div>
     </div>
     <div
-      class="c7n-transfer-list-body"
+      class="c7n-transfer-operation"
     >
-      <ul
-        class="c7n-transfer-list-content"
-      />
-      <div
-        class="c7n-transfer-list-body-not-found"
+      <button
+        class="c7n-btn c7n-btn-primary c7n-btn-sm c7n-btn-icon-only c7n-btn-flat"
+        disabled=""
+        type="button"
       >
-        Not Found
+        <i
+          class="icon icon-keyboard_arrow_left"
+        />
+      </button>
+      <button
+        class="c7n-btn c7n-btn-primary c7n-btn-sm c7n-btn-icon-only c7n-btn-flat"
+        disabled=""
+        type="button"
+      >
+        <i
+          class="icon icon-keyboard_arrow_right"
+        />
+      </button>
+    </div>
+    <div
+      class="c7n-transfer-list"
+    >
+      <div
+        class="c7n-transfer-list-header"
+      >
+        <label
+          class="c7n-checkbox-wrapper"
+        >
+          <span
+            class="c7n-checkbox"
+          >
+            <input
+              class="c7n-checkbox-input"
+              type="checkbox"
+            />
+            <span
+              class="c7n-checkbox-inner"
+            />
+          </span>
+        </label>
+        <span
+          class="c7n-transfer-list-header-selected"
+        >
+          <span>
+            0 item
+          </span>
+          <span
+            class="c7n-transfer-list-header-title"
+          />
+        </span>
+      </div>
+      <div
+        class="c7n-transfer-list-body"
+      >
+        <ul
+          class="c7n-transfer-list-content"
+        />
+        <div
+          class="c7n-transfer-list-body-not-found"
+        >
+          Not Found
+        </div>
       </div>
     </div>
   </div>
-  <div
-    class="c7n-transfer-operation"
-  >
-    <button
-      class="c7n-btn c7n-btn-primary c7n-btn-sm c7n-btn-icon-only c7n-btn-flat"
-      disabled=""
-      type="button"
-    >
-      <i
-        class="icon icon-keyboard_arrow_left"
-      />
-    </button>
-    <button
-      class="c7n-btn c7n-btn-primary c7n-btn-sm c7n-btn-icon-only c7n-btn-flat"
-      disabled=""
-      type="button"
-    >
-      <i
-        class="icon icon-keyboard_arrow_right"
-      />
-    </button>
-  </div>
-  <div
-    class="c7n-transfer-list"
-  >
-    <div
-      class="c7n-transfer-list-header"
-    >
-      <label
-        class="c7n-checkbox-wrapper"
-      >
-        <span
-          class="c7n-checkbox"
-        >
-          <input
-            class="c7n-checkbox-input"
-            type="checkbox"
-          />
-          <span
-            class="c7n-checkbox-inner"
-          />
-        </span>
-      </label>
-      <span
-        class="c7n-transfer-list-header-selected"
-      >
-        <span>
-          0 item
-        </span>
-        <span
-          class="c7n-transfer-list-header-title"
-        />
-      </span>
-    </div>
-    <div
-      class="c7n-transfer-list-body"
-    >
-      <ul
-        class="c7n-transfer-list-content"
-      />
-      <div
-        class="c7n-transfer-list-body-not-found"
-      >
-        Not Found
-      </div>
-    </div>
-  </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/transfer/demo/search.md correctly 1`] = `
-<div
-  class="c7n-transfer"
->
+<DocumentFragment>
   <div
-    class="c7n-transfer-list"
+    class="c7n-transfer"
   >
     <div
-      class="c7n-transfer-list-header"
-    >
-      <label
-        class="c7n-checkbox-wrapper"
-      >
-        <span
-          class="c7n-checkbox"
-        >
-          <input
-            class="c7n-checkbox-input"
-            type="checkbox"
-          />
-          <span
-            class="c7n-checkbox-inner"
-          />
-        </span>
-      </label>
-      <span
-        class="c7n-transfer-list-header-selected"
-      >
-        <span>
-          0 item
-        </span>
-        <span
-          class="c7n-transfer-list-header-title"
-        />
-      </span>
-    </div>
-    <div
-      class="c7n-transfer-list-body c7n-transfer-list-body-with-search"
+      class="c7n-transfer-list"
     >
       <div
-        class="c7n-transfer-list-body-search-wrapper"
+        class="c7n-transfer-list-header"
       >
-        <div>
+        <label
+          class="c7n-checkbox-wrapper"
+        >
           <span
-            class="c7n-input-wrapper c7n-input-has-border"
+            class="c7n-checkbox"
           >
-            <div
-              class="c7n-input-content"
-            >
-              <div
-                class="c7n-input-rendered-wrapper"
-              >
-                <div
-                  class="c7n-input-rendered"
-                >
-                  <input
-                    class="c7n-input c7n-transfer-list-search"
-                    type="text"
-                    value=""
-                  />
-                  <div
-                    class="c7n-input-label-wrapper"
-                  >
-                    <div
-                      class="c7n-input-label"
-                    >
-                      Search here
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </span>
-          <span
-            class="c7n-transfer-list-search-action"
-          >
-            <i
-              class="icon icon-search"
+            <input
+              class="c7n-checkbox-input"
+              type="checkbox"
+            />
+            <span
+              class="c7n-checkbox-inner"
             />
           </span>
-        </div>
-      </div>
-      <ul
-        class="c7n-transfer-list-content"
-      />
-      <div
-        class="c7n-transfer-list-body-not-found"
-      >
-        Not Found
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-transfer-operation"
-  >
-    <button
-      class="c7n-btn c7n-btn-primary c7n-btn-sm c7n-btn-icon-only c7n-btn-flat"
-      disabled=""
-      type="button"
-    >
-      <i
-        class="icon icon-keyboard_arrow_left"
-      />
-    </button>
-    <button
-      class="c7n-btn c7n-btn-primary c7n-btn-sm c7n-btn-icon-only c7n-btn-flat"
-      disabled=""
-      type="button"
-    >
-      <i
-        class="icon icon-keyboard_arrow_right"
-      />
-    </button>
-  </div>
-  <div
-    class="c7n-transfer-list"
-  >
-    <div
-      class="c7n-transfer-list-header"
-    >
-      <label
-        class="c7n-checkbox-wrapper"
-      >
+        </label>
         <span
-          class="c7n-checkbox"
+          class="c7n-transfer-list-header-selected"
         >
-          <input
-            class="c7n-checkbox-input"
-            type="checkbox"
-          />
-          <span
-            class="c7n-checkbox-inner"
-          />
-        </span>
-      </label>
-      <span
-        class="c7n-transfer-list-header-selected"
-      >
-        <span>
-          0 item
-        </span>
-        <span
-          class="c7n-transfer-list-header-title"
-        />
-      </span>
-    </div>
-    <div
-      class="c7n-transfer-list-body c7n-transfer-list-body-with-search"
-    >
-      <div
-        class="c7n-transfer-list-body-search-wrapper"
-      >
-        <div>
-          <span
-            class="c7n-input-wrapper c7n-input-has-border"
-          >
-            <div
-              class="c7n-input-content"
-            >
-              <div
-                class="c7n-input-rendered-wrapper"
-              >
-                <div
-                  class="c7n-input-rendered"
-                >
-                  <input
-                    class="c7n-input c7n-transfer-list-search"
-                    type="text"
-                    value=""
-                  />
-                  <div
-                    class="c7n-input-label-wrapper"
-                  >
-                    <div
-                      class="c7n-input-label"
-                    >
-                      Search here
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <span>
+            0 item
           </span>
           <span
-            class="c7n-transfer-list-search-action"
+            class="c7n-transfer-list-header-title"
+          />
+        </span>
+      </div>
+      <div
+        class="c7n-transfer-list-body c7n-transfer-list-body-with-search"
+      >
+        <div
+          class="c7n-transfer-list-body-search-wrapper"
+        >
+          <div>
+            <span
+              class="c7n-input-has-border c7n-input-wrapper"
+            >
+              <input
+                class="c7n-input c7n-transfer-list-search"
+                placeholder="Search here"
+                type="text"
+                value=""
+              />
+            </span>
+            <span
+              class="c7n-transfer-list-search-action"
+            >
+              <i
+                class="icon icon-search"
+              />
+            </span>
+          </div>
+        </div>
+        <ul
+          class="c7n-transfer-list-content"
+        />
+        <div
+          class="c7n-transfer-list-body-not-found"
+        >
+          Not Found
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-transfer-operation"
+    >
+      <button
+        class="c7n-btn c7n-btn-primary c7n-btn-sm c7n-btn-icon-only c7n-btn-flat"
+        disabled=""
+        type="button"
+      >
+        <i
+          class="icon icon-keyboard_arrow_left"
+        />
+      </button>
+      <button
+        class="c7n-btn c7n-btn-primary c7n-btn-sm c7n-btn-icon-only c7n-btn-flat"
+        disabled=""
+        type="button"
+      >
+        <i
+          class="icon icon-keyboard_arrow_right"
+        />
+      </button>
+    </div>
+    <div
+      class="c7n-transfer-list"
+    >
+      <div
+        class="c7n-transfer-list-header"
+      >
+        <label
+          class="c7n-checkbox-wrapper"
+        >
+          <span
+            class="c7n-checkbox"
           >
-            <i
-              class="icon icon-search"
+            <input
+              class="c7n-checkbox-input"
+              type="checkbox"
+            />
+            <span
+              class="c7n-checkbox-inner"
             />
           </span>
-        </div>
+        </label>
+        <span
+          class="c7n-transfer-list-header-selected"
+        >
+          <span>
+            0 item
+          </span>
+          <span
+            class="c7n-transfer-list-header-title"
+          />
+        </span>
       </div>
-      <ul
-        class="c7n-transfer-list-content"
-      />
       <div
-        class="c7n-transfer-list-body-not-found"
+        class="c7n-transfer-list-body c7n-transfer-list-body-with-search"
       >
-        Not Found
+        <div
+          class="c7n-transfer-list-body-search-wrapper"
+        >
+          <div>
+            <span
+              class="c7n-input-has-border c7n-input-wrapper"
+            >
+              <input
+                class="c7n-input c7n-transfer-list-search"
+                placeholder="Search here"
+                type="text"
+                value=""
+              />
+            </span>
+            <span
+              class="c7n-transfer-list-search-action"
+            >
+              <i
+                class="icon icon-search"
+              />
+            </span>
+          </div>
+        </div>
+        <ul
+          class="c7n-transfer-list-content"
+        />
+        <div
+          class="c7n-transfer-list-body-not-found"
+        >
+          Not Found
+        </div>
       </div>
     </div>
   </div>
-</div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/transfer/demo/sortable.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="c7n-transfer"
+  >
+    <div
+      class="c7n-transfer-list"
+    >
+      <div
+        class="c7n-transfer-list-header"
+      >
+        <label
+          class="c7n-checkbox-wrapper"
+        >
+          <span
+            class="c7n-checkbox"
+          >
+            <input
+              class="c7n-checkbox-input"
+              type="checkbox"
+            />
+            <span
+              class="c7n-checkbox-inner"
+            />
+          </span>
+        </label>
+        <span
+          class="c7n-transfer-list-header-selected"
+        >
+          <span>
+            1 item
+          </span>
+          <span
+            class="c7n-transfer-list-header-title"
+          >
+            Source
+          </span>
+        </span>
+      </div>
+      <div
+        class="c7n-transfer-list-body"
+      >
+        <ul
+          class="c7n-transfer-list-content"
+        >
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+        </ul>
+        <div
+          class="c7n-transfer-list-body-not-found"
+        >
+          Not Found
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-transfer-operation"
+    >
+      <button
+        class="c7n-btn c7n-btn-primary c7n-btn-sm c7n-btn-icon-only c7n-btn-flat"
+        disabled=""
+        type="button"
+      >
+        <i
+          class="icon icon-keyboard_arrow_left"
+        />
+      </button>
+      <button
+        class="c7n-btn c7n-btn-primary c7n-btn-sm c7n-btn-icon-only c7n-btn-flat"
+        disabled=""
+        type="button"
+      >
+        <i
+          class="icon icon-keyboard_arrow_right"
+        />
+      </button>
+    </div>
+    <div
+      class="c7n-transfer-list"
+    >
+      <div
+        class="c7n-transfer-list-header"
+      >
+        <label
+          class="c7n-checkbox-wrapper"
+        >
+          <span
+            class="c7n-checkbox"
+          >
+            <input
+              class="c7n-checkbox-input"
+              type="checkbox"
+            />
+            <span
+              class="c7n-checkbox-inner"
+            />
+          </span>
+        </label>
+        <span
+          class="c7n-transfer-list-header-selected"
+        >
+          <span>
+            19 items
+          </span>
+          <span
+            class="c7n-transfer-list-header-title"
+          >
+            Target
+          </span>
+        </span>
+      </div>
+      <div
+        class="c7n-transfer-list-body"
+      >
+        <ul
+          class="c7n-transfer-list-content"
+        >
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+          <div
+            class="LazyLoad"
+            style="height:0.32rem"
+          />
+        </ul>
+        <div
+          class="c7n-transfer-list-body-not-found"
+        >
+          Not Found
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-transfer-sort"
+    >
+      <button
+        class="c7n-btn c7n-btn-primary c7n-btn-sm c7n-btn-icon-only c7n-btn-flat"
+        disabled=""
+        type="button"
+      >
+        <i
+          class="icon icon-keyboard_arrow_up"
+        />
+      </button>
+      <button
+        class="c7n-btn c7n-btn-primary c7n-btn-sm c7n-btn-icon-only c7n-btn-flat"
+        disabled=""
+        type="button"
+      >
+        <i
+          class="icon icon-keyboard_arrow_down"
+        />
+      </button>
+    </div>
+  </div>
+</DocumentFragment>
 `;

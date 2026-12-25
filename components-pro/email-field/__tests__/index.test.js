@@ -1,55 +1,26 @@
 import React from 'react';
-import { mount } from 'enzyme';
-import EmailFiled from '..';
+import { fireEvent, render, screen } from '../../../tests/helpers/test-utils';
+import focusTest from '../../../tests/helpers/focusTest';
+import EmailField from '..';
 import DataSet from '../../data-set';
-import focusTest from '../../../tests/shared/focusTest';
 
-focusTest(EmailFiled);
+focusTest(EmailField);
 
-describe('Select', () => {
-  beforeEach(() => {
-    jest.useFakeTimers();
-  });
-
-  afterEach(() => {
-    jest.useRealTimers();
-  });
-  const handleDataSetChange = jest.fn();
-
-  const ds = new DataSet({
+function makeDataSet() {
+  return new DataSet({
     autoCreate: true,
     fields: [{ name: 'email', type: 'email', defaultValue: '123@abc.com', required: true }],
-    events: {
-      update: handleDataSetChange,
-    },
   });
-  it('dataset set Select value', () => {
-    const dstest = new DataSet({
-      autoCreate: true,
-      fields: [{ name: 'email', type: 'email', defaultValue: '123@abc.com', required: true }],
-      events: {
-        update: handleDataSetChange,
-      },
-    });
-    const wrapper = mount(<EmailFiled dataSet={dstest} />);
-    jest.runAllTimers();
-    expect(wrapper.find('input').length).toBe(1);
-  });
-  it('change the Select value', () => {
-    const wrapper = mount(<EmailFiled dataSet={ds} />);
-    wrapper
-      .find('input')
-      .at(0)
-      .simulate('change', {
-        target: {
-          value: '1234@abc.com',
-        },
-      });
-    expect(
-      wrapper
-        .find('input')
-        .at(0)
-        .prop('value'),
-    ).toBe('1234@abc.com');
-  });
+}
+
+it('shows the default value of its DataSet field', () => {
+  render(<EmailField dataSet={makeDataSet()} name="email" />);
+  expect(screen.getByRole('textbox')).toHaveValue('123@abc.com');
+});
+
+it('shows edited email text', () => {
+  render(<EmailField dataSet={makeDataSet()} name="email" />);
+  const input = screen.getByRole('textbox');
+  fireEvent.change(input, { target: { value: '1234@abc.com' } });
+  expect(input).toHaveValue('1234@abc.com');
 });

@@ -1,126 +1,52 @@
 import React from 'react';
-import { mount } from 'enzyme';
+import { fireEvent, render } from '../../../tests/helpers/test-utils';
+import focusTest from '../../../tests/helpers/focusTest';
 import Password from '..';
 import DataSet from '../../data-set';
-import focusTest from '../../../tests/shared/focusTest';
 
 focusTest(Password);
 
-describe('Password input', () => {
-  beforeEach(() => {
-    jest.useFakeTimers();
-  });
+const password = container => container.querySelector('input.c7n-pro-password');
+const revealButton = container => container.querySelector('.c7n-pro-password-inner-button');
 
-  afterEach(() => {
-    jest.useRealTimers();
-  });
+it('renders a password input and hides its reveal control when disabled through props', () => {
+  const { container, rerender } = render(<Password />);
+  expect(password(container)).toHaveAttribute('type', 'password');
+  expect(revealButton(container)).toBeInTheDocument();
+  rerender(<Password reveal={false} />);
+  expect(revealButton(container)).not.toBeInTheDocument();
+});
 
-  it('renders Password correctly', () => {
-    const wrapper = mount(<Password />);
-    expect(wrapper).toMatchSnapshot();
-  });
+it('forwards the input event', () => {
+  const onInput = jest.fn();
+  const { container } = render(<Password value="reveal" onInput={onInput} />);
+  fireEvent.input(password(container), { target: { value: 'revealValue' } });
+  expect(onInput).toHaveBeenCalledTimes(1);
+});
 
-  it('renders Password reveal correctly', () => {
-    const wrapper = mount(<Password />);
-    expect(wrapper.props().reveal).toEqual(true);
-    expect(wrapper.find('.c7n-pro-password-inner-button')).toHaveLength(1);
-    wrapper.setProps({ reveal: false });
-    wrapper.update();
-    expect(wrapper.props().reveal).toEqual(false);
-    expect(wrapper.find('.c7n-pro-password-inner-button')).toHaveLength(0);
-  });
+it('toggles input masking and the visibility icon', () => {
+  const { container } = render(<Password value="reveal" />);
+  const input = password(container);
+  expect(input).toHaveAttribute('type', 'password');
+  fireEvent.click(revealButton(container).querySelector('.icon-visibility_off'));
+  expect(input).toHaveAttribute('type', 'text');
+  fireEvent.click(revealButton(container).querySelector('.icon-visibility'));
+  expect(input).toHaveAttribute('type', 'password');
+  expect(revealButton(container).querySelector('.icon-visibility_off')).toBeInTheDocument();
+});
 
-  it('renders input correctly', () => {
-    const handleInput = jest.fn();
-    const wrapper = mount(<Password value="reveal" onInput={handleInput} />);
-    wrapper
-      .find('.c7n-pro-password')
-      .at(0)
-      .simulate('input', { target: { value: 'revealValue' } });
-    jest.runAllTimers();
-    expect(handleInput).toHaveBeenCalled();
-  });
+it('updates the visible value when controlled props change', () => {
+  const { container, rerender } = render(<Password value="password" />);
+  expect(password(container)).toHaveValue('password');
+  rerender(<Password value="setPass" />);
+  expect(password(container)).toHaveValue('setPass');
+});
 
-  it('renders reveal correctly', () => {
-    const wrapper = mount(<Password value="reveal" />);
-    expect(
-      wrapper
-        .find('.c7n-pro-password')
-        .at(0)
-        .prop('type'),
-    ).toBe('password');
-    wrapper.instance().doReveal(wrapper.instance());
-    jest.runAllTimers();
-    wrapper.update();
-    expect(
-      wrapper
-        .find('.c7n-pro-password')
-        .at(0)
-        .prop('type'),
-    ).toBe('text');
-    wrapper.instance().resetReveal(wrapper.instance());
-    jest.runAllTimers();
-    wrapper.update();
-    expect(
-      wrapper
-        .find('.c7n-pro-password')
-        .at(0)
-        .prop('type'),
-    ).toBe('password');
+it('displays the bound value from the DataSet', () => {
+  const dataSet = new DataSet({
+    autoCreate: true,
+    fields: [{ name: 'test', type: 'string', defaultValue: 'password', required: true }],
   });
-
-  it('the value will be controlled', () => {
-    const wrapper = mount(<Password value="password" />);
-    expect(
-      wrapper
-        .find('.c7n-pro-password')
-        .at(0)
-        .prop('value'),
-    ).toBe('password');
-    wrapper.setProps({ value: 'setPass' });
-    wrapper.update();
-    expect(
-      wrapper
-        .find('.c7n-pro-password')
-        .at(0)
-        .prop('value'),
-    ).toBe('setPass');
-  });
-
-  it('the icon should be changed when icon can click', () => {
-    const wrapper = mount(<Password value="password" />);
-    expect(wrapper.find('.icon-visibility_off')).toHaveLength(1);
-    expect(wrapper.find('.icon-visibility')).toHaveLength(0);
-    wrapper.find('.icon').simulate('click');
-    jest.runAllTimers();
-    wrapper.update();
-    expect(wrapper.find('.icon-visibility_off')).toHaveLength(0);
-    expect(wrapper.find('.icon-visibility')).toHaveLength(1);
-  });
-
-  it('the dataset  will be render correctly', () => {
-    const handleDataSetChange = jest.fn();
-    const ds = new DataSet({
-      autoCreate: true,
-      fields: [
-        {
-          name: 'test',
-          type: 'string',
-          defaultValue: 'password',
-          required: true,
-        },
-      ],
-      events: {
-        update: handleDataSetChange,
-      },
-    });
-    const wrapper = mount(<Password dataSet={ds} name="test" />);
-    expect(wrapper.find('Password').props().name).toEqual('test');
-    expect(
-      wrapper
-        .find('.c7n-pro-password')
-        .at(0)
-        .prop('value'),
-    ).toBe('password');
-  });
+  const { container } = render(<Password dataSet={dataSet} name="test" />);
+  expect(password(container)).toHaveValue('password');
 });

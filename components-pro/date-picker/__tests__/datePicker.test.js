@@ -1,209 +1,119 @@
 import React from 'react';
-import { mount } from 'enzyme';
 import moment from 'moment';
+import { fireEvent, render, screen, within } from '../../../tests/helpers/test-utils';
+import focusTest from '../../../tests/helpers/focusTest';
+import triggerPopTest from '../../../tests/helpers/triggerPopTest';
+import DataSet from '../../data-set';
 import DatePicker from '..';
-import DatePickerTest from './DatePicker';
-import { openPanel, nextYear, nextMonth, simulateCode } from './utils';
-import focusTest from '../../../tests/shared/focusTest';
-import TriggerPopTest from '../../../tests/shared/triggerPopTest';
+import { expectCursorSequence, getEditor, getPicker, getPopup, openPicker, pressKey } from './utils';
 
-describe('date-picker-pro', () => {
+describe('Pro DatePicker', () => {
   focusTest(DatePicker);
-  TriggerPopTest(DatePicker);
+  triggerPopTest(DatePicker);
 
-  beforeEach(() => {
-    jest.useFakeTimers();
+  beforeEach(() => jest.useFakeTimers());
+  afterEach(() => jest.useRealTimers());
+
+  it('formats its date and switches to the multiple-value presentation', () => {
+    const { rerender } = render(<DatePicker defaultValue="2020-02-10 18:18:18" />);
+    expect(getEditor()).toHaveValue('2020-02-10');
+    rerender(<DatePicker multiple defaultValue="2020-02-10 18:18:18" />);
+    expect(getPicker(getEditor())).toHaveClass('c7n-pro-calendar-picker-multiple');
   });
 
-  afterEach(() => {
-    jest.useRealTimers();
+  it('renders named endpoints from a DataSet object range', () => {
+    const dataSet = new DataSet({
+      autoCreate: true,
+      fields: [{
+        name: 'date', type: 'date', range: ['start', 'end'],
+        defaultValue: { start: '1984-11-22', end: '2020-02-09' },
+      }],
+    });
+    const { container } = render(<DatePicker name="date" dataSet={dataSet} />);
+    expect(container.querySelector('input[name="date"]')).toBeInTheDocument();
+    expect(container.querySelector('.c7n-pro-calendar-picker-range-start')).toHaveValue('1984-11-22');
+    expect(container.querySelector('.c7n-pro-calendar-picker-range-end')).toHaveValue('2020-02-09');
   });
 
-  it('renders multiple correctly', () => {
-    const wrapper = mount(<DatePicker defaultValue="2020-02-10 18:18:18" />);
-    expect(
-      wrapper
-        .find('input')
-        .at(0)
-        .prop('value'),
-    ).toBe('2020-02-10');
-    wrapper.setProps({ multiple: true });
-    wrapper.update();
-    expect(
-      wrapper
-        .find('.c7n-pro-calendar-picker-wrapper')
-        .at(0)
-        .hasClass('c7n-pro-calendar-picker-multiple'),
-    ).toBe(true);
+  it('changes the displayed calendar without committing until a date is selected', () => {
+    const onChange = jest.fn();
+    render(<DatePicker defaultValue="2020-02-10" onChange={onChange} />);
+    openPicker();
+    fireEvent.click(getPopup().querySelector('.c7n-pro-calendar-next-year'));
+    expect(getPopup().querySelector('.c7n-pro-calendar-header')).toHaveTextContent('2021');
+    fireEvent.click(getPopup().querySelector('.c7n-pro-calendar-next-month'));
+    expect(onChange).not.toHaveBeenCalled();
+    const day = within(getPopup()).getAllByRole('cell', { name: '15' })
+      .find(cell => !cell.matches('.c7n-pro-calendar-old, .c7n-pro-calendar-new'));
+    fireEvent.click(day);
+    expect(getEditor()).toHaveValue('2021-03-15');
+    expect(onChange).toHaveBeenCalledTimes(1);
   });
 
-  it('renders dataSet date correctly', () => {
-    const wrapper = mount(<DatePickerTest />);
-    expect(wrapper.find('DatePicker').props().name).toEqual('date');
-    expect(
-      wrapper
-        .find('.c7n-pro-calendar-picker-wrapper')
-        .at(0)
-        .hasClass('c7n-pro-calendar-picker-multiple'),
-    ).toBe(false);
-    expect(
-      wrapper
-        .find('.c7n-pro-calendar-picker-range-end')
-        .at(0)
-        .prop('value'),
-    ).toBe('2020-02-09');
-    expect(
-      wrapper
-        .find('.c7n-pro-calendar-picker-range-start')
-        .at(0)
-        .prop('value'),
-    ).toBe('1984-11-22');
+  it('moves the highlighted date by keyboard and commits it with Enter', () => {
+    render(<DatePicker defaultValue="2020-02-10" />);
+    openPicker();
+    expectCursorSequence([
+      ['ArrowRight', '11'], ['ArrowLeft', '10'], ['ArrowDown', '17'], ['ArrowUp', '10'],
+      ['End', '29'], ['Home', '1'], ['PageUp', '1'], ['PageDown', '1'],
+    ]);
+    expect(getEditor()).toHaveValue('2020-02-10');
+    pressKey('Enter');
+    expect(getEditor()).toHaveValue('2020-02-01');
   });
 
-  it('the onChange event only triggers when date was selected or changed', () => {
-    const handleChange = jest.fn();
-    const wrapper = mount(<DatePicker onChange={handleChange} />);
-    openPanel(wrapper);
-    nextYear(wrapper);
-    expect(handleChange).not.toHaveBeenCalled();
-    nextMonth(wrapper);
-    expect(handleChange).not.toHaveBeenCalled();
+  it('opens on Space and dismisses on Escape without committing', () => {
+    const onChange = jest.fn();
+    const onPopupHiddenChange = jest.fn();
+    render(<DatePicker defaultValue="2020-02-10" onChange={onChange} onPopupHiddenChange={onPopupHiddenChange} />);
+    pressKey(' ');
+    expect(getPopup()).toBeVisible();
+    pressKey('Tab');
+    expect(getEditor()).toHaveValue('2020-02-10');
+    pressKey('Escape');
+    expect(onPopupHiddenChange.mock.calls).toEqual([[false], [true]]);
+    expect(onChange).not.toHaveBeenCalled();
   });
 
-  it('the keydown event should render correctly', () => {
-    const wrapper = mount(<DatePicker mode="date" multiple={false} />);
-    wrapper.find('input').simulate('click');
-    jest.runAllTimers();
-    wrapper.update();
-    simulateCode(wrapper, 39);
-    simulateCode(wrapper, 37);
-    simulateCode(wrapper, 40);
-    simulateCode(wrapper, 38);
-    simulateCode(wrapper, 35);
-    simulateCode(wrapper, 36);
-    simulateCode(wrapper, 33);
-    simulateCode(wrapper, 34);
-    simulateCode(wrapper, 13);
-    simulateCode(wrapper, 10);
-    wrapper.update();
+  it.each([
+    ['month', 'Mar', 'May'],
+    ['year', '2021', '2019'],
+    ['dateTime', '15', '1'],
+  ])('marks calendar cells outside the %s bounds', (mode, valid, invalid) => {
+    render(<DatePicker mode={mode} defaultValue={moment('2021-03-15')} min={moment('2021-03-10')} max={moment('2021-04-10')} />);
+    openPicker();
+    const panel = within(getPopup());
+    expect(panel.getAllByRole('cell', { name: valid })[0]).not.toHaveClass('c7n-pro-calendar-disabled');
+    expect(panel.getAllByRole('cell', { name: invalid })[0]).toHaveClass('c7n-pro-calendar-disabled');
   });
 
-  it('the keyDown event {space} keyCode should render correctly', () => {
-    const wrapper = mount(<DatePicker />);
-    wrapper.find('input').simulate('keydown', { keyCode: 32 });
-    jest.runAllTimers();
-    wrapper.update();
+  it('opens in day mode for a decade value and lets users navigate to bounded decades', () => {
+    render(<DatePicker mode="decade" defaultValue={moment('2020-02-10')} min={moment('2019-02-10')} max={moment('2021-02-10')} />);
+    pressKey(' ');
+    expect(getPopup()).toHaveClass('c7n-pro-calendar-picker-popup-date');
+    fireEvent.click(within(getPopup()).getByText(/2020/));
+    fireEvent.click(within(getPopup()).getByText(/2020\s*-\s*2029/));
+    const panel = within(getPopup());
+    expect(panel.getByRole('cell', { name: '2020-2029' })).not.toHaveClass('c7n-pro-calendar-disabled');
+    expect(panel.getByRole('cell', { name: '2030-2039' })).toHaveClass('c7n-pro-calendar-disabled');
   });
 
-  it('the mode { decade } should render correctly', () => {
-    const wrapper = mount(<DatePicker mode="decade" />);
-    wrapper.find('input').simulate('keydown', { keyCode: 32 });
-    jest.runAllTimers();
-    wrapper.update();
+  it('adds a month to a bounded multiple picker with Enter', () => {
+    jest.setSystemTime(moment('2020-02-15 12:00').toDate());
+    const onChange = jest.fn();
+    render(<DatePicker mode="month" multiple defaultValue={['2020-02']} min={moment('2019-02-10')} max={moment('2021-02-10')} onChange={onChange} />);
+    openPicker();
+    pressKey('ArrowRight');
+    pressKey('Enter');
+    expect(onChange.mock.calls[0][0].map(value => value.format('YYYY-MM'))).toEqual(['2020-02', '2020-03']);
+    expect(screen.getByText('2020-03')).toBeVisible();
   });
 
-  it('the keyDown event { esc, enter } keyCode should render correctly', () => {
-    const wrapper = mount(<DatePicker />);
-    wrapper.find('input').simulate('click');
-    jest.runAllTimers();
-    wrapper.update();
-    simulateCode(wrapper, 9);
-    wrapper.update();
-    wrapper.find('input').simulate('click');
-    jest.runAllTimers();
-    simulateCode(wrapper, 27);
-    wrapper.update();
-  });
-
-  it('the { multiple, min, max } property should render correctly', () => {
-    const wrapper = mount(
-      <DatePicker mode="month" multiple min={moment('2019-02-10')} max={moment('2021-02-10')} />,
-    );
-    wrapper
-      .find('input')
-      .at(0)
-      .simulate('click');
-    jest.runAllTimers();
-    wrapper.update();
-    wrapper
-      .find('input')
-      .at(0)
-      .simulate('keydown', { keyCode: 13 });
-    jest.runAllTimers();
-    wrapper.update();
-  });
-
-  it('the { min, max } property should render month-picker correctly', () => {
-    const wrapper = mount(
-      <DatePicker mode="month" min={moment('2019-02-10')} max={moment('2021-02-10')} />,
-    );
-    wrapper
-      .find('input')
-      .at(0)
-      .simulate('click');
-    jest.runAllTimers();
-    wrapper.update();
-  });
-
-  it('read only when setting read-only', () => {
-    const wrapper = mount(
-      <DatePicker readOnly />,
-    );
-    const isReadOnly = wrapper.find('input')
-      .at(0)
-      .prop('readOnly');
-    expect(isReadOnly).toBe(true);
-  });
-
-  it('the { min, max } property should render year-picker correctly', () => {
-    const wrapper = mount(
-      <DatePicker mode="year" min={moment('2019-02-10')} max={moment('2021-02-10')} />,
-    );
-    wrapper
-      .find('input')
-      .at(0)
-      .simulate('click');
-    jest.runAllTimers();
-    wrapper.update();
-  });
-  it('the { min, max } property should render date-time-picker correctly', () => {
-    const wrapper = mount(
-      <DatePicker mode="dateTime" min={moment('2019-02-10')} max={moment('2021-02-10')} />,
-    );
-    wrapper
-      .find('input')
-      .at(0)
-      .simulate('click');
-    jest.runAllTimers();
-    wrapper.update();
-  });
-
-  it('the { min, max } property should render decadeYear-picker correctly', () => {
-    const wrapper = mount(
-      <DatePicker mode="decade" min={moment('2019-02-10')} max={moment('2021-02-10')} />,
-    );
-    wrapper
-      .find('input')
-      .at(0)
-      .simulate('click');
-    jest.runAllTimers();
-    wrapper.update();
-  });
-
-  it('the renderExtraFooter is correct rendered ', () => {
-    const wrapper = mount(
-      <DatePicker renderExtraFooter={() => 'extra footer'} />,
-    );
-    wrapper
-      .find('input')
-      .at(0)
-      .simulate('click');
-    jest.runAllTimers();
-    wrapper.update();
-    expect(
-      wrapper
-      .find('.c7n-pro-calendar-footer-extra')
-      .length,
-    ).toBe(1);
+  it('renders a read-only editor and a custom popup footer', () => {
+    const { rerender } = render(<DatePicker readOnly />);
+    expect(getEditor()).toHaveAttribute('readonly');
+    rerender(<DatePicker renderExtraFooter={() => 'Extra footer'} />);
+    openPicker();
+    expect(within(getPopup()).getByText('Extra footer')).toBeVisible();
   });
 });

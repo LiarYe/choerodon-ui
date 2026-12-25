@@ -1,219 +1,331 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components/tag/demo/basic.md correctly 1`] = `
-<div>
-  <div
-    class="c7n-tag"
-  >
-    Tag 1
-  </div>
-  <div
-    class="c7n-tag"
-  >
-    <a
-      href="https://github.com/open-hand/choerodon-ui"
+<DocumentFragment>
+  <div>
+    <div
+      class="c7n-tag c7n-tag-zoom-appear"
     >
-      Link
-    </a>
+      Tag 1
+    </div>
+    <div
+      class="c7n-tag c7n-tag-zoom-appear"
+    >
+      <a
+        href="https://github.com/open-hand/choerodon-ui"
+      >
+        Link
+      </a>
+    </div>
+    <div
+      class="c7n-tag c7n-tag-zoom-appear"
+    >
+      Tag 2
+      <i
+        class="icon icon-close"
+      />
+    </div>
+    <div
+      class="c7n-tag c7n-tag-zoom-appear"
+    >
+      Prevent Default
+      <i
+        class="icon icon-close"
+      />
+    </div>
   </div>
-  <div
-    class="c7n-tag"
-  >
-    Tag 2
-    <i
-      class="icon icon-close"
-    />
-  </div>
-  <div
-    class="c7n-tag"
-  >
-    Prevent Default
-    <i
-      class="icon icon-close"
-    />
-  </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/tag/demo/checkable.md correctly 1`] = `
-<div>
-  <div
-    class="c7n-tag c7n-tag-checkable c7n-tag-checkable-checked"
-  >
-    Tag1
+<DocumentFragment>
+  <div>
+    <div
+      class="c7n-tag c7n-tag-checkable c7n-tag-checkable-checked"
+    >
+      Tag1
+    </div>
+    <div
+      class="c7n-tag c7n-tag-checkable c7n-tag-checkable-checked"
+    >
+      Tag2
+    </div>
+    <div
+      class="c7n-tag c7n-tag-checkable c7n-tag-checkable-checked"
+    >
+      Tag3
+    </div>
   </div>
-  <div
-    class="c7n-tag c7n-tag-checkable c7n-tag-checkable-checked"
-  >
-    Tag2
-  </div>
-  <div
-    class="c7n-tag c7n-tag-checkable c7n-tag-checkable-checked"
-  >
-    Tag3
-  </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/tag/demo/colorful.md correctly 1`] = `
-<div>
-  <h4
-    style="margin-bottom:16px"
-  >
-    Presets:
-  </h4>
+<DocumentFragment>
   <div>
-    <div
-      class="c7n-tag c7n-tag-magenta"
+    <h4
+      style="margin-bottom: 16px;"
     >
-      magenta
+      Presets:
+    </h4>
+    <div>
+      <div
+        class="c7n-tag c7n-tag-pink c7n-tag-zoom-appear"
+      >
+        pink
+      </div>
+      <div
+        class="c7n-tag c7n-tag-magenta c7n-tag-zoom-appear"
+      >
+        magenta
+      </div>
+      <div
+        class="c7n-tag c7n-tag-red c7n-tag-zoom-appear"
+      >
+        red
+      </div>
+      <div
+        class="c7n-tag c7n-tag-volcano c7n-tag-zoom-appear"
+      >
+        volcano
+      </div>
+      <div
+        class="c7n-tag c7n-tag-orange c7n-tag-zoom-appear"
+      >
+        orange
+      </div>
+      <div
+        class="c7n-tag c7n-tag-yellow c7n-tag-zoom-appear"
+      >
+        yellow
+      </div>
+      <div
+        class="c7n-tag c7n-tag-gold c7n-tag-zoom-appear"
+      >
+        gold
+      </div>
+      <div
+        class="c7n-tag c7n-tag-cyan c7n-tag-zoom-appear"
+      >
+        cyan
+      </div>
+      <div
+        class="c7n-tag c7n-tag-lime c7n-tag-zoom-appear"
+      >
+        lime
+      </div>
+      <div
+        class="c7n-tag c7n-tag-green c7n-tag-zoom-appear"
+      >
+        green
+      </div>
+      <div
+        class="c7n-tag c7n-tag-blue c7n-tag-zoom-appear"
+      >
+        blue
+      </div>
+      <div
+        class="c7n-tag c7n-tag-geekblue c7n-tag-zoom-appear"
+      >
+        geekblue
+      </div>
+      <div
+        class="c7n-tag c7n-tag-purple c7n-tag-zoom-appear"
+      >
+        purple
+      </div>
+      <div
+        class="c7n-tag c7n-tag-dark c7n-tag-zoom-appear"
+      >
+        dark
+      </div>
+      <div
+        class="c7n-tag c7n-tag-gray c7n-tag-zoom-appear"
+      >
+        gray
+      </div>
     </div>
-    <div
-      class="c7n-tag c7n-tag-red"
+    <h4
+      style="margin-bottom: 16px;"
     >
-      red
+      Presets inverse:
+    </h4>
+    <div>
+      <div
+        class="c7n-tag c7n-tag-pink-inverse c7n-tag-zoom-appear"
+      >
+        pink-inverse
+      </div>
+      <div
+        class="c7n-tag c7n-tag-magenta-inverse c7n-tag-zoom-appear"
+      >
+        magenta-inverse
+      </div>
+      <div
+        class="c7n-tag c7n-tag-red-inverse c7n-tag-zoom-appear"
+      >
+        red-inverse
+      </div>
+      <div
+        class="c7n-tag c7n-tag-volcano-inverse c7n-tag-zoom-appear"
+      >
+        volcano-inverse
+      </div>
+      <div
+        class="c7n-tag c7n-tag-orange-inverse c7n-tag-zoom-appear"
+      >
+        orange-inverse
+      </div>
+      <div
+        class="c7n-tag c7n-tag-yellow-inverse c7n-tag-zoom-appear"
+      >
+        yellow-inverse
+      </div>
+      <div
+        class="c7n-tag c7n-tag-gold-inverse c7n-tag-zoom-appear"
+      >
+        gold-inverse
+      </div>
+      <div
+        class="c7n-tag c7n-tag-cyan-inverse c7n-tag-zoom-appear"
+      >
+        cyan-inverse
+      </div>
+      <div
+        class="c7n-tag c7n-tag-lime-inverse c7n-tag-zoom-appear"
+      >
+        lime-inverse
+      </div>
+      <div
+        class="c7n-tag c7n-tag-green-inverse c7n-tag-zoom-appear"
+      >
+        green-inverse
+      </div>
+      <div
+        class="c7n-tag c7n-tag-blue-inverse c7n-tag-zoom-appear"
+      >
+        blue-inverse
+      </div>
+      <div
+        class="c7n-tag c7n-tag-geekblue-inverse c7n-tag-zoom-appear"
+      >
+        geekblue-inverse
+      </div>
+      <div
+        class="c7n-tag c7n-tag-purple-inverse c7n-tag-zoom-appear"
+      >
+        purple-inverse
+      </div>
+      <div
+        class="c7n-tag c7n-tag-dark-inverse c7n-tag-zoom-appear"
+      >
+        dark-inverse
+      </div>
+      <div
+        class="c7n-tag c7n-tag-gray-inverse c7n-tag-zoom-appear"
+      >
+        gray-inverse
+      </div>
     </div>
-    <div
-      class="c7n-tag c7n-tag-volcano"
+    <h4
+      style="margin: 16px 0px;"
     >
-      volcano
-    </div>
-    <div
-      class="c7n-tag c7n-tag-orange"
-    >
-      orange
-    </div>
-    <div
-      class="c7n-tag c7n-tag-gold"
-    >
-      gold
-    </div>
-    <div
-      class="c7n-tag c7n-tag-lime"
-    >
-      lime
-    </div>
-    <div
-      class="c7n-tag c7n-tag-green"
-    >
-      green
-    </div>
-    <div
-      class="c7n-tag c7n-tag-cyan"
-    >
-      cyan
-    </div>
-    <div
-      class="c7n-tag c7n-tag-blue"
-    >
-      blue
-    </div>
-    <div
-      class="c7n-tag c7n-tag-geekblue"
-    >
-      geekblue
-    </div>
-    <div
-      class="c7n-tag c7n-tag-purple"
-    >
-      purple
+      Custom:
+    </h4>
+    <div>
+      <div
+        class="c7n-tag c7n-tag-has-color c7n-tag-zoom-appear"
+        style="background-color: rgb(255, 85, 0);"
+      >
+        #f50
+      </div>
+      <div
+        class="c7n-tag c7n-tag-has-color c7n-tag-zoom-appear"
+        style="background-color: rgb(45, 183, 245);"
+      >
+        #2db7f5
+      </div>
+      <div
+        class="c7n-tag c7n-tag-has-color c7n-tag-zoom-appear"
+        style="background-color: rgb(135, 208, 104);"
+      >
+        #87d068
+      </div>
+      <div
+        class="c7n-tag c7n-tag-has-color c7n-tag-zoom-appear"
+        style="background-color: rgb(16, 142, 233);"
+      >
+        #108ee9
+      </div>
     </div>
   </div>
-  <h4
-    style="margin:16px 0"
-  >
-    Custom:
-  </h4>
-  <div>
-    <div
-      class="c7n-tag c7n-tag-has-color"
-      style="background-color:#f50"
-    >
-      #f50
-    </div>
-    <div
-      class="c7n-tag c7n-tag-has-color"
-      style="background-color:#2db7f5"
-    >
-      #2db7f5
-    </div>
-    <div
-      class="c7n-tag c7n-tag-has-color"
-      style="background-color:#87d068"
-    >
-      #87d068
-    </div>
-    <div
-      class="c7n-tag c7n-tag-has-color"
-      style="background-color:#108ee9"
-    >
-      #108ee9
-    </div>
-  </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/tag/demo/control.md correctly 1`] = `
-<div>
-  <div
-    class="c7n-tag"
-  >
-    Unremovable
+<DocumentFragment>
+  <div>
+    <div
+      class="c7n-tag c7n-tag-zoom-appear"
+    >
+      Unremovable
+    </div>
+    <div
+      class="c7n-tag c7n-tag-zoom-appear"
+    >
+      Tag 2
+      <i
+        class="icon icon-close"
+      />
+    </div>
+    <div
+      class="c7n-tag c7n-tag-zoom-appear"
+    >
+      Tag 3
+      <i
+        class="icon icon-close"
+      />
+    </div>
+    <div
+      class="c7n-tag c7n-tag-zoom-appear"
+      style="background: rgb(255, 255, 255); border-style: dashed;"
+    >
+      <i
+        class="icon icon-plus"
+      />
+       New Tag
+    </div>
   </div>
-  <div
-    class="c7n-tag"
-  >
-    Tag 2
-    <i
-      class="icon icon-close"
-    />
-  </div>
-  <div
-    class="c7n-tag"
-  >
-    Tag 3
-    <i
-      class="icon icon-close"
-    />
-  </div>
-  <div
-    class="c7n-tag"
-    style="background:#fff;border-style:dashed"
-  >
-    <i
-      class="icon icon-plus"
-    />
-     New Tag
-  </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/tag/demo/hot-tags.md correctly 1`] = `
-<div>
-  <h6
-    style="margin-right:8px;display:inline"
-  >
-    Categories:
-  </h6>
-  <div
-    class="c7n-tag c7n-tag-checkable"
-  >
-    Movies
+<DocumentFragment>
+  <div>
+    <h6
+      style="margin-right: 8px; display: inline;"
+    >
+      Categories:
+    </h6>
+    <div
+      class="c7n-tag c7n-tag-checkable"
+    >
+      Movies
+    </div>
+    <div
+      class="c7n-tag c7n-tag-checkable"
+    >
+      Books
+    </div>
+    <div
+      class="c7n-tag c7n-tag-checkable"
+    >
+      Music
+    </div>
+    <div
+      class="c7n-tag c7n-tag-checkable"
+    >
+      Sports
+    </div>
   </div>
-  <div
-    class="c7n-tag c7n-tag-checkable"
-  >
-    Books
-  </div>
-  <div
-    class="c7n-tag c7n-tag-checkable"
-  >
-    Music
-  </div>
-  <div
-    class="c7n-tag c7n-tag-checkable"
-  >
-    Sports
-  </div>
-</div>
+</DocumentFragment>
 `;

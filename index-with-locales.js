@@ -1,6 +1,6 @@
 const c7n = require('./components');
 
-const req = require.context('./components', true, /^\.\/locale-provider\/.+_.+\.tsx$/);
+const req = require.context('./components/locale-provider', false, /^\.\/[^./]+_[^./]+\.tsx$/);
 
 c7n.locales = {};
 

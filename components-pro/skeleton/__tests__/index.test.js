@@ -1,59 +1,32 @@
 import React from 'react';
-import { mount } from 'enzyme';
-import Skeleton from '../index';
-import mountTest from '../../../tests/shared/mountTest';
-import { TextArea,Button, DataSet } from '../../index';
-import {Avatar,Row, Col} from '../../../components'
+import { act, render, screen, waitFor } from '../../../tests/helpers/test-utils';
+import mountTest from '../../../tests/helpers/mountTest';
+import DataSet from '../../data-set';
+import Skeleton from '..';
 
+mountTest(Skeleton);
 
-describe('Skeleton', () => {
-
-  function handleDataSetChange({ record }) {
-     return {record}
-  }
-  function sleep(d){
-    for(let t = Date.now();Date.now() - t <= d;);
-  }
-  class SkeletonTest extends React.Component {
-      ds = new DataSet({
-        autoQuery: true,
-        queryUrl: '/tree.mock',
-        fields: [
-          {
-            name: 'text',
-            type: 'string',
-            defaultValue: 'textarea',
-          },
-        ],
-        events: {
-          update: handleDataSetChange,
-          beforeLoad:() => sleep(5000),
-        },
-      });
-
-      render() {
-        return (
-          <div className="article">
-          <Skeleton dataSet={this.ds} skeletonTitle={false}  active avatar paragraph={{ rows: 4 }}>
-                <Avatar style={{verticalAlign: 'top'}}    src="https://zos.alipayobjects.com/rmsportal/ODTLcjxAfvqbxHnVXCYX.png" />
-                <TextArea cols={60} rows={6}  dataSet={this.ds} name="text" resize="both" />
-          </Skeleton>
-          <Row>
-            <Col span={24}>
-            <Button onClick={() => this.ds.query() } >Show Skeleton </Button>
-            </Col>
-          </Row>
-          </div>
-        )
-      }
-  }
-
-  mountTest(Skeleton);
-
-  it('should show skeleton when dataSet status is loading ', () => {
-    const wapper = mount(<SkeletonTest/>)
-    expect(wapper.find('.c7n-skeleton-content').length).toBe(1)
+it('shows its placeholder while a DataSet query is pending and restores the content', async () => {
+  let resolve;
+  const response = new Promise(done => { resolve = done; });
+  const axios = jest.fn(() => response);
+  const dataSet = new DataSet({ axios, queryUrl: '/tree.mock' });
+  const { container } = render(
+    <Skeleton dataSet={dataSet} skeletonTitle={false} active avatar paragraph={{ rows: 4 }}>
+      <span>Loaded article</span>
+    </Skeleton>,
+  );
+  expect(screen.getByText('Loaded article')).toBeVisible();
+  let request;
+  await act(async () => { request = dataSet.query(); });
+  await waitFor(() => expect(axios).toHaveBeenCalledTimes(1));
+  expect(screen.queryByText('Loaded article')).not.toBeInTheDocument();
+  expect(container.querySelector('.c7n-skeleton-active')).toBeInTheDocument();
+  expect(container.querySelectorAll('.c7n-skeleton-paragraph li')).toHaveLength(4);
+  await act(async () => {
+    resolve({ data: { rows: [], total: 0 } });
+    await request;
   });
-
-
+  expect(screen.getByText('Loaded article')).toBeVisible();
+  expect(container.querySelector('.c7n-skeleton-content')).not.toBeInTheDocument();
 });

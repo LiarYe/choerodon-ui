@@ -4,11 +4,12 @@ const fs = require('fs');
 const markTwain = require('mark-twain');
 const JsonML = require('jsonml.js/lib/utils');
 const babel = require('@babel/core');
-const getBabelCommonConfig = require('../../tools/getBabelCommonConfig');
+const getBabelCommonConfig = require('../getBabelCommonConfig');
 const rewriteSource = require('./rewriteSource');
 const pkg = require('../../package.json');
 
 const libDir = process.env.LIB_DIR || 'components';
+const compiled = libDir === 'lib' || libDir === 'es';
 
 const libMatchPattern = /choerodon-ui\/lib\/.+/;
 const libPattern = /choerodon-ui\/lib/;
@@ -78,12 +79,12 @@ function createDemo({ types: t }) {
       },
 
       ImportDeclaration(path) {
-        if (libMatchPattern.test(path.node.source.value)) {
+        if (!compiled && libMatchPattern.test(path.node.source.value)) {
           path.node.source.value = path.node.source.value.replace(
             libPattern,
             '../../../components',
           );
-        } else if (libProMatchPattern.test(path.node.source.value)) {
+        } else if (!compiled && libProMatchPattern.test(path.node.source.value)) {
           path.node.source.value = path.node.source.value.replace(
             libProPattern,
             '../../../components-pro',
@@ -111,7 +112,7 @@ module.exports = {
           require.resolve('babel-plugin-import'),
           {
             libraryName: 'choerodon-ui',
-            libraryDirectory: `../../../../${libDir}`,
+            libraryDirectory: compiled ? libDir : '../../../../components',
           },
           'c7n',
         ],
@@ -119,7 +120,7 @@ module.exports = {
           require.resolve('babel-plugin-import'),
           {
             libraryName: 'choerodon-ui/pro',
-            libraryDirectory: `../../../../../${libDir}-pro`,
+            libraryDirectory: compiled ? libDir : '../../../../../components-pro',
           },
           'c7n-pro',
         ],
@@ -130,11 +131,12 @@ module.exports = {
 
     src = babel.transform(src, babelConfig).code;
 
-    return src;
+    return { code: src };
   },
 
   getCacheKey(fileData, filename, configString, options) {
-    const { instrument, rootDir } = options;
+    const normalizedOptions = options || {};
+    const { instrument, rootDir = process.cwd() } = normalizedOptions;
 
     return crypto
       .createHash('md5')
@@ -142,7 +144,7 @@ module.exports = {
       .update('\0', 'utf8')
       .update(relative(rootDir, filename))
       .update('\0', 'utf8')
-      .update(configString)
+      .update(typeof configString === 'string' ? configString : JSON.stringify(configString))
       .update('\0', 'utf8')
       .update(instrument ? 'instrument' : '')
       .update('\0', 'utf8')

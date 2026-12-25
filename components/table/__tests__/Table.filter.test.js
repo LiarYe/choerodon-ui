@@ -1,5 +1,5 @@
 import React from 'react';
-import { mount, render } from 'enzyme';
+import { fireEvent, render, screen, waitFor, within } from '../../../tests/helpers/test-utils';
 import Table from '..';
 
 describe('Table.filter', () => {
@@ -32,190 +32,73 @@ describe('Table.filter', () => {
     );
   }
 
-  function renderedNames(wrapper) {
-    return wrapper.find('TableRow').map(row => row.props().record.name);
-  }
+  const renderedNames = view => Array.from(view.container.querySelectorAll('tbody tr[data-row-key]'), row => row.cells[0].textContent);
+  const trigger = view => view.container.querySelector('.c7n-dropdown-trigger');
+  const menu = () => document.querySelector('.c7n-table-filter-dropdown');
+  const popupElement = () => menu().closest('.c7n-dropdown');
+  const open = async view => {
+    fireEvent.click(trigger(view));
+    await waitFor(() => expect(popupElement()).not.toHaveClass('c7n-dropdown-hidden'));
+    return within(menu());
+  };
 
-  it('renders filter correctly', () => {
-    const wrapper = render(createTable());
-
-    expect(wrapper).toMatchSnapshot();
+  it('renders a filter trigger and keeps its menu hidden initially', () => {
+    const view = render(createTable());
+    expect(trigger(view)).toBeVisible();
+    expect(view.container.querySelector('.c7n-table-wrapper')).toContainElement(popupElement());
+    expect(popupElement()).toHaveClass('c7n-dropdown-hidden');
   });
 
-  it('renders menu correctly', () => {
-    const wrapper = mount(createTable());
-    const dropdownWrapper = render(
-      wrapper
-        .find('Trigger')
-        .at(0)
-        .instance()
-        .getComponent(),
-    );
-    expect(dropdownWrapper).toMatchSnapshot();
+  it('renders checkboxes and a submenu in the filter menu', async () => {
+    const popup = await open(render(createTable()));
+    expect(popup.getAllByRole('checkbox')).toHaveLength(2);
+    expect(popup.getByText('Boy')).toBeVisible();
+    expect(popup.getByText('Girl')).toBeVisible();
+    expect(popup.getByText('Title')).toBeVisible();
   });
 
-  it('renders radio filter correctly', () => {
-    const wrapper = mount(
-      createTable({
-        columns: [
-          {
-            ...column,
-            filterMultiple: false,
-          },
-        ],
-      }),
-    );
-    const dropdownWrapper = render(
-      wrapper
-        .find('Trigger')
-        .at(0)
-        .instance()
-        .getComponent(),
-    );
-    expect(dropdownWrapper).toMatchSnapshot();
+  it('renders radio controls for single selection', async () => {
+    const popup = await open(render(createTable({ columns: [{ ...column, filterMultiple: false }] })));
+    expect(popup.getAllByRole('radio')).toHaveLength(2);
   });
 
-  it('renders custom content correctly', () => {
-    const filter = <div className="custom-filter-dropdown">custom filter</div>;
-    const wrapper = mount(
-      createTable({
-        columns: [
-          {
-            ...column,
-            filterDropdown: filter,
-          },
-        ],
-      }),
-    );
-
-    const dropdownWrapper = render(
-      wrapper
-        .find('Trigger')
-        .at(0)
-        .instance()
-        .getComponent(),
-    );
-    expect(dropdownWrapper).toMatchSnapshot();
+  it('renders custom filter content', async () => {
+    const view = render(createTable({ columns: [{ ...column, filterDropdown: <div>custom filter</div> }] }));
+    fireEvent.click(trigger(view));
+    expect(await screen.findByText('custom filter')).toBeVisible();
   });
 
-  it('can be controlled by filterDropdownVisible', () => {
-    const wrapper = mount(
-      createTable({
-        columns: [
-          {
-            ...column,
-            filterDropdownVisible: true,
-          },
-        ],
-      }),
-    );
-
-    let dropdown = wrapper.find('Dropdown').first();
-    expect(dropdown.props().visible).toBe(true);
-
-    wrapper.setProps({
-      columns: [
-        {
-          ...column,
-          filterDropdownVisible: false,
-        },
-      ],
-    });
-
-    dropdown = wrapper.find('Dropdown').first();
-    expect(dropdown.props().visible).toBe(false);
+  it('controls popup visibility with the column prop', async () => {
+    const table = visible => createTable({ columns: [{ ...column, filterDropdownVisible: visible }] });
+    const { rerender } = render(table(true));
+    await waitFor(() => expect(popupElement()).not.toHaveClass('c7n-dropdown-hidden'));
+    rerender(table(false));
+    await waitFor(() => expect(popupElement()).toHaveClass('c7n-dropdown-hidden'));
   });
 
-  it('fires change event when visible change', () => {
-    const handleChange = jest.fn();
-    const wrapper = mount(
-      createTable({
-        columns: [
-          {
-            ...column,
-            onFilterDropdownVisibleChange: handleChange,
-          },
-        ],
-      }),
-    );
-
-    wrapper
-      .find('.c7n-dropdown-trigger')
-      .first()
-      .simulate('click');
-
-    expect(handleChange).toHaveBeenCalledWith(true);
+  it('reports opening the popup', async () => {
+    const onFilterDropdownVisibleChange = jest.fn();
+    await open(render(createTable({ columns: [{ ...column, onFilterDropdownVisibleChange }] })));
+    expect(onFilterDropdownVisibleChange).toHaveBeenCalledWith(true);
   });
 
-  it('can be controlled by filteredValue', () => {
-    const wrapper = mount(
-      createTable({
-        columns: [
-          {
-            ...column,
-            filteredValue: ['Lucy'],
-          },
-        ],
-      }),
-    );
-
-    expect(wrapper.find('tbody tr').length).toBe(1);
-    wrapper.setProps({
-      columns: [
-        {
-          ...column,
-          filteredValue: [],
-        },
-      ],
-    });
-    expect(wrapper.find('tbody tr').length).toBe(4);
+  it.each([[], null])('clears a controlled filter when filteredValue changes to %p', filteredValue => {
+    const table = values => createTable({ columns: [{ ...column, filteredValue: values }] });
+    const view = render(table(['Lucy']));
+    expect(renderedNames(view)).toEqual(['Lucy']);
+    view.rerender(table(filteredValue));
+    expect(renderedNames(view)).toEqual(['Jack', 'Lucy', 'Tom', 'Jerry']);
   });
 
-  it('can be controlled by filteredValue null', () => {
-    const wrapper = mount(
-      createTable({
-        columns: [
-          {
-            ...column,
-            filteredValue: ['Lucy'],
-          },
-        ],
-      }),
-    );
-
-    expect(wrapper.find('tbody tr').length).toBe(1);
-    wrapper.setProps({
-      columns: [
-        {
-          ...column,
-          filteredValue: null,
-        },
-      ],
-    });
-    expect(wrapper.find('tbody tr').length).toBe(4);
+  it('reports chosen filter values when confirmed', async () => {
+    const onChange = jest.fn();
+    const popup = await open(render(createTable({ onChange })));
+    fireEvent.click(popup.getByText('Boy'));
+    fireEvent.click(menu().querySelector('.confirm'));
+    expect(onChange).toHaveBeenCalledWith({}, { name: ['boy'] }, {}, []);
   });
 
-  it('fires change event', () => {
-    const handleChange = jest.fn();
-    const wrapper = mount(createTable({ onChange: handleChange }));
-    const dropdownWrapper = mount(
-      wrapper
-        .find('Trigger')
-        .at(0)
-        .instance()
-        .getComponent(),
-    );
-
-    dropdownWrapper
-      .find('MenuItem')
-      .first()
-      .simulate('click');
-    dropdownWrapper.find('.confirm').simulate('click');
-
-    expect(handleChange).toHaveBeenCalledWith({}, { name: ['boy'] }, {}, []);
-  });
-
-  it('three levels menu', () => {
+  it('selects a third-level filter through nested submenus', async () => {
     const filters = [
       { text: 'Upper', value: 'Upper' },
       { text: 'Lower', value: 'Lower' },
@@ -237,47 +120,17 @@ describe('Table.filter', () => {
         ],
       },
     ];
-    const wrapper = mount(
-      createTable({
-        columns: [
-          {
-            ...column,
-            filters,
-          },
-        ],
-      }),
-    );
-    jest.useFakeTimers();
-    const dropdownWrapper = mount(
-      wrapper
-        .find('Trigger')
-        .at(0)
-        .instance()
-        .getComponent(),
-    );
-    dropdownWrapper
-      .find('.c7n-dropdown-menu-submenu-title')
-      .at(0)
-      .simulate('mouseEnter');
-    jest.runAllTimers();
-    dropdownWrapper.update();
-    dropdownWrapper
-      .find('.c7n-dropdown-menu-submenu-title')
-      .at(1)
-      .simulate('mouseEnter');
-    jest.runAllTimers();
-    dropdownWrapper.update();
-    dropdownWrapper
-      .find('MenuItem')
-      .last()
-      .simulate('click');
-    dropdownWrapper.find('.confirm').simulate('click');
-    wrapper.update();
-    expect(renderedNames(wrapper)).toEqual(['Jack']);
-    jest.useRealTimers();
-  });
+    const view = render(createTable({ columns: [{ ...column, filters }] }));
+    const popup = await open(view);
+    fireEvent.mouseEnter(popup.getByText('Level2').closest('.c7n-dropdown-menu-submenu-title'));
+    const level3 = await popup.findByText('Level3', undefined, { timeout: 5000 });
+    fireEvent.mouseEnter(level3.closest('.c7n-dropdown-menu-submenu-title'));
+    fireEvent.click(await popup.findByText('Jack', undefined, { timeout: 5000 }));
+    fireEvent.click(menu().querySelector('.confirm'));
+    expect(renderedNames(view)).toEqual(['Jack']);
+  }, 20000);
 
-  it('works with JSX in controlled mode', () => {
+  it('applies and clears a controlled filter declared through JSX', async () => {
     const { Column } = Table;
 
     class App extends React.Component {
@@ -307,27 +160,15 @@ describe('Table.filter', () => {
         );
       }
     }
-
-    const wrapper = mount(<App />);
-    const dropdownWrapper = mount(
-      wrapper
-        .find('Trigger')
-        .at(0)
-        .instance()
-        .getComponent(),
-    );
-
-    dropdownWrapper
-      .find('MenuItem')
-      .first()
-      .simulate('click');
-    dropdownWrapper.find('.confirm').simulate('click');
-    wrapper.update();
-    expect(renderedNames(wrapper)).toEqual(['Jack']);
-
-    dropdownWrapper.find('.clear').simulate('click');
-    wrapper.update();
-    expect(renderedNames(wrapper)).toEqual(['Jack', 'Lucy', 'Tom', 'Jerry']);
+    const view = render(<App />);
+    const popup = await open(view);
+    fireEvent.click(popup.getByText('Jack'));
+    fireEvent.click(menu().querySelector('.confirm'));
+    expect(renderedNames(view)).toEqual(['Jack']);
+    await waitFor(() => expect(popupElement()).toHaveClass('c7n-dropdown-hidden'));
+    await open(view);
+    fireEvent.click(menu().querySelector('.clear'));
+    expect(renderedNames(view)).toEqual(['Jack', 'Lucy', 'Tom', 'Jerry']);
   });
 
   it('works with grouping columns in controlled mode', () => {
@@ -358,38 +199,17 @@ describe('Table.filter', () => {
       { key: 2, name: 'Tom', age: 21 },
       { key: 3, name: 'Jerry', age: 22 },
     ];
-    const wrapper = mount(<Table columns={columns} dataSource={testData} filterBar={false} />);
+    const wrapper = render(<Table columns={columns} dataSource={testData} filterBar={false} />);
 
     expect(renderedNames(wrapper)).toEqual(['Jack']);
   });
 
-  it('confirm filter when dropdown hidden', () => {
-    const handleChange = jest.fn();
-    const wrapper = mount(
-      createTable({
-        columns: [
-          {
-            ...column,
-            filters: [{ text: 'Jack', value: 'Jack' }, { text: 'Lucy', value: 'Lucy' }],
-          },
-        ],
-        onChange: handleChange,
-      }),
-    );
-
-    wrapper
-      .find('.c7n-dropdown-trigger')
-      .first()
-      .simulate('click');
-    wrapper
-      .find('.c7n-dropdown-menu-item')
-      .first()
-      .simulate('click');
-    wrapper
-      .find('.c7n-dropdown-trigger')
-      .first()
-      .simulate('click');
-
-    expect(handleChange).toHaveBeenCalled();
+  it('commits selected filters when the dropdown closes', async () => {
+    const onChange = jest.fn();
+    const view = render(createTable({ columns: [{ ...column, filters: [{ text: 'Jack', value: 'Jack' }] }], onChange }));
+    const popup = await open(view);
+    fireEvent.click(popup.getByText('Jack'));
+    fireEvent.click(trigger(view));
+    expect(onChange).toHaveBeenCalledWith({}, { name: ['Jack'] }, {}, []);
   });
 });

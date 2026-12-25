@@ -1,20 +1,18 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components/locale-provider/demo/all.md correctly 1`] = `
-<div>
-  <div
-    class="change-locale"
-  >
-    <span
-      style="margin-right:16px"
-    >
-      Change locale of components: 
-    </span>
+<DocumentFragment>
+  <div>
     <div
-      class="c7n-radio-group-wrapper"
+      class="change-locale"
     >
+      <span
+        style="margin-right:16px"
+      >
+        Change locale of components: 
+      </span>
       <div
-        class="c7n-radio-group"
+        class="c7n-radio-group c7n-radio-group-outline"
       >
         <label
           class="c7n-radio-button-wrapper c7n-radio-button-wrapper-checked"
@@ -56,632 +54,568 @@ exports[`renders ./components/locale-provider/demo/all.md correctly 1`] = `
         </label>
       </div>
     </div>
-  </div>
-  <div
-    class="locale-components"
-  >
     <div
-      class="example"
-    >
-      <ul
-        class="c7n-pagination c7n-pagination-tiny"
-        unselectable="unselectable"
-      >
-        <li
-          class="c7n-pagination-options"
-        >
-          <span
-            class="c7n-pagination-options-label"
-          >
-            Items / page
-          </span>
-          <div
-            class="c7n-pagination-options-size-changer c7n-select c7n-select-has-value c7n-select-enabled"
-          >
-            <div
-              aria-autocomplete="list"
-              aria-expanded="false"
-              aria-haspopup="true"
-              class="c7n-select-selection
-            c7n-select-selection--single"
-              role="combobox"
-              tabindex="0"
-            >
-              <div
-                class="c7n-select-selection__rendered"
-              >
-                <div
-                  class="c7n-select-selection-selected-value"
-                  style="opacity:1"
-                  title="10"
-                >
-                  10
-                </div>
-                <span
-                  class="c7n-select-arrow"
-                  style="user-select:none;-webkit-user-select:none"
-                  unselectable="unselectable"
-                >
-                  <i
-                    class="icon icon-arrow_drop_down"
-                  />
-                  <b />
-                </span>
-              </div>
-            </div>
-          </div>
-        </li>
-        <li
-          class="c7n-pagination-total-text"
-        >
-          1 - 10 / 50
-        </li>
-        <li
-          aria-disabled="true"
-          class="c7n-pagination-disabled c7n-pagination-first"
-          title="First Page"
-        >
-          <button
-            class="c7n-btn c7n-btn-circle c7n-btn-icon-only c7n-btn-flat"
-            disabled=""
-            type="button"
-          >
-            <i
-              class="icon icon-first_page"
-            />
-          </button>
-        </li>
-        <li
-          aria-disabled="true"
-          class="c7n-pagination-disabled c7n-pagination-prev"
-          title="Previous Page"
-        >
-          <button
-            class="c7n-btn c7n-btn-circle c7n-btn-icon-only c7n-btn-flat"
-            disabled=""
-            type="button"
-          >
-            <i
-              class="icon icon-navigate_before"
-            />
-          </button>
-        </li>
-        <li
-          aria-disabled="false"
-          class=" c7n-pagination-next"
-          tabindex="0"
-          title="Next Page"
-        >
-          <button
-            class="c7n-btn c7n-btn-circle c7n-btn-icon-only c7n-btn-flat"
-            type="button"
-          >
-            <i
-              class="icon icon-navigate_next"
-            />
-            <div
-              class="c7n-ripple-wrapper"
-            />
-          </button>
-        </li>
-        <li
-          aria-disabled="false"
-          class=" c7n-pagination-last"
-          tabindex="0"
-          title="Last Page"
-        >
-          <button
-            class="c7n-btn c7n-btn-circle c7n-btn-icon-only c7n-btn-flat"
-            type="button"
-          >
-            <i
-              class="icon icon-last_page"
-            />
-            <div
-              class="c7n-ripple-wrapper"
-            />
-          </button>
-        </li>
-      </ul>
-    </div>
-    <div
-      class="example"
+      class="locale-components"
     >
       <div
-        class="c7n-select c7n-select-enabled c7n-select-has-border"
-        style="width:200px"
+        class="example"
       >
-        <div
-          aria-autocomplete="list"
-          aria-expanded="false"
-          aria-haspopup="true"
-          class="c7n-select-selection
-            c7n-select-selection--single"
-          role="combobox"
-          tabindex="0"
+        <ul
+          class="c7n-pagination c7n-pagination-tiny"
+          unselectable="unselectable"
         >
-          <div
-            class="c7n-select-selection__rendered"
+          <li
+            class="c7n-pagination-options"
           >
-            <div
-              class="c7n-select-selection-selected-value"
-              style="opacity:1"
-            />
             <span
-              class="c7n-select-arrow"
-              style="user-select:none;-webkit-user-select:none"
-              unselectable="unselectable"
+              class="c7n-pagination-options-label"
+            >
+              Items / page
+            </span>
+            <div
+              class="c7n-pagination-options-size-changer c7n-select c7n-select-has-value c7n-select-enabled"
+            >
+              <div
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-haspopup="true"
+                class="c7n-select-selection
+            c7n-select-selection--single"
+                role="combobox"
+                tabindex="0"
+              >
+                <div
+                  class="c7n-select-selection__rendered"
+                >
+                  <div
+                    class="c7n-select-selection-selected-value"
+                    style="display:block;opacity:1"
+                    title="10"
+                  >
+                    10
+                  </div>
+                  <span
+                    class="c7n-select-arrow"
+                    style="user-select:none;-webkit-user-select:none"
+                    unselectable="on"
+                  >
+                    <i
+                      class="icon icon-arrow_drop_down"
+                    />
+                    <b />
+                  </span>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li
+            class="c7n-pagination-total-text"
+          >
+            1 - 10 / 50
+          </li>
+          <li
+            aria-disabled="true"
+            class="c7n-pagination-disabled c7n-pagination-first"
+            title="First Page"
+          >
+            <button
+              class="c7n-btn c7n-btn-circle c7n-btn-icon-only c7n-btn-flat"
+              disabled=""
+              type="button"
             >
               <i
-                class="icon icon-arrow_drop_down"
+                class="icon icon-first_page"
               />
-              <b />
-            </span>
-          </div>
-        </div>
+            </button>
+          </li>
+          <li
+            aria-disabled="true"
+            class="c7n-pagination-disabled c7n-pagination-prev"
+            title="Previous Page"
+          >
+            <button
+              class="c7n-btn c7n-btn-circle c7n-btn-icon-only c7n-btn-flat"
+              disabled=""
+              type="button"
+            >
+              <i
+                class="icon icon-navigate_before"
+              />
+            </button>
+          </li>
+          <li
+            aria-disabled="false"
+            class=" c7n-pagination-next"
+            tabindex="0"
+            title="Next Page"
+          >
+            <button
+              class="c7n-btn c7n-btn-circle c7n-btn-icon-only c7n-btn-flat"
+              type="button"
+            >
+              <i
+                class="icon icon-navigate_next"
+              />
+              <div
+                class="c7n-ripple-wrapper"
+              />
+            </button>
+          </li>
+          <li
+            aria-disabled="false"
+            class=" c7n-pagination-last"
+            tabindex="0"
+            title="Last Page"
+          >
+            <button
+              class="c7n-btn c7n-btn-circle c7n-btn-icon-only c7n-btn-flat"
+              type="button"
+            >
+              <i
+                class="icon icon-last_page"
+              />
+              <div
+                class="c7n-ripple-wrapper"
+              />
+            </button>
+          </li>
+        </ul>
       </div>
-      <span
-        class="c7n-calendar-picker"
+      <div
+        class="example"
       >
-        <span
-          class="c7n-input-wrapper c7n-input-has-suffix c7n-input-has-border"
+        <div
+          class="c7n-select c7n-select-enabled c7n-select-has-border"
+          style="width:200px"
         >
           <div
-            class="c7n-input-content"
+            aria-autocomplete="list"
+            aria-expanded="false"
+            aria-haspopup="true"
+            class="c7n-select-selection
+            c7n-select-selection--single"
+            role="combobox"
+            tabindex="0"
           >
             <div
-              class="c7n-input-rendered-wrapper"
+              class="c7n-select-selection__rendered"
             >
               <div
-                class="c7n-input-rendered"
+                class="c7n-select-selection-selected-value"
+              />
+              <div
+                class="c7n-select-search c7n-select-search--inline"
+                style="display:none"
               >
-                <input
-                  class="c7n-input c7n-calendar-picker-input c7n-input"
-                  readonly=""
-                  type="text"
-                  value=""
-                />
                 <div
-                  class="c7n-input-label-wrapper"
+                  class="c7n-select-search__field__wrap"
                 >
-                  <div
-                    class="c7n-input-label"
-                  >
-                    Select date
-                  </div>
-                </div>
-              </div>
-              <span
-                class="c7n-input-suffix"
-              >
-                <span
-                  class="c7n-calendar-picker-icon-wrapper"
-                >
-                  <i
-                    class="icon icon-date_range c7n-calendar-picker-icon"
+                  <input
+                    autocomplete="off"
+                    class="c7n-select-search__field"
+                    value=""
                   />
-                </span>
-              </span>
-            </div>
-          </div>
-        </span>
-      </span>
-      <span
-        class="c7n-time-picker "
-      >
-        <span
-          class="c7n-input-wrapper c7n-input-has-suffix c7n-input-has-border"
-        >
-          <div
-            class="c7n-input-content"
-          >
-            <div
-              class="c7n-input-rendered-wrapper"
-            >
-              <div
-                class="c7n-input-rendered"
-              >
-                <input
-                  class="c7n-input c7n-time-picker-input"
-                  id=""
-                  readonly=""
-                  type="text"
-                  value=""
-                />
-                <div
-                  class="c7n-input-label-wrapper"
-                >
-                  <div
-                    class="c7n-input-label"
+                  <span
+                    class="c7n-select-search__field__mirror"
                   >
-                    Select time
-                  </div>
+                     
+                  </span>
                 </div>
               </div>
               <span
-                class="c7n-input-suffix"
+                class="c7n-select-arrow"
+                style="user-select:none;-webkit-user-select:none"
+                unselectable="on"
               >
                 <i
-                  class="icon icon-av_timer c7n-time-picker-icon"
+                  class="icon icon-arrow_drop_down"
                 />
+                <b />
               </span>
             </div>
           </div>
-        </span>
-      </span>
-      <span
-        class="c7n-calendar-picker"
-        style="width:200px"
-        tabindex="0"
-      >
+        </div>
         <span
-          class="c7n-calendar-range-picker c7n-input-wrapper c7n-input-has-border"
+          class="c7n-calendar-picker"
         >
           <span
-            class="c7n-calendar-picker-input c7n-input"
+            class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-suffix"
           >
             <input
-              class="c7n-calendar-range-picker-input"
-              placeholder="Start date"
+              class="c7n-input c7n-calendar-picker-input c7n-input"
+              placeholder="Select date"
               readonly=""
-              tabindex="-1"
+              type="text"
               value=""
             />
             <span
-              class="c7n-calendar-range-picker-separator"
+              class="c7n-input-suffix"
             >
-               ~ 
+              <span
+                class="c7n-calendar-picker-icon-wrapper"
+              >
+                <i
+                  class="icon icon-date_range c7n-calendar-picker-icon"
+                />
+              </span>
             </span>
+          </span>
+        </span>
+        <span
+          class="c7n-time-picker "
+        >
+          <span
+            class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-suffix"
+          >
             <input
-              class="c7n-calendar-range-picker-input"
-              placeholder="End date"
-              readonly=""
-              tabindex="-1"
+              class="c7n-input c7n-time-picker-input"
+              id=""
+              placeholder="Select time"
+              type="text"
               value=""
             />
             <span
               class="c7n-input-suffix"
             >
               <i
-                class="icon icon-date_range c7n-calendar-picker-icon"
+                class="icon icon-av_timer c7n-time-picker-icon"
               />
             </span>
           </span>
+          <span
+            class="c7n-time-picker-icon"
+          />
         </span>
-      </span>
-    </div>
-    <div
-      class="example"
-    >
-      <button
-        class="c7n-btn c7n-btn-primary c7n-btn-flat"
-        type="button"
-      >
-        <span>
-          Show Modal
+        <span
+          class="c7n-calendar-picker"
+          style="width:200px"
+          tabindex="0"
+        >
+          <span
+            class="c7n-calendar-range-picker c7n-input-wrapper c7n-input-has-border"
+          >
+            <span
+              class="c7n-calendar-picker-input c7n-input"
+            >
+              <input
+                class="c7n-calendar-range-picker-input"
+                placeholder="Start date"
+                readonly=""
+                tabindex="-1"
+                value=""
+              />
+              <span
+                class="c7n-calendar-range-picker-separator"
+              >
+                 ~ 
+              </span>
+              <input
+                class="c7n-calendar-range-picker-input"
+                placeholder="End date"
+                readonly=""
+                tabindex="-1"
+                value=""
+              />
+              <span
+                class="undefined-suffix"
+              >
+                <i
+                  class="icon icon-date_range c7n-calendar-picker-icon"
+                />
+              </span>
+            </span>
+          </span>
         </span>
-        <div
-          class="c7n-ripple-wrapper"
-        />
-      </button>
-      <button
-        class="c7n-btn c7n-btn-flat"
-        type="button"
-      >
-        <span>
-          Show info
-        </span>
-        <div
-          class="c7n-ripple-wrapper"
-        />
-      </button>
-      <button
-        class="c7n-btn c7n-btn-flat"
-        type="button"
-      >
-        <span>
-          Show confirm
-        </span>
-        <div
-          class="c7n-ripple-wrapper"
-        />
-      </button>
-      <a
-        href="#"
-      >
-        Click to confirm
-      </a>
-    </div>
-    <div
-      class="example"
-    >
+      </div>
       <div
-        class="c7n-transfer"
+        class="example"
+      >
+        <button
+          class="c7n-btn c7n-btn-primary c7n-btn-flat"
+          type="button"
+        >
+          <span>
+            Show Modal
+          </span>
+          <div
+            class="c7n-ripple-wrapper"
+          />
+        </button>
+        <button
+          class="c7n-btn c7n-btn-flat"
+          type="button"
+        >
+          <span>
+            Show info
+          </span>
+          <div
+            class="c7n-ripple-wrapper"
+          />
+        </button>
+        <button
+          class="c7n-btn c7n-btn-flat"
+          type="button"
+        >
+          <span>
+            Show confirm
+          </span>
+          <div
+            class="c7n-ripple-wrapper"
+          />
+        </button>
+        <a
+          href="#"
+        >
+          Click to confirm
+        </a>
+      </div>
+      <div
+        class="example"
       >
         <div
-          class="c7n-transfer-list"
+          class="c7n-transfer"
         >
           <div
-            class="c7n-transfer-list-header"
-          >
-            <label
-              class="c7n-checkbox-wrapper"
-            >
-              <span
-                class="c7n-checkbox"
-              >
-                <input
-                  class="c7n-checkbox-input"
-                  type="checkbox"
-                />
-                <span
-                  class="c7n-checkbox-inner"
-                />
-              </span>
-            </label>
-            <span
-              class="c7n-transfer-list-header-selected"
-            >
-              <span>
-                0 item
-              </span>
-              <span
-                class="c7n-transfer-list-header-title"
-              />
-            </span>
-          </div>
-          <div
-            class="c7n-transfer-list-body c7n-transfer-list-body-with-search"
+            class="c7n-transfer-list"
           >
             <div
-              class="c7n-transfer-list-body-search-wrapper"
+              class="c7n-transfer-list-header"
             >
-              <div>
+              <label
+                class="c7n-checkbox-wrapper"
+              >
                 <span
-                  class="c7n-input-wrapper c7n-input-has-border"
+                  class="c7n-checkbox"
                 >
-                  <div
-                    class="c7n-input-content"
-                  >
-                    <div
-                      class="c7n-input-rendered-wrapper"
-                    >
-                      <div
-                        class="c7n-input-rendered"
-                      >
-                        <input
-                          class="c7n-input c7n-transfer-list-search"
-                          type="text"
-                          value=""
-                        />
-                        <div
-                          class="c7n-input-label-wrapper"
-                        >
-                          <div
-                            class="c7n-input-label"
-                          >
-                            Search here
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </span>
-                <span
-                  class="c7n-transfer-list-search-action"
-                >
-                  <i
-                    class="icon icon-search"
+                  <input
+                    class="c7n-checkbox-input"
+                    type="checkbox"
+                  />
+                  <span
+                    class="c7n-checkbox-inner"
                   />
                 </span>
-              </div>
-            </div>
-            <ul
-              class="c7n-transfer-list-content"
-            />
-            <div
-              class="c7n-transfer-list-body-not-found"
-            >
-              Not Found
-            </div>
-          </div>
-        </div>
-        <div
-          class="c7n-transfer-operation"
-        >
-          <button
-            class="c7n-btn c7n-btn-primary c7n-btn-sm c7n-btn-icon-only c7n-btn-flat"
-            disabled=""
-            type="button"
-          >
-            <i
-              class="icon icon-keyboard_arrow_left"
-            />
-          </button>
-          <button
-            class="c7n-btn c7n-btn-primary c7n-btn-sm c7n-btn-icon-only c7n-btn-flat"
-            disabled=""
-            type="button"
-          >
-            <i
-              class="icon icon-keyboard_arrow_right"
-            />
-          </button>
-        </div>
-        <div
-          class="c7n-transfer-list"
-        >
-          <div
-            class="c7n-transfer-list-header"
-          >
-            <label
-              class="c7n-checkbox-wrapper"
-            >
+              </label>
               <span
-                class="c7n-checkbox"
+                class="c7n-transfer-list-header-selected"
               >
-                <input
-                  class="c7n-checkbox-input"
-                  type="checkbox"
-                />
-                <span
-                  class="c7n-checkbox-inner"
-                />
-              </span>
-            </label>
-            <span
-              class="c7n-transfer-list-header-selected"
-            >
-              <span>
-                0 item
-              </span>
-              <span
-                class="c7n-transfer-list-header-title"
-              />
-            </span>
-          </div>
-          <div
-            class="c7n-transfer-list-body c7n-transfer-list-body-with-search"
-          >
-            <div
-              class="c7n-transfer-list-body-search-wrapper"
-            >
-              <div>
-                <span
-                  class="c7n-input-wrapper c7n-input-has-border"
-                >
-                  <div
-                    class="c7n-input-content"
-                  >
-                    <div
-                      class="c7n-input-rendered-wrapper"
-                    >
-                      <div
-                        class="c7n-input-rendered"
-                      >
-                        <input
-                          class="c7n-input c7n-transfer-list-search"
-                          type="text"
-                          value=""
-                        />
-                        <div
-                          class="c7n-input-label-wrapper"
-                        >
-                          <div
-                            class="c7n-input-label"
-                          >
-                            Search here
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                <span>
+                  0 item
                 </span>
                 <span
-                  class="c7n-transfer-list-search-action"
+                  class="c7n-transfer-list-header-title"
+                />
+              </span>
+            </div>
+            <div
+              class="c7n-transfer-list-body c7n-transfer-list-body-with-search"
+            >
+              <div
+                class="c7n-transfer-list-body-search-wrapper"
+              >
+                <div>
+                  <span
+                    class="c7n-input-has-border c7n-input-wrapper"
+                  >
+                    <input
+                      class="c7n-input c7n-transfer-list-search"
+                      placeholder="Search here"
+                      type="text"
+                      value=""
+                    />
+                  </span>
+                  <span
+                    class="c7n-transfer-list-search-action"
+                  >
+                    <i
+                      class="icon icon-search"
+                    />
+                  </span>
+                </div>
+              </div>
+              <ul
+                class="c7n-transfer-list-content"
+              />
+              <div
+                class="c7n-transfer-list-body-not-found"
+              >
+                Not Found
+              </div>
+            </div>
+          </div>
+          <div
+            class="c7n-transfer-operation"
+          >
+            <button
+              class="c7n-btn c7n-btn-primary c7n-btn-sm c7n-btn-icon-only c7n-btn-flat"
+              disabled=""
+              type="button"
+            >
+              <i
+                class="icon icon-keyboard_arrow_left"
+              />
+            </button>
+            <button
+              class="c7n-btn c7n-btn-primary c7n-btn-sm c7n-btn-icon-only c7n-btn-flat"
+              disabled=""
+              type="button"
+            >
+              <i
+                class="icon icon-keyboard_arrow_right"
+              />
+            </button>
+          </div>
+          <div
+            class="c7n-transfer-list"
+          >
+            <div
+              class="c7n-transfer-list-header"
+            >
+              <label
+                class="c7n-checkbox-wrapper"
+              >
+                <span
+                  class="c7n-checkbox"
                 >
-                  <i
-                    class="icon icon-search"
+                  <input
+                    class="c7n-checkbox-input"
+                    type="checkbox"
+                  />
+                  <span
+                    class="c7n-checkbox-inner"
                   />
                 </span>
-              </div>
+              </label>
+              <span
+                class="c7n-transfer-list-header-selected"
+              >
+                <span>
+                  0 item
+                </span>
+                <span
+                  class="c7n-transfer-list-header-title"
+                />
+              </span>
             </div>
-            <ul
-              class="c7n-transfer-list-content"
-            />
             <div
-              class="c7n-transfer-list-body-not-found"
+              class="c7n-transfer-list-body c7n-transfer-list-body-with-search"
             >
-              Not Found
+              <div
+                class="c7n-transfer-list-body-search-wrapper"
+              >
+                <div>
+                  <span
+                    class="c7n-input-has-border c7n-input-wrapper"
+                  >
+                    <input
+                      class="c7n-input c7n-transfer-list-search"
+                      placeholder="Search here"
+                      type="text"
+                      value=""
+                    />
+                  </span>
+                  <span
+                    class="c7n-transfer-list-search-action"
+                  >
+                    <i
+                      class="icon icon-search"
+                    />
+                  </span>
+                </div>
+              </div>
+              <ul
+                class="c7n-transfer-list-content"
+              />
+              <div
+                class="c7n-transfer-list-body-not-found"
+              >
+                Not Found
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-    <div
-      style="width:319px;border:1px solid #d9d9d9;border-radius:4px"
-    >
       <div
-        class=""
+        style="width:319px;border:1px solid #d9d9d9;border-radius:4px"
       >
         <div
-          class="c7n-fullcalendar-header"
+          class=""
         >
           <div
-            class="c7n-select-sm c7n-fullcalendar-year-select c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
+            class="c7n-fullcalendar-header"
           >
             <div
-              aria-autocomplete="list"
-              aria-expanded="false"
-              aria-haspopup="true"
-              class="c7n-select-selection
-            c7n-select-selection--single"
-              role="combobox"
-              tabindex="0"
+              class="c7n-select-sm c7n-fullcalendar-year-select c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
             >
               <div
-                class="c7n-select-selection__rendered"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-haspopup="true"
+                class="c7n-select-selection
+            c7n-select-selection--single"
+                role="combobox"
+                tabindex="0"
               >
                 <div
-                  class="c7n-select-selection-selected-value"
-                  style="opacity:1"
-                  title="2016"
+                  class="c7n-select-selection__rendered"
                 >
-                  2016
+                  <div
+                    class="c7n-select-selection-selected-value"
+                    style="display:block;opacity:1"
+                    title="2016"
+                  >
+                    2016
+                  </div>
+                  <span
+                    class="c7n-select-arrow"
+                    style="user-select:none;-webkit-user-select:none"
+                    unselectable="on"
+                  >
+                    <i
+                      class="icon icon-arrow_drop_down"
+                    />
+                    <b />
+                  </span>
                 </div>
-                <span
-                  class="c7n-select-arrow"
-                  style="user-select:none;-webkit-user-select:none"
-                  unselectable="unselectable"
-                >
-                  <i
-                    class="icon icon-arrow_drop_down"
-                  />
-                  <b />
-                </span>
               </div>
             </div>
-          </div>
-          <div
-            class="c7n-select-sm c7n-fullcalendar-month-select c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
-          >
             <div
-              aria-autocomplete="list"
-              aria-expanded="false"
-              aria-haspopup="true"
-              class="c7n-select-selection
-            c7n-select-selection--single"
-              role="combobox"
-              tabindex="0"
+              class="c7n-select-sm c7n-fullcalendar-month-select c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
             >
               <div
-                class="c7n-select-selection__rendered"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-haspopup="true"
+                class="c7n-select-selection
+            c7n-select-selection--single"
+                role="combobox"
+                tabindex="0"
               >
                 <div
-                  class="c7n-select-selection-selected-value"
-                  style="opacity:1"
-                  title="Nov"
+                  class="c7n-select-selection__rendered"
                 >
-                  Nov
+                  <div
+                    class="c7n-select-selection-selected-value"
+                    style="display:block;opacity:1"
+                    title="Nov"
+                  >
+                    Nov
+                  </div>
+                  <span
+                    class="c7n-select-arrow"
+                    style="user-select:none;-webkit-user-select:none"
+                    unselectable="on"
+                  >
+                    <i
+                      class="icon icon-arrow_drop_down"
+                    />
+                    <b />
+                  </span>
                 </div>
-                <span
-                  class="c7n-select-arrow"
-                  style="user-select:none;-webkit-user-select:none"
-                  unselectable="unselectable"
-                >
-                  <i
-                    class="icon icon-arrow_drop_down"
-                  />
-                  <b />
-                </span>
               </div>
             </div>
-          </div>
-          <div
-            class="c7n-radio-group-wrapper"
-          >
             <div
-              class="c7n-radio-group c7n-radio-group-small"
+              class="c7n-radio-group c7n-radio-group-outline c7n-radio-group-small"
             >
               <label
                 class="c7n-radio-button-wrapper c7n-radio-button-wrapper-checked"
@@ -724,1030 +658,1030 @@ exports[`renders ./components/locale-provider/demo/all.md correctly 1`] = `
               </label>
             </div>
           </div>
-        </div>
-        <div
-          class="c7n-fullcalendar c7n-fullcalendar-full"
-          tabindex="0"
-        >
           <div
-            class="c7n-fullcalendar-calendar-body"
+            class="c7n-fullcalendar c7n-fullcalendar-full"
+            tabindex="0"
           >
-            <table
-              cellspacing="0"
-              class="c7n-fullcalendar-table"
-              role="grid"
+            <div
+              class="c7n-fullcalendar-calendar-body"
             >
-              <thead>
-                <tr
-                  role="row"
-                >
-                  <th
-                    class="c7n-fullcalendar-column-header"
-                    role="columnheader"
-                    title="Sun"
-                  >
-                    <span
-                      class="c7n-fullcalendar-column-header-inner"
-                    >
-                      Su
-                    </span>
-                  </th>
-                  <th
-                    class="c7n-fullcalendar-column-header"
-                    role="columnheader"
-                    title="Mon"
-                  >
-                    <span
-                      class="c7n-fullcalendar-column-header-inner"
-                    >
-                      Mo
-                    </span>
-                  </th>
-                  <th
-                    class="c7n-fullcalendar-column-header"
-                    role="columnheader"
-                    title="Tue"
-                  >
-                    <span
-                      class="c7n-fullcalendar-column-header-inner"
-                    >
-                      Tu
-                    </span>
-                  </th>
-                  <th
-                    class="c7n-fullcalendar-column-header"
-                    role="columnheader"
-                    title="Wed"
-                  >
-                    <span
-                      class="c7n-fullcalendar-column-header-inner"
-                    >
-                      We
-                    </span>
-                  </th>
-                  <th
-                    class="c7n-fullcalendar-column-header"
-                    role="columnheader"
-                    title="Thu"
-                  >
-                    <span
-                      class="c7n-fullcalendar-column-header-inner"
-                    >
-                      Th
-                    </span>
-                  </th>
-                  <th
-                    class="c7n-fullcalendar-column-header"
-                    role="columnheader"
-                    title="Fri"
-                  >
-                    <span
-                      class="c7n-fullcalendar-column-header-inner"
-                    >
-                      Fr
-                    </span>
-                  </th>
-                  <th
-                    class="c7n-fullcalendar-column-header"
-                    role="columnheader"
-                    title="Sat"
-                  >
-                    <span
-                      class="c7n-fullcalendar-column-header-inner"
-                    >
-                      Sa
-                    </span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody
-                class="c7n-fullcalendar-tbody"
+              <table
+                cellspacing="0"
+                class="c7n-fullcalendar-table"
+                role="grid"
               >
-                <tr
-                  class=""
-                  role="row"
+                <thead>
+                  <tr
+                    role="row"
+                  >
+                    <th
+                      class="c7n-fullcalendar-column-header"
+                      role="columnheader"
+                      title="Sun"
+                    >
+                      <span
+                        class="c7n-fullcalendar-column-header-inner"
+                      >
+                        Su
+                      </span>
+                    </th>
+                    <th
+                      class="c7n-fullcalendar-column-header"
+                      role="columnheader"
+                      title="Mon"
+                    >
+                      <span
+                        class="c7n-fullcalendar-column-header-inner"
+                      >
+                        Mo
+                      </span>
+                    </th>
+                    <th
+                      class="c7n-fullcalendar-column-header"
+                      role="columnheader"
+                      title="Tue"
+                    >
+                      <span
+                        class="c7n-fullcalendar-column-header-inner"
+                      >
+                        Tu
+                      </span>
+                    </th>
+                    <th
+                      class="c7n-fullcalendar-column-header"
+                      role="columnheader"
+                      title="Wed"
+                    >
+                      <span
+                        class="c7n-fullcalendar-column-header-inner"
+                      >
+                        We
+                      </span>
+                    </th>
+                    <th
+                      class="c7n-fullcalendar-column-header"
+                      role="columnheader"
+                      title="Thu"
+                    >
+                      <span
+                        class="c7n-fullcalendar-column-header-inner"
+                      >
+                        Th
+                      </span>
+                    </th>
+                    <th
+                      class="c7n-fullcalendar-column-header"
+                      role="columnheader"
+                      title="Fri"
+                    >
+                      <span
+                        class="c7n-fullcalendar-column-header-inner"
+                      >
+                        Fr
+                      </span>
+                    </th>
+                    <th
+                      class="c7n-fullcalendar-column-header"
+                      role="columnheader"
+                      title="Sat"
+                    >
+                      <span
+                        class="c7n-fullcalendar-column-header-inner"
+                      >
+                        Sa
+                      </span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody
+                  class="c7n-fullcalendar-tbody"
                 >
-                  <td
-                    class="c7n-fullcalendar-cell c7n-fullcalendar-last-month-cell"
-                    role="gridcell"
-                    title="October 30, 2016"
+                  <tr
+                    class=""
+                    role="row"
                   >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    <td
+                      class="c7n-fullcalendar-cell c7n-fullcalendar-last-month-cell"
+                      role="gridcell"
+                      title="October 30, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        30
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          30
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell c7n-fullcalendar-last-month-cell c7n-fullcalendar-last-day-of-month"
-                    role="gridcell"
-                    title="October 31, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell c7n-fullcalendar-last-month-cell c7n-fullcalendar-last-day-of-month"
+                      role="gridcell"
+                      title="October 31, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        31
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          31
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell"
-                    role="gridcell"
-                    title="November 1, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell"
+                      role="gridcell"
+                      title="November 1, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        01
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          01
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell"
-                    role="gridcell"
-                    title="November 2, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell"
+                      role="gridcell"
+                      title="November 2, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        02
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          02
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell"
-                    role="gridcell"
-                    title="November 3, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell"
+                      role="gridcell"
+                      title="November 3, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        03
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          03
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell"
-                    role="gridcell"
-                    title="November 4, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell"
+                      role="gridcell"
+                      title="November 4, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        04
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          04
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell"
-                    role="gridcell"
-                    title="November 5, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell"
+                      role="gridcell"
+                      title="November 5, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        05
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          05
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                </tr>
-                <tr
-                  class=""
-                  role="row"
-                >
-                  <td
-                    class="c7n-fullcalendar-cell"
-                    role="gridcell"
-                    title="November 6, 2016"
+                    </td>
+                  </tr>
+                  <tr
+                    class=""
+                    role="row"
                   >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    <td
+                      class="c7n-fullcalendar-cell"
+                      role="gridcell"
+                      title="November 6, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        06
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          06
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell"
-                    role="gridcell"
-                    title="November 7, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell"
+                      role="gridcell"
+                      title="November 7, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        07
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          07
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell"
-                    role="gridcell"
-                    title="November 8, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell"
+                      role="gridcell"
+                      title="November 8, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        08
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          08
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell"
-                    role="gridcell"
-                    title="November 9, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell"
+                      role="gridcell"
+                      title="November 9, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        09
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          09
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell"
-                    role="gridcell"
-                    title="November 10, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell"
+                      role="gridcell"
+                      title="November 10, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        10
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          10
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell"
-                    role="gridcell"
-                    title="November 11, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell"
+                      role="gridcell"
+                      title="November 11, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        11
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          11
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell"
-                    role="gridcell"
-                    title="November 12, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell"
+                      role="gridcell"
+                      title="November 12, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        12
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          12
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                </tr>
-                <tr
-                  class=""
-                  role="row"
-                >
-                  <td
-                    class="c7n-fullcalendar-cell"
-                    role="gridcell"
-                    title="November 13, 2016"
+                    </td>
+                  </tr>
+                  <tr
+                    class=""
+                    role="row"
                   >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    <td
+                      class="c7n-fullcalendar-cell"
+                      role="gridcell"
+                      title="November 13, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        13
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          13
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell"
-                    role="gridcell"
-                    title="November 14, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell"
+                      role="gridcell"
+                      title="November 14, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        14
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          14
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell"
-                    role="gridcell"
-                    title="November 15, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell"
+                      role="gridcell"
+                      title="November 15, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        15
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          15
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell"
-                    role="gridcell"
-                    title="November 16, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell"
+                      role="gridcell"
+                      title="November 16, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        16
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          16
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell"
-                    role="gridcell"
-                    title="November 17, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell"
+                      role="gridcell"
+                      title="November 17, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        17
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          17
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell"
-                    role="gridcell"
-                    title="November 18, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell"
+                      role="gridcell"
+                      title="November 18, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        18
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          18
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell"
-                    role="gridcell"
-                    title="November 19, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell"
+                      role="gridcell"
+                      title="November 19, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        19
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          19
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                </tr>
-                <tr
-                  class="c7n-fullcalendar-current-week c7n-fullcalendar-active-week"
-                  role="row"
-                >
-                  <td
-                    class="c7n-fullcalendar-cell"
-                    role="gridcell"
-                    title="November 20, 2016"
+                    </td>
+                  </tr>
+                  <tr
+                    class="c7n-fullcalendar-current-week c7n-fullcalendar-active-week"
+                    role="row"
                   >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    <td
+                      class="c7n-fullcalendar-cell"
+                      role="gridcell"
+                      title="November 20, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        20
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          20
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell"
-                    role="gridcell"
-                    title="November 21, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell"
+                      role="gridcell"
+                      title="November 21, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        21
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          21
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell c7n-fullcalendar-today c7n-fullcalendar-selected-day"
-                    role="gridcell"
-                    title="November 22, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell c7n-fullcalendar-today c7n-fullcalendar-selected-day"
+                      role="gridcell"
+                      title="November 22, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        22
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          22
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell"
-                    role="gridcell"
-                    title="November 23, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell"
+                      role="gridcell"
+                      title="November 23, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        23
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          23
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell"
-                    role="gridcell"
-                    title="November 24, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell"
+                      role="gridcell"
+                      title="November 24, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        24
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          24
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell"
-                    role="gridcell"
-                    title="November 25, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell"
+                      role="gridcell"
+                      title="November 25, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        25
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          25
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell"
-                    role="gridcell"
-                    title="November 26, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell"
+                      role="gridcell"
+                      title="November 26, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        26
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          26
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                </tr>
-                <tr
-                  class=""
-                  role="row"
-                >
-                  <td
-                    class="c7n-fullcalendar-cell"
-                    role="gridcell"
-                    title="November 27, 2016"
+                    </td>
+                  </tr>
+                  <tr
+                    class=""
+                    role="row"
                   >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    <td
+                      class="c7n-fullcalendar-cell"
+                      role="gridcell"
+                      title="November 27, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        27
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          27
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell"
-                    role="gridcell"
-                    title="November 28, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell"
+                      role="gridcell"
+                      title="November 28, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        28
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          28
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell"
-                    role="gridcell"
-                    title="November 29, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell"
+                      role="gridcell"
+                      title="November 29, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        29
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          29
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell c7n-fullcalendar-last-day-of-month"
-                    role="gridcell"
-                    title="November 30, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell c7n-fullcalendar-last-day-of-month"
+                      role="gridcell"
+                      title="November 30, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        30
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          30
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell c7n-fullcalendar-next-month-btn-day"
-                    role="gridcell"
-                    title="December 1, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell c7n-fullcalendar-next-month-btn-day"
+                      role="gridcell"
+                      title="December 1, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        01
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          01
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell c7n-fullcalendar-next-month-btn-day"
-                    role="gridcell"
-                    title="December 2, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell c7n-fullcalendar-next-month-btn-day"
+                      role="gridcell"
+                      title="December 2, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        02
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          02
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell c7n-fullcalendar-next-month-btn-day"
-                    role="gridcell"
-                    title="December 3, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell c7n-fullcalendar-next-month-btn-day"
+                      role="gridcell"
+                      title="December 3, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        03
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          03
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                </tr>
-                <tr
-                  class=""
-                  role="row"
-                >
-                  <td
-                    class="c7n-fullcalendar-cell c7n-fullcalendar-next-month-btn-day"
-                    role="gridcell"
-                    title="December 4, 2016"
+                    </td>
+                  </tr>
+                  <tr
+                    class=""
+                    role="row"
                   >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    <td
+                      class="c7n-fullcalendar-cell c7n-fullcalendar-next-month-btn-day"
+                      role="gridcell"
+                      title="December 4, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        04
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          04
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell c7n-fullcalendar-next-month-btn-day"
-                    role="gridcell"
-                    title="December 5, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell c7n-fullcalendar-next-month-btn-day"
+                      role="gridcell"
+                      title="December 5, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        05
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          05
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell c7n-fullcalendar-next-month-btn-day"
-                    role="gridcell"
-                    title="December 6, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell c7n-fullcalendar-next-month-btn-day"
+                      role="gridcell"
+                      title="December 6, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        06
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          06
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell c7n-fullcalendar-next-month-btn-day"
-                    role="gridcell"
-                    title="December 7, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell c7n-fullcalendar-next-month-btn-day"
+                      role="gridcell"
+                      title="December 7, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        07
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          07
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell c7n-fullcalendar-next-month-btn-day"
-                    role="gridcell"
-                    title="December 8, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell c7n-fullcalendar-next-month-btn-day"
+                      role="gridcell"
+                      title="December 8, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        08
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          08
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell c7n-fullcalendar-next-month-btn-day"
-                    role="gridcell"
-                    title="December 9, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell c7n-fullcalendar-next-month-btn-day"
+                      role="gridcell"
+                      title="December 9, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        09
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          09
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                  <td
-                    class="c7n-fullcalendar-cell c7n-fullcalendar-next-month-btn-day"
-                    role="gridcell"
-                    title="December 10, 2016"
-                  >
-                    <div
-                      class="c7n-fullcalendar-date"
+                    </td>
+                    <td
+                      class="c7n-fullcalendar-cell c7n-fullcalendar-next-month-btn-day"
+                      role="gridcell"
+                      title="December 10, 2016"
                     >
                       <div
-                        class="c7n-fullcalendar-value"
+                        class="c7n-fullcalendar-date"
                       >
-                        10
+                        <div
+                          class="c7n-fullcalendar-value"
+                        >
+                          10
+                        </div>
+                        <div
+                          class="c7n-fullcalendar-content"
+                        />
                       </div>
-                      <div
-                        class="c7n-fullcalendar-content"
-                      />
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-    <div
-      class="example"
-    >
       <div
-        class="c7n-table-wrapper"
+        class="example"
       >
         <div
-          class="c7n-spin-nested-loading"
+          class="c7n-table-wrapper"
         >
           <div
-            class="c7n-spin-container"
+            class="c7n-spin-nested-loading"
           >
             <div
-              class="c7n-table-filter-bar"
+              class="c7n-spin-container"
             >
               <div
-                class="c7n-table-filter-select"
+                class="c7n-table-filter-bar"
               >
                 <div
-                  class="c7n-table-filter-select-icon"
-                >
-                  <i
-                    class="icon icon-filter_list"
-                  />
-                </div>
-                <div
-                  class="c7n-select c7n-select-enabled c7n-select-allow-clear c7n-select-tags"
+                  class="c7n-table-filter-select"
                 >
                   <div
-                    aria-autocomplete="list"
-                    aria-expanded="false"
-                    aria-haspopup="true"
-                    class="c7n-select-selection
-            c7n-select-selection--multiple"
-                    role="combobox"
+                    class="c7n-table-filter-select-icon"
+                  >
+                    <i
+                      class="icon icon-filter_list"
+                    />
+                  </div>
+                  <div
+                    class="c7n-select c7n-select-enabled c7n-select-allow-clear c7n-select-tags"
                   >
                     <div
-                      class="c7n-select-selection__rendered"
+                      aria-autocomplete="list"
+                      aria-expanded="false"
+                      aria-haspopup="true"
+                      class="c7n-select-selection
+            c7n-select-selection--multiple"
+                      role="combobox"
                     >
-                      <ul>
-                        <li
-                          class="c7n-select-search c7n-select-search--inline"
-                        >
-                          <div
-                            class="c7n-select-search__field__wrap"
+                      <div
+                        class="c7n-select-selection__rendered"
+                      >
+                        <ul>
+                          <li
+                            class="c7n-select-search c7n-select-search--inline"
                           >
-                            <input
-                              autocomplete="off"
-                              class="c7n-select-search__field"
-                              value=""
-                            />
-                            <span
-                              class="c7n-select-search__field__mirror"
+                            <div
+                              class="c7n-select-search__field__wrap"
                             >
-                               
-                            </span>
-                          </div>
-                        </li>
-                      </ul>
+                              <input
+                                autocomplete="off"
+                                class="c7n-select-search__field"
+                                value=""
+                              />
+                              <span
+                                class="c7n-select-search__field__mirror"
+                              >
+                                 
+                              </span>
+                            </div>
+                          </li>
+                        </ul>
+                      </div>
                     </div>
+                  </div>
+                  <div
+                    class="c7n-table-filter-select-columns"
+                  >
+                    <span>
+                      Name
+                    </span>
                   </div>
                 </div>
                 <div
-                  class="c7n-table-filter-select-columns"
+                  class="c7n-table-columns-chooser"
                 >
-                  <span>
-                    Name
-                  </span>
-                </div>
-              </div>
-              <div
-                class="c7n-table-columns-chooser"
-              >
-                <button
-                  class="c7n-btn c7n-btn-circle c7n-btn-sm c7n-btn-icon-only c7n-btn-flat"
-                  type="button"
-                >
-                  <i
-                    class="icon icon-view_column"
-                  />
-                  <div
-                    class="c7n-ripple-wrapper"
-                  />
-                </button>
-              </div>
-            </div>
-            <div
-              class="c7n-table c7n-table-default c7n-table-empty c7n-table-scroll-position-left"
-            >
-              <div
-                class="c7n-table-content"
-              >
-                <div
-                  class="c7n-table-body"
-                >
-                  <table
-                    class=""
+                  <button
+                    class="c7n-btn c7n-btn-circle c7n-btn-sm c7n-btn-icon-only c7n-btn-flat"
+                    type="button"
                   >
-                    <colgroup>
-                      <col />
-                      <col />
-                    </colgroup>
-                    <thead
-                      class="c7n-table-thead"
-                    >
-                      <tr>
-                        <th
-                          class=""
-                          tabindex="-1"
-                        >
-                          <span>
-                            Name
-                          </span>
-                        </th>
-                        <th
-                          class=""
-                          tabindex="-1"
-                        >
-                          <span>
-                            Age
-                          </span>
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody
-                      class="c7n-table-tbody"
+                    <i
+                      class="icon icon-view_column"
                     />
-                  </table>
+                    <div
+                      class="c7n-ripple-wrapper"
+                    />
+                  </button>
                 </div>
+              </div>
+              <div
+                class="c7n-table c7n-table-default c7n-table-empty c7n-table-scroll-position-left"
+              >
                 <div
-                  class="c7n-table-placeholder"
+                  class="c7n-table-content"
                 >
-                  No data
+                  <div
+                    class="c7n-table-body"
+                  >
+                    <table
+                      class=""
+                    >
+                      <colgroup>
+                        <col />
+                        <col />
+                      </colgroup>
+                      <thead
+                        class="c7n-table-thead"
+                      >
+                        <tr>
+                          <th
+                            class=""
+                            tabindex="-1"
+                          >
+                            <span>
+                              Name
+                            </span>
+                          </th>
+                          <th
+                            class=""
+                            tabindex="-1"
+                          >
+                            <span>
+                              Age
+                            </span>
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody
+                        class="c7n-table-tbody"
+                      />
+                    </table>
+                  </div>
+                  <div
+                    class="c7n-table-placeholder"
+                  >
+                    No data
+                  </div>
                 </div>
               </div>
             </div>
@@ -1756,130 +1690,132 @@ exports[`renders ./components/locale-provider/demo/all.md correctly 1`] = `
       </div>
     </div>
   </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/locale-provider/demo/basic.md correctly 1`] = `
-<div>
-  <ul
-    class="c7n-pagination c7n-pagination-tiny"
-    unselectable="unselectable"
-  >
-    <li
-      class="c7n-pagination-options"
+<DocumentFragment>
+  <div>
+    <ul
+      class="c7n-pagination c7n-pagination-tiny"
+      unselectable="unselectable"
     >
-      <span
-        class="c7n-pagination-options-label"
+      <li
+        class="c7n-pagination-options"
       >
-        Items / page
-      </span>
-      <div
-        class="c7n-pagination-options-size-changer c7n-select c7n-select-has-value c7n-select-enabled"
-      >
+        <span
+          class="c7n-pagination-options-label"
+        >
+          Items / page
+        </span>
         <div
-          aria-autocomplete="list"
-          aria-expanded="false"
-          aria-haspopup="true"
-          class="c7n-select-selection
-            c7n-select-selection--single"
-          role="combobox"
-          tabindex="0"
+          class="c7n-pagination-options-size-changer c7n-select c7n-select-has-value c7n-select-enabled"
         >
           <div
-            class="c7n-select-selection__rendered"
+            aria-autocomplete="list"
+            aria-expanded="false"
+            aria-haspopup="true"
+            class="c7n-select-selection
+            c7n-select-selection--single"
+            role="combobox"
+            tabindex="0"
           >
             <div
-              class="c7n-select-selection-selected-value"
-              style="opacity:1"
-              title="10"
+              class="c7n-select-selection__rendered"
             >
-              10
+              <div
+                class="c7n-select-selection-selected-value"
+                style="display:block;opacity:1"
+                title="10"
+              >
+                10
+              </div>
+              <span
+                class="c7n-select-arrow"
+                style="user-select:none;-webkit-user-select:none"
+                unselectable="on"
+              >
+                <i
+                  class="icon icon-arrow_drop_down"
+                />
+                <b />
+              </span>
             </div>
-            <span
-              class="c7n-select-arrow"
-              style="user-select:none;-webkit-user-select:none"
-              unselectable="unselectable"
-            >
-              <i
-                class="icon icon-arrow_drop_down"
-              />
-              <b />
-            </span>
           </div>
         </div>
-      </div>
-    </li>
-    <li
-      class="c7n-pagination-total-text"
-    >
-      1 - 10 / 50
-    </li>
-    <li
-      aria-disabled="true"
-      class="c7n-pagination-disabled c7n-pagination-first"
-      title="First Page"
-    >
-      <button
-        class="c7n-btn c7n-btn-circle c7n-btn-icon-only c7n-btn-flat"
-        disabled=""
-        type="button"
+      </li>
+      <li
+        class="c7n-pagination-total-text"
       >
-        <i
-          class="icon icon-first_page"
-        />
-      </button>
-    </li>
-    <li
-      aria-disabled="true"
-      class="c7n-pagination-disabled c7n-pagination-prev"
-      title="Previous Page"
-    >
-      <button
-        class="c7n-btn c7n-btn-circle c7n-btn-icon-only c7n-btn-flat"
-        disabled=""
-        type="button"
+        1 - 10 / 50
+      </li>
+      <li
+        aria-disabled="true"
+        class="c7n-pagination-disabled c7n-pagination-first"
+        title="First Page"
       >
-        <i
-          class="icon icon-navigate_before"
-        />
-      </button>
-    </li>
-    <li
-      aria-disabled="false"
-      class=" c7n-pagination-next"
-      tabindex="0"
-      title="Next Page"
-    >
-      <button
-        class="c7n-btn c7n-btn-circle c7n-btn-icon-only c7n-btn-flat"
-        type="button"
+        <button
+          class="c7n-btn c7n-btn-circle c7n-btn-icon-only c7n-btn-flat"
+          disabled=""
+          type="button"
+        >
+          <i
+            class="icon icon-first_page"
+          />
+        </button>
+      </li>
+      <li
+        aria-disabled="true"
+        class="c7n-pagination-disabled c7n-pagination-prev"
+        title="Previous Page"
       >
-        <i
-          class="icon icon-navigate_next"
-        />
-        <div
-          class="c7n-ripple-wrapper"
-        />
-      </button>
-    </li>
-    <li
-      aria-disabled="false"
-      class=" c7n-pagination-last"
-      tabindex="0"
-      title="Last Page"
-    >
-      <button
-        class="c7n-btn c7n-btn-circle c7n-btn-icon-only c7n-btn-flat"
-        type="button"
+        <button
+          class="c7n-btn c7n-btn-circle c7n-btn-icon-only c7n-btn-flat"
+          disabled=""
+          type="button"
+        >
+          <i
+            class="icon icon-navigate_before"
+          />
+        </button>
+      </li>
+      <li
+        aria-disabled="false"
+        class=" c7n-pagination-next"
+        tabindex="0"
+        title="Next Page"
       >
-        <i
-          class="icon icon-last_page"
-        />
-        <div
-          class="c7n-ripple-wrapper"
-        />
-      </button>
-    </li>
-  </ul>
-</div>
+        <button
+          class="c7n-btn c7n-btn-circle c7n-btn-icon-only c7n-btn-flat"
+          type="button"
+        >
+          <i
+            class="icon icon-navigate_next"
+          />
+          <div
+            class="c7n-ripple-wrapper"
+          />
+        </button>
+      </li>
+      <li
+        aria-disabled="false"
+        class=" c7n-pagination-last"
+        tabindex="0"
+        title="Last Page"
+      >
+        <button
+          class="c7n-btn c7n-btn-circle c7n-btn-icon-only c7n-btn-flat"
+          type="button"
+        >
+          <i
+            class="icon icon-last_page"
+          />
+          <div
+            class="c7n-ripple-wrapper"
+          />
+        </button>
+      </li>
+    </ul>
+  </div>
+</DocumentFragment>
 `;

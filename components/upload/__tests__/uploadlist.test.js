@@ -1,274 +1,122 @@
 import React from 'react';
-import { mount } from 'enzyme';
+import { act, fireEvent, render, screen, userEvent, waitFor, within } from '../../../tests/helpers/test-utils';
 import Upload from '..';
 import Form from '../../form';
-import { errorRequest, successRequest } from './requests';
 
-const delay = timeout => new Promise(resolve => {
-  setTimeout(resolve, timeout);
-});
-
-const fileList = [
-  {
-    uid: -1,
-    name: 'xxx.png',
-    status: 'done',
-    url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
-    thumbUrl: 'https://zos.alipayobjects.com/rmsportal/IQKRngzUuFzJzGzRJXUs.png',
-  },
-  {
-    uid: -2,
-    name: 'yyy.png',
-    status: 'done',
-    url: 'https://zos.alipayobjects.com/rmsportal/IQKRngzUuFzJzGzRJXUs.png',
-    thumbUrl: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
-  },
+const files = [
+  { uid: -1, name: 'first.png', status: 'done', url: 'https://example.com/first.png', thumbUrl: 'https://example.com/thumb.png' },
+  { uid: -2, name: 'second.png', status: 'done', url: 'https://example.com/second.png', thumbUrl: 'https://example.com/thumb2.png' },
 ];
+const chooseFile = container => userEvent.upload(
+  container.querySelector('input[type="file"]'),
+  new File(['example'], 'new.png', { type: 'image/png' }),
+);
+
+async function removeFile(item) {
+  fireEvent.click(within(item).getByTitle('Remove file'));
+  fireEvent.click(await screen.findByRole('button', { name: 'OK' }));
+  await waitFor(() => expect(item).not.toBeInTheDocument());
+}
 
 describe('Upload List', () => {
-  it('should use file.thumbUrl for <img /> in priority', () => {
-    const wrapper = mount(
-      <Upload defaultFileList={fileList} listType="picture">
-        <button type="button">upload</button>
-      </Upload>,
-    );
-    fileList.forEach((file, i) => {
-      const linkNode = wrapper.find('.c7n-upload-list-item-thumbnail').at(i);
-      const imgNode = wrapper.find('.c7n-upload-list-item-thumbnail img').at(i);
-      expect(linkNode.prop('href')).toBe(file.url);
-      expect(imgNode.prop('src')).toBe(file.thumbUrl);
+  it('uses the thumbnail URL for the image and the file URL for its link', () => {
+    render(<Upload defaultFileList={files} listType="picture" />);
+    files.forEach(file => {
+      const image = screen.getByAltText(file.name);
+      expect(image).toHaveAttribute('src', file.thumbUrl);
+      expect(image.closest('a')).toHaveAttribute('href', file.url);
     });
   });
 
-  it('should remove correct item when uid is 0', async () => {
-    const list = [
-      {
-        uid: 0,
-        name: 'xxx.png',
-        status: 'done',
-        url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
-        thumbUrl: 'https://zos.alipayobjects.com/rmsportal/IQKRngzUuFzJzGzRJXUs.png',
-      },
-      {
-        uid: 1,
-        name: 'xxx.png',
-        status: 'done',
-        url: 'https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png',
-        thumbUrl: 'https://zos.alipayobjects.com/rmsportal/IQKRngzUuFzJzGzRJXUs.png',
-      },
-    ];
-    const wrapper = mount(
-      <Upload defaultFileList={list}>
-        <button type="button">upload</button>
-      </Upload>,
-    );
-    expect(wrapper.find('.c7n-upload-list-item').length).toBe(2);
-    wrapper
-      .find('.c7n-upload-list-item')
-      .at(0)
-      .find('.icon-close')
-      .simulate('click');
-    await delay(400);
-    wrapper.update();
-    expect(wrapper.find('.c7n-upload-list-item').hostNodes().length).toBe(1);
+  it('removes the file with UID 0 even when another file has the same name', async () => {
+    const onChange = jest.fn();
+    const [first, second] = files.map((file, uid) => ({ ...file, uid, name: 'same.png' }));
+    render(<Upload defaultFileList={[first, second]} onChange={onChange} />);
+    const item = screen.getAllByRole('link', { name: 'same.png' })[0].closest('.c7n-upload-list-item');
+    await removeFile(item);
+    expect(screen.getByRole('link', { name: 'same.png' })).toHaveAttribute('href', second.url);
+    expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({
+      fileList: [expect.objectContaining({ uid: 1 })],
+    }));
   });
 
-  it('should be uploading when upload a file', done => {
-    let wrapper;
-    const onChange = ({ file }) => {
-      if (file.status === 'uploading') {
-        expect(wrapper.render()).toMatchSnapshot();
-      }
-      if (file.status === 'done') {
-        expect(wrapper.render()).toMatchSnapshot();
-        done();
-      }
-    };
-    wrapper = mount(
-      <Upload
-        action="http://jsonplaceholder.typicode.com/posts/"
-        onChange={onChange}
-        customRequest={successRequest}
-      >
-        <button type="button">upload</button>
-      </Upload>,
-    );
-    wrapper.find('input').simulate('change', {
-      target: {
-        files: [{ filename: 'foo.png' }],
-      },
+  it.each(['done', 'error'])('renders uploading and then %s after the request resolves', async status => {
+    const statuses = [];
+    const onChange = ({ file }) => statuses.push(file.status);
+    const customRequest = jest.fn();
+    const { container } = render(<Upload action="/upload" customRequest={customRequest} onChange={onChange} />);
+    await chooseFile(container);
+    await waitFor(() => expect(customRequest).toHaveBeenCalledTimes(1));
+    expect(screen.getByText('new.png').closest('.c7n-upload-list-item')).toHaveClass('c7n-upload-list-item-uploading');
+    const [{ file, onSuccess, onError }] = customRequest.mock.calls[0];
+    act(() => {
+      if (status === 'done') onSuccess({ ok: true }, file);
+      else onError(new Error('Upload failed'));
     });
+    expect(statuses).toEqual(['uploading', status]);
+    expect(screen.getByText('new.png').closest('.c7n-upload-list-item')).toHaveClass(`c7n-upload-list-item-${status}`);
   });
 
-  it('handle error', done => {
-    let wrapper;
-    const onChange = ({ file }) => {
-      if (file.status !== 'uploading') {
-        expect(wrapper.render()).toMatchSnapshot();
-        done();
-      }
-    };
-    wrapper = mount(
-      <Upload
-        action="http://jsonplaceholder.typicode.com/posts/"
-        onChange={onChange}
-        customRequest={errorRequest}
-      >
-        <button type="button">upload</button>
-      </Upload>,
-    );
-    wrapper.find('input').simulate('change', {
-      target: {
-        files: [{ filename: 'foo.png' }],
-      },
-    });
+  it('retains existing files when beforeUpload prevents the new request', async () => {
+    const onChange = jest.fn();
+    const { container } = render(<Upload defaultFileList={files} beforeUpload={() => false} onChange={onChange} />);
+    await chooseFile(container);
+    expect(await screen.findByText('new.png')).toBeVisible();
+    files.forEach(file => expect(screen.getByText(file.name)).toBeVisible());
+    expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ fileList: expect.arrayContaining([
+      expect.objectContaining({ uid: -1 }),
+      expect.objectContaining({ uid: -2 }),
+      expect.objectContaining({ name: 'new.png' }),
+    ]) }));
   });
 
-  it('does concat filelist when beforeUpload returns false', () => {
-    const handleChange = jest.fn();
-    const wrapper = mount(
-      <Upload
-        listType="picture"
-        defaultFileList={fileList}
-        onChange={handleChange}
-        beforeUpload={() => false}
-      >
-        <button type="button">upload</button>
-      </Upload>,
-    );
-
-    wrapper.find('input').simulate('change', {
-      target: {
-        files: [{ filename: 'foo.png' }],
-      },
-    });
-
-    expect(wrapper.state().fileList.length).toBe(fileList.length + 1);
-    expect(handleChange.mock.calls[0][0].fileList).toHaveLength(3);
+  it('updates required form validation after a file is chosen', async () => {
+    const onValidation = jest.fn();
+    const App = Form.create()(({ form }) => (
+      <Form onSubmit={() => form.validateFields(onValidation)}>
+        <Form.Item>
+          {form.getFieldDecorator('file', {
+            valuePropName: 'fileList',
+            getValueFromEvent: event => event.fileList,
+            rules: [{ required: true, message: 'File required' }],
+          })(<Upload beforeUpload={() => false} />)}
+        </Form.Item>
+      </Form>
+    ));
+    const { container } = render(<App />);
+    fireEvent.submit(container.querySelector('form'));
+    await waitFor(() => expect(onValidation.mock.lastCall[0]).toHaveProperty('file'));
+    await chooseFile(container);
+    expect(await screen.findByText('new.png')).toBeVisible();
+    fireEvent.submit(container.querySelector('form'));
+    await waitFor(() => expect(onValidation.mock.lastCall[0]).toBeNull());
   });
 
-  it('work with form validation', () => {
-    let errors;
-    class TestForm extends React.Component {
-      handleSubmit = () => {
-        const {
-          form: { validateFields },
-        } = this.props;
-        validateFields(err => {
-          errors = err;
-        });
-      };
+  it('passes the selected file to onPreview', () => {
+    const onPreview = jest.fn();
+    render(<Upload listType="picture-card" defaultFileList={files} onPreview={onPreview} />);
+    screen.getAllByTitle('Preview file').forEach(action => fireEvent.click(action));
+    expect(onPreview.mock.calls.map(([file]) => file.uid)).toEqual([-1, -2]);
+  });
 
-      render() {
-        const {
-          form: { getFieldDecorator },
-        } = this.props;
-
-        return (
-          <Form onSubmit={this.handleSubmit}>
-            <Form.Item>
-              {getFieldDecorator('file', {
-                valuePropname: 'fileList',
-                getValueFromEvent: e => e.fileList,
-                rules: [
-                  {
-                    required: true,
-                    validator: (rule, value, callback) => {
-                      if (!value || value.length === 0) {
-                        callback('file required');
-                      } else {
-                        callback();
-                      }
-                    },
-                  },
-                ],
-              })(
-                <Upload beforeUpload={() => false}>
-                  <button type="button">upload</button>
-                </Upload>,
-              )}
-            </Form.Item>
-          </Form>
-        );
-      }
+  it('calls onRemove after confirmation and updates the list', async () => {
+    const onRemove = jest.fn();
+    const onChange = jest.fn();
+    render(<Upload listType="picture-card" defaultFileList={files} onRemove={onRemove} onChange={onChange} />);
+    for (const file of files) {
+      // Each removal must finish closing the confirmation before the next one starts.
+      // eslint-disable-next-line no-await-in-loop
+      await removeFile(screen.getByAltText(file.name).closest('.c7n-upload-list-item'));
+      expect(onRemove).toHaveBeenLastCalledWith(expect.objectContaining({ uid: file.uid }));
     }
-
-    const App = Form.create()(TestForm);
-    const wrapper = mount(<App />);
-    wrapper.find(Form).simulate('submit');
-    expect(errors.file.errors).toEqual([{ message: 'file required', field: 'file' }]);
-
-    wrapper.find('input').simulate('change', {
-      target: {
-        files: [{ filename: 'foo.png' }],
-      },
-    });
-    wrapper.find(Form).simulate('submit');
-    expect(errors).toBeNull();
+    expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ fileList: [] }));
   });
 
-  it('should support onPreview', () => {
-    const handlePreview = jest.fn();
-    const wrapper = mount(
-      <Upload listType="picture-card" defaultFileList={fileList} onPreview={handlePreview}>
-        <button type="button">upload</button>
-      </Upload>,
-    );
-    wrapper
-      .find('.icon-visibility')
-      .at(0)
-      .simulate('click');
-    expect(handlePreview).toHaveBeenCalledWith(fileList[0]);
-    wrapper
-      .find('.icon-visibility')
-      .at(1)
-      .simulate('click');
-    expect(handlePreview).toHaveBeenCalledWith(fileList[1]);
-  });
-
-  it('should support onRemove', async () => {
-    const handleRemove = jest.fn();
-    const handleChange = jest.fn();
-    const wrapper = mount(
-      <Upload
-        listType="picture-card"
-        defaultFileList={fileList}
-        onRemove={handleRemove}
-        onChange={handleChange}
-      >
-        <button type="button">upload</button>
-      </Upload>,
-    );
-    wrapper
-      .find('.icon-delete')
-      .at(0)
-      .simulate('click');
-    expect(handleRemove).toHaveBeenCalledWith(fileList[0]);
-    wrapper
-      .find('.icon-delete')
-      .at(1)
-      .simulate('click');
-    expect(handleRemove).toHaveBeenCalledWith(fileList[1]);
-    await delay(0);
-    expect(handleChange.mock.calls.length).toBe(2);
-  });
-
-  it('should non-image format file preview', () => {
-    const list = [
-      {
-        ...fileList[0],
-        uid: -3,
-        url: 'https://cdn.xxx.com/aaa.zip',
-        thumbUrl: 'data:application/zip;base64,UEsDBAoAAAAAADYZYkwAAAAAAAAAAAAAAAAdAAk',
-        originFileObj: new File([], 'aaa.zip'),
-      },
-    ];
-
-    const wrapper = mount(
-      <Upload listType="picture" defaultFileList={list}>
-        <button type="button">upload</button>
-      </Upload>,
-    );
-    expect(wrapper.render()).toMatchSnapshot();
+  it('shows a file icon for an archive without rendering an image', () => {
+    const archive = { uid: -3, name: 'archive.zip', type: 'application/zip', url: 'https://example.com/archive.zip', thumbUrl: 'data:application/zip;base64,UEsDBAo=' };
+    const { container } = render(<Upload listType="picture" defaultFileList={[archive]} />);
+    expect(screen.getByText(archive.name)).toBeVisible();
+    expect(container.querySelector('.c7n-upload-list-item-thumbnail .icon-insert_drive_file')).toBeInTheDocument();
+    expect(screen.queryByAltText(archive.name)).not.toBeInTheDocument();
   });
 });

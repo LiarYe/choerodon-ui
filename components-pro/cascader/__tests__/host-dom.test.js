@@ -1,17 +1,14 @@
 import React from 'react';
-import { mount } from 'enzyme';
+import { act, fireEvent, render, screen } from '../../../tests/helpers/test-utils';
 import Cascader from '..';
 import DataSet from '../../data-set';
 
 describe('Cascader host DOM', () => {
-  let wrapper;
-
   beforeEach(() => {
     jest.useFakeTimers();
   });
 
   afterEach(() => {
-    if (wrapper) wrapper.unmount();
     jest.clearAllTimers();
     jest.useRealTimers();
   });
@@ -32,28 +29,26 @@ describe('Cascader host DOM', () => {
       fields: [{ name: 'id', type: 'string', textField: 'text', valueField: 'id', defaultValue: ['2', '7'], options }],
     });
     const before = dataSet.current.toData();
-    wrapper = mount(<Cascader dataSet={dataSet} name="user" />);
-    jest.runAllTimers();
-    const host = wrapper.getDOMNode();
-    expect(host.querySelector('input[type="text"]').value).toBe('');
-    expect(host.querySelector('input[type="text"]').readOnly).toBe(true);
-    expect(host.querySelector('input[type="hidden"]').name).toBe('user');
+    const { container } = render(<Cascader dataSet={dataSet} name="user" />);
+    act(() => jest.runOnlyPendingTimers());
+    expect(screen.getByRole('textbox')).toHaveValue('');
+    expect(screen.getByRole('textbox')).toHaveAttribute('readonly');
+    expect(container.querySelector('input[type="hidden"]')).toHaveAttribute('name', 'user');
     expect(dataSet.current.get('user')).toBeUndefined();
     expect(dataSet.current.get('id')).toEqual(['2', '7']);
     expect(dataSet.current.toData()).toEqual(before);
     expect(options.records.map(record => record.get('id'))).toEqual(['7', '2']);
   });
 
-  it('preserves option records when the legacy detached input click settles', () => {
+  it('preserves option records after clicking an unbound input', () => {
     const dataSet = createOptions();
     const before = dataSet.records.map(record => record.toData());
-    wrapper = mount(<Cascader dataSet={dataSet} name="user" />);
-    wrapper.find('input.c7n-pro-cascader').simulate('click');
-    jest.runAllTimers();
-    wrapper.update();
-    expect(wrapper.getDOMNode().querySelector('input[type="text"]').value).toBe('');
-    expect(wrapper.getDOMNode().querySelectorAll('input')).toHaveLength(2);
-    expect(wrapper.instance().popup).toBe(false);
+    const { container } = render(<Cascader dataSet={dataSet} name="user" />);
+    fireEvent.click(screen.getByRole('textbox'));
+    act(() => jest.runOnlyPendingTimers());
+    expect(screen.getByRole('textbox')).toHaveValue('');
+    expect(container.querySelectorAll('input')).toHaveLength(2);
+    expect(screen.queryByText('组织架构')).not.toBeInTheDocument();
     expect(dataSet.records.map(record => record.toData())).toEqual(before);
   });
 });

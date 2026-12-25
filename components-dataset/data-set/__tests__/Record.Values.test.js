@@ -1,11 +1,9 @@
 import React from 'react';
-import { mount, render } from "enzyme";
+import { fireEvent, render } from '../../../tests/helpers/test-utils';
 import DataSet from "..";
 import Record from '../Record';
-import Tree from '../../../components-pro/tree';
 import Table from '../../../components-pro/table';
-import { testName, data as mockData, commonDs, commonQueryFields, mockTableTreeDs, childDs, fatherDs } from "./mock";
-import { randomData } from './utils';
+import { data as mockData, commonDs, mockTableTreeDs } from './mock';
 
 
 describe('Record Values', () => {
@@ -299,16 +297,16 @@ describe('Record Values', () => {
       const commands = () => [
         'edit',
       ];
-      const wrapper = mount(
+      const { container } = render(
         <Table dataSet={ds} editMode="inline">
           <Column name="userid" editor />
           <Column name="name" />
           <Column header="操作" command={commands} lock="right" />
         </Table>);
-      const commandBtns = wrapper.find('.c7n-pro-btn-wrapper.c7n-pro-table-cell-command');
+      const commandBtns = container.querySelectorAll('button.c7n-pro-table-cell-command');
       expect(commandBtns.length).toBe(8);
       expect(ds.find(record => record.editing === true)).toBeUndefined();
-      commandBtns.first().simulate('click');
+      fireEvent.click(commandBtns[0]);
       expect(ds.find(record => record.editing === true)).toBeInstanceOf(Record);
       expect(ds.find(record => record.editing === true).get('name')).toBe(mockData[0].name);
     })

@@ -1,65 +1,34 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components/anchor/demo/basic.md correctly 1`] = `
-<div>
-  <div
-    class=""
-  >
+<DocumentFragment>
+  <div>
     <div
-      class="c7n-anchor-wrapper"
-      style="max-height:100vh"
+      class=""
     >
       <div
-        class="c7n-anchor"
+        class="c7n-anchor-wrapper"
+        style="max-height:100vh"
       >
         <div
-          class="c7n-anchor-ink"
+          class="c7n-anchor"
         >
-          <span
-            class="c7n-anchor-ink-ball"
-          />
-        </div>
-        <div
-          class="c7n-anchor-link"
-        >
-          <a
-            class="c7n-anchor-link-title"
-            href="#components-anchor-demo-basic"
-            title="Basic demo"
+          <div
+            class="c7n-anchor-ink"
           >
-            Basic demo
-          </a>
-        </div>
-        <div
-          class="c7n-anchor-link"
-        >
-          <a
-            class="c7n-anchor-link-title"
-            href="#components-anchor-demo-static"
-            title="Static demo"
-          >
-            Static demo
-          </a>
-        </div>
-        <div
-          class="c7n-anchor-link"
-        >
-          <a
-            class="c7n-anchor-link-title"
-            href="#API"
-            title="API"
-          >
-            API
-          </a>
+            <span
+              class="c7n-anchor-ink-ball"
+            />
+          </div>
           <div
             class="c7n-anchor-link"
           >
             <a
               class="c7n-anchor-link-title"
-              href="#Anchor-Props"
-              title="Anchor Props"
+              href="#components-anchor-demo-basic"
+              title="Basic demo"
             >
-              Anchor Props
+              Basic demo
             </a>
           </div>
           <div
@@ -67,75 +36,77 @@ exports[`renders ./components/anchor/demo/basic.md correctly 1`] = `
           >
             <a
               class="c7n-anchor-link-title"
-              href="#Link-Props"
-              title="Link Props"
+              href="#components-anchor-demo-static"
+              title="Static demo"
             >
-              Link Props
+              Static demo
             </a>
+          </div>
+          <div
+            class="c7n-anchor-link"
+          >
+            <a
+              class="c7n-anchor-link-title"
+              href="#API"
+              title="API"
+            >
+              API
+            </a>
+            <div
+              class="c7n-anchor-link"
+            >
+              <a
+                class="c7n-anchor-link-title"
+                href="#Anchor-Props"
+                title="Anchor Props"
+              >
+                Anchor Props
+              </a>
+            </div>
+            <div
+              class="c7n-anchor-link"
+            >
+              <a
+                class="c7n-anchor-link-title"
+                href="#Link-Props"
+                title="Link Props"
+              >
+                Link Props
+              </a>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/anchor/demo/customizeHighlight.md correctly 1`] = `
-<div
-  class="c7n-anchor-wrapper"
-  style="max-height:100vh"
->
+<DocumentFragment>
   <div
-    class="c7n-anchor fixed"
+    class="c7n-anchor-wrapper"
+    style="max-height:100vh"
   >
     <div
-      class="c7n-anchor-ink"
+      class="c7n-anchor fixed"
     >
-      <span
-        class="c7n-anchor-ink-ball"
-      />
-    </div>
-    <div
-      class="c7n-anchor-link"
-    >
-      <a
-        class="c7n-anchor-link-title"
-        href="#components-anchor-demo-basic"
-        title="Basic demo"
+      <div
+        class="c7n-anchor-ink"
       >
-        Basic demo
-      </a>
-    </div>
-    <div
-      class="c7n-anchor-link"
-    >
-      <a
-        class="c7n-anchor-link-title"
-        href="#components-anchor-demo-static"
-        title="Static demo"
-      >
-        Static demo
-      </a>
-    </div>
-    <div
-      class="c7n-anchor-link"
-    >
-      <a
-        class="c7n-anchor-link-title"
-        href="#API"
-        title="API"
-      >
-        API
-      </a>
+        <span
+          class="c7n-anchor-ink-ball"
+        />
+      </div>
       <div
         class="c7n-anchor-link"
       >
         <a
           class="c7n-anchor-link-title"
-          href="#Anchor-Props"
-          title="Anchor Props"
+          href="#components-anchor-demo-basic"
+          title="Basic demo"
         >
-          Anchor Props
+          Basic demo
         </a>
       </div>
       <div
@@ -143,73 +114,75 @@ exports[`renders ./components/anchor/demo/customizeHighlight.md correctly 1`] = 
       >
         <a
           class="c7n-anchor-link-title"
-          href="#Link-Props"
-          title="Link Props"
+          href="#components-anchor-demo-static"
+          title="Static demo"
         >
-          Link Props
+          Static demo
         </a>
+      </div>
+      <div
+        class="c7n-anchor-link"
+      >
+        <a
+          class="c7n-anchor-link-title"
+          href="#API"
+          title="API"
+        >
+          API
+        </a>
+        <div
+          class="c7n-anchor-link"
+        >
+          <a
+            class="c7n-anchor-link-title"
+            href="#Anchor-Props"
+            title="Anchor Props"
+          >
+            Anchor Props
+          </a>
+        </div>
+        <div
+          class="c7n-anchor-link"
+        >
+          <a
+            class="c7n-anchor-link-title"
+            href="#Link-Props"
+            title="Link Props"
+          >
+            Link Props
+          </a>
+        </div>
       </div>
     </div>
   </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/anchor/demo/onClick.md correctly 1`] = `
-<div
-  class="c7n-anchor-wrapper"
-  style="max-height:100vh"
->
+<DocumentFragment>
   <div
-    class="c7n-anchor fixed"
+    class="c7n-anchor-wrapper"
+    style="max-height:100vh"
   >
     <div
-      class="c7n-anchor-ink"
+      class="c7n-anchor fixed"
     >
-      <span
-        class="c7n-anchor-ink-ball"
-      />
-    </div>
-    <div
-      class="c7n-anchor-link"
-    >
-      <a
-        class="c7n-anchor-link-title"
-        href="#components-anchor-demo-basic"
-        title="Basic demo"
+      <div
+        class="c7n-anchor-ink"
       >
-        Basic demo
-      </a>
-    </div>
-    <div
-      class="c7n-anchor-link"
-    >
-      <a
-        class="c7n-anchor-link-title"
-        href="#components-anchor-demo-static"
-        title="Static demo"
-      >
-        Static demo
-      </a>
-    </div>
-    <div
-      class="c7n-anchor-link"
-    >
-      <a
-        class="c7n-anchor-link-title"
-        href="#API"
-        title="API"
-      >
-        API
-      </a>
+        <span
+          class="c7n-anchor-ink-ball"
+        />
+      </div>
       <div
         class="c7n-anchor-link"
       >
         <a
           class="c7n-anchor-link-title"
-          href="#Anchor-Props"
-          title="Anchor Props"
+          href="#components-anchor-demo-basic"
+          title="Basic demo"
         >
-          Anchor Props
+          Basic demo
         </a>
       </div>
       <div
@@ -217,73 +190,75 @@ exports[`renders ./components/anchor/demo/onClick.md correctly 1`] = `
       >
         <a
           class="c7n-anchor-link-title"
-          href="#Link-Props"
-          title="Link Props"
+          href="#components-anchor-demo-static"
+          title="Static demo"
         >
-          Link Props
+          Static demo
         </a>
+      </div>
+      <div
+        class="c7n-anchor-link"
+      >
+        <a
+          class="c7n-anchor-link-title"
+          href="#API"
+          title="API"
+        >
+          API
+        </a>
+        <div
+          class="c7n-anchor-link"
+        >
+          <a
+            class="c7n-anchor-link-title"
+            href="#Anchor-Props"
+            title="Anchor Props"
+          >
+            Anchor Props
+          </a>
+        </div>
+        <div
+          class="c7n-anchor-link"
+        >
+          <a
+            class="c7n-anchor-link-title"
+            href="#Link-Props"
+            title="Link Props"
+          >
+            Link Props
+          </a>
+        </div>
       </div>
     </div>
   </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/anchor/demo/static.md correctly 1`] = `
-<div
-  class="c7n-anchor-wrapper"
-  style="max-height:100vh"
->
+<DocumentFragment>
   <div
-    class="c7n-anchor fixed"
+    class="c7n-anchor-wrapper"
+    style="max-height:100vh"
   >
     <div
-      class="c7n-anchor-ink"
+      class="c7n-anchor fixed"
     >
-      <span
-        class="c7n-anchor-ink-ball"
-      />
-    </div>
-    <div
-      class="c7n-anchor-link"
-    >
-      <a
-        class="c7n-anchor-link-title"
-        href="#components-anchor-demo-basic"
-        title="Basic demo"
+      <div
+        class="c7n-anchor-ink"
       >
-        Basic demo
-      </a>
-    </div>
-    <div
-      class="c7n-anchor-link"
-    >
-      <a
-        class="c7n-anchor-link-title"
-        href="#components-anchor-demo-static"
-        title="Static demo"
-      >
-        Static demo
-      </a>
-    </div>
-    <div
-      class="c7n-anchor-link"
-    >
-      <a
-        class="c7n-anchor-link-title"
-        href="#API"
-        title="API"
-      >
-        API
-      </a>
+        <span
+          class="c7n-anchor-ink-ball"
+        />
+      </div>
       <div
         class="c7n-anchor-link"
       >
         <a
           class="c7n-anchor-link-title"
-          href="#Anchor-Props"
-          title="Anchor Props"
+          href="#components-anchor-demo-basic"
+          title="Basic demo"
         >
-          Anchor Props
+          Basic demo
         </a>
       </div>
       <div
@@ -291,77 +266,79 @@ exports[`renders ./components/anchor/demo/static.md correctly 1`] = `
       >
         <a
           class="c7n-anchor-link-title"
-          href="#Link-Props"
-          title="Link Props"
+          href="#components-anchor-demo-static"
+          title="Static demo"
         >
-          Link Props
+          Static demo
         </a>
+      </div>
+      <div
+        class="c7n-anchor-link"
+      >
+        <a
+          class="c7n-anchor-link-title"
+          href="#API"
+          title="API"
+        >
+          API
+        </a>
+        <div
+          class="c7n-anchor-link"
+        >
+          <a
+            class="c7n-anchor-link-title"
+            href="#Anchor-Props"
+            title="Anchor Props"
+          >
+            Anchor Props
+          </a>
+        </div>
+        <div
+          class="c7n-anchor-link"
+        >
+          <a
+            class="c7n-anchor-link-title"
+            href="#Link-Props"
+            title="Link Props"
+          >
+            Link Props
+          </a>
+        </div>
       </div>
     </div>
   </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/anchor/demo/targetOffset.md correctly 1`] = `
-<div>
-  <div
-    class=""
-  >
+<DocumentFragment>
+  <div>
     <div
-      class="c7n-anchor-wrapper"
-      style="max-height:100vh"
+      class=""
     >
       <div
-        class="c7n-anchor"
+        class="c7n-anchor-wrapper"
+        style="max-height:100vh"
       >
         <div
-          class="c7n-anchor-ink"
+          class="c7n-anchor"
         >
-          <span
-            class="c7n-anchor-ink-ball"
-          />
-        </div>
-        <div
-          class="c7n-anchor-link"
-        >
-          <a
-            class="c7n-anchor-link-title"
-            href="#components-anchor-demo-basic"
-            title="Basic demo"
+          <div
+            class="c7n-anchor-ink"
           >
-            Basic demo
-          </a>
-        </div>
-        <div
-          class="c7n-anchor-link"
-        >
-          <a
-            class="c7n-anchor-link-title"
-            href="#components-anchor-demo-static"
-            title="Static demo"
-          >
-            Static demo
-          </a>
-        </div>
-        <div
-          class="c7n-anchor-link"
-        >
-          <a
-            class="c7n-anchor-link-title"
-            href="#API"
-            title="API"
-          >
-            API
-          </a>
+            <span
+              class="c7n-anchor-ink-ball"
+            />
+          </div>
           <div
             class="c7n-anchor-link"
           >
             <a
               class="c7n-anchor-link-title"
-              href="#Anchor-Props"
-              title="Anchor Props"
+              href="#components-anchor-demo-basic"
+              title="Basic demo"
             >
-              Anchor Props
+              Basic demo
             </a>
           </div>
           <div
@@ -369,15 +346,48 @@ exports[`renders ./components/anchor/demo/targetOffset.md correctly 1`] = `
           >
             <a
               class="c7n-anchor-link-title"
-              href="#Link-Props"
-              title="Link Props"
+              href="#components-anchor-demo-static"
+              title="Static demo"
             >
-              Link Props
+              Static demo
             </a>
+          </div>
+          <div
+            class="c7n-anchor-link"
+          >
+            <a
+              class="c7n-anchor-link-title"
+              href="#API"
+              title="API"
+            >
+              API
+            </a>
+            <div
+              class="c7n-anchor-link"
+            >
+              <a
+                class="c7n-anchor-link-title"
+                href="#Anchor-Props"
+                title="Anchor Props"
+              >
+                Anchor Props
+              </a>
+            </div>
+            <div
+              class="c7n-anchor-link"
+            >
+              <a
+                class="c7n-anchor-link-title"
+                href="#Link-Props"
+                title="Link Props"
+              >
+                Link Props
+              </a>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </div>
-</div>
+</DocumentFragment>
 `;

@@ -1,182 +1,379 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components-pro/tree/demo/async.md correctly 1`] = `
-<div
-  class="c7n-spin-nested-loading"
->
+<DocumentFragment>
   <div
-    class="c7n-spin-container"
+    class="c7n-row"
   >
     <div
-      class="c7n-tree c7n-tree-icon-hide"
+      class="c7n-col-12"
     >
       <div
-        role="tree"
+        class="c7n-spin-nested-loading"
       >
-        <input
-          style="width:0;height:0;display:flex;overflow:hidden;opacity:0;border:0;padding:0;margin:0"
-          tabindex="0"
-          value=""
-        />
-      </div>
-      <div
-        checkable="1"
-        class="c7n-tree-list"
-      >
-        <div>
+        <div
+          class="c7n-spin c7n-spin-spinning"
+        >
           <div
-            class="c7n-tree-list-holder-inner"
-            style="display:flex;flex-direction:column"
-          />
+            class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-default c7n-spin-dot"
+          >
+            <div
+              class="c7n-progress-inner"
+            >
+              <svg
+                viewBox="0 0 50 50"
+              >
+                <circle
+                  cx="25"
+                  cy="25"
+                  r="20"
+                />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div
+          class="c7n-spin-container c7n-spin-blur"
+        >
+          <div
+            class="c7n-tree c7n-tree-icon-hide"
+          >
+            <div
+              role="tree"
+            >
+              <input
+                style="width:0;height:0;display:flex;overflow:hidden;opacity:0;border:0;padding:0;margin:0"
+                tabindex="0"
+                value=""
+              />
+            </div>
+            <div
+              aria-hidden="true"
+              class="c7n-tree-treenode"
+              style="position:absolute;pointer-events:none;visibility:hidden;height:0;overflow:hidden"
+            >
+              <div
+                class="c7n-tree-indent"
+              >
+                <div
+                  class="c7n-tree-indent-unit"
+                />
+              </div>
+            </div>
+            <div
+              class="c7n-tree-list"
+              style="position:relative"
+            >
+              <div
+                class="c7n-tree-list-holder"
+              >
+                <div>
+                  <div
+                    class="c7n-tree-list-holder-inner"
+                    style="display:flex;flex-direction:column"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-col-12"
+    >
+      <div
+        class="c7n-spin-nested-loading"
+      >
+        <div
+          class="c7n-spin c7n-spin-spinning"
+        >
+          <div
+            class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-default c7n-spin-dot"
+          >
+            <div
+              class="c7n-progress-inner"
+            >
+              <svg
+                viewBox="0 0 50 50"
+              >
+                <circle
+                  cx="25"
+                  cy="25"
+                  r="20"
+                />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div
+          class="c7n-spin-container c7n-spin-blur"
+        >
+          <div
+            class="c7n-tree c7n-tree-icon-hide"
+          >
+            <div
+              role="tree"
+            >
+              <input
+                style="width:0;height:0;display:flex;overflow:hidden;opacity:0;border:0;padding:0;margin:0"
+                tabindex="0"
+                value=""
+              />
+            </div>
+            <div
+              aria-hidden="true"
+              class="c7n-tree-treenode"
+              style="position:absolute;pointer-events:none;visibility:hidden;height:0;overflow:hidden"
+            >
+              <div
+                class="c7n-tree-indent"
+              >
+                <div
+                  class="c7n-tree-indent-unit"
+                />
+              </div>
+            </div>
+            <div
+              class="c7n-tree-list"
+              style="position:relative"
+            >
+              <div
+                class="c7n-tree-list-holder"
+              >
+                <div>
+                  <div
+                    class="c7n-tree-list-holder-inner"
+                    style="display:flex;flex-direction:column"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/tree/demo/checkexpand.md correctly 1`] = `
-<div
-  class="c7n-row"
->
+<DocumentFragment>
   <div
-    class="c7n-col-12"
+    class="c7n-row"
   >
     <div
-      class="c7n-spin-nested-loading"
+      class="c7n-col-12"
     >
       <div
-        class="c7n-spin-container"
+        class="c7n-spin-nested-loading"
       >
         <div
-          class="c7n-tree c7n-tree-show-line"
+          class="c7n-spin c7n-spin-spinning"
         >
           <div
-            role="tree"
+            class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-default c7n-spin-dot"
           >
-            <input
-              style="width:0;height:0;display:flex;overflow:hidden;opacity:0;border:0;padding:0;margin:0"
-              tabindex="0"
-              value=""
-            />
+            <div
+              class="c7n-progress-inner"
+            >
+              <svg
+                viewBox="0 0 50 50"
+              >
+                <circle
+                  cx="25"
+                  cy="25"
+                  r="20"
+                />
+              </svg>
+            </div>
           </div>
+        </div>
+        <div
+          class="c7n-spin-container c7n-spin-blur"
+        >
           <div
-            checkable="1"
-            class="c7n-tree-list"
+            class="c7n-tree c7n-tree-show-line"
           >
-            <div>
-              <div
-                class="c7n-tree-list-holder-inner"
-                style="display:flex;flex-direction:column"
+            <div
+              role="tree"
+            >
+              <input
+                style="width:0;height:0;display:flex;overflow:hidden;opacity:0;border:0;padding:0;margin:0"
+                tabindex="0"
+                value=""
               />
+            </div>
+            <div
+              aria-hidden="true"
+              class="c7n-tree-treenode"
+              style="position:absolute;pointer-events:none;visibility:hidden;height:0;overflow:hidden"
+            >
+              <div
+                class="c7n-tree-indent"
+              >
+                <div
+                  class="c7n-tree-indent-unit"
+                />
+              </div>
+            </div>
+            <div
+              class="c7n-tree-list"
+              style="position:relative"
+            >
+              <div
+                class="c7n-tree-list-holder"
+              >
+                <div>
+                  <div
+                    class="c7n-tree-list-holder-inner"
+                    style="display:flex;flex-direction:column"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-col-12"
+    >
+      <div
+        class="c7n-spin-nested-loading"
+      >
+        <div
+          class="c7n-spin c7n-spin-spinning"
+        >
+          <div
+            class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-default c7n-spin-dot"
+          >
+            <div
+              class="c7n-progress-inner"
+            >
+              <svg
+                viewBox="0 0 50 50"
+              >
+                <circle
+                  cx="25"
+                  cy="25"
+                  r="20"
+                />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div
+          class="c7n-spin-container c7n-spin-blur"
+        >
+          <div
+            class="c7n-tree c7n-tree-show-line"
+          >
+            <div
+              role="tree"
+            >
+              <input
+                style="width:0;height:0;display:flex;overflow:hidden;opacity:0;border:0;padding:0;margin:0"
+                tabindex="0"
+                value=""
+              />
+            </div>
+            <div
+              aria-hidden="true"
+              class="c7n-tree-treenode"
+              style="position:absolute;pointer-events:none;visibility:hidden;height:0;overflow:hidden"
+            >
+              <div
+                class="c7n-tree-indent"
+              >
+                <div
+                  class="c7n-tree-indent-unit"
+                />
+              </div>
+            </div>
+            <div
+              class="c7n-tree-list"
+              style="position:relative"
+            >
+              <div
+                class="c7n-tree-list-holder"
+              >
+                <div>
+                  <div
+                    class="c7n-tree-list-holder-inner"
+                    style="display:flex;flex-direction:column"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
   </div>
-  <div
-    class="c7n-col-12"
-  >
-    <div
-      class="c7n-spin-nested-loading"
-    >
-      <div
-        class="c7n-spin-container"
-      >
-        <div
-          class="c7n-tree c7n-tree-show-line"
-        >
-          <div
-            role="tree"
-          >
-            <input
-              style="width:0;height:0;display:flex;overflow:hidden;opacity:0;border:0;padding:0;margin:0"
-              tabindex="0"
-              value=""
-            />
-          </div>
-          <div
-            checkable="1"
-            class="c7n-tree-list"
-          >
-            <div>
-              <div
-                class="c7n-tree-list-holder-inner"
-                style="display:flex;flex-direction:column"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/tree/demo/dataset.md correctly 1`] = `
-<div
-  class="c7n-spin-nested-loading"
->
+<DocumentFragment>
   <div
-    class="c7n-spin-container"
+    class="c7n-spin-nested-loading"
   >
     <div
-      class="c7n-tree c7n-tree-icon-hide"
+      class="c7n-spin c7n-spin-spinning"
     >
       <div
-        role="tree"
+        class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-default c7n-spin-dot"
       >
-        <input
-          style="width:0;height:0;display:flex;overflow:hidden;opacity:0;border:0;padding:0;margin:0"
-          tabindex="0"
-          value=""
-        />
-      </div>
-      <div
-        checkable="1"
-        class="c7n-tree-list"
-      >
-        <div>
-          <div
-            class="c7n-tree-list-holder-inner"
-            style="display:flex;flex-direction:column"
-          />
+        <div
+          class="c7n-progress-inner"
+        >
+          <svg
+            viewBox="0 0 50 50"
+          >
+            <circle
+              cx="25"
+              cy="25"
+              r="20"
+            />
+          </svg>
         </div>
       </div>
     </div>
-  </div>
-</div>
-`;
-
-exports[`renders ./components-pro/tree/demo/selection.md correctly 1`] = `
-<div
-  class="c7n-row"
->
-  <div
-    class="c7n-col-12"
-  >
     <div
-      class="c7n-spin-nested-loading"
+      class="c7n-spin-container c7n-spin-blur"
     >
       <div
-        class="c7n-spin-container"
+        class="c7n-tree c7n-tree-icon-hide c7n-tree-show-line"
       >
         <div
-          class="c7n-tree c7n-tree-show-line"
+          role="tree"
+        >
+          <input
+            style="width:0;height:0;display:flex;overflow:hidden;opacity:0;border:0;padding:0;margin:0"
+            tabindex="0"
+            value=""
+          />
+        </div>
+        <div
+          aria-hidden="true"
+          class="c7n-tree-treenode"
+          style="position:absolute;pointer-events:none;visibility:hidden;height:0;overflow:hidden"
         >
           <div
-            role="tree"
+            class="c7n-tree-indent"
           >
-            <input
-              style="width:0;height:0;display:flex;overflow:hidden;opacity:0;border:0;padding:0;margin:0"
-              tabindex="0"
-              value=""
+            <div
+              class="c7n-tree-indent-unit"
             />
           </div>
+        </div>
+        <div
+          class="c7n-tree-list"
+          style="position:relative"
+        >
           <div
-            checkable="1"
-            class="c7n-tree-list"
+            class="c7n-tree-list-holder"
           >
             <div>
               <div
@@ -189,5 +386,457 @@ exports[`renders ./components-pro/tree/demo/selection.md correctly 1`] = `
       </div>
     </div>
   </div>
-</div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/tree/demo/draggable.md correctly 1`] = `
+<DocumentFragment>
+  <form
+    class="c7n-pro-form-wrapper c7n-pro-form c7n-pro-form-horizontal c7n-pro-form-single"
+    name="form-1"
+    novalidate=""
+  >
+    <table
+      class=""
+    >
+      <colgroup>
+        <col
+          style="width:1rem"
+        />
+        <col />
+      </colgroup>
+      <tbody>
+        <tr>
+          <td
+            class="c7n-pro-field-label c7n-pro-field-label-left"
+            rowspan="1"
+          >
+            <label>
+              <span>
+                draggable
+              </span>
+            </label>
+          </td>
+          <td
+            colspan="1"
+            rowspan="1"
+          >
+            <div
+              class="c7n-pro-field-wrapper"
+            >
+              <span
+                class="c7n-pro-select-box-wrapper c7n-pro-field c7n-pro-select-box-suffix-button c7n-pro-select-box-border c7n-pro-select-box-not-editable"
+              >
+                <div
+                  class="c7n-pro-select-box c7n-pro-select-box-vertical"
+                >
+                  <label
+                    class="c7n-pro-radio-wrapper c7n-pro-radio-checked"
+                  >
+                    <input
+                      checked=""
+                      class="c7n-pro-radio"
+                      novalidate=""
+                      type="radio"
+                      value="true"
+                    />
+                    <span
+                      class="c7n-pro-radio-inner"
+                    />
+                    <span
+                      class="c7n-pro-radio-label"
+                    >
+                      true
+                    </span>
+                  </label>
+                  <label
+                    class="c7n-pro-radio-wrapper"
+                  >
+                    <input
+                      class="c7n-pro-radio"
+                      novalidate=""
+                      type="radio"
+                      value="false"
+                    />
+                    <span
+                      class="c7n-pro-radio-inner"
+                    />
+                    <span
+                      class="c7n-pro-radio-label"
+                    >
+                      false
+                    </span>
+                  </label>
+                  <label
+                    class="c7n-pro-radio-wrapper"
+                  >
+                    <input
+                      class="c7n-pro-radio"
+                      novalidate=""
+                      type="radio"
+                      value="(node) => node.title !== '组织架构'"
+                    />
+                    <span
+                      class="c7n-pro-radio-inner"
+                    />
+                    <span
+                      class="c7n-pro-radio-label"
+                    >
+                      (node) =&gt; node.title !== '组织架构'
+                    </span>
+                  </label>
+                  <label
+                    class="c7n-pro-radio-wrapper"
+                  >
+                    <input
+                      class="c7n-pro-radio"
+                      novalidate=""
+                      type="radio"
+                      value="{nodeDraggable: true, icon: true}"
+                    />
+                    <span
+                      class="c7n-pro-radio-inner"
+                    />
+                    <span
+                      class="c7n-pro-radio-label"
+                    >
+                      {nodeDraggable: true, icon: true}
+                    </span>
+                  </label>
+                  <label
+                    class="c7n-pro-radio-wrapper"
+                  >
+                    <input
+                      class="c7n-pro-radio"
+                      novalidate=""
+                      type="radio"
+                      value="{nodeDraggable: true, icon: ReactNode}"
+                    />
+                    <span
+                      class="c7n-pro-radio-inner"
+                    />
+                    <span
+                      class="c7n-pro-radio-label"
+                    >
+                      {nodeDraggable: true, icon: ReactNode}
+                    </span>
+                  </label>
+                </div>
+              </span>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </form>
+  <div
+    class="c7n-spin-nested-loading"
+  >
+    <div
+      class="c7n-spin c7n-spin-spinning"
+    >
+      <div
+        class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-default c7n-spin-dot"
+      >
+        <div
+          class="c7n-progress-inner"
+        >
+          <svg
+            viewBox="0 0 50 50"
+          >
+            <circle
+              cx="25"
+              cy="25"
+              r="20"
+            />
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-spin-container c7n-spin-blur"
+    >
+      <div
+        class="c7n-tree c7n-tree-icon-hide c7n-tree-show-line"
+      >
+        <div
+          role="tree"
+        >
+          <input
+            style="width:0;height:0;display:flex;overflow:hidden;opacity:0;border:0;padding:0;margin:0"
+            tabindex="0"
+            value=""
+          />
+        </div>
+        <div
+          aria-hidden="true"
+          class="c7n-tree-treenode"
+          style="position:absolute;pointer-events:none;visibility:hidden;height:0;overflow:hidden"
+        >
+          <div
+            class="c7n-tree-indent"
+          >
+            <div
+              class="c7n-tree-indent-unit"
+            />
+          </div>
+        </div>
+        <div
+          class="c7n-tree-list"
+          style="position:relative"
+        >
+          <div
+            class="c7n-tree-list-holder"
+          >
+            <div>
+              <div
+                class="c7n-tree-list-holder-inner"
+                style="display:flex;flex-direction:column"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/tree/demo/line.md correctly 1`] = `
+<DocumentFragment>
+  <div>
+    <div
+      style="margin-bottom:16px"
+    >
+      showLine: 
+      <label
+        class="c7n-pro-switch-wrapper c7n-pro-switch-checked"
+      >
+        <input
+          checked=""
+          class="c7n-pro-switch"
+          type="checkbox"
+          value="true"
+        />
+        <span
+          class="c7n-pro-switch-label"
+        />
+      </label>
+      <br />
+      <br />
+      showIcon: 
+      <label
+        class="c7n-pro-switch-wrapper"
+      >
+        <input
+          class="c7n-pro-switch"
+          type="checkbox"
+          value="true"
+        />
+        <span
+          class="c7n-pro-switch-label"
+        />
+      </label>
+      <br />
+      <br />
+      showLeafIcon: 
+      <label
+        class="c7n-pro-switch-wrapper c7n-pro-switch-checked"
+      >
+        <input
+          checked=""
+          class="c7n-pro-switch"
+          type="checkbox"
+          value="true"
+        />
+        <span
+          class="c7n-pro-switch-label"
+        />
+      </label>
+    </div>
+    <div
+      class="c7n-spin-nested-loading"
+    >
+      <div
+        class="c7n-spin c7n-spin-spinning"
+      >
+        <div
+          class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-default c7n-spin-dot"
+        >
+          <div
+            class="c7n-progress-inner"
+          >
+            <svg
+              viewBox="0 0 50 50"
+            >
+              <circle
+                cx="25"
+                cy="25"
+                r="20"
+              />
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div
+        class="c7n-spin-container c7n-spin-blur"
+      >
+        <div
+          class="c7n-tree c7n-tree-icon-hide c7n-tree-show-line"
+        >
+          <div
+            role="tree"
+          >
+            <input
+              style="width:0;height:0;display:flex;overflow:hidden;opacity:0;border:0;padding:0;margin:0"
+              tabindex="0"
+              value=""
+            />
+          </div>
+          <div
+            aria-hidden="true"
+            class="c7n-tree-treenode"
+            style="position:absolute;pointer-events:none;visibility:hidden;height:0;overflow:hidden"
+          >
+            <div
+              class="c7n-tree-indent"
+            >
+              <div
+                class="c7n-tree-indent-unit"
+              />
+            </div>
+          </div>
+          <div
+            class="c7n-tree-list"
+            style="position:relative"
+          >
+            <div
+              class="c7n-tree-list-holder"
+            >
+              <div>
+                <div
+                  class="c7n-tree-list-holder-inner"
+                  style="display:flex;flex-direction:column"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/tree/demo/selection.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="c7n-row"
+  >
+    <div
+      class="c7n-col-12"
+    >
+      <div
+        class="c7n-spin-nested-loading"
+      >
+        <div
+          class="c7n-spin c7n-spin-spinning"
+        >
+          <div
+            class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-default c7n-spin-dot"
+          >
+            <div
+              class="c7n-progress-inner"
+            >
+              <svg
+                viewBox="0 0 50 50"
+              >
+                <circle
+                  cx="25"
+                  cy="25"
+                  r="20"
+                />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div
+          class="c7n-spin-container c7n-spin-blur"
+        >
+          <div
+            class="c7n-tree c7n-tree-show-line"
+          >
+            <div
+              role="tree"
+            >
+              <input
+                style="width:0;height:0;display:flex;overflow:hidden;opacity:0;border:0;padding:0;margin:0"
+                tabindex="0"
+                value=""
+              />
+            </div>
+            <div
+              aria-hidden="true"
+              class="c7n-tree-treenode"
+              style="position:absolute;pointer-events:none;visibility:hidden;height:0;overflow:hidden"
+            >
+              <div
+                class="c7n-tree-indent"
+              >
+                <div
+                  class="c7n-tree-indent-unit"
+                />
+              </div>
+            </div>
+            <div
+              class="c7n-tree-list"
+              style="position:relative"
+            >
+              <div
+                class="c7n-tree-list-holder"
+              >
+                <div>
+                  <div
+                    class="c7n-tree-list-holder-inner"
+                    style="display:flex;flex-direction:column"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-col-12"
+    >
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
+        type="button"
+      >
+        <span>
+          <span>
+            selected
+          </span>
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
+        type="button"
+      >
+        <span>
+          <span>
+            unSelected
+          </span>
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+    </div>
+  </div>
+</DocumentFragment>
 `;

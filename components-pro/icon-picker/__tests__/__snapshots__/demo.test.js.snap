@@ -1,9 +1,9 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components-pro/icon-picker/demo/basic.md correctly 1`] = `
-Array [
+<DocumentFragment>
   <span
-    class="c7n-pro-icon-picker-wrapper c7n-pro-icon-picker-empty c7n-pro-icon-picker-suffix-button"
+    class="c7n-pro-icon-picker-wrapper c7n-pro-icon-picker-empty c7n-pro-icon-picker-suffix-button c7n-pro-icon-picker-border"
   >
     <label>
       <input
@@ -13,29 +13,28 @@ Array [
         value=""
       />
       <div
+        class="c7n-pro-icon-picker-suffix c7n-pro-icon-picker-allow-clear"
+      >
+        <i
+          class="icon icon-developer_board c7n-pro-icon-picker-trigger"
+        />
+      </div>
+      <div
         class="c7n-pro-icon-picker-inner-button c7n-pro-icon-picker-clear-button"
       >
         <i
           class="icon icon-close"
         />
       </div>
-      <div
-        class="c7n-pro-icon-picker-suffix"
-      >
-        <i
-          class="icon icon-developer_board c7n-pro-icon-picker-trigger"
-        />
-      </div>
     </label>
-  </span>,
-  <span />,
-]
+  </span>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/icon-picker/demo/controlled.md correctly 1`] = `
-Array [
+<DocumentFragment>
   <span
-    class="c7n-pro-icon-picker-wrapper c7n-pro-icon-picker-suffix-button c7n-pro-icon-picker-prefix-button"
+    class="c7n-pro-icon-picker-wrapper c7n-pro-icon-picker-suffix-button c7n-pro-icon-picker-border c7n-pro-icon-picker-prefix-button"
   >
     <label>
       <div
@@ -52,29 +51,28 @@ Array [
         value="add"
       />
       <div
+        class="c7n-pro-icon-picker-suffix c7n-pro-icon-picker-allow-clear"
+      >
+        <i
+          class="icon icon-developer_board c7n-pro-icon-picker-trigger"
+        />
+      </div>
+      <div
         class="c7n-pro-icon-picker-inner-button c7n-pro-icon-picker-clear-button"
       >
         <i
           class="icon icon-close"
         />
       </div>
-      <div
-        class="c7n-pro-icon-picker-suffix"
-      >
-        <i
-          class="icon icon-developer_board c7n-pro-icon-picker-trigger"
-        />
-      </div>
     </label>
-  </span>,
-  <span />,
-]
+  </span>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/icon-picker/demo/dataset.md correctly 1`] = `
-Array [
+<DocumentFragment>
   <span
-    class="c7n-pro-icon-picker-wrapper c7n-pro-icon-picker-required c7n-pro-icon-picker-suffix-button c7n-pro-icon-picker-prefix-button"
+    class="c7n-pro-icon-picker-wrapper c7n-pro-icon-picker-required c7n-pro-icon-picker-required-colors c7n-pro-icon-picker-suffix-button c7n-pro-icon-picker-border c7n-pro-icon-picker-prefix-button"
   >
     <label>
       <div
@@ -92,21 +90,20 @@ Array [
         value="cancel"
       />
       <div
+        class="c7n-pro-icon-picker-suffix c7n-pro-icon-picker-allow-clear"
+      >
+        <i
+          class="icon icon-developer_board c7n-pro-icon-picker-trigger"
+        />
+      </div>
+      <div
         class="c7n-pro-icon-picker-inner-button c7n-pro-icon-picker-clear-button"
       >
         <i
           class="icon icon-close"
         />
       </div>
-      <div
-        class="c7n-pro-icon-picker-suffix"
-      >
-        <i
-          class="icon icon-developer_board c7n-pro-icon-picker-trigger"
-        />
-      </div>
     </label>
-  </span>,
-  <span />,
-]
+  </span>
+</DocumentFragment>
 `;

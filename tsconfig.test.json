@@ -1,6 +1,15 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "allowSyntheticDefaultImports": true
-  }
+    "noEmit": true
+  },
+  "include": [
+    "components/**/__tests__/**/*",
+    "components-pro/**/__tests__/**/*",
+    "components-dataset/**/__tests__/**/*",
+    "components-shared/**/__tests__/**/*",
+    "tests/**/*",
+    "typings/**/*.d.ts"
+  ],
+  "exclude": []
 }

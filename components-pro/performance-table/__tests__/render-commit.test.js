@@ -1,6 +1,5 @@
-import React from 'react';
-import { mount } from 'enzyme';
-import { act } from 'react-dom/test-utils';
+import React, { createRef, useContext } from 'react';
+import { act, render, renderHook } from '../../../tests/helpers/test-utils';
 import { observable, runInAction } from 'mobx';
 import Cell from '../Cell';
 import TableContext from '../TableContext';
@@ -19,24 +18,26 @@ describe('PerformanceTable render commits', () => {
     cell.render();
     expect(store.rowZIndex.slice()).toEqual([]);
     onCell.mockClear();
-    const wrapper = mount(<TableContext.Provider value={context}><Cell {...props} /></TableContext.Provider>);
+    const view = patch => <TableContext.Provider value={context}><Cell {...props} {...patch} /></TableContext.Provider>;
+    const { container, rerender, unmount } = render(view());
     try {
       expect(onCell).toHaveBeenCalledTimes(1);
       expect(store.rowZIndex.slice()).toEqual([2]);
-      expect(wrapper.html()).toBe('');
-      wrapper.setProps({ children: <Cell {...props} rowIndex={3} /> });
+      expect(container).toBeEmptyDOMElement();
+      rerender(view({ rowIndex: 3 }));
       expect(store.rowZIndex.slice()).toEqual([2, 3]);
-      wrapper.setProps({ children: <Cell {...props} /> });
+      rerender(view());
       expect(store.rowZIndex.slice()).toEqual([2, 3]);
-      wrapper.setProps({ children: <Cell {...props} rowIndex={4} fixed={false} /> });
+      rerender(view({ rowIndex: 4, fixed: false }));
       expect(store.rowZIndex.slice()).toEqual([2, 3]);
     } finally {
-      wrapper.unmount();
+      unmount();
     }
   });
 
   it('does not synchronize props or height in an uncommitted render', () => {
-    const instance = new PerformanceTable({ ...PerformanceTable.defaultProps, data: [], queryBar: false, height: 300 }, ConfigContext._currentValue);
+    const { result } = renderHook(() => useContext(ConfigContext));
+    const instance = new PerformanceTable({ ...PerformanceTable.defaultProps, data: [], queryBar: false, height: 300 }, result.current);
     const context = instance.tableStore.context;
     runInAction(() => { instance.tableStore.totalHeight = 123; });
     instance.context = { ...context };
@@ -46,7 +47,7 @@ describe('PerformanceTable render commits', () => {
   });
 
   it.each([false, true])('T03 keeps customizable uncommitted height renders pure with autoHeight %s', autoHeight => {
-    const context = ConfigContext._currentValue;
+    const { result: { current: context } } = renderHook(() => useContext(ConfigContext));
     const load = jest.fn(() => new Promise(() => {}));
     const value = { ...context, getConfig: key => key === 'tableCustomizedLoad' ? load : context.getConfig(key) };
     const instance = new PerformanceTable({ ...PerformanceTable.defaultProps, data: [], queryBar: false, height: 300, minHeight: 0, customizedCode: 'pure', customizable: true, autoHeight }, value);
@@ -75,24 +76,28 @@ describe('PerformanceTable render commits', () => {
   });
 
   it('T03 commits customized, temporary, flex and auto heights without render transition warnings', async () => {
-    const context = ConfigContext._currentValue;
+    const { result: { current: context } } = renderHook(() => useContext(ConfigContext));
     const load = jest.fn(() => Promise.resolve({ columns: {}, heightType: TableHeightType.fixed, height: 460 }));
     const value = { ...context, getConfig: key => key === 'tableCustomizedLoad' ? load : context.getConfig(key) };
     const errors = jest.spyOn(console, 'error');
-    const table = <PerformanceTable data={[]} queryBar={false} height={300} minHeight={0} customizedCode="height" customizable />;
-    let wrapper;
+    const ref = createRef();
+    const data = [];
+    const table = <PerformanceTable ref={ref} data={data} queryBar={false} height={300} minHeight={0} customizedCode="height" customizable />;
+    const view = patch => <ConfigContext.Provider value={value}>{React.cloneElement(table, patch)}</ConfigContext.Provider>;
+    let unmount;
     try {
-      wrapper = mount(<ConfigContext.Provider value={value}>{table}</ConfigContext.Provider>);
-      const instance = wrapper.find(PerformanceTable).instance();
+      const rendered = render(view());
+      const { rerender } = rendered;
+      ({ unmount } = rendered);
+      const instance = ref.current;
       const check = height => {
-        wrapper.update();
         expect(instance.tableRef.current.style.height).toBe(`${height}px`);
         expect(instance.tableStore.totalHeight).toBe(height);
       };
       check(300);
       await act(async () => { await Promise.resolve(); await Promise.resolve(); });
       check(460);
-      wrapper.setProps({ children: React.cloneElement(table, { height: 520 }) });
+      rerender(view({ height: 520 }));
       check(460);
       act(() => {
         runInAction(() => {
@@ -110,45 +115,47 @@ describe('PerformanceTable render commits', () => {
         instance.forceUpdate();
       });
       check(document.documentElement.clientHeight + 250);
-      wrapper.setProps({ children: React.cloneElement(table, { autoHeight: true }) });
+      rerender(view({ autoHeight: true, height: 520 }));
       check(instance.getTableHeaderHeight() + 10);
-      wrapper.setProps({ children: React.cloneElement(table, { customizable: false, height: 520 }) });
+      rerender(view({ customizable: false, height: 520 }));
       check(520);
       const committed = instance.tableStore.totalHeight;
-      wrapper.unmount();
-      wrapper = undefined;
+      unmount();
+      unmount = undefined;
       expect(instance.tableStore.totalHeight).toBe(committed);
       expect(errors.mock.calls.filter(args => args.some(value => /Cannot update during|state transition|unmounted component/.test(String(value))))).toEqual([]);
     } finally {
-      if (wrapper) wrapper.unmount();
+      if (unmount) unmount();
       errors.mockRestore();
     }
   });
 
   it('commits rendered height on mount, prop, state and context-only updates', () => {
-    const context = ConfigContext._currentValue;
-    const table = <PerformanceTable data={[]} queryBar={false} height={300} minHeight={0} />;
-    const wrapper = mount(<ConfigContext.Provider value={context}>{table}</ConfigContext.Provider>);
-    const instance = wrapper.find(PerformanceTable).instance();
+    const { result: { current: context } } = renderHook(() => useContext(ConfigContext));
+    const ref = createRef();
+    const data = [];
+    const table = <PerformanceTable ref={ref} data={data} queryBar={false} height={300} minHeight={0} />;
+    const view = (patch, value = context) => <ConfigContext.Provider value={value}>{React.cloneElement(table, patch)}</ConfigContext.Provider>;
+    const { rerender, unmount } = render(view());
+    const instance = ref.current;
     const checkHeight = () => expect(instance.tableStore.totalHeight).toBe(parseFloat(instance.tableRef.current.style.height));
     try {
       checkHeight();
-      wrapper.setProps({ children: React.cloneElement(table, { height: 420 }) });
+      rerender(view({ height: 420 }));
       checkHeight();
       expect(instance.tableStore.totalHeight).toBe(420);
       const nextContext = { ...context, getConfig: key => key === 'performanceTableAutoHeight' ? true : context.getConfig(key) };
-      wrapper.setProps({ value: nextContext });
+      rerender(view({ height: 420 }, nextContext));
       expect(instance.tableStore.context).toBe(nextContext);
       checkHeight();
       expect(instance.tableStore.totalHeight).not.toBe(420);
-      instance.setState({ contentHeight: 150 });
-      wrapper.update();
+      act(() => instance.setState({ contentHeight: 150 }));
       checkHeight();
-      wrapper.setProps({ value: context });
+      rerender(view({ height: 420 }));
       checkHeight();
       expect(instance.tableStore.totalHeight).toBe(420);
     } finally {
-      wrapper.unmount();
+      unmount();
     }
   });
 });

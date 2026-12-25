@@ -2,7 +2,7 @@ version: 2
 jobs:
   dev_build:
     docker:
-      - image: cimg/node:18.20
+      - image: cimg/node:20.19.6
 
     working_directory: ~/repo
 
@@ -10,21 +10,25 @@ jobs:
       - checkout
       - restore_cache:
           keys:
-          - v2-node18-dependencies-{{ checksum "package.json" }}-{{ checksum "package-lock.json" }}
-          - v2-node18-dependencies-
-      - run: npm install
+          - v3-node20-npm-{{ checksum "package-lock.json" }}
+          - v3-node20-npm-
+      - run: npm ci --strict-peer-deps
       - save_cache:
           paths:
-            - node_modules
-          key: v2-node18-dependencies-{{ checksum "package.json" }}-{{ checksum "package-lock.json" }}
+            - ~/.npm
+          key: v3-node20-npm-{{ checksum "package-lock.json" }}
       - run: npm run test:mobx-source
       - store_artifacts:
-          path: output/mobx-source-gate
+          path: .jest-cache/mobx-source-gate
       - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test:report -- --maxWorkers=2
+      - store_artifacts:
+          path: .jest-cache/test-report
 
   release_publish:
     docker:
-      - image: cimg/node:18.20
+      - image: cimg/node:20.19.6
 
     working_directory: ~/repo
 
@@ -32,12 +36,12 @@ jobs:
       - checkout
       - restore_cache:
           keys:
-          - v2-node18-dependencies-{{ checksum "package.json" }}-{{ checksum "package-lock.json" }}
-          - v2-node18-dependencies-
-      - run: npm install
+          - v3-node20-npm-{{ checksum "package-lock.json" }}
+          - v3-node20-npm-
+      - run: npm ci --strict-peer-deps
       - run: npm run test:mobx-source
       - store_artifacts:
-          path: output/mobx-source-gate
+          path: .jest-cache/mobx-source-gate
       - run: echo "//registry.npmjs.org/:_authToken=$NPM_TOKEN" >> ~/.npmrc
       - run: npm run pub
 

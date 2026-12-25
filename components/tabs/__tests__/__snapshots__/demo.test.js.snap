@@ -1,682 +1,393 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components/tabs/demo/basic.md correctly 1`] = `
-<div
-  class="c7n-tabs c7n-tabs-top c7n-tabs-line"
->
+<DocumentFragment>
   <div
-    class="c7n-tabs-bar"
-    role="tablist"
-    tabindex="0"
-  >
-    <div
-      class="c7n-tabs-nav-container"
-    >
-      <span
-        class="c7n-tabs-tab-prev c7n-tabs-tab-btn-disabled"
-        unselectable="unselectable"
-      >
-        <span
-          class="c7n-tabs-tab-prev-icon"
-        />
-      </span>
-      <span
-        class="c7n-tabs-tab-next c7n-tabs-tab-btn-disabled"
-        unselectable="unselectable"
-      >
-        <span
-          class="c7n-tabs-tab-next-icon"
-        />
-      </span>
-      <div
-        class="c7n-tabs-nav-wrap"
-      >
-        <div
-          class="c7n-tabs-nav-scroll"
-        >
-          <div
-            class="c7n-tabs-nav c7n-tabs-nav-animated"
-          >
-            <div
-              class="c7n-tabs-ink-bar c7n-tabs-ink-bar-animated"
-            />
-            <div
-              aria-disabled="false"
-              aria-selected="true"
-              class="c7n-tabs-tab-active c7n-tabs-tab"
-              role="tab"
-            >
-              Tab 1
-              <div
-                class="c7n-ripple-wrapper"
-              />
-            </div>
-            <div
-              aria-disabled="false"
-              aria-selected="false"
-              class=" c7n-tabs-tab"
-              role="tab"
-            >
-              Tab 2
-              <div
-                class="c7n-ripple-wrapper"
-              />
-            </div>
-            <div
-              aria-disabled="false"
-              aria-selected="false"
-              class=" c7n-tabs-tab"
-              role="tab"
-            >
-              Tab 3
-              <div
-                class="c7n-ripple-wrapper"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-tabs-content c7n-tabs-content-animated"
-    style="margin-left:0%"
-  >
-    <div
-      aria-hidden="false"
-      class="c7n-tabs-tabpane c7n-tabs-tabpane-active"
-      role="tabpanel"
-    >
-      Content of Tab Pane 1
-    </div>
-    <div
-      aria-hidden="true"
-      class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
-      role="tabpanel"
-    />
-    <div
-      aria-hidden="true"
-      class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
-      role="tabpanel"
-    />
-  </div>
-</div>
-`;
-
-exports[`renders ./components/tabs/demo/card.md correctly 1`] = `
-<div
-  class="c7n-tabs c7n-tabs-top c7n-tabs-card c7n-tabs-card c7n-tabs-no-animation"
->
-  <div
-    class="c7n-tabs-bar"
-    role="tablist"
-    tabindex="0"
-  >
-    <div
-      class="c7n-tabs-nav-container"
-    >
-      <span
-        class="c7n-tabs-tab-prev c7n-tabs-tab-btn-disabled"
-        unselectable="unselectable"
-      >
-        <span
-          class="c7n-tabs-tab-prev-icon"
-        />
-      </span>
-      <span
-        class="c7n-tabs-tab-next c7n-tabs-tab-btn-disabled"
-        unselectable="unselectable"
-      >
-        <span
-          class="c7n-tabs-tab-next-icon"
-        />
-      </span>
-      <div
-        class="c7n-tabs-nav-wrap"
-      >
-        <div
-          class="c7n-tabs-nav-scroll"
-        >
-          <div
-            class="c7n-tabs-nav c7n-tabs-nav-animated"
-          >
-            <div
-              class="c7n-tabs-ink-bar c7n-tabs-ink-bar-animated"
-            />
-            <div
-              aria-disabled="false"
-              aria-selected="true"
-              class="c7n-tabs-tab-active c7n-tabs-tab"
-              role="tab"
-            >
-              Tab 1
-              <div
-                class="c7n-ripple-wrapper"
-              />
-            </div>
-            <div
-              aria-disabled="false"
-              aria-selected="false"
-              class=" c7n-tabs-tab"
-              role="tab"
-            >
-              Tab 2
-              <div
-                class="c7n-ripple-wrapper"
-              />
-            </div>
-            <div
-              aria-disabled="false"
-              aria-selected="false"
-              class=" c7n-tabs-tab"
-              role="tab"
-            >
-              Tab 3
-              <div
-                class="c7n-ripple-wrapper"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-tabs-content c7n-tabs-content-no-animated"
-  >
-    <div
-      aria-hidden="false"
-      class="c7n-tabs-tabpane c7n-tabs-tabpane-active"
-      role="tabpanel"
-    >
-      Content of Tab Pane 1
-    </div>
-    <div
-      aria-hidden="true"
-      class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
-      role="tabpanel"
-    />
-    <div
-      aria-hidden="true"
-      class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
-      role="tabpanel"
-    />
-  </div>
-</div>
-`;
-
-exports[`renders ./components/tabs/demo/card-top.md correctly 1`] = `
-<div
-  class="card-container"
->
-  <div
-    class="c7n-tabs c7n-tabs-top c7n-tabs-card c7n-tabs-card c7n-tabs-no-animation"
+    class="c7n-tabs c7n-tabs-top c7n-tabs-line c7n-tabs-horizontal"
+    tabindex="-1"
   >
     <div
       class="c7n-tabs-bar"
       role="tablist"
-      tabindex="0"
     >
       <div
-        class="c7n-tabs-nav-container"
+        class="c7n-tabs-bar-inner"
       >
-        <span
-          class="c7n-tabs-tab-prev c7n-tabs-tab-btn-disabled"
-          unselectable="unselectable"
-        >
-          <span
-            class="c7n-tabs-tab-prev-icon"
-          />
-        </span>
-        <span
-          class="c7n-tabs-tab-next c7n-tabs-tab-btn-disabled"
-          unselectable="unselectable"
-        >
-          <span
-            class="c7n-tabs-tab-next-icon"
-          />
-        </span>
         <div
-          class="c7n-tabs-nav-wrap"
+          class="c7n-tabs-nav-container"
         >
+          <span
+            class="c7n-tabs-tab-prev c7n-tabs-tab-btn-disabled"
+            unselectable="on"
+          >
+            <span
+              class="c7n-tabs-tab-prev-icon"
+            />
+          </span>
+          <span
+            class="c7n-tabs-tab-next c7n-tabs-tab-btn-disabled"
+            unselectable="on"
+          >
+            <span
+              class="c7n-tabs-tab-next-icon"
+            />
+          </span>
           <div
-            class="c7n-tabs-nav-scroll"
+            class="c7n-tabs-nav-wrap"
           >
             <div
-              class="c7n-tabs-nav c7n-tabs-nav-animated"
+              class="c7n-tabs-nav-scroll"
             >
               <div
-                class="c7n-tabs-ink-bar c7n-tabs-ink-bar-animated"
-              />
-              <div
-                aria-disabled="false"
-                aria-selected="true"
-                class="c7n-tabs-tab-active c7n-tabs-tab"
-                role="tab"
+                class="c7n-tabs-nav c7n-tabs-nav-animated"
               >
-                Tab Title 1
                 <div
-                  class="c7n-ripple-wrapper"
+                  class="c7n-tabs-ink-bar c7n-tabs-ink-bar-animated"
+                  style="width:20px"
                 />
-              </div>
-              <div
-                aria-disabled="false"
-                aria-selected="false"
-                class=" c7n-tabs-tab"
-                role="tab"
-              >
-                Tab Title 2
                 <div
-                  class="c7n-ripple-wrapper"
-                />
-              </div>
-              <div
-                aria-disabled="false"
-                aria-selected="false"
-                class=" c7n-tabs-tab"
-                role="tab"
-              >
-                Tab Title 3
-                <div
-                  class="c7n-ripple-wrapper"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div
-      class="c7n-tabs-content c7n-tabs-content-no-animated"
-    >
-      <div
-        aria-hidden="false"
-        class="c7n-tabs-tabpane c7n-tabs-tabpane-active"
-        role="tabpanel"
-      >
-        <p>
-          Content of Tab Pane 1
-        </p>
-        <p>
-          Content of Tab Pane 1
-        </p>
-        <p>
-          Content of Tab Pane 1
-        </p>
-      </div>
-      <div
-        aria-hidden="true"
-        class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
-        role="tabpanel"
-      />
-      <div
-        aria-hidden="true"
-        class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
-        role="tabpanel"
-      />
-    </div>
-  </div>
-</div>
-`;
-
-exports[`renders ./components/tabs/demo/custom-add-trigger.md correctly 1`] = `
-<div>
-  <div
-    style="margin-bottom:16px"
-  >
-    <button
-      class="c7n-btn c7n-btn-flat"
-      type="button"
-    >
-      <span>
-        ADD
-      </span>
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-  </div>
-  <div
-    class="c7n-tabs c7n-tabs-top c7n-tabs-editable-card c7n-tabs-card c7n-tabs-no-animation"
-  >
-    <div
-      class="c7n-tabs-bar"
-      role="tablist"
-      tabindex="0"
-    >
-      <div
-        class="c7n-tabs-nav-container"
-      >
-        <span
-          class="c7n-tabs-tab-prev c7n-tabs-tab-btn-disabled"
-          unselectable="unselectable"
-        >
-          <span
-            class="c7n-tabs-tab-prev-icon"
-          />
-        </span>
-        <span
-          class="c7n-tabs-tab-next c7n-tabs-tab-btn-disabled"
-          unselectable="unselectable"
-        >
-          <span
-            class="c7n-tabs-tab-next-icon"
-          />
-        </span>
-        <div
-          class="c7n-tabs-nav-wrap"
-        >
-          <div
-            class="c7n-tabs-nav-scroll"
-          >
-            <div
-              class="c7n-tabs-nav c7n-tabs-nav-animated"
-            >
-              <div
-                class="c7n-tabs-ink-bar c7n-tabs-ink-bar-animated"
-              />
-              <div
-                aria-disabled="false"
-                aria-selected="true"
-                class="c7n-tabs-tab-active c7n-tabs-tab"
-                role="tab"
-              >
-                <div>
+                  aria-disabled="false"
+                  aria-selected="true"
+                  class="c7n-tabs-tab c7n-tabs-tab-active"
+                  data-node-key="1"
+                  role="tab"
+                >
                   Tab 1
-                  <i
-                    class="icon icon-close"
+                  <div
+                    class="c7n-ripple-wrapper"
                   />
                 </div>
                 <div
-                  class="c7n-ripple-wrapper"
-                />
-              </div>
-              <div
-                aria-disabled="false"
-                aria-selected="false"
-                class=" c7n-tabs-tab"
-                role="tab"
-              >
-                <div>
+                  aria-disabled="false"
+                  aria-selected="false"
+                  class="c7n-tabs-tab"
+                  data-node-key="2"
+                  role="tab"
+                >
                   Tab 2
-                  <i
-                    class="icon icon-close"
+                  <div
+                    class="c7n-ripple-wrapper"
                   />
                 </div>
                 <div
-                  class="c7n-ripple-wrapper"
-                />
+                  aria-disabled="false"
+                  aria-selected="false"
+                  class="c7n-tabs-tab"
+                  data-node-key="3"
+                  role="tab"
+                >
+                  Tab 3
+                  <div
+                    class="c7n-ripple-wrapper"
+                  />
+                </div>
               </div>
             </div>
           </div>
         </div>
+        <div
+          class="c7n-tabs-extra-content"
+        />
       </div>
     </div>
     <div
-      class="c7n-tabs-content c7n-tabs-content-no-animated"
+      class="c7n-tabs-content c7n-tabs-content-animated"
+      style="display:none"
     >
       <div
         aria-hidden="false"
         class="c7n-tabs-tabpane c7n-tabs-tabpane-active"
+        data-node-key="1"
         role="tabpanel"
+        tabindex="-1"
       >
         Content of Tab Pane 1
       </div>
       <div
         aria-hidden="true"
         class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+        data-node-key="2"
         role="tabpanel"
+        tabindex="-1"
+      />
+      <div
+        aria-hidden="true"
+        class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+        data-node-key="3"
+        role="tabpanel"
+        tabindex="-1"
       />
     </div>
   </div>
-</div>
+</DocumentFragment>
 `;
 
-exports[`renders ./components/tabs/demo/disabled.md correctly 1`] = `
-<div
-  class="c7n-tabs c7n-tabs-top c7n-tabs-line"
->
+exports[`renders ./components/tabs/demo/card.md correctly 1`] = `
+<DocumentFragment>
   <div
-    class="c7n-tabs-bar"
-    role="tablist"
-    tabindex="0"
+    class="c7n-tabs c7n-tabs-top c7n-tabs-card c7n-tabs-horizontal c7n-tabs-card c7n-tabs-no-animation"
+    tabindex="-1"
   >
     <div
-      class="c7n-tabs-nav-container"
+      class="c7n-tabs-bar"
+      role="tablist"
+      tabindex="0"
     >
-      <span
-        class="c7n-tabs-tab-prev c7n-tabs-tab-btn-disabled"
-        unselectable="unselectable"
-      >
-        <span
-          class="c7n-tabs-tab-prev-icon"
-        />
-      </span>
-      <span
-        class="c7n-tabs-tab-next c7n-tabs-tab-btn-disabled"
-        unselectable="unselectable"
-      >
-        <span
-          class="c7n-tabs-tab-next-icon"
-        />
-      </span>
       <div
-        class="c7n-tabs-nav-wrap"
+        class="c7n-tabs-bar-inner"
       >
         <div
-          class="c7n-tabs-nav-scroll"
+          class="c7n-tabs-nav-container"
         >
+          <span
+            class="c7n-tabs-tab-prev c7n-tabs-tab-btn-disabled"
+            unselectable="on"
+          >
+            <span
+              class="c7n-tabs-tab-prev-icon"
+            />
+          </span>
+          <span
+            class="c7n-tabs-tab-next c7n-tabs-tab-btn-disabled"
+            unselectable="on"
+          >
+            <span
+              class="c7n-tabs-tab-next-icon"
+            />
+          </span>
           <div
-            class="c7n-tabs-nav c7n-tabs-nav-animated"
+            class="c7n-tabs-nav-wrap"
           >
             <div
-              class="c7n-tabs-ink-bar c7n-tabs-ink-bar-animated"
-            />
-            <div
-              aria-disabled="false"
-              aria-selected="true"
-              class="c7n-tabs-tab-active c7n-tabs-tab"
-              role="tab"
-            >
-              Tab 1
-              <div
-                class="c7n-ripple-wrapper"
-              />
-            </div>
-            <div
-              aria-disabled="true"
-              aria-selected="false"
-              class=" c7n-tabs-tab c7n-tabs-tab-disabled"
-              role="tab"
-            >
-              Tab 2
-            </div>
-            <div
-              aria-disabled="false"
-              aria-selected="false"
-              class=" c7n-tabs-tab"
-              role="tab"
-            >
-              Tab 3
-              <div
-                class="c7n-ripple-wrapper"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-tabs-content c7n-tabs-content-animated"
-    style="margin-left:0%"
-  >
-    <div
-      aria-hidden="false"
-      class="c7n-tabs-tabpane c7n-tabs-tabpane-active"
-      role="tabpanel"
-    >
-      Tab 1
-    </div>
-    <div
-      aria-hidden="true"
-      class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
-      role="tabpanel"
-    />
-    <div
-      aria-hidden="true"
-      class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
-      role="tabpanel"
-    />
-  </div>
-</div>
-`;
-
-exports[`renders ./components/tabs/demo/editable-card.md correctly 1`] = `
-<div
-  class="c7n-tabs c7n-tabs-top c7n-tabs-editable-card c7n-tabs-card c7n-tabs-no-animation"
->
-  <div
-    class="c7n-tabs-bar"
-    role="tablist"
-    tabindex="0"
-  >
-    <div
-      class="c7n-tabs-extra-content"
-      style="float:right"
-    >
-      <span>
-        <i
-          class="icon icon-plus c7n-tabs-new-tab"
-        />
-      </span>
-    </div>
-    <div
-      class="c7n-tabs-nav-container"
-    >
-      <span
-        class="c7n-tabs-tab-prev c7n-tabs-tab-btn-disabled"
-        unselectable="unselectable"
-      >
-        <span
-          class="c7n-tabs-tab-prev-icon"
-        />
-      </span>
-      <span
-        class="c7n-tabs-tab-next c7n-tabs-tab-btn-disabled"
-        unselectable="unselectable"
-      >
-        <span
-          class="c7n-tabs-tab-next-icon"
-        />
-      </span>
-      <div
-        class="c7n-tabs-nav-wrap"
-      >
-        <div
-          class="c7n-tabs-nav-scroll"
-        >
-          <div
-            class="c7n-tabs-nav c7n-tabs-nav-animated"
-          >
-            <div
-              class="c7n-tabs-ink-bar c7n-tabs-ink-bar-animated"
-            />
-            <div
-              aria-disabled="false"
-              aria-selected="true"
-              class="c7n-tabs-tab-active c7n-tabs-tab"
-              role="tab"
-            >
-              <div>
-                Tab 1
-                <i
-                  class="icon icon-close"
-                />
-              </div>
-              <div
-                class="c7n-ripple-wrapper"
-              />
-            </div>
-            <div
-              aria-disabled="false"
-              aria-selected="false"
-              class=" c7n-tabs-tab"
-              role="tab"
-            >
-              <div>
-                Tab 2
-                <i
-                  class="icon icon-close"
-                />
-              </div>
-              <div
-                class="c7n-ripple-wrapper"
-              />
-            </div>
-            <div
-              aria-disabled="false"
-              aria-selected="false"
-              class=" c7n-tabs-tab"
-              role="tab"
+              class="c7n-tabs-nav-scroll"
             >
               <div
-                class="c7n-tabs-tab-unclosable"
+                class="c7n-tabs-nav c7n-tabs-nav-animated"
               >
-                Tab 3
+                <div
+                  class="c7n-tabs-ink-bar c7n-tabs-ink-bar-animated"
+                />
+                <div
+                  aria-disabled="false"
+                  aria-selected="true"
+                  class="c7n-tabs-tab c7n-tabs-tab-active"
+                  data-node-key="1"
+                  role="tab"
+                >
+                  Tab 1
+                  <div
+                    class="c7n-ripple-wrapper"
+                  />
+                </div>
+                <div
+                  aria-disabled="false"
+                  aria-selected="false"
+                  class="c7n-tabs-tab"
+                  data-node-key="2"
+                  role="tab"
+                >
+                  Tab 2
+                  <div
+                    class="c7n-ripple-wrapper"
+                  />
+                </div>
+                <div
+                  aria-disabled="false"
+                  aria-selected="false"
+                  class="c7n-tabs-tab"
+                  data-node-key="3"
+                  role="tab"
+                >
+                  Tab 3
+                  <div
+                    class="c7n-ripple-wrapper"
+                  />
+                </div>
               </div>
-              <div
-                class="c7n-ripple-wrapper"
-              />
             </div>
           </div>
         </div>
+        <div
+          class="c7n-tabs-extra-content"
+        />
+      </div>
+    </div>
+    <div
+      class="c7n-tabs-content c7n-tabs-content-no-animated"
+    >
+      <div
+        aria-hidden="false"
+        class="c7n-tabs-tabpane c7n-tabs-tabpane-active"
+        data-node-key="1"
+        role="tabpanel"
+        tabindex="-1"
+      >
+        Content of Tab Pane 1
+      </div>
+      <div
+        aria-hidden="true"
+        class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+        data-node-key="2"
+        role="tabpanel"
+        tabindex="-1"
+      />
+      <div
+        aria-hidden="true"
+        class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+        data-node-key="3"
+        role="tabpanel"
+        tabindex="-1"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/tabs/demo/card-top.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="card-container"
+  >
+    <div
+      class="c7n-tabs c7n-tabs-top c7n-tabs-card c7n-tabs-horizontal c7n-tabs-card c7n-tabs-no-animation"
+      tabindex="-1"
+    >
+      <div
+        class="c7n-tabs-bar"
+        role="tablist"
+        tabindex="0"
+      >
+        <div
+          class="c7n-tabs-bar-inner"
+        >
+          <div
+            class="c7n-tabs-nav-container"
+          >
+            <span
+              class="c7n-tabs-tab-prev c7n-tabs-tab-btn-disabled"
+              unselectable="on"
+            >
+              <span
+                class="c7n-tabs-tab-prev-icon"
+              />
+            </span>
+            <span
+              class="c7n-tabs-tab-next c7n-tabs-tab-btn-disabled"
+              unselectable="on"
+            >
+              <span
+                class="c7n-tabs-tab-next-icon"
+              />
+            </span>
+            <div
+              class="c7n-tabs-nav-wrap"
+            >
+              <div
+                class="c7n-tabs-nav-scroll"
+              >
+                <div
+                  class="c7n-tabs-nav c7n-tabs-nav-animated"
+                >
+                  <div
+                    class="c7n-tabs-ink-bar c7n-tabs-ink-bar-animated"
+                  />
+                  <div
+                    aria-disabled="false"
+                    aria-selected="true"
+                    class="c7n-tabs-tab c7n-tabs-tab-active"
+                    data-node-key="1"
+                    role="tab"
+                  >
+                    Tab Title 1
+                    <div
+                      class="c7n-ripple-wrapper"
+                    />
+                  </div>
+                  <div
+                    aria-disabled="false"
+                    aria-selected="false"
+                    class="c7n-tabs-tab"
+                    data-node-key="2"
+                    role="tab"
+                  >
+                    Tab Title 2
+                    <div
+                      class="c7n-ripple-wrapper"
+                    />
+                  </div>
+                  <div
+                    aria-disabled="false"
+                    aria-selected="false"
+                    class="c7n-tabs-tab"
+                    data-node-key="3"
+                    role="tab"
+                  >
+                    Tab Title 3
+                    <div
+                      class="c7n-ripple-wrapper"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="c7n-tabs-extra-content"
+          />
+        </div>
+      </div>
+      <div
+        class="c7n-tabs-content c7n-tabs-content-no-animated"
+      >
+        <div
+          aria-hidden="false"
+          class="c7n-tabs-tabpane c7n-tabs-tabpane-active"
+          data-node-key="1"
+          role="tabpanel"
+          tabindex="-1"
+        >
+          <p>
+            Content of Tab Pane 1
+          </p>
+          <p>
+            Content of Tab Pane 1
+          </p>
+          <p>
+            Content of Tab Pane 1
+          </p>
+        </div>
+        <div
+          aria-hidden="true"
+          class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+          data-node-key="2"
+          role="tabpanel"
+          tabindex="-1"
+        />
+        <div
+          aria-hidden="true"
+          class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+          data-node-key="3"
+          role="tabpanel"
+          tabindex="-1"
+        />
       </div>
     </div>
   </div>
-  <div
-    class="c7n-tabs-content c7n-tabs-content-no-animated"
-  >
-    <div
-      aria-hidden="false"
-      class="c7n-tabs-tabpane c7n-tabs-tabpane-active"
-      role="tabpanel"
-    >
-      Content of Tab 1
-    </div>
-    <div
-      aria-hidden="true"
-      class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
-      role="tabpanel"
-    />
-    <div
-      aria-hidden="true"
-      class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
-      role="tabpanel"
-    />
-  </div>
-</div>
+</DocumentFragment>
 `;
 
-exports[`renders ./components/tabs/demo/extra.md correctly 1`] = `
-<div
-  class="c7n-tabs c7n-tabs-top c7n-tabs-line"
->
-  <div
-    class="c7n-tabs-bar"
-    role="tablist"
-    tabindex="0"
-  >
+exports[`renders ./components/tabs/demo/custom-add-trigger.md correctly 1`] = `
+<DocumentFragment>
+  <div>
     <div
-      class="c7n-tabs-extra-content"
-      style="float:right"
+      style="margin-bottom:16px"
     >
       <button
         class="c7n-btn c7n-btn-flat"
         type="button"
       >
         <span>
-          Extra Action
+          ADD
         </span>
         <div
           class="c7n-ripple-wrapper"
@@ -684,240 +395,406 @@ exports[`renders ./components/tabs/demo/extra.md correctly 1`] = `
       </button>
     </div>
     <div
-      class="c7n-tabs-nav-container"
-    >
-      <span
-        class="c7n-tabs-tab-prev c7n-tabs-tab-btn-disabled"
-        unselectable="unselectable"
-      >
-        <span
-          class="c7n-tabs-tab-prev-icon"
-        />
-      </span>
-      <span
-        class="c7n-tabs-tab-next c7n-tabs-tab-btn-disabled"
-        unselectable="unselectable"
-      >
-        <span
-          class="c7n-tabs-tab-next-icon"
-        />
-      </span>
-      <div
-        class="c7n-tabs-nav-wrap"
-      >
-        <div
-          class="c7n-tabs-nav-scroll"
-        >
-          <div
-            class="c7n-tabs-nav c7n-tabs-nav-animated"
-          >
-            <div
-              class="c7n-tabs-ink-bar c7n-tabs-ink-bar-animated"
-            />
-            <div
-              aria-disabled="false"
-              aria-selected="true"
-              class="c7n-tabs-tab-active c7n-tabs-tab"
-              role="tab"
-            >
-              Tab 1
-              <div
-                class="c7n-ripple-wrapper"
-              />
-            </div>
-            <div
-              aria-disabled="false"
-              aria-selected="false"
-              class=" c7n-tabs-tab"
-              role="tab"
-            >
-              Tab 2
-              <div
-                class="c7n-ripple-wrapper"
-              />
-            </div>
-            <div
-              aria-disabled="false"
-              aria-selected="false"
-              class=" c7n-tabs-tab"
-              role="tab"
-            >
-              Tab 3
-              <div
-                class="c7n-ripple-wrapper"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-tabs-content c7n-tabs-content-animated"
-    style="margin-left:0%"
-  >
-    <div
-      aria-hidden="false"
-      class="c7n-tabs-tabpane c7n-tabs-tabpane-active"
-      role="tabpanel"
-    >
-      Content of tab 1
-    </div>
-    <div
-      aria-hidden="true"
-      class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
-      role="tabpanel"
-    />
-    <div
-      aria-hidden="true"
-      class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
-      role="tabpanel"
-    />
-  </div>
-</div>
-`;
-
-exports[`renders ./components/tabs/demo/icon.md correctly 1`] = `
-<div
-  class="c7n-tabs c7n-tabs-top c7n-tabs-line"
->
-  <div
-    class="c7n-tabs-bar"
-    role="tablist"
-    tabindex="0"
-  >
-    <div
-      class="c7n-tabs-nav-container"
-    >
-      <span
-        class="c7n-tabs-tab-prev c7n-tabs-tab-btn-disabled"
-        unselectable="unselectable"
-      >
-        <span
-          class="c7n-tabs-tab-prev-icon"
-        />
-      </span>
-      <span
-        class="c7n-tabs-tab-next c7n-tabs-tab-btn-disabled"
-        unselectable="unselectable"
-      >
-        <span
-          class="c7n-tabs-tab-next-icon"
-        />
-      </span>
-      <div
-        class="c7n-tabs-nav-wrap"
-      >
-        <div
-          class="c7n-tabs-nav-scroll"
-        >
-          <div
-            class="c7n-tabs-nav c7n-tabs-nav-animated"
-          >
-            <div
-              class="c7n-tabs-ink-bar c7n-tabs-ink-bar-animated"
-            />
-            <div
-              aria-disabled="false"
-              aria-selected="false"
-              class=" c7n-tabs-tab"
-              role="tab"
-            >
-              <span>
-                <i
-                  class="icon icon-apple"
-                />
-                Tab 1
-              </span>
-              <div
-                class="c7n-ripple-wrapper"
-              />
-            </div>
-            <div
-              aria-disabled="false"
-              aria-selected="true"
-              class="c7n-tabs-tab-active c7n-tabs-tab"
-              role="tab"
-            >
-              <span>
-                <i
-                  class="icon icon-android"
-                />
-                Tab 2
-              </span>
-              <div
-                class="c7n-ripple-wrapper"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-tabs-content c7n-tabs-content-animated"
-    style="margin-left:-100%"
-  >
-    <div
-      aria-hidden="true"
-      class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
-      role="tabpanel"
-    />
-    <div
-      aria-hidden="false"
-      class="c7n-tabs-tabpane c7n-tabs-tabpane-active"
-      role="tabpanel"
-    >
-      Tab 2
-    </div>
-  </div>
-</div>
-`;
-
-exports[`renders ./components/tabs/demo/position.md correctly 1`] = `
-<div>
-  <div
-    style="margin-bottom:16px"
-  >
-    Tab position：
-    <div
-      class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
+      class="c7n-tabs c7n-tabs-top c7n-tabs-editable-card c7n-tabs-horizontal c7n-tabs-card c7n-tabs-no-animation"
+      tabindex="-1"
     >
       <div
-        aria-autocomplete="list"
-        aria-expanded="false"
-        aria-haspopup="true"
-        class="c7n-select-selection
-            c7n-select-selection--single"
-        role="combobox"
+        class="c7n-tabs-bar"
+        role="tablist"
         tabindex="0"
       >
         <div
-          class="c7n-select-selection__rendered"
+          class="c7n-tabs-bar-inner"
         >
           <div
-            class="c7n-select-selection-selected-value"
-            style="opacity:1"
-            title="top"
+            class="c7n-tabs-nav-container"
           >
-            top
+            <span
+              class="c7n-tabs-tab-prev c7n-tabs-tab-btn-disabled"
+              unselectable="on"
+            >
+              <span
+                class="c7n-tabs-tab-prev-icon"
+              />
+            </span>
+            <span
+              class="c7n-tabs-tab-next c7n-tabs-tab-btn-disabled"
+              unselectable="on"
+            >
+              <span
+                class="c7n-tabs-tab-next-icon"
+              />
+            </span>
+            <div
+              class="c7n-tabs-nav-wrap"
+            >
+              <div
+                class="c7n-tabs-nav-scroll"
+              >
+                <div
+                  class="c7n-tabs-nav c7n-tabs-nav-animated"
+                >
+                  <div
+                    class="c7n-tabs-ink-bar c7n-tabs-ink-bar-animated"
+                  />
+                  <div
+                    aria-disabled="false"
+                    aria-selected="true"
+                    class="c7n-tabs-tab c7n-tabs-tab-active"
+                    data-node-key="1"
+                    role="tab"
+                  >
+                    <div>
+                      Tab 1
+                      <i
+                        class="icon icon-close"
+                      />
+                    </div>
+                    <div
+                      class="c7n-ripple-wrapper"
+                    />
+                  </div>
+                  <div
+                    aria-disabled="false"
+                    aria-selected="false"
+                    class="c7n-tabs-tab"
+                    data-node-key="2"
+                    role="tab"
+                  >
+                    <div>
+                      Tab 2
+                      <i
+                        class="icon icon-close"
+                      />
+                    </div>
+                    <div
+                      class="c7n-ripple-wrapper"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          <span
-            class="c7n-select-arrow"
-            style="user-select:none;-webkit-user-select:none"
-            unselectable="unselectable"
-          >
-            <i
-              class="icon icon-arrow_drop_down"
-            />
-            <b />
-          </span>
+          <div
+            class="c7n-tabs-extra-content"
+          />
         </div>
+      </div>
+      <div
+        class="c7n-tabs-content c7n-tabs-content-no-animated"
+      >
+        <div
+          aria-hidden="false"
+          class="c7n-tabs-tabpane c7n-tabs-tabpane-active"
+          data-node-key="1"
+          role="tabpanel"
+          tabindex="-1"
+        >
+          Content of Tab Pane 1
+        </div>
+        <div
+          aria-hidden="true"
+          class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+          data-node-key="2"
+          role="tabpanel"
+          tabindex="-1"
+        />
       </div>
     </div>
   </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/tabs/demo/customized.md correctly 1`] = `<DocumentFragment />`;
+
+exports[`renders ./components/tabs/demo/dataset.md correctly 1`] = `
+<DocumentFragment>
+  <button
+    class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
+    type="button"
+  >
+    <span>
+      <span>
+        validate
+      </span>
+    </span>
+    <div
+      class="c7n-ripple-wrapper"
+    />
+  </button>
+  <button
+    class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
+    type="button"
+  >
+    <span>
+      <span>
+        reset
+      </span>
+    </span>
+    <div
+      class="c7n-ripple-wrapper"
+    />
+  </button>
   <div
-    class="c7n-tabs c7n-tabs-top c7n-tabs-line"
+    class="c7n-tabs c7n-tabs-top c7n-tabs-line c7n-tabs-horizontal"
+    tabindex="-1"
+  >
+    <div
+      class="c7n-tabs-bar c7n-tabs-bar-with-groups"
+      role="tablist"
+      tabindex="0"
+    >
+      <div
+        class="c7n-tabs-bar-inner"
+      >
+        <ul
+          class="c7n-tabs-group c7n-tabs-group-light c7n-tabs-group-root c7n-tabs-group-vertical"
+          role="menu"
+        >
+          <li
+            class="c7n-tabs-group-item c7n-tabs-group-item-selected"
+            data-menu-key="0"
+            role="menuitem"
+          >
+            <span
+              class="c7n-badge"
+            >
+              Group 1
+            </span>
+            <div
+              class="c7n-ripple-wrapper"
+            />
+          </li>
+          <li
+            class="c7n-tabs-group-item"
+            data-menu-key="1"
+            role="menuitem"
+          >
+            <span
+              class="c7n-badge"
+            >
+              Group 2
+            </span>
+            <div
+              class="c7n-ripple-wrapper"
+            />
+          </li>
+        </ul>
+        <div
+          class="c7n-tabs-bar-divider"
+        />
+        <div
+          class="c7n-tabs-nav-container"
+        >
+          <span
+            class="c7n-tabs-tab-prev c7n-tabs-tab-btn-disabled"
+            unselectable="on"
+          >
+            <span
+              class="c7n-tabs-tab-prev-icon"
+            />
+          </span>
+          <span
+            class="c7n-tabs-tab-next c7n-tabs-tab-btn-disabled"
+            unselectable="on"
+          >
+            <span
+              class="c7n-tabs-tab-next-icon"
+            />
+          </span>
+          <div
+            class="c7n-tabs-nav-wrap"
+          >
+            <div
+              class="c7n-tabs-nav-scroll"
+            >
+              <div
+                class="c7n-tabs-nav c7n-tabs-nav-animated"
+              >
+                <div
+                  class="c7n-tabs-ink-bar c7n-tabs-ink-bar-animated"
+                />
+                <div
+                  aria-disabled="false"
+                  aria-selected="true"
+                  class="c7n-tabs-tab c7n-tabs-tab-active"
+                  data-node-key="1"
+                  role="tab"
+                >
+                  Auto expand by dataSet
+                  <div
+                    class="c7n-ripple-wrapper"
+                  />
+                </div>
+                <div
+                  aria-disabled="false"
+                  aria-selected="false"
+                  class="c7n-tabs-tab"
+                  data-node-key="2"
+                  role="tab"
+                >
+                  Auto expand by context but need forceRender
+                  <div
+                    class="c7n-ripple-wrapper"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="c7n-tabs-extra-content"
+        />
+      </div>
+    </div>
+    <div
+      class="c7n-tabs-content c7n-tabs-content-animated"
+      style="display:none"
+    >
+      <div
+        aria-hidden="false"
+        class="c7n-tabs-tabpane c7n-tabs-tabpane-active"
+        data-node-key="1"
+        role="tabpanel"
+        tabindex="-1"
+      >
+        <form
+          class="c7n-pro-form-wrapper c7n-pro-form c7n-pro-form-horizontal c7n-pro-form-single"
+          name="form-1"
+          novalidate=""
+        >
+          <table
+            class=""
+          >
+            <colgroup>
+              <col
+                style="width:1rem"
+              />
+              <col />
+            </colgroup>
+            <tbody>
+              <tr>
+                <td
+                  class="c7n-pro-field-label c7n-pro-field-label-right c7n-pro-field-required c7n-pro-field-label-required-mark-left"
+                  rowspan="1"
+                >
+                  <label>
+                    <span>
+                      姓名
+                    </span>
+                  </label>
+                </td>
+                <td
+                  colspan="1"
+                  rowspan="1"
+                >
+                  <div
+                    class="c7n-pro-field-wrapper"
+                  >
+                    <span
+                      class="c7n-pro-input-wrapper c7n-pro-field c7n-pro-input-required c7n-pro-input-required-colors c7n-pro-input-empty c7n-pro-input-border"
+                    >
+                      <label>
+                        <input
+                          autocomplete="off"
+                          class="c7n-pro-input"
+                          name="name"
+                          type="text"
+                          value=""
+                        />
+                      </label>
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </form>
+      </div>
+      <div
+        aria-hidden="true"
+        class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+        data-node-key="2"
+        role="tabpanel"
+        tabindex="-1"
+      >
+        <form
+          class="c7n-pro-form-wrapper c7n-pro-form c7n-pro-form-horizontal c7n-pro-form-single"
+          name="form-2"
+          novalidate=""
+        >
+          <table
+            class=""
+          >
+            <colgroup>
+              <col
+                style="width:1rem"
+              />
+              <col />
+            </colgroup>
+            <tbody>
+              <tr>
+                <td
+                  class="c7n-pro-field-label c7n-pro-field-label-right c7n-pro-field-required c7n-pro-field-label-required-mark-left"
+                  rowspan="1"
+                >
+                  <label>
+                    <span>
+                      姓名
+                    </span>
+                  </label>
+                </td>
+                <td
+                  colspan="1"
+                  rowspan="1"
+                >
+                  <div
+                    class="c7n-pro-field-wrapper"
+                  >
+                    <span
+                      class="c7n-pro-input-wrapper c7n-pro-field c7n-pro-input-required c7n-pro-input-required-colors c7n-pro-input-empty c7n-pro-input-border"
+                    >
+                      <label>
+                        <input
+                          autocomplete="off"
+                          class="c7n-pro-input"
+                          name="name"
+                          type="text"
+                          value=""
+                        />
+                      </label>
+                    </span>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </form>
+      </div>
+      <div
+        aria-hidden="true"
+        class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+        data-node-key="3"
+        role="tabpanel"
+        tabindex="-1"
+      />
+      <div
+        aria-hidden="true"
+        class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+        data-node-key="4"
+        role="tabpanel"
+        tabindex="-1"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/tabs/demo/disabled.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="c7n-tabs c7n-tabs-top c7n-tabs-line c7n-tabs-horizontal"
+    tabindex="-1"
   >
     <div
       class="c7n-tabs-bar"
@@ -925,107 +802,1188 @@ exports[`renders ./components/tabs/demo/position.md correctly 1`] = `
       tabindex="0"
     >
       <div
-        class="c7n-tabs-nav-container"
+        class="c7n-tabs-bar-inner"
       >
-        <span
-          class="c7n-tabs-tab-prev c7n-tabs-tab-btn-disabled"
-          unselectable="unselectable"
-        >
-          <span
-            class="c7n-tabs-tab-prev-icon"
-          />
-        </span>
-        <span
-          class="c7n-tabs-tab-next c7n-tabs-tab-btn-disabled"
-          unselectable="unselectable"
-        >
-          <span
-            class="c7n-tabs-tab-next-icon"
-          />
-        </span>
         <div
-          class="c7n-tabs-nav-wrap"
+          class="c7n-tabs-nav-container"
         >
+          <span
+            class="c7n-tabs-tab-prev c7n-tabs-tab-btn-disabled"
+            unselectable="on"
+          >
+            <span
+              class="c7n-tabs-tab-prev-icon"
+            />
+          </span>
+          <span
+            class="c7n-tabs-tab-next c7n-tabs-tab-btn-disabled"
+            unselectable="on"
+          >
+            <span
+              class="c7n-tabs-tab-next-icon"
+            />
+          </span>
           <div
-            class="c7n-tabs-nav-scroll"
+            class="c7n-tabs-nav-wrap"
           >
             <div
-              class="c7n-tabs-nav c7n-tabs-nav-animated"
+              class="c7n-tabs-nav-scroll"
             >
               <div
-                class="c7n-tabs-ink-bar c7n-tabs-ink-bar-animated"
-              />
-              <div
-                aria-disabled="false"
-                aria-selected="true"
-                class="c7n-tabs-tab-active c7n-tabs-tab"
-                role="tab"
+                class="c7n-tabs-nav c7n-tabs-nav-animated"
               >
-                Tab 1
                 <div
-                  class="c7n-ripple-wrapper"
+                  class="c7n-tabs-ink-bar c7n-tabs-ink-bar-animated"
                 />
-              </div>
-              <div
-                aria-disabled="false"
-                aria-selected="false"
-                class=" c7n-tabs-tab"
-                role="tab"
-              >
-                Tab 2
                 <div
-                  class="c7n-ripple-wrapper"
-                />
-              </div>
-              <div
-                aria-disabled="false"
-                aria-selected="false"
-                class=" c7n-tabs-tab"
-                role="tab"
-              >
-                Tab 3
+                  aria-disabled="false"
+                  aria-selected="true"
+                  class="c7n-tabs-tab c7n-tabs-tab-active"
+                  data-node-key="1"
+                  role="tab"
+                >
+                  Tab 1
+                  <div
+                    class="c7n-ripple-wrapper"
+                  />
+                </div>
                 <div
-                  class="c7n-ripple-wrapper"
-                />
+                  aria-disabled="true"
+                  aria-selected="false"
+                  class="c7n-tabs-tab c7n-tabs-tab-disabled"
+                  data-node-key="2"
+                  role="tab"
+                >
+                  Tab 2
+                </div>
+                <div
+                  aria-disabled="false"
+                  aria-selected="false"
+                  class="c7n-tabs-tab"
+                  data-node-key="3"
+                  role="tab"
+                >
+                  Tab 3
+                  <div
+                    class="c7n-ripple-wrapper"
+                  />
+                </div>
               </div>
             </div>
           </div>
         </div>
+        <div
+          class="c7n-tabs-extra-content"
+        />
       </div>
     </div>
     <div
       class="c7n-tabs-content c7n-tabs-content-animated"
-      style="margin-left:0%"
+      style="display:none"
     >
       <div
         aria-hidden="false"
         class="c7n-tabs-tabpane c7n-tabs-tabpane-active"
+        data-node-key="1"
         role="tabpanel"
+        tabindex="-1"
+      >
+        Tab 1
+      </div>
+      <div
+        aria-hidden="true"
+        class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+        data-node-key="2"
+        role="tabpanel"
+        tabindex="-1"
+      />
+      <div
+        aria-hidden="true"
+        class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+        data-node-key="3"
+        role="tabpanel"
+        tabindex="-1"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/tabs/demo/draggable-tabs.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="c7n-tabs c7n-tabs-top c7n-tabs-editable-card c7n-tabs-horizontal c7n-tabs-card c7n-tabs-no-animation"
+    tabindex="-1"
+  >
+    <div
+      class="c7n-tabs-bar"
+      role="tablist"
+      tabindex="0"
+    >
+      <div
+        class="c7n-tabs-bar-inner"
+      >
+        <div
+          class="c7n-tabs-nav-container"
+        >
+          <span
+            class="c7n-tabs-tab-prev c7n-tabs-tab-btn-disabled"
+            unselectable="on"
+          >
+            <span
+              class="c7n-tabs-tab-prev-icon"
+            />
+          </span>
+          <span
+            class="c7n-tabs-tab-next c7n-tabs-tab-btn-disabled"
+            unselectable="on"
+          >
+            <span
+              class="c7n-tabs-tab-next-icon"
+            />
+          </span>
+          <div
+            class="c7n-tabs-nav-wrap"
+          >
+            <div
+              class="c7n-tabs-nav-scroll"
+            >
+              <div
+                class="c7n-tabs-nav c7n-tabs-nav-animated"
+              >
+                <div
+                  class="c7n-tabs-ink-bar c7n-tabs-ink-bar-animated"
+                />
+                <div
+                  aria-disabled="false"
+                  aria-selected="true"
+                  class="c7n-tabs-tab c7n-tabs-tab-active"
+                  data-node-key="1"
+                  role="tab"
+                >
+                  <div>
+                    Tab 1
+                    <i
+                      class="icon icon-close"
+                    />
+                  </div>
+                </div>
+                <div
+                  aria-describedby="DndDescribedBy-0"
+                  aria-disabled="false"
+                  aria-roledescription="sortable"
+                  aria-selected="false"
+                  class="c7n-tabs-tab"
+                  data-node-key="2"
+                  role="button"
+                  style="transition:none;cursor:move"
+                  tabindex="0"
+                >
+                  <div>
+                    Tab 2
+                    <i
+                      class="icon icon-close"
+                    />
+                  </div>
+                </div>
+                <div
+                  aria-describedby="DndDescribedBy-0"
+                  aria-disabled="false"
+                  aria-roledescription="sortable"
+                  aria-selected="false"
+                  class="c7n-tabs-tab"
+                  data-node-key="3"
+                  role="button"
+                  style="transition:none;cursor:move"
+                  tabindex="0"
+                >
+                  <div>
+                    Tab 3
+                    <i
+                      class="icon icon-close"
+                    />
+                  </div>
+                </div>
+                <div
+                  aria-describedby="DndDescribedBy-0"
+                  aria-disabled="false"
+                  aria-roledescription="sortable"
+                  aria-selected="false"
+                  class="c7n-tabs-tab"
+                  data-node-key="4"
+                  role="button"
+                  style="transition:none;cursor:move"
+                  tabindex="0"
+                >
+                  <div>
+                    Tab 4
+                    <i
+                      class="icon icon-close"
+                    />
+                  </div>
+                </div>
+                <div
+                  class="c7n-tabs-nav-add"
+                  style="display:inline-flex"
+                >
+                  <i
+                    class="icon icon-add"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="c7n-tabs-extra-content"
+        >
+          <div
+            class="c7n-tabs-extra-bar"
+          />
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-tabs-content c7n-tabs-content-no-animated"
+    >
+      <div
+        aria-hidden="false"
+        class="c7n-tabs-tabpane c7n-tabs-tabpane-active"
+        data-node-key="1"
+        role="tabpanel"
+        tabindex="-1"
+      >
+        <div>
+          Content of Tab Pane 1
+        </div>
+      </div>
+      <div
+        aria-hidden="true"
+        class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+        data-node-key="2"
+        role="tabpanel"
+        tabindex="-1"
+      />
+      <div
+        aria-hidden="true"
+        class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+        data-node-key="3"
+        role="tabpanel"
+        tabindex="-1"
+      />
+      <div
+        aria-hidden="true"
+        class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+        data-node-key="4"
+        role="tabpanel"
+        tabindex="-1"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/tabs/demo/editable-card.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="c7n-tabs c7n-tabs-top c7n-tabs-editable-card c7n-tabs-horizontal c7n-tabs-card c7n-tabs-no-animation"
+    tabindex="-1"
+  >
+    <div
+      class="c7n-tabs-bar"
+      role="tablist"
+      tabindex="0"
+    >
+      <div
+        class="c7n-tabs-bar-inner"
+      >
+        <div
+          class="c7n-tabs-nav-container"
+        >
+          <span
+            class="c7n-tabs-tab-prev c7n-tabs-tab-btn-disabled"
+            unselectable="on"
+          >
+            <span
+              class="c7n-tabs-tab-prev-icon"
+            />
+          </span>
+          <span
+            class="c7n-tabs-tab-next c7n-tabs-tab-btn-disabled"
+            unselectable="on"
+          >
+            <span
+              class="c7n-tabs-tab-next-icon"
+            />
+          </span>
+          <div
+            class="c7n-tabs-nav-wrap"
+          >
+            <div
+              class="c7n-tabs-nav-scroll"
+            >
+              <div
+                class="c7n-tabs-nav c7n-tabs-nav-animated"
+              >
+                <div
+                  class="c7n-tabs-ink-bar c7n-tabs-ink-bar-animated"
+                />
+                <div
+                  aria-disabled="false"
+                  aria-selected="true"
+                  class="c7n-tabs-tab c7n-tabs-tab-active"
+                  data-node-key="1"
+                  role="tab"
+                >
+                  <div>
+                    Tab 1
+                    <i
+                      class="icon icon-close"
+                    />
+                  </div>
+                  <div
+                    class="c7n-ripple-wrapper"
+                  />
+                </div>
+                <div
+                  aria-disabled="false"
+                  aria-selected="false"
+                  class="c7n-tabs-tab"
+                  data-node-key="2"
+                  role="tab"
+                >
+                  <div>
+                    Tab 2
+                    <i
+                      class="icon icon-close"
+                    />
+                  </div>
+                  <div
+                    class="c7n-ripple-wrapper"
+                  />
+                </div>
+                <div
+                  aria-disabled="false"
+                  aria-selected="false"
+                  class="c7n-tabs-tab"
+                  data-node-key="3"
+                  role="tab"
+                >
+                  <div
+                    class="c7n-tabs-tab-unclosable"
+                  >
+                    Tab 3
+                  </div>
+                  <div
+                    class="c7n-ripple-wrapper"
+                  />
+                </div>
+                <div
+                  class="c7n-tabs-nav-add"
+                  style="display:inline-flex"
+                >
+                  <i
+                    class="icon icon-add"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="c7n-tabs-extra-content"
+        >
+          <div
+            class="c7n-tabs-extra-bar"
+          />
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-tabs-content c7n-tabs-content-no-animated"
+    >
+      <div
+        aria-hidden="false"
+        class="c7n-tabs-tabpane c7n-tabs-tabpane-active"
+        data-node-key="1"
+        role="tabpanel"
+        tabindex="-1"
       >
         Content of Tab 1
       </div>
       <div
         aria-hidden="true"
         class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+        data-node-key="2"
         role="tabpanel"
+        tabindex="-1"
       />
       <div
         aria-hidden="true"
         class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+        data-node-key="3"
         role="tabpanel"
+        tabindex="-1"
       />
     </div>
   </div>
-</div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/tabs/demo/extra.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="c7n-tabs c7n-tabs-top c7n-tabs-line c7n-tabs-horizontal"
+    tabindex="-1"
+  >
+    <div
+      class="c7n-tabs-bar"
+      role="tablist"
+      tabindex="0"
+    >
+      <div
+        class="c7n-tabs-bar-inner"
+      >
+        <div
+          class="c7n-tabs-nav-container"
+        >
+          <span
+            class="c7n-tabs-tab-prev c7n-tabs-tab-btn-disabled"
+            unselectable="on"
+          >
+            <span
+              class="c7n-tabs-tab-prev-icon"
+            />
+          </span>
+          <span
+            class="c7n-tabs-tab-next c7n-tabs-tab-btn-disabled"
+            unselectable="on"
+          >
+            <span
+              class="c7n-tabs-tab-next-icon"
+            />
+          </span>
+          <div
+            class="c7n-tabs-nav-wrap"
+          >
+            <div
+              class="c7n-tabs-nav-scroll"
+            >
+              <div
+                class="c7n-tabs-nav c7n-tabs-nav-animated"
+              >
+                <div
+                  class="c7n-tabs-ink-bar c7n-tabs-ink-bar-animated"
+                />
+                <div
+                  aria-disabled="false"
+                  aria-selected="true"
+                  class="c7n-tabs-tab c7n-tabs-tab-active"
+                  data-node-key="1"
+                  role="tab"
+                >
+                  Tab 1
+                  <div
+                    class="c7n-ripple-wrapper"
+                  />
+                </div>
+                <div
+                  aria-disabled="false"
+                  aria-selected="false"
+                  class="c7n-tabs-tab"
+                  data-node-key="2"
+                  role="tab"
+                >
+                  Tab 2
+                  <div
+                    class="c7n-ripple-wrapper"
+                  />
+                </div>
+                <div
+                  aria-disabled="false"
+                  aria-selected="false"
+                  class="c7n-tabs-tab"
+                  data-node-key="3"
+                  role="tab"
+                >
+                  Tab 3
+                  <div
+                    class="c7n-ripple-wrapper"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="c7n-tabs-extra-content"
+        >
+          <button
+            class="c7n-btn c7n-btn-flat"
+            type="button"
+          >
+            <span>
+              Extra Action
+            </span>
+            <div
+              class="c7n-ripple-wrapper"
+            />
+          </button>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-tabs-content c7n-tabs-content-animated"
+      style="display:none"
+    >
+      <div
+        aria-hidden="false"
+        class="c7n-tabs-tabpane c7n-tabs-tabpane-active"
+        data-node-key="1"
+        role="tabpanel"
+        tabindex="-1"
+      >
+        Content of tab 1
+      </div>
+      <div
+        aria-hidden="true"
+        class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+        data-node-key="2"
+        role="tabpanel"
+        tabindex="-1"
+      />
+      <div
+        aria-hidden="true"
+        class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+        data-node-key="3"
+        role="tabpanel"
+        tabindex="-1"
+      />
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/tabs/demo/flex.md correctly 1`] = `
+<DocumentFragment>
+  <div>
+    <div
+      style="margin-bottom:16px"
+    >
+      Tab position：
+      <div
+        class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
+      >
+        <div
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-haspopup="true"
+          class="c7n-select-selection
+            c7n-select-selection--single"
+          role="combobox"
+          tabindex="0"
+        >
+          <div
+            class="c7n-select-selection__rendered"
+          >
+            <div
+              class="c7n-select-selection-selected-value"
+              style="display:block;opacity:1"
+              title="top"
+            >
+              top
+            </div>
+            <span
+              class="c7n-select-arrow"
+              style="user-select:none;-webkit-user-select:none"
+              unselectable="on"
+            >
+              <i
+                class="icon icon-arrow_drop_down"
+              />
+              <b />
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-tabs c7n-tabs-top c7n-tabs-line c7n-tabs-horizontal c7n-tabs-flex c7n-tabs-no-animation"
+      style="height:300px"
+      tabindex="-1"
+    >
+      <div
+        class="c7n-tabs-bar"
+        role="tablist"
+        tabindex="0"
+      >
+        <div
+          class="c7n-tabs-bar-inner"
+        >
+          <div
+            class="c7n-tabs-nav-container"
+          >
+            <span
+              class="c7n-tabs-tab-prev c7n-tabs-tab-btn-disabled"
+              unselectable="on"
+            >
+              <span
+                class="c7n-tabs-tab-prev-icon"
+              />
+            </span>
+            <span
+              class="c7n-tabs-tab-next c7n-tabs-tab-btn-disabled"
+              unselectable="on"
+            >
+              <span
+                class="c7n-tabs-tab-next-icon"
+              />
+            </span>
+            <div
+              class="c7n-tabs-nav-wrap"
+            >
+              <div
+                class="c7n-tabs-nav-scroll"
+              >
+                <div
+                  class="c7n-tabs-nav c7n-tabs-nav-animated"
+                >
+                  <div
+                    class="c7n-tabs-ink-bar c7n-tabs-ink-bar-animated"
+                  />
+                  <div
+                    aria-disabled="false"
+                    aria-selected="true"
+                    class="c7n-tabs-tab c7n-tabs-tab-active"
+                    data-node-key="1"
+                    role="tab"
+                  >
+                    Tab 1
+                    <div
+                      class="c7n-ripple-wrapper"
+                    />
+                  </div>
+                  <div
+                    aria-disabled="false"
+                    aria-selected="false"
+                    class="c7n-tabs-tab"
+                    data-node-key="2"
+                    role="tab"
+                  >
+                    Tab 2
+                    <div
+                      class="c7n-ripple-wrapper"
+                    />
+                  </div>
+                  <div
+                    aria-disabled="false"
+                    aria-selected="false"
+                    class="c7n-tabs-tab"
+                    data-node-key="3"
+                    role="tab"
+                  >
+                    Tab 3
+                    <div
+                      class="c7n-ripple-wrapper"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="c7n-tabs-extra-content"
+          />
+        </div>
+      </div>
+      <div
+        class="c7n-tabs-content c7n-tabs-content-no-animated"
+      >
+        <div
+          aria-hidden="false"
+          class="c7n-tabs-tabpane c7n-tabs-tabpane-active"
+          data-node-key="1"
+          role="tabpanel"
+          tabindex="-1"
+        >
+          <div
+            style="height:400px"
+          >
+            Content of Tab Pane 1
+          </div>
+        </div>
+        <div
+          aria-hidden="true"
+          class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+          data-node-key="2"
+          role="tabpanel"
+          tabindex="-1"
+        />
+        <div
+          aria-hidden="true"
+          class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+          data-node-key="3"
+          role="tabpanel"
+          tabindex="-1"
+        />
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/tabs/demo/group.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="c7n-radio-group c7n-radio-group-outline"
+    style="margin-bottom:8px"
+  >
+    <label
+      class="c7n-radio-button-wrapper c7n-radio-button-wrapper-checked"
+    >
+      <span
+        class="c7n-radio-button c7n-radio-button-checked"
+      >
+        <input
+          checked=""
+          class="c7n-radio-button-input"
+          type="radio"
+          value="top"
+        />
+        <span
+          class="c7n-radio-button-inner"
+        />
+      </span>
+      <span>
+        Horizontal
+      </span>
+    </label>
+    <label
+      class="c7n-radio-button-wrapper"
+    >
+      <span
+        class="c7n-radio-button"
+      >
+        <input
+          class="c7n-radio-button-input"
+          type="radio"
+          value="left"
+        />
+        <span
+          class="c7n-radio-button-inner"
+        />
+      </span>
+      <span>
+        Vertical
+      </span>
+    </label>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/tabs/demo/icon.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="c7n-tabs c7n-tabs-top c7n-tabs-line c7n-tabs-horizontal"
+    tabindex="-1"
+  >
+    <div
+      class="c7n-tabs-bar"
+      role="tablist"
+      tabindex="0"
+    >
+      <div
+        class="c7n-tabs-bar-inner"
+      >
+        <div
+          class="c7n-tabs-nav-container"
+        >
+          <span
+            class="c7n-tabs-tab-prev c7n-tabs-tab-btn-disabled"
+            unselectable="on"
+          >
+            <span
+              class="c7n-tabs-tab-prev-icon"
+            />
+          </span>
+          <span
+            class="c7n-tabs-tab-next c7n-tabs-tab-btn-disabled"
+            unselectable="on"
+          >
+            <span
+              class="c7n-tabs-tab-next-icon"
+            />
+          </span>
+          <div
+            class="c7n-tabs-nav-wrap"
+          >
+            <div
+              class="c7n-tabs-nav-scroll"
+            >
+              <div
+                class="c7n-tabs-nav c7n-tabs-nav-animated"
+              >
+                <div
+                  class="c7n-tabs-ink-bar c7n-tabs-ink-bar-animated"
+                />
+                <div
+                  aria-disabled="false"
+                  aria-selected="false"
+                  class="c7n-tabs-tab"
+                  data-node-key="1"
+                  role="tab"
+                >
+                  <span>
+                    <i
+                      class="icon icon-android"
+                    />
+                    Tab 1
+                  </span>
+                  <div
+                    class="c7n-ripple-wrapper"
+                  />
+                </div>
+                <div
+                  aria-disabled="false"
+                  aria-selected="true"
+                  class="c7n-tabs-tab c7n-tabs-tab-active"
+                  data-node-key="2"
+                  role="tab"
+                >
+                  <span>
+                    <i
+                      class="icon icon-android"
+                    />
+                    Tab 2
+                  </span>
+                  <div
+                    class="c7n-ripple-wrapper"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="c7n-tabs-extra-content"
+        />
+      </div>
+    </div>
+    <div
+      class="c7n-tabs-content c7n-tabs-content-animated"
+      style="display:none"
+    >
+      <div
+        aria-hidden="true"
+        class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+        data-node-key="1"
+        role="tabpanel"
+        tabindex="-1"
+      />
+      <div
+        aria-hidden="false"
+        class="c7n-tabs-tabpane c7n-tabs-tabpane-active"
+        data-node-key="2"
+        role="tabpanel"
+        tabindex="-1"
+      >
+        Tab 2
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/tabs/demo/position.md correctly 1`] = `
+<DocumentFragment>
+  <div>
+    <div
+      style="margin-bottom:16px"
+    >
+      Tab position：
+      <div
+        class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
+      >
+        <div
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-haspopup="true"
+          class="c7n-select-selection
+            c7n-select-selection--single"
+          role="combobox"
+          tabindex="0"
+        >
+          <div
+            class="c7n-select-selection__rendered"
+          >
+            <div
+              class="c7n-select-selection-selected-value"
+              style="display:block;opacity:1"
+              title="top"
+            >
+              top
+            </div>
+            <span
+              class="c7n-select-arrow"
+              style="user-select:none;-webkit-user-select:none"
+              unselectable="on"
+            >
+              <i
+                class="icon icon-arrow_drop_down"
+              />
+              <b />
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-tabs c7n-tabs-top c7n-tabs-line c7n-tabs-horizontal"
+      tabindex="-1"
+    >
+      <div
+        class="c7n-tabs-bar"
+        role="tablist"
+        tabindex="0"
+      >
+        <div
+          class="c7n-tabs-bar-inner"
+        >
+          <div
+            class="c7n-tabs-nav-container"
+          >
+            <span
+              class="c7n-tabs-tab-prev c7n-tabs-tab-btn-disabled"
+              unselectable="on"
+            >
+              <span
+                class="c7n-tabs-tab-prev-icon"
+              />
+            </span>
+            <span
+              class="c7n-tabs-tab-next c7n-tabs-tab-btn-disabled"
+              unselectable="on"
+            >
+              <span
+                class="c7n-tabs-tab-next-icon"
+              />
+            </span>
+            <div
+              class="c7n-tabs-nav-wrap"
+            >
+              <div
+                class="c7n-tabs-nav-scroll"
+              >
+                <div
+                  class="c7n-tabs-nav c7n-tabs-nav-animated"
+                >
+                  <div
+                    class="c7n-tabs-ink-bar c7n-tabs-ink-bar-animated"
+                  />
+                  <div
+                    aria-disabled="false"
+                    aria-selected="true"
+                    class="c7n-tabs-tab c7n-tabs-tab-active"
+                    data-node-key="1"
+                    role="tab"
+                  >
+                    Tab 1
+                    <div
+                      class="c7n-ripple-wrapper"
+                    />
+                  </div>
+                  <div
+                    aria-disabled="false"
+                    aria-selected="false"
+                    class="c7n-tabs-tab"
+                    data-node-key="2"
+                    role="tab"
+                  >
+                    Tab 2
+                    <div
+                      class="c7n-ripple-wrapper"
+                    />
+                  </div>
+                  <div
+                    aria-disabled="false"
+                    aria-selected="false"
+                    class="c7n-tabs-tab"
+                    data-node-key="3"
+                    role="tab"
+                  >
+                    Tab 3
+                    <div
+                      class="c7n-ripple-wrapper"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="c7n-tabs-extra-content"
+          />
+        </div>
+      </div>
+      <div
+        class="c7n-tabs-content c7n-tabs-content-animated"
+        style="display:none"
+      >
+        <div
+          aria-hidden="false"
+          class="c7n-tabs-tabpane c7n-tabs-tabpane-active"
+          data-node-key="1"
+          role="tabpanel"
+          tabindex="-1"
+        >
+          Content of Tab 1
+        </div>
+        <div
+          aria-hidden="true"
+          class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+          data-node-key="2"
+          role="tabpanel"
+          tabindex="-1"
+        />
+        <div
+          aria-hidden="true"
+          class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+          data-node-key="3"
+          role="tabpanel"
+          tabindex="-1"
+        />
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/tabs/demo/second-type.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="c7n-tabs c7n-tabs-top c7n-tabs-second-level c7n-tabs-horizontal c7n-tabs-no-animation"
+    tabindex="-1"
+  >
+    <div
+      class="c7n-tabs-bar"
+      role="tablist"
+      tabindex="0"
+    >
+      <div
+        class="c7n-tabs-bar-inner"
+      >
+        <div
+          class="c7n-tabs-nav-container"
+        >
+          <span
+            class="c7n-tabs-tab-prev c7n-tabs-tab-btn-disabled"
+            unselectable="on"
+          >
+            <span
+              class="c7n-tabs-tab-prev-icon"
+            />
+          </span>
+          <span
+            class="c7n-tabs-tab-next c7n-tabs-tab-btn-disabled"
+            unselectable="on"
+          >
+            <span
+              class="c7n-tabs-tab-next-icon"
+            />
+          </span>
+          <div
+            class="c7n-tabs-nav-wrap"
+          >
+            <div
+              class="c7n-tabs-nav-scroll"
+            >
+              <div
+                class="c7n-tabs-second-nav c7n-tabs-second-nav-animated"
+              >
+                <div
+                  class="c7n-tabs-ink-bar c7n-tabs-ink-bar-animated"
+                />
+                <div
+                  aria-disabled="false"
+                  aria-selected="true"
+                  class="c7n-tabs-second-tab c7n-tabs-second-tab-active"
+                  data-node-key="1"
+                  role="tab"
+                >
+                  Tab 1
+                  <div
+                    class="c7n-ripple-wrapper"
+                  />
+                </div>
+                <div
+                  aria-disabled="false"
+                  aria-selected="false"
+                  class="c7n-tabs-second-tab"
+                  data-node-key="2"
+                  role="tab"
+                >
+                  Tab 2
+                  <div
+                    class="c7n-ripple-wrapper"
+                  />
+                </div>
+                <div
+                  aria-disabled="false"
+                  aria-selected="false"
+                  class="c7n-tabs-second-tab"
+                  data-node-key="3"
+                  role="tab"
+                >
+                  Tab 3
+                  <div
+                    class="c7n-ripple-wrapper"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="c7n-tabs-extra-content"
+        />
+      </div>
+    </div>
+    <div
+      class="c7n-tabs-content c7n-tabs-content-no-animated"
+    >
+      <div
+        aria-hidden="false"
+        class="c7n-tabs-tabpane c7n-tabs-tabpane-active"
+        data-node-key="1"
+        role="tabpanel"
+        tabindex="-1"
+      >
+        Content of Tab Pane 1
+      </div>
+      <div
+        aria-hidden="true"
+        class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+        data-node-key="2"
+        role="tabpanel"
+        tabindex="-1"
+      />
+      <div
+        aria-hidden="true"
+        class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+        data-node-key="3"
+        role="tabpanel"
+        tabindex="-1"
+      />
+    </div>
+  </div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/tabs/demo/size.md correctly 1`] = `
-<div>
-  <div
-    class="c7n-radio-group-wrapper"
-  >
+<DocumentFragment>
+  <div>
     <div
-      class="c7n-radio-group"
+      class="c7n-radio-group c7n-radio-group-outline"
       style="margin-bottom:16px"
     >
       <label
@@ -1087,117 +2045,132 @@ exports[`renders ./components/tabs/demo/size.md correctly 1`] = `
         </span>
       </label>
     </div>
-  </div>
-  <div
-    class="c7n-tabs c7n-tabs-top c7n-tabs-line c7n-tabs-small"
-  >
     <div
-      class="c7n-tabs-bar"
-      role="tablist"
-      tabindex="0"
+      class="c7n-tabs c7n-tabs-top c7n-tabs-line c7n-tabs-horizontal c7n-tabs-small"
+      tabindex="-1"
     >
       <div
-        class="c7n-tabs-nav-container"
+        class="c7n-tabs-bar"
+        role="tablist"
+        tabindex="0"
       >
-        <span
-          class="c7n-tabs-tab-prev c7n-tabs-tab-btn-disabled"
-          unselectable="unselectable"
-        >
-          <span
-            class="c7n-tabs-tab-prev-icon"
-          />
-        </span>
-        <span
-          class="c7n-tabs-tab-next c7n-tabs-tab-btn-disabled"
-          unselectable="unselectable"
-        >
-          <span
-            class="c7n-tabs-tab-next-icon"
-          />
-        </span>
         <div
-          class="c7n-tabs-nav-wrap"
+          class="c7n-tabs-bar-inner"
         >
           <div
-            class="c7n-tabs-nav-scroll"
+            class="c7n-tabs-nav-container"
           >
+            <span
+              class="c7n-tabs-tab-prev c7n-tabs-tab-btn-disabled"
+              unselectable="on"
+            >
+              <span
+                class="c7n-tabs-tab-prev-icon"
+              />
+            </span>
+            <span
+              class="c7n-tabs-tab-next c7n-tabs-tab-btn-disabled"
+              unselectable="on"
+            >
+              <span
+                class="c7n-tabs-tab-next-icon"
+              />
+            </span>
             <div
-              class="c7n-tabs-nav c7n-tabs-nav-animated"
+              class="c7n-tabs-nav-wrap"
             >
               <div
-                class="c7n-tabs-ink-bar c7n-tabs-ink-bar-animated"
-              />
-              <div
-                aria-disabled="false"
-                aria-selected="true"
-                class="c7n-tabs-tab-active c7n-tabs-tab"
-                role="tab"
+                class="c7n-tabs-nav-scroll"
               >
-                Tab 1
                 <div
-                  class="c7n-ripple-wrapper"
-                />
-              </div>
-              <div
-                aria-disabled="false"
-                aria-selected="false"
-                class=" c7n-tabs-tab"
-                role="tab"
-              >
-                Tab 2
-                <div
-                  class="c7n-ripple-wrapper"
-                />
-              </div>
-              <div
-                aria-disabled="false"
-                aria-selected="false"
-                class=" c7n-tabs-tab"
-                role="tab"
-              >
-                Tab 3
-                <div
-                  class="c7n-ripple-wrapper"
-                />
+                  class="c7n-tabs-nav c7n-tabs-nav-animated"
+                >
+                  <div
+                    class="c7n-tabs-ink-bar c7n-tabs-ink-bar-animated"
+                  />
+                  <div
+                    aria-disabled="false"
+                    aria-selected="true"
+                    class="c7n-tabs-tab c7n-tabs-tab-active"
+                    data-node-key="1"
+                    role="tab"
+                  >
+                    Tab 1
+                    <div
+                      class="c7n-ripple-wrapper"
+                    />
+                  </div>
+                  <div
+                    aria-disabled="false"
+                    aria-selected="false"
+                    class="c7n-tabs-tab"
+                    data-node-key="2"
+                    role="tab"
+                  >
+                    Tab 2
+                    <div
+                      class="c7n-ripple-wrapper"
+                    />
+                  </div>
+                  <div
+                    aria-disabled="false"
+                    aria-selected="false"
+                    class="c7n-tabs-tab"
+                    data-node-key="3"
+                    role="tab"
+                  >
+                    Tab 3
+                    <div
+                      class="c7n-ripple-wrapper"
+                    />
+                  </div>
+                </div>
               </div>
             </div>
           </div>
+          <div
+            class="c7n-tabs-extra-content"
+          />
         </div>
       </div>
-    </div>
-    <div
-      class="c7n-tabs-content c7n-tabs-content-animated"
-      style="margin-left:0%"
-    >
       <div
-        aria-hidden="false"
-        class="c7n-tabs-tabpane c7n-tabs-tabpane-active"
-        role="tabpanel"
+        class="c7n-tabs-content c7n-tabs-content-animated"
+        style="display:none"
       >
-        Content of tab 1
+        <div
+          aria-hidden="false"
+          class="c7n-tabs-tabpane c7n-tabs-tabpane-active"
+          data-node-key="1"
+          role="tabpanel"
+          tabindex="-1"
+        >
+          Content of tab 1
+        </div>
+        <div
+          aria-hidden="true"
+          class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+          data-node-key="2"
+          role="tabpanel"
+          tabindex="-1"
+        />
+        <div
+          aria-hidden="true"
+          class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+          data-node-key="3"
+          role="tabpanel"
+          tabindex="-1"
+        />
       </div>
-      <div
-        aria-hidden="true"
-        class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
-        role="tabpanel"
-      />
-      <div
-        aria-hidden="true"
-        class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
-        role="tabpanel"
-      />
     </div>
   </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/tabs/demo/slide.md correctly 1`] = `
-<div>
-  <div
-    class="c7n-radio-group-wrapper"
-  >
+<DocumentFragment>
+  <div>
     <div
-      class="c7n-radio-group"
+      class="c7n-radio-group c7n-radio-group-outline"
       style="margin-bottom:8px"
     >
       <label
@@ -1240,235 +2213,276 @@ exports[`renders ./components/tabs/demo/slide.md correctly 1`] = `
         </span>
       </label>
     </div>
-  </div>
-  <div
-    class="c7n-tabs c7n-tabs-top c7n-tabs-line"
-    style="height:220px"
-  >
     <div
-      class="c7n-tabs-bar"
-      role="tablist"
-      tabindex="0"
+      class="c7n-tabs c7n-tabs-top c7n-tabs-line c7n-tabs-horizontal"
+      style="height:220px"
+      tabindex="-1"
     >
       <div
-        class="c7n-tabs-nav-container"
+        class="c7n-tabs-bar"
+        role="tablist"
+        tabindex="0"
       >
-        <span
-          class="c7n-tabs-tab-prev c7n-tabs-tab-btn-disabled"
-          unselectable="unselectable"
-        >
-          <span
-            class="c7n-tabs-tab-prev-icon"
-          />
-        </span>
-        <span
-          class="c7n-tabs-tab-next c7n-tabs-tab-btn-disabled"
-          unselectable="unselectable"
-        >
-          <span
-            class="c7n-tabs-tab-next-icon"
-          />
-        </span>
         <div
-          class="c7n-tabs-nav-wrap"
+          class="c7n-tabs-bar-inner"
         >
           <div
-            class="c7n-tabs-nav-scroll"
+            class="c7n-tabs-nav-container"
           >
+            <span
+              class="c7n-tabs-tab-prev c7n-tabs-tab-btn-disabled"
+              unselectable="on"
+            >
+              <span
+                class="c7n-tabs-tab-prev-icon"
+              />
+            </span>
+            <span
+              class="c7n-tabs-tab-next c7n-tabs-tab-btn-disabled"
+              unselectable="on"
+            >
+              <span
+                class="c7n-tabs-tab-next-icon"
+              />
+            </span>
             <div
-              class="c7n-tabs-nav c7n-tabs-nav-animated"
+              class="c7n-tabs-nav-wrap"
             >
               <div
-                class="c7n-tabs-ink-bar c7n-tabs-ink-bar-animated"
-              />
-              <div
-                aria-disabled="false"
-                aria-selected="true"
-                class="c7n-tabs-tab-active c7n-tabs-tab"
-                role="tab"
+                class="c7n-tabs-nav-scroll"
               >
-                Tab 1
                 <div
-                  class="c7n-ripple-wrapper"
-                />
-              </div>
-              <div
-                aria-disabled="false"
-                aria-selected="false"
-                class=" c7n-tabs-tab"
-                role="tab"
-              >
-                Tab 2
-                <div
-                  class="c7n-ripple-wrapper"
-                />
-              </div>
-              <div
-                aria-disabled="false"
-                aria-selected="false"
-                class=" c7n-tabs-tab"
-                role="tab"
-              >
-                Tab 3
-                <div
-                  class="c7n-ripple-wrapper"
-                />
-              </div>
-              <div
-                aria-disabled="false"
-                aria-selected="false"
-                class=" c7n-tabs-tab"
-                role="tab"
-              >
-                Tab 4
-                <div
-                  class="c7n-ripple-wrapper"
-                />
-              </div>
-              <div
-                aria-disabled="false"
-                aria-selected="false"
-                class=" c7n-tabs-tab"
-                role="tab"
-              >
-                Tab 5
-                <div
-                  class="c7n-ripple-wrapper"
-                />
-              </div>
-              <div
-                aria-disabled="false"
-                aria-selected="false"
-                class=" c7n-tabs-tab"
-                role="tab"
-              >
-                Tab 6
-                <div
-                  class="c7n-ripple-wrapper"
-                />
-              </div>
-              <div
-                aria-disabled="false"
-                aria-selected="false"
-                class=" c7n-tabs-tab"
-                role="tab"
-              >
-                Tab 7
-                <div
-                  class="c7n-ripple-wrapper"
-                />
-              </div>
-              <div
-                aria-disabled="false"
-                aria-selected="false"
-                class=" c7n-tabs-tab"
-                role="tab"
-              >
-                Tab 8
-                <div
-                  class="c7n-ripple-wrapper"
-                />
-              </div>
-              <div
-                aria-disabled="false"
-                aria-selected="false"
-                class=" c7n-tabs-tab"
-                role="tab"
-              >
-                Tab 9
-                <div
-                  class="c7n-ripple-wrapper"
-                />
-              </div>
-              <div
-                aria-disabled="false"
-                aria-selected="false"
-                class=" c7n-tabs-tab"
-                role="tab"
-              >
-                Tab 10
-                <div
-                  class="c7n-ripple-wrapper"
-                />
-              </div>
-              <div
-                aria-disabled="false"
-                aria-selected="false"
-                class=" c7n-tabs-tab"
-                role="tab"
-              >
-                Tab 11
-                <div
-                  class="c7n-ripple-wrapper"
-                />
+                  class="c7n-tabs-nav c7n-tabs-nav-animated"
+                >
+                  <div
+                    class="c7n-tabs-ink-bar c7n-tabs-ink-bar-animated"
+                  />
+                  <div
+                    aria-disabled="false"
+                    aria-selected="true"
+                    class="c7n-tabs-tab c7n-tabs-tab-active"
+                    data-node-key="1"
+                    role="tab"
+                  >
+                    Tab 1
+                    <div
+                      class="c7n-ripple-wrapper"
+                    />
+                  </div>
+                  <div
+                    aria-disabled="false"
+                    aria-selected="false"
+                    class="c7n-tabs-tab"
+                    data-node-key="2"
+                    role="tab"
+                  >
+                    Tab 2
+                    <div
+                      class="c7n-ripple-wrapper"
+                    />
+                  </div>
+                  <div
+                    aria-disabled="false"
+                    aria-selected="false"
+                    class="c7n-tabs-tab"
+                    data-node-key="3"
+                    role="tab"
+                  >
+                    Tab 3
+                    <div
+                      class="c7n-ripple-wrapper"
+                    />
+                  </div>
+                  <div
+                    aria-disabled="false"
+                    aria-selected="false"
+                    class="c7n-tabs-tab"
+                    data-node-key="4"
+                    role="tab"
+                  >
+                    Tab 4
+                    <div
+                      class="c7n-ripple-wrapper"
+                    />
+                  </div>
+                  <div
+                    aria-disabled="false"
+                    aria-selected="false"
+                    class="c7n-tabs-tab"
+                    data-node-key="5"
+                    role="tab"
+                  >
+                    Tab 5
+                    <div
+                      class="c7n-ripple-wrapper"
+                    />
+                  </div>
+                  <div
+                    aria-disabled="false"
+                    aria-selected="false"
+                    class="c7n-tabs-tab"
+                    data-node-key="6"
+                    role="tab"
+                  >
+                    Tab 6
+                    <div
+                      class="c7n-ripple-wrapper"
+                    />
+                  </div>
+                  <div
+                    aria-disabled="false"
+                    aria-selected="false"
+                    class="c7n-tabs-tab"
+                    data-node-key="7"
+                    role="tab"
+                  >
+                    Tab 7
+                    <div
+                      class="c7n-ripple-wrapper"
+                    />
+                  </div>
+                  <div
+                    aria-disabled="false"
+                    aria-selected="false"
+                    class="c7n-tabs-tab"
+                    data-node-key="8"
+                    role="tab"
+                  >
+                    Tab 8
+                    <div
+                      class="c7n-ripple-wrapper"
+                    />
+                  </div>
+                  <div
+                    aria-disabled="false"
+                    aria-selected="false"
+                    class="c7n-tabs-tab"
+                    data-node-key="9"
+                    role="tab"
+                  >
+                    Tab 9
+                    <div
+                      class="c7n-ripple-wrapper"
+                    />
+                  </div>
+                  <div
+                    aria-disabled="false"
+                    aria-selected="false"
+                    class="c7n-tabs-tab"
+                    data-node-key="10"
+                    role="tab"
+                  >
+                    Tab 10
+                    <div
+                      class="c7n-ripple-wrapper"
+                    />
+                  </div>
+                  <div
+                    aria-disabled="false"
+                    aria-selected="false"
+                    class="c7n-tabs-tab"
+                    data-node-key="11"
+                    role="tab"
+                  >
+                    Tab 11
+                    <div
+                      class="c7n-ripple-wrapper"
+                    />
+                  </div>
+                </div>
               </div>
             </div>
           </div>
+          <div
+            class="c7n-tabs-extra-content"
+          />
         </div>
       </div>
-    </div>
-    <div
-      class="c7n-tabs-content c7n-tabs-content-animated"
-      style="margin-left:0%"
-    >
       <div
-        aria-hidden="false"
-        class="c7n-tabs-tabpane c7n-tabs-tabpane-active"
-        role="tabpanel"
+        class="c7n-tabs-content c7n-tabs-content-animated"
+        style="display:none"
       >
-        Content of tab 1
+        <div
+          aria-hidden="false"
+          class="c7n-tabs-tabpane c7n-tabs-tabpane-active"
+          data-node-key="1"
+          role="tabpanel"
+          tabindex="-1"
+        >
+          Content of tab 1
+        </div>
+        <div
+          aria-hidden="true"
+          class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+          data-node-key="2"
+          role="tabpanel"
+          tabindex="-1"
+        />
+        <div
+          aria-hidden="true"
+          class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+          data-node-key="3"
+          role="tabpanel"
+          tabindex="-1"
+        />
+        <div
+          aria-hidden="true"
+          class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+          data-node-key="4"
+          role="tabpanel"
+          tabindex="-1"
+        />
+        <div
+          aria-hidden="true"
+          class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+          data-node-key="5"
+          role="tabpanel"
+          tabindex="-1"
+        />
+        <div
+          aria-hidden="true"
+          class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+          data-node-key="6"
+          role="tabpanel"
+          tabindex="-1"
+        />
+        <div
+          aria-hidden="true"
+          class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+          data-node-key="7"
+          role="tabpanel"
+          tabindex="-1"
+        />
+        <div
+          aria-hidden="true"
+          class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+          data-node-key="8"
+          role="tabpanel"
+          tabindex="-1"
+        />
+        <div
+          aria-hidden="true"
+          class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+          data-node-key="9"
+          role="tabpanel"
+          tabindex="-1"
+        />
+        <div
+          aria-hidden="true"
+          class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+          data-node-key="10"
+          role="tabpanel"
+          tabindex="-1"
+        />
+        <div
+          aria-hidden="true"
+          class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
+          data-node-key="11"
+          role="tabpanel"
+          tabindex="-1"
+        />
       </div>
-      <div
-        aria-hidden="true"
-        class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
-        role="tabpanel"
-      />
-      <div
-        aria-hidden="true"
-        class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
-        role="tabpanel"
-      />
-      <div
-        aria-hidden="true"
-        class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
-        role="tabpanel"
-      />
-      <div
-        aria-hidden="true"
-        class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
-        role="tabpanel"
-      />
-      <div
-        aria-hidden="true"
-        class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
-        role="tabpanel"
-      />
-      <div
-        aria-hidden="true"
-        class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
-        role="tabpanel"
-      />
-      <div
-        aria-hidden="true"
-        class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
-        role="tabpanel"
-      />
-      <div
-        aria-hidden="true"
-        class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
-        role="tabpanel"
-      />
-      <div
-        aria-hidden="true"
-        class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
-        role="tabpanel"
-      />
-      <div
-        aria-hidden="true"
-        class="c7n-tabs-tabpane c7n-tabs-tabpane-inactive"
-        role="tabpanel"
-      />
     </div>
   </div>
-</div>
+</DocumentFragment>
 `;

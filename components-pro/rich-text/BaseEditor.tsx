@@ -3,7 +3,6 @@ import { observer } from 'mobx-react';
 import type ReactQuillComponent from 'react-quill-new';
 import type Quill from 'quill';
 import type { Op, Range } from 'quill';
-import 'react-quill-new/dist/quill.snow.css';
 import isEqual from 'lodash/isEqual';
 import omit from 'lodash/omit';
 import { getConfig } from 'choerodon-ui/lib/configure/utils';

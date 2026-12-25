@@ -1,3 +1,3 @@
-import demoTest from '../../../tests/shared/demoTest';
+import demoTest from '../../../tests/helpers/demoTest';
 
-demoTest('modal-pro');
+demoTest('modal-pro', { client: ['embedded'] });

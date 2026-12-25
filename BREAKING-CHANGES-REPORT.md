@@ -127,7 +127,7 @@
 | 入口字段 | `main/module/main-pro/module-pro/typings/files` | **完全一致** | 包目录结构对使用方透明，升级无需改 import 路径 |
 | `@babel/core` / TypeScript / ESLint | `^7.17.5` / `^4.9.5` / `^7.32.0` | `^7.29.7` / `^5.9.3` / `^8.57.1` | 库开发工具升级，不要求应用使用相同版本 |
 | React 类型包 | `@types/react@^16.14.25` / `@types/react-dom@^16.9.15` / `@types/react-is@^16.7.1` | 三者均为 `^19.3.0` | TypeScript 应用应将 React/ReactDOM 类型包同步升级到 19.x |
-| 测试工具 | Enzyme + React 16 adapter | 移除 Enzyme；新增 `@testing-library/react@16.3.3` 和 `@testing-library/dom@10.4.2`，Jest 声明不变 | 仅影响库内测试 |
+| 测试工具 | Jest 25、Enzyme 和 React 16 adapter | 统一使用 Jest 30 和 React Testing Library，React 16 测试链路已退役 | 仅影响库内测试 |
 | 文档站 | bisheng（`site/`） | dumi `^2.4.57`（`site-new/`） | `npm start` 和 `npm run site` 仍可用，首次需运行 `npm run install:site-new` |
 
 ---

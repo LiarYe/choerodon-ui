@@ -1,0 +1,4041 @@
+{
+  "version": 1,
+  "status": "completed",
+  "current_phase": 10,
+  "last_completed_batch": "phase-10-code-audit",
+  "baseline_commands": [
+    "npm test -- --ci --maxWorkers=4",
+    "npm test -- --target=node --runInBand --ci",
+    "npm test -- --target=mobx --runInBand --ci",
+    "npm run test:mobx-source",
+    "npm test -- --scope=components/button -t renders --runInBand --ci",
+    "npm test -- --scope=components-shared --runInBand --ci",
+    "npm test -- --target=lib --ci --maxWorkers=3",
+    "npm test -- --target=es --ci --maxWorkers=3",
+    "npm test -- --target=dist --runInBand --ci",
+    "npm run typecheck",
+    "npm run lint",
+    "npm run compile",
+    "npm run dist",
+    "node scripts/prepub.js",
+    "node tools/tests/dist-contract.test.js"
+  ],
+  "blocking_issues": [],
+  "records": [
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-dataset/data-set/__tests__/DataSet.Props.test.js",
+      "target": "components-dataset/data-set/__tests__/DataSet.Props.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 54,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 54,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-dataset/data-set/__tests__/Record.Values.test.js",
+      "target": "components-dataset/data-set/__tests__/Record.Values.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 35,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 35,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/attachment/__tests__/batch-count.test.js",
+      "target": "components-pro/attachment/__tests__/batch-count.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 19,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 19,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/attachment/__tests__/request-lifecycle.test.js",
+      "target": "components-pro/attachment/__tests__/request-lifecycle.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 40,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 40,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/attachment/__tests__/sort.test.js",
+      "target": "components-pro/attachment/__tests__/sort.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 27,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 27,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/auto-complete/__tests__/index.test.js",
+      "target": "components-pro/auto-complete/__tests__/index.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 3,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/board/__tests__/card-command-display.test.js",
+      "target": "components-pro/board/__tests__/card-command-display.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 16,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 16,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/board/__tests__/card-command-rejection.test.js",
+      "target": "components-pro/board/__tests__/card-command-rejection.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 3,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/board/__tests__/card-command.test.js",
+      "target": "components-pro/board/__tests__/card-command.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 2,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/board/__tests__/content-callbacks.test.js",
+      "target": "components-pro/board/__tests__/content-callbacks.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 2,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/button/__tests__/index.test.js",
+      "target": "components-pro/button/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 4,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 3,
+        "failed": 3,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/cascader/__tests__/host-dom.test.js",
+      "target": "components-pro/cascader/__tests__/host-dom.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 2,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/cascader/__tests__/index.test.js",
+      "target": "components-pro/cascader/__tests__/index.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 2,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 2,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/cascader/__tests__/migration.test.js",
+      "target": "components-pro/cascader/__tests__/migration.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 2,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/check-box/__tests__/index.test.js",
+      "target": "components-pro/check-box/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 4,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/code-area/__tests__/index.test.js",
+      "target": "components-pro/code-area/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 2,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 2,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/code-area/__tests__/lifecycle.test.js",
+      "target": "components-pro/code-area/__tests__/lifecycle.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 3,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/color-picker/__tests__/alpha.test.js",
+      "target": "components-pro/color-picker/__tests__/alpha.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 24,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 24,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/color-picker/__tests__/blur.test.js",
+      "target": "components-pro/color-picker/__tests__/blur.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 10,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/color-picker/__tests__/drag.test.js",
+      "target": "components-pro/color-picker/__tests__/drag.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 16,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 16,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/color-picker/__tests__/empty.test.js",
+      "target": "components-pro/color-picker/__tests__/empty.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 22,
+        "failed": 1,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 23,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/color-picker/__tests__/gradient.test.js",
+      "target": "components-pro/color-picker/__tests__/gradient.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 54,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 54,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/color-picker/__tests__/hex.test.js",
+      "target": "components-pro/color-picker/__tests__/hex.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 28,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 28,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/color-picker/__tests__/index.test.js",
+      "target": "components-pro/color-picker/__tests__/index.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 12,
+        "failed": 5,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 13,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/color-picker/__tests__/pointer.test.js",
+      "target": "components-pro/color-picker/__tests__/pointer.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 4,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/color-picker/__tests__/preset.test.js",
+      "target": "components-pro/color-picker/__tests__/preset.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 7,
+        "failed": 7,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 14,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/core/__tests__/migration-regressions.test.js",
+      "target": "components-pro/core/__tests__/migration-regressions.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 5,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/core/__tests__/mobx-components.test.js",
+      "target": "components-pro/core/__tests__/mobx-components.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 7,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/core/__tests__/pro-entry.test.js",
+      "target": "components-pro/core/__tests__/pro-entry.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 1,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/core/__tests__/render-props.test.js",
+      "target": "components-pro/core/__tests__/render-props.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 11,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 11,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/core/__tests__/review-lifecycle.test.js",
+      "target": "components-pro/core/__tests__/review-lifecycle.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 4,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/core/__tests__/upload-table-lifecycle.test.js",
+      "target": "components-pro/core/__tests__/upload-table-lifecycle.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 8,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/currency/__tests__/index.test.js",
+      "target": "components-pro/currency/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 2,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/date-picker/__tests__/datePicker.test.js",
+      "target": "components-pro/date-picker/__tests__/datePicker.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 19,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 16,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/date-picker/__tests__/dateTime.test.js",
+      "target": "components-pro/date-time-picker/__tests__/dateTime.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 7,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/date-picker/__tests__/lifecycle.test.js",
+      "target": "components-pro/date-picker/__tests__/lifecycle.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/date-picker/__tests__/months.test.js",
+      "target": "components-pro/month-picker/__tests__/months.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 7,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/date-picker/__tests__/popup-visibility.test.js",
+      "target": "components-pro/month-picker/__tests__/popup-visibility.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 4,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/date-picker/__tests__/times.test.js",
+      "target": "components-pro/time-picker/__tests__/times.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 6,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/date-picker/__tests__/weeks.test.js",
+      "target": "components-pro/week-picker/__tests__/weeks.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 6,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/date-picker/__tests__/years.test.js",
+      "target": "components-pro/year-picker/__tests__/years.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 7,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/dropdown/__tests__/index.test.js",
+      "target": "components-pro/dropdown/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 2,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/email-field/__tests__/index.test.js",
+      "target": "components-pro/email-field/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 5,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/field/__tests__/index.test.js",
+      "target": "components-pro/field/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 2,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "suite_error": true
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/form/__tests__/host-dom.test.js",
+      "target": "components-pro/form/__tests__/host-dom.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/form/__tests__/index.test.js",
+      "target": "components-pro/form/__tests__/index.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 3,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/form/__tests__/option-react.test.js",
+      "target": "components-pro/form/__tests__/option-react.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 3,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/icon-picker/__tests__/index.test.js",
+      "target": "components-pro/icon-picker/__tests__/index.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 11,
+        "failed": 7,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 20,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/intl-field/__tests__/index.test.js",
+      "target": "components-pro/intl-field/__tests__/index.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 10,
+        "failed": 3,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 11,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/intl-field/__tests__/intlList.test.js",
+      "target": "components-pro/intl-field/__tests__/intlList.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 2,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/intl-field/__tests__/regression.test.js",
+      "target": "components-pro/intl-field/__tests__/regression.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 3,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/lov/__tests__/actions.test.js",
+      "target": "components-pro/lov/__tests__/actions.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 8,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/lov/__tests__/host-dom.test.js",
+      "target": "components-pro/lov/__tests__/host-dom.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 2,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/lov/__tests__/index.test.js",
+      "target": "components-pro/lov/__tests__/index.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 2,
+        "failed": 2,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 4,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/lov/__tests__/migration.test.js",
+      "target": "components-pro/lov/__tests__/migration.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/lov/__tests__/options-cache.test.js",
+      "target": "components-pro/lov/__tests__/options-cache.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 3,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/modal-container/__tests__/offsets.test.js",
+      "target": "components-pro/modal-container/__tests__/offsets.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 6,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/modal-provider/__tests__/index.test.js",
+      "target": "components-pro/modal-provider/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 3,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 1,
+        "failed": 2,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/modal/__tests__/index.test.js",
+      "target": "components-pro/modal/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 6,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 3,
+        "failed": 3,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/number-field/__tests__/index.test.js",
+      "target": "components-pro/number-field/__tests__/index.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 11,
+        "failed": 11,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 20,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/pagination/__tests__/index.test.js",
+      "target": "components-pro/pagination/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 4,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 3,
+        "failed": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/password/__tests__/index.test.js",
+      "target": "components-pro/password/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 8,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 9,
+        "failed": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/performance-table/__tests__/columns-immutability.test.js",
+      "target": "components-pro/performance-table/__tests__/columns-immutability.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 2,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/performance-table/__tests__/customization-debounce.test.js",
+      "target": "components-pro/performance-table/__tests__/customization-debounce.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/performance-table/__tests__/customized-lifecycle.test.js",
+      "target": "components-pro/performance-table/__tests__/customized-lifecycle.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 18,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 18,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/performance-table/__tests__/migration.test.js",
+      "target": "components-pro/performance-table/__tests__/migration.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 6,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/performance-table/__tests__/query-bar-storage.test.js",
+      "target": "components-pro/performance-table/__tests__/query-bar-storage.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 8,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/performance-table/__tests__/render-commit.test.js",
+      "target": "components-pro/performance-table/__tests__/render-commit.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 6,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/performance-table/__tests__/selection-customization.test.js",
+      "target": "components-pro/performance-table/__tests__/selection-customization.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 2,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/progress/__tests__/index.test.js",
+      "target": "components-pro/progress/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 2,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/radio/__tests__/radio.test.js",
+      "target": "components-pro/radio/__tests__/radio.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 4,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 3,
+        "failed": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/range/__tests__/index.test.js",
+      "target": "components-pro/range/__tests__/index.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 2,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 2,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/select-box/__tests__/index.test.js",
+      "target": "components-pro/select-box/__tests__/index.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 3,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/select/__tests__/index.test.js",
+      "target": "components-pro/select/__tests__/index.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 2,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/skeleton/__tests__/index.test.js",
+      "target": "components-pro/skeleton/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 2,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/switch/__tests__/index.test.js",
+      "target": "components-pro/switch/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 5,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/table/__tests__/column.test.js",
+      "target": "components-pro/table/__tests__/column.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 7,
+        "failed": 1,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 8,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/table/__tests__/editor-render-commit.test.js",
+      "target": "components-pro/table/__tests__/editor-render-commit.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 2,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/table/__tests__/filter-select-lifecycle.test.js",
+      "target": "components-pro/table/__tests__/filter-select-lifecycle.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 2,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/table/__tests__/group-inputs.test.js",
+      "target": "components-pro/table/__tests__/group-inputs.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 13,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 13,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/table/__tests__/group-reaction.test.js",
+      "target": "components-pro/table/__tests__/group-reaction.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/table/__tests__/virtual-props.test.js",
+      "target": "components-pro/table/__tests__/virtual-props.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 4,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/text-area/__tests__/index.test.js",
+      "target": "components-pro/text-area/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 7,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 6,
+        "failed": 2,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/text-area/__tests__/inheritance.test.js",
+      "target": "components-pro/text-area/__tests__/inheritance.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 7,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/transfer/__tests__/index.test.js",
+      "target": "components-pro/transfer/__tests__/index.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 4,
+        "failed": 1,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 5,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/transfer/__tests__/render-loop.test.js",
+      "target": "components-pro/transfer/__tests__/render-loop.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 4,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/tree/__tests__/index.test.js",
+      "target": "components-pro/tree/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 3,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/upload/__tests__/index.test.js",
+      "target": "components-pro/upload/__tests__/index.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 1,
+        "failed": 3,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 4,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/use-computed/__tests__/index.test.js",
+      "target": "components-pro/use-computed/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 1,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/affix/__tests__/Affix.test.js",
+      "target": "components/affix/__tests__/Affix.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/anchor/__tests__/Anchor.test.js",
+      "target": "components/anchor/__tests__/Anchor.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 4,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/auto-complete/__tests__/index.test.js",
+      "target": "components/auto-complete/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 5,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/back-top/__tests__/index.test.js",
+      "target": "components/back-top/__tests__/index.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 2,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/breadcrumb/__tests__/Breadcrumb.test.js",
+      "target": "components/breadcrumb/__tests__/Breadcrumb.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 3,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/button/__tests__/index.test.js",
+      "target": "components/button/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 5,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 3,
+        "failed": 2,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/calendar/__tests__/index.test.js",
+      "target": "components/calendar/__tests__/index.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 7,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/card/__tests__/index.test.js",
+      "target": "components/card/__tests__/index.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 2,
+        "failed": 4,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 6,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/carousel/__tests__/index.test.js",
+      "target": "components/carousel/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 1,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/cascader/__tests__/index.test.js",
+      "target": "components/cascader/__tests__/index.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 6,
+        "failed": 4,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 9,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/checkbox/__tests__/checkbox.test.js",
+      "target": "components/checkbox/__tests__/checkbox.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 4,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 3,
+        "failed": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/checkbox/__tests__/group.test.js",
+      "target": "components/checkbox/__tests__/group.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 3,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/config-provider/__tests__/config-updates.test.js",
+      "target": "components/config-provider/__tests__/config-updates.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 7,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/config-provider/__tests__/use-data-set.test.js",
+      "target": "components/config-provider/__tests__/use-data-set.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 12,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 12,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/date-picker/__tests__/DatePicker.test.js",
+      "target": "components/date-picker/__tests__/DatePicker.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 5,
+        "failed": 2,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 7,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/date-picker/__tests__/RangePicker.test.js",
+      "target": "components/date-picker/__tests__/RangePicker.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 14,
+        "failed": 1,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 15,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/date-picker/__tests__/WeekPicker.test.js",
+      "target": "components/date-picker/__tests__/WeekPicker.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 4,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 3,
+        "failed": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/date-picker/__tests__/other.test.js",
+      "target": "components/date-picker/__tests__/other.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 2,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/date-picker/__tests__/showTime.test.js",
+      "target": "components/date-picker/__tests__/showTime.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 6,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/dropdown/__tests__/dropdown-button.test.js",
+      "target": "components/dropdown/__tests__/dropdown-button.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 2,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/form/__tests__/index.test.js",
+      "target": "components/form/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 3,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 2,
+        "failed": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/grid/__tests__/index.test.js",
+      "target": "components/grid/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 2,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/icon/__tests__/index.test.js",
+      "target": "components/icon/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 1,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/input/__tests__/Search.test.js",
+      "target": "components/input/__tests__/Search.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 5,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 3,
+        "failed": 2,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/input/__tests__/index.test.js",
+      "target": "components/input/__tests__/index.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 7,
+        "failed": 5,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 12,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/layout/__tests__/index.test.js",
+      "target": "components/layout/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 3,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/list/__tests__/dataset-lifecycle.test.js",
+      "target": "components/list/__tests__/dataset-lifecycle.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 3,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/list/__tests__/empty.test.js",
+      "target": "components/list/__tests__/empty.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 1,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/list/__tests__/loading.test.js",
+      "target": "components/list/__tests__/loading.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 3,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/locale-provider/__tests__/index.test.js",
+      "target": "components/locale-provider/__tests__/index.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 1,
+        "failed": 37,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 39,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/menu/__tests__/index.test.js",
+      "target": "components/menu/__tests__/index.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 12,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 12,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/modal/__tests__/Modal.test.js",
+      "target": "components/modal/__tests__/Modal.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 2,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/popconfirm/__tests__/index.test.js",
+      "target": "components/popconfirm/__tests__/index.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 2,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 2,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/popover/__tests__/index.test.js",
+      "target": "components/popover/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 1,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/progress/__tests__/index.test.js",
+      "target": "components/progress/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 1,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/radio/__tests__/group.test.js",
+      "target": "components/radio/__tests__/group.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 4,
+        "failed": 1,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 5,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/radio/__tests__/radio.test.js",
+      "target": "components/radio/__tests__/radio.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 5,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 4,
+        "failed": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/rate/__tests__/index.test.js",
+      "target": "components/rate/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 2,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/select/__tests__/index.test.js",
+      "target": "components/select/__tests__/index.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 7,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/skeleton/__tests__/index.test.js",
+      "target": "components/skeleton/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 16,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 16,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/slider/__tests__/index.test.js",
+      "target": "components/slider/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 1,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/spin/__tests__/index.test.js",
+      "target": "components/spin/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 2,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/statistic/__tests__/index.test.js",
+      "target": "components/statistic/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 14,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 14,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/table/__tests__/SelectionBox.test.js",
+      "target": "components/table/__tests__/SelectionBox.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 6,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/table/__tests__/Table.filter.test.js",
+      "target": "components/table/__tests__/Table.filter.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 13,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 13,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/table/__tests__/Table.pagination.test.js",
+      "target": "components/table/__tests__/Table.pagination.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 9,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 9,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/table/__tests__/Table.rowSelection.test.js",
+      "target": "components/table/__tests__/Table.rowSelection.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 18,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 18,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/table/__tests__/Table.sorter.test.js",
+      "target": "components/table/__tests__/Table.sorter.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 1,
+        "failed": 6,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 7,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/table/__tests__/Table.test.js",
+      "target": "components/table/__tests__/Table.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 3,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 3,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/table/__tests__/empty.test.js",
+      "target": "components/table/__tests__/empty.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 3,
+        "failed": 1,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 4,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/table/__tests__/sorting-immutability.test.js",
+      "target": "components/table/__tests__/sorting-immutability.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 2,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/tabs/__tests__/dataset-lifecycle.test.js",
+      "target": "components/tabs/__tests__/dataset-lifecycle.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 2,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/tabs/__tests__/index.test.js",
+      "target": "components/tabs/__tests__/index.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 2,
+        "failed": 2,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 4,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/tabs/__tests__/validation-lifecycle.test.js",
+      "target": "components/tabs/__tests__/validation-lifecycle.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 10,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 10,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/tag/__tests__/index.test.js",
+      "target": "components/tag/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 2,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/time-picker/__tests__/index.test.js",
+      "target": "components/time-picker/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 4,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/tooltip/__tests__/tooltip.test.js",
+      "target": "components/tooltip/__tests__/tooltip.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 4,
+        "failed": 2,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 7,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/transfer/__tests__/index.test.js",
+      "target": "components/transfer/__tests__/index.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 14,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 14,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/transfer/__tests__/list.test.js",
+      "target": "components/transfer/__tests__/list.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 5,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/transfer/__tests__/search.test.js",
+      "target": "components/transfer/__tests__/search.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 1,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/upload/__tests__/upload.test.js",
+      "target": "components/upload/__tests__/upload.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 4,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/upload/__tests__/uploadlist.test.js",
+      "target": "components/upload/__tests__/uploadlist.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 2,
+        "failed": 7,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 9,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/auto-complete/__tests__/demo.test.js",
+      "target": "components-pro/auto-complete/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 4,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 4,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/button/__tests__/demo.test.js",
+      "target": "components-pro/button/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 10,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 10,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/cascader/__tests__/demo.test.js",
+      "target": "components-pro/cascader/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 13,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "suite_error": true
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/check-box/__tests__/demo.test.js",
+      "target": "components-pro/check-box/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 5,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 5,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/code-area/__tests__/demo.test.js",
+      "target": "components-pro/code-area/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 9,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 9,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/color-picker/__tests__/demo.test.js",
+      "target": "components-pro/color-picker/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 5,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 5,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/currency/__tests__/demo.test.js",
+      "target": "components-pro/currency/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 5,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 5,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/date-picker/__tests__/demo.test.js",
+      "target": "components-pro/date-picker/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 11,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 11,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/dropdown/__tests__/demo.test.js",
+      "target": "components-pro/dropdown/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 9,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 1,
+        "failed": 8,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/email-field/__tests__/demo.test.js",
+      "target": "components-pro/email-field/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 3,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 21,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/form/__tests__/demo.test.js",
+      "target": "components-pro/form/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 13,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 13,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/icon-picker/__tests__/demo.test.js",
+      "target": "components-pro/icon-picker/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 3,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 3,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/intl-field/__tests__/demo.test.js",
+      "target": "components-pro/intl-field/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 3,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 3,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/lov/__tests__/demo.test.js",
+      "target": "components-pro/lov/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 9,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 9,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/modal-container/__tests__/index.test.js",
+      "target": "components-pro/modal-container/__tests__/index.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/modal-provider/__tests__/demo.test.js",
+      "target": "components-pro/modal-provider/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 1,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 0,
+        "skipped": 1
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/modal/__tests__/demo.test.js",
+      "target": "components-pro/modal/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 15,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 15,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/number-field/__tests__/demo.test.js",
+      "target": "components-pro/number-field/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 9,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 9,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/pagination/__tests__/demo.test.js",
+      "target": "components-pro/pagination/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 6,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 6,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/password/__tests__/demo.test.js",
+      "target": "components-pro/password/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 3,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 3,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/progress/__tests__/demo.test.js",
+      "target": "components-pro/progress/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 7,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/radio/__tests__/demo.test.js",
+      "target": "components-pro/radio/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 5,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 5,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/range/__tests__/demo.test.js",
+      "target": "components-pro/range/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 6,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 6,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/select-box/__tests__/demo.test.js",
+      "target": "components-pro/select-box/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 12,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 12,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/select/__tests__/demo.test.js",
+      "target": "components-pro/select/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 21,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 3,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/skeleton/__tests__/demo.test.js",
+      "target": "components-pro/skeleton/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 2,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 12,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/switch/__tests__/demo.test.js",
+      "target": "components-pro/switch/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 7,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 7,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/text-area/__tests__/demo.test.js",
+      "target": "components-pro/text-area/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 6,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 6,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/transfer/__tests__/demo.test.js",
+      "target": "components-pro/transfer/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 10,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 10,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/tree/__tests__/demo.test.js",
+      "target": "components-pro/tree/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 6,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 6,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components-pro/upload/__tests__/demo.test.js",
+      "target": "components-pro/upload/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 10,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 10,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/affix/__tests__/demo.test.js",
+      "target": "components/affix/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 3,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/anchor/__tests__/demo.test.js",
+      "target": "components/anchor/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 5,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/auto-complete/__tests__/demo.test.js",
+      "target": "components/auto-complete/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 6,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 6,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/back-top/__tests__/demo.test.js",
+      "target": "components/back-top/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 2,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/breadcrumb/__tests__/demo.test.js",
+      "target": "components/breadcrumb/__tests__/demo.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 5,
+        "failed": 0,
+        "skipped": 2
+      },
+      "react19_assertions": {
+        "passed": 5,
+        "skipped": 2
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/button/__tests__/demo.test.js",
+      "target": "components/button/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 8,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 6,
+        "failed": 2,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/calendar/__tests__/demo.test.js",
+      "target": "components/calendar/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 5,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 5,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/card/__tests__/demo.test.js",
+      "target": "components/card/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 11,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 11,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/carousel/__tests__/demo.test.js",
+      "target": "components/carousel/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 7,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 7,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/cascader/__tests__/demo.test.js",
+      "target": "components/cascader/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 11,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 1,
+        "failed": 10,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/checkbox/__tests__/demo.test.js",
+      "target": "components/checkbox/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 6,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 3,
+        "failed": 3,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/collapse/__tests__/demo.test.js",
+      "target": "components/collapse/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 9,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 9,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/date-picker/__tests__/MonthPicker.test.js",
+      "target": "components/date-picker/__tests__/MonthPicker.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 3,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/date-picker/__tests__/demo.test.js",
+      "target": "components/date-picker/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 11,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 11,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/divider/__tests__/demo.test.js",
+      "target": "components/divider/__tests__/demo.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 2,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/dropdown/__tests__/demo.test.js",
+      "target": "components/dropdown/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 9,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 7,
+        "failed": 2,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/form/__tests__/demo.test.js",
+      "target": "components/form/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 15,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 2,
+        "failed": 13,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/grid/__tests__/demo.test.js",
+      "target": "components/grid/__tests__/demo.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 9,
+        "failed": 1,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 10,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/input-number/__tests__/demo.test.js",
+      "target": "components/input-number/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 5,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 5,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/input-number/__tests__/index.test.js",
+      "target": "components/input-number/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 3,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/input/__tests__/demo.test.js",
+      "target": "components/input/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 10,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 10,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/layout/__tests__/demo.test.js",
+      "target": "components/layout/__tests__/demo.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 9,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 9,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/list/__tests__/demo.test.js",
+      "target": "components/list/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 10,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 10,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/locale-provider/__tests__/demo.test.js",
+      "target": "components/locale-provider/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 2,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 2,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/menu/__tests__/demo.test.js",
+      "target": "components/menu/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 7,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 1,
+        "failed": 6,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/message/__tests__/demo.test.js",
+      "target": "components/message/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 6,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 5,
+        "failed": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/notification/__tests__/demo.test.js",
+      "target": "components/notification/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 8,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 6,
+        "failed": 2,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/pagination/__tests__/demo.test.js",
+      "target": "components/pagination/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 10,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 7,
+        "failed": 3,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/popconfirm/__tests__/demo.test.js",
+      "target": "components/popconfirm/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 4,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/popover/__tests__/demo.test.js",
+      "target": "components/popover/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 5,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/progress/__tests__/demo.test.js",
+      "target": "components/progress/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 10,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 9,
+        "failed": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/radio/__tests__/demo.test.js",
+      "target": "components/radio/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 8,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 2,
+        "failed": 6,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/rate/__tests__/demo.test.js",
+      "target": "components/rate/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 6,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 6,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/select/__tests__/demo.test.js",
+      "target": "components/select/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 12,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 1,
+        "failed": 11,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/skeleton/__tests__/demo.test.js",
+      "target": "components/skeleton/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 6,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 4,
+        "failed": 2,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/slider/__tests__/demo.test.js",
+      "target": "components/slider/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 7,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 4,
+        "failed": 3,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/spin/__tests__/demo.test.js",
+      "target": "components/spin/__tests__/demo.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 4,
+        "failed": 3,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 7,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/statistic/__tests__/demo.test.js",
+      "target": "components/statistic/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 4,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 2,
+        "failed": 2,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/steps/__tests__/demo.test.js",
+      "target": "components/steps/__tests__/demo.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 11,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 11,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/switch/__tests__/demo.test.js",
+      "target": "components/switch/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 5,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/switch/__tests__/index.test.js",
+      "target": "components/switch/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 3,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/table/__tests__/demo.test.js",
+      "target": "components/table/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 25,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 25,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/tabs/__tests__/demo.test.js",
+      "target": "components/tabs/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 17,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 17,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/tag/__tests__/demo.test.js",
+      "target": "components/tag/__tests__/demo.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 4,
+        "failed": 1,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 5,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/time-picker/__tests__/demo.test.js",
+      "target": "components/time-picker/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 8,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 8,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/timeline/__tests__/demo.test.js",
+      "target": "components/timeline/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 4,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 2,
+        "failed": 2,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/tooltip/__tests__/demo.test.js",
+      "target": "components/tooltip/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 4,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 3,
+        "failed": 1,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/transfer/__tests__/demo.test.js",
+      "target": "components/transfer/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 6,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 2,
+        "failed": 4,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/tree-select/__tests__/demo.test.js",
+      "target": "components/tree-select/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 4,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/tree-select/__tests__/index.test.js",
+      "target": "components/tree-select/__tests__/index.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 3,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/tree/__tests__/demo.test.js",
+      "target": "components/tree/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 9,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 9,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/upload/__tests__/demo.test.js",
+      "target": "components/upload/__tests__/demo.test.js",
+      "status": "verified",
+      "react19_assertions": {
+        "passed": 10,
+        "skipped": 0
+      },
+      "react16_baseline": {
+        "passed": 4,
+        "failed": 6,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/_util/__tests__/resizeObserver.test.js",
+      "target": "components/_util/__tests__/resizeObserver.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 1,
+        "failed": 5,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 15,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/avatar/__tests__/Avatar.test.js",
+      "target": "components/avatar/__tests__/Avatar.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 4,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/badge/__tests__/index.test.js",
+      "target": "components/badge/__tests__/index.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 2,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/alert/__tests__/demo.test.js",
+      "target": "components/alert/__tests__/demo.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 0,
+        "failed": 8,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 8,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/avatar/__tests__/demo.test.js",
+      "target": "components/avatar/__tests__/demo.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 3,
+        "failed": 2,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 5,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react16-legacy-suite",
+      "path": "components/badge/__tests__/demo.test.js",
+      "target": "components/badge/__tests__/demo.test.js",
+      "status": "verified",
+      "react16_baseline": {
+        "passed": 1,
+        "failed": 8,
+        "skipped": 0
+      },
+      "react19_assertions": {
+        "passed": 9,
+        "skipped": 0
+      }
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components-dataset/record.test.tsx",
+      "target": "components-dataset/data-set/__tests__/record-react19.test.tsx",
+      "status": "verified",
+      "disposition": "component",
+      "review": "Review preserved source contract: ReactNode elements, Fragment identity, nested observability, and reset."
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components-pro/_util/getReactNodeText.node.test.jsx",
+      "target": "components-pro/_util/__tests__/getReactNodeText.node.test.jsx",
+      "status": "verified",
+      "disposition": "node"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components-pro/_util/getReactNodeText.test.jsx",
+      "target": "components-pro/_util/__tests__/getReactNodeText.test.jsx",
+      "status": "verified",
+      "disposition": "component"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components-pro/code-area/editor.test.jsx",
+      "target": "components-pro/code-area/__tests__/editor.test.jsx",
+      "status": "verified",
+      "disposition": "component"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components-pro/modal/root.test.jsx",
+      "target": "components-pro/modal/__tests__/root.test.jsx",
+      "status": "verified",
+      "disposition": "component"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components-pro/performance-table/column-filter.test.jsx",
+      "target": "components-pro/performance-table/__tests__/column-filter.test.jsx",
+      "status": "verified",
+      "disposition": "component"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components-pro/performance-table/resize.test.jsx",
+      "target": "components-pro/performance-table/__tests__/resize.test.jsx",
+      "status": "verified",
+      "disposition": "component"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components-pro/performance-table/selection.test.jsx",
+      "target": "components-pro/performance-table/__tests__/selection.test.jsx",
+      "status": "verified",
+      "disposition": "component"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components-pro/picture/intersection.test.jsx",
+      "target": "components-pro/picture/__tests__/intersection.test.js",
+      "status": "verified",
+      "disposition": "duplicate",
+      "notes": "Temporary file only imported the existing component suite."
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components-pro/rich-text/preview.test.jsx",
+      "target": "components-pro/rich-text/__tests__/preview.test.jsx",
+      "status": "verified",
+      "disposition": "component"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components-pro/table/advanced-filter.test.jsx",
+      "target": "components-pro/table/__tests__/advanced-filter.test.jsx",
+      "status": "verified",
+      "disposition": "component"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components-pro/table/editor-focus.test.jsx",
+      "target": "components-pro/table/__tests__/editor-focus.test.jsx",
+      "status": "verified",
+      "disposition": "component"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components-pro/table/intersection.test.jsx",
+      "target": "components-pro/table/__tests__/intersection.test.js",
+      "status": "verified",
+      "disposition": "duplicate",
+      "notes": "Temporary file only imported the existing component suite."
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components-pro/text-field/multiple.test.jsx",
+      "target": "components-pro/text-field/__tests__/multiple.test.jsx",
+      "status": "verified",
+      "disposition": "component"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components-pro/tooltip/singleton.node.test.js",
+      "target": "components-pro/tooltip/__tests__/singleton.node.test.js",
+      "status": "verified",
+      "disposition": "node"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components-pro/tooltip/singleton.test.jsx",
+      "target": "components-pro/tooltip/__tests__/singleton.test.jsx",
+      "status": "verified",
+      "disposition": "component"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components/auto-complete/refs.test.tsx",
+      "target": "components/auto-complete/__tests__/refs.test.tsx",
+      "status": "verified",
+      "disposition": "component"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components/avatar/group.test.tsx",
+      "target": "components/avatar/__tests__/group.test.tsx",
+      "status": "verified",
+      "disposition": "component"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components/avatar/image.test.tsx",
+      "target": "components/avatar/__tests__/Avatar.test.js",
+      "status": "verified",
+      "disposition": "merged",
+      "notes": "Merged into the historical Avatar image and text sizing suite. Review preserved source contract: Default prefixes, shape, and person icon.",
+      "review": "Review preserved source contracts for default prefixes, avatar shape, and the person icon."
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components/bar-code/qr.test.tsx",
+      "target": "components/bar-code/__tests__/qr.test.tsx",
+      "status": "verified",
+      "disposition": "component"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components/c7f/legacy-api.test.jsx",
+      "target": "tests/integration/c7f-legacy-api.test.jsx",
+      "status": "verified",
+      "disposition": "cross-package"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components/calendar/year.test.jsx",
+      "target": "components/calendar/__tests__/year.test.jsx",
+      "status": "verified",
+      "disposition": "component"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components/carousel/interaction.test.tsx",
+      "target": "components/carousel/__tests__/interaction.test.tsx",
+      "status": "verified",
+      "disposition": "component"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components/carousel/slick-contract.test.tsx",
+      "target": "components/carousel/__tests__/slick-contract.test.tsx",
+      "status": "verified",
+      "disposition": "component"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components/form/statics.test.jsx",
+      "target": "components/form/__tests__/statics.test.jsx",
+      "status": "verified",
+      "disposition": "component"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components/locale-provider/runtimeLocale.test.tsx",
+      "target": "components/locale-provider/__tests__/runtimeLocale.test.tsx",
+      "status": "verified",
+      "disposition": "component"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components/menu/connectedMenu.test.jsx",
+      "target": "components/menu/__tests__/connectedMenu.test.jsx",
+      "status": "verified",
+      "disposition": "component"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components/menu/domRefs.test.tsx",
+      "target": "components/menu/__tests__/domRefs.test.tsx",
+      "status": "verified",
+      "disposition": "component"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components/message/lifecycle.test.jsx",
+      "target": "components/message/__tests__/lifecycle.test.jsx",
+      "status": "verified",
+      "disposition": "component"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components/modal/confirm.test.jsx",
+      "target": "components/modal/__tests__/confirm.test.jsx",
+      "status": "verified",
+      "disposition": "component"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components/notification/lifecycle.test.jsx",
+      "target": "components/notification/__tests__/lifecycle.test.jsx",
+      "status": "verified",
+      "disposition": "component"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components/resize-observer.test.jsx",
+      "target": "components/_util/__tests__/resizeObserver.test.js",
+      "status": "verified",
+      "disposition": "merged",
+      "notes": "Merged with the historical observer register, resize and cleanup coverage."
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components/result/status.test.jsx",
+      "target": "components/result/__tests__/status.test.jsx",
+      "status": "verified",
+      "disposition": "component"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components/shared-helper-contracts.test.jsx",
+      "target": "tests/integration/shared-helper-contracts.test.jsx",
+      "status": "verified",
+      "disposition": "cross-package"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components/table-form/b10.test.jsx",
+      "target": "tests/integration/table-form-regression.test.jsx",
+      "status": "verified",
+      "disposition": "cross-package"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components/tabs/node-text.test.jsx",
+      "target": "components/tabs/__tests__/node-text.test.jsx",
+      "status": "verified",
+      "disposition": "component"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components/time-picker/focus.test.jsx",
+      "target": "components/time-picker/__tests__/focus.test.jsx",
+      "status": "verified",
+      "disposition": "component"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components/transfer/lazy.test.jsx",
+      "target": "components/transfer/__tests__/lazy.test.jsx",
+      "status": "verified",
+      "disposition": "component"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components/tree/motion.test.jsx",
+      "target": "components/tree/__tests__/motion.test.jsx",
+      "status": "verified",
+      "disposition": "component"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components/trigger-field/fields.test.jsx",
+      "target": "components-pro/trigger-field/__tests__/fields.test.jsx",
+      "status": "verified",
+      "disposition": "component",
+      "notes": "Four previously failing LOV request cases pass. DataSet loadFailed feedback and readonly detail cleanup are preserved. Review confirms both existing LOV query rejection and DataSet loadFailed assertions remain.",
+      "review": "Confirmed both existing LOV query-rejection cases and DataSet loadFailed assertions remain."
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components/trigger-field/group.test.tsx",
+      "target": "components-pro/text-field/__tests__/group.test.tsx",
+      "status": "verified",
+      "disposition": "component"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components/trigger/host.test.tsx",
+      "target": "components/trigger/__tests__/host.test.tsx",
+      "status": "verified",
+      "disposition": "component"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components/trigger/rc-popup.test.jsx",
+      "target": "components/trigger/__tests__/rc-popup.test.jsx",
+      "status": "verified",
+      "disposition": "component"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components/trigger/refs.test.tsx",
+      "target": "components/trigger/__tests__/refs.test.tsx",
+      "status": "verified",
+      "disposition": "component"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components/typography/refs.test.tsx",
+      "target": "components-pro/typography/__tests__/refs.test.tsx",
+      "status": "verified",
+      "disposition": "component"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/components/upload/iframe.test.jsx",
+      "target": "components/upload/__tests__/iframe.test.jsx",
+      "status": "verified",
+      "disposition": "component"
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/runtime/dnd-resolution.test.ts",
+      "target": "tests/runtime/dnd-resolution.test.ts",
+      "status": "verified",
+      "disposition": "cross-package",
+      "review": "Review preserved source contract: shared root DnD package instance across public and internal imports."
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/runtime/mobx-observer.test.tsx",
+      "target": "tests/mobx/mobx-observer.test.js",
+      "status": "verified",
+      "disposition": "merged",
+      "notes": "Merged into the existing MobX source gate suite. Review preserved source contract: React observer and computed updates with subscription cleanup.",
+      "review": "Review preserved source contract: React observer and computed updates with subscription cleanup."
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/cases/runtime/runtime.test.tsx",
+      "target": "tests/runtime/runtime.test.tsx",
+      "status": "verified",
+      "disposition": "cross-package",
+      "review": "Review preserved source contract: one React instance, shared observer, and mounted component update."
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/legacy/rich-text/editor.test.jsx",
+      "target": "components-pro/rich-text/__tests__/editor.test.jsx",
+      "status": "verified",
+      "disposition": "component",
+      "notes": "Both behavioral contracts retained; React version covered by the React runtime suite. Review retains the React 19 duplicate-image lightbox/focus case and migrated edit-delta contract.",
+      "review": "Retained the React 19 duplicate-image lightbox/focus case alongside the migrated edit-delta contract."
+    },
+    {
+      "kind": "react19-temporary-suite",
+      "path": "tests-react19/shared/rich-text/document.test.jsx",
+      "target": "components-pro/rich-text/__tests__/document.test.jsx",
+      "status": "verified",
+      "disposition": "component",
+      "notes": "Test-only fixture is defined in the suite independently of the preview."
+    }
+  ],
+  "react16_baseline": {
+    "revision": "8c8edfc0ad1d40c66fb253df06bd2f5d91fc5dc5",
+    "react": "16.14.0",
+    "jest": "25.5.4",
+    "suites": {
+      "passed": 118,
+      "failed": 121,
+      "skipped": 1
+    },
+    "tests": {
+      "passed": 1090,
+      "failed": 676,
+      "skipped": 3
+    },
+    "coverage": {
+      "lines": {
+        "total": 45376,
+        "covered": 22025,
+        "skipped": 0,
+        "pct": 48.54
+      },
+      "statements": {
+        "total": 47094,
+        "covered": 22496,
+        "skipped": 0,
+        "pct": 47.77
+      },
+      "functions": {
+        "total": 9501,
+        "covered": 4704,
+        "skipped": 0,
+        "pct": 49.51
+      },
+      "branches": {
+        "total": 39201,
+        "covered": 15009,
+        "skipped": 0,
+        "pct": 38.29
+      }
+    }
+  }
+}

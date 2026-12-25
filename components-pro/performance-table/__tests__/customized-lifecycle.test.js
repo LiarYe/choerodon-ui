@@ -1,7 +1,6 @@
-import React from 'react';
+import React, { createRef, useContext } from 'react';
 import assert from 'assert';
-import { mount } from 'enzyme';
-import { act } from 'react-dom/test-utils';
+import { act, fireEvent, render, renderHook, within } from '../../../tests/helpers/test-utils';
 import { configure } from 'mobx';
 import PerformanceTable from '../Table';
 import TableStore from '../TableStore';
@@ -16,28 +15,29 @@ const deferred = () => {
 const tick = async () => { await Promise.resolve(); await Promise.resolve(); };
 const customized = width => ({ columns: { name: { width } } });
 const columns = Object.freeze([{ key: 'name', dataIndex: 'name', title: 'Name', width: 100 }]);
-const context = ConfigContext._currentValue;
-const withLoad = load => ({ ...context, getConfig: key => key === 'tableCustomizedLoad' ? load : context.getConfig(key) });
 
 describe('PerformanceTable customization request lifecycle', () => {
-  let wrappers;
+  let cleanups;
+  let context;
+  const withLoad = load => ({ ...context, getConfig: key => key === 'tableCustomizedLoad' ? load : context.getConfig(key) });
   let stores;
   let warn;
 
-  const render = (load, props = {}) => {
+  const renderTable = (load, props = {}) => {
+    const ref = createRef();
     const value = withLoad(load);
     const tableProps = {
       columns, data: [{ key: '1', name: 'First' }], rowSelection: {}, customizedCode: 'first',
       customizable: true, queryBar: false, width: 500, height: 300, virtualized: false, ...props,
     };
     const tree = (nextProps = tableProps, nextValue = value) => (
-      <ConfigContext.Provider value={nextValue}><PerformanceTable {...nextProps} /></ConfigContext.Provider>
+      <ConfigContext.Provider value={nextValue}><PerformanceTable ref={ref} {...nextProps} /></ConfigContext.Provider>
     );
-    const wrapper = mount(tree());
-    wrappers.push(wrapper);
-    const node = wrapper.find(PerformanceTable).instance();
+    const view = render(tree());
+    cleanups.push(view.unmount);
+    const node = ref.current;
     const store = node.tableStore;
-    return { wrapper, node, store, tree, tableProps, value };
+    return { ...view, node, store, tree, tableProps, value };
   };
 
   const bareStore = (config = {}) => {
@@ -53,14 +53,15 @@ describe('PerformanceTable customization request lifecycle', () => {
   };
 
   beforeEach(() => {
-    wrappers = [];
+    cleanups = [];
+    context = renderHook(() => useContext(ConfigContext)).result.current;
     stores = [];
     configure({ enforceActions: 'observed' });
     warn = jest.spyOn(console, 'warn');
   });
 
   afterEach(() => {
-    wrappers.forEach(wrapper => wrapper.unmount());
+    cleanups.forEach(unmount => unmount());
     stores.forEach(store => {
       if (store.dispose) store.dispose();
       else store.saveCustomizedDebounce.cancel();
@@ -76,28 +77,26 @@ describe('PerformanceTable customization request lifecycle', () => {
     const second = deferred();
     const load = jest.fn(code => code === 'first' ? first.promise : second.promise);
     const onChange = jest.fn();
-    const { wrapper, store, tree, tableProps } = render(load, { rowSelection: { onChange } });
-    wrapper.setProps({ children: tree({ ...tableProps, customizedCode: 'second' }).props.children });
+    const { container, rerender, store, tree, tableProps } = renderTable(load, { rowSelection: { onChange } });
+    rerender(tree({ ...tableProps, customizedCode: 'second' }));
     expect(load.mock.calls.map(args => args[0])).toContain('second');
     await act(async () => { second.resolve(customized(200)); await tick(); });
     expect(store.originalColumns.map(column => column.key)).toEqual(['rowSelection', 'name']);
     expect(store.originalColumns[1].width).toBe(200);
     const snapshot = store.customized;
     await act(async () => { first.resolve(customized(120)); await tick(); });
-    wrapper.update();
     expect(store.customized).toBe(snapshot);
     expect(store.originalColumns[1].width).toBe(200);
-    expect(wrapper.find('input[type="checkbox"]').length).toBeGreaterThan(0);
-    expect(wrapper.text()).toContain('First');
-    wrapper.find('input[type="checkbox"]').last().simulate('change', { target: { checked: true }, nativeEvent: { shiftKey: false } });
-    wrapper.update();
+    expect(within(container).queryAllByRole('checkbox').length).toBeGreaterThan(0);
+    expect(container.textContent).toContain('First');
+    fireEvent.click(within(container).getAllByRole('checkbox').at(-1));
     expect(onChange.mock.calls[0][0]).toEqual(['1']);
   });
 
   it('keeps loading owned by the latest same-code request', async () => {
     const requests = [];
     const load = jest.fn(() => { const request = deferred(); requests.push(request); return request.promise; });
-    const { store } = render(load);
+    const { store } = renderTable(load);
     const first = store.loadCustomized();
     const oldRequest = requests[requests.length - 1];
     const second = store.loadCustomized();
@@ -114,8 +113,8 @@ describe('PerformanceTable customization request lifecycle', () => {
     const first = deferred();
     const second = deferred();
     const load = jest.fn(code => code === 'first' ? first.promise : second.promise);
-    const { wrapper, store, tree, tableProps, node } = render(load);
-    wrapper.setProps(tree({ ...tableProps, customizedCode: 'second' }).props);
+    const { rerender, store, tree, tableProps, node } = renderTable(load);
+    rerender(tree({ ...tableProps, customizedCode: 'second' }));
     await act(async () => { second.resolve(customized(240)); await tick(); });
     const snapshot = store.customized;
     const update = jest.spyOn(node, 'forceUpdate');
@@ -135,11 +134,11 @@ describe('PerformanceTable customization request lifecycle', () => {
     const second = deferred();
     const load = jest.fn(() => first.promise);
     const nextLoad = jest.fn(() => second.promise);
-    const { wrapper, store, tree, tableProps } = render(load);
+    const { rerender, store, tree, tableProps } = renderTable(load);
     const count = load.mock.calls.length;
-    wrapper.setProps(tree({ ...tableProps, className: 'equivalent' }, withLoad(load)).props);
+    rerender(tree({ ...tableProps, className: 'equivalent' }, withLoad(load)));
     expect(load).toHaveBeenCalledTimes(count);
-    wrapper.setProps(tree(tableProps, withLoad(nextLoad)).props);
+    rerender(tree(tableProps, withLoad(nextLoad)));
     expect(nextLoad).toHaveBeenCalledTimes(1);
     await act(async () => { first.resolve(customized(120)); await tick(); });
     expect(store.loading).toBe(true);
@@ -151,27 +150,26 @@ describe('PerformanceTable customization request lifecycle', () => {
   it('reloads replaced columns with the same code and keeps selection removal', async () => {
     const requests = [];
     const load = jest.fn(() => { const request = deferred(); requests.push(request); return request.promise; });
-    const { wrapper, store, tree, tableProps } = render(load);
+    const { container, rerender, store, tree, tableProps } = renderTable(load);
     const old = requests.slice();
     const nextColumns = Object.freeze([{ ...columns[0], title: 'Replacement', width: 110 }]);
-    wrapper.setProps(tree({ ...tableProps, columns: nextColumns, rowSelection: undefined }).props);
+    rerender(tree({ ...tableProps, columns: nextColumns, rowSelection: undefined }));
     const latest = requests[requests.length - 1];
     expect(old).not.toContain(latest);
     await act(async () => { latest.resolve(customized(230)); await tick(); });
     await act(async () => { old.forEach(request => request.resolve(customized(120))); await tick(); });
-    wrapper.update();
     expect(store.originalColumns.map(column => column.key)).toEqual(['name']);
     expect(store.originalColumns[0].width).toBe(230);
-    expect(wrapper.find('input[type="checkbox"]')).toHaveLength(0);
-    expect(wrapper.text()).toContain('Replacement');
+    expect(within(container).queryAllByRole('checkbox')).toHaveLength(0);
+    expect(container.textContent).toContain('Replacement');
     expect(columns[0].width).toBe(100);
     expect(nextColumns[0].width).toBe(110);
   });
 
   it('invalidates pending loads when customization is disabled', async () => {
     const gate = deferred();
-    const { wrapper, store, tree, tableProps } = render(() => gate.promise);
-    wrapper.setProps(tree({ ...tableProps, customizable: false }).props);
+    const { rerender, store, tree, tableProps } = renderTable(() => gate.promise);
+    rerender(tree({ ...tableProps, customizable: false }));
     const snapshot = store.customized;
     expect(store.loading).toBe(false);
     await act(async () => { gate.resolve(customized(170)); await tick(); });
@@ -181,10 +179,9 @@ describe('PerformanceTable customization request lifecycle', () => {
 
   it.each(['resolve', 'reject'])('S04 ignores an internal %s after unmount', async outcome => {
     const gate = deferred();
-    const { wrapper, store, node } = render(() => gate.promise);
+    const { unmount, store, node } = renderTable(() => gate.promise);
     const error = new Error('unmounted load');
-    wrapper.unmount();
-    wrappers = [];
+    unmount();
     const snapshot = store.customized;
     const loading = store.loading;
     const update = jest.spyOn(node, 'forceUpdate');
@@ -217,7 +214,7 @@ describe('PerformanceTable customization request lifecycle', () => {
   it.each(['throw', 'reject'])('handles an internal load %s without committing or updating', async outcome => {
     const error = new Error('internal load failed');
     const load = jest.fn(() => { if (outcome === 'throw') throw error; return Promise.reject(error); });
-    const { store, node } = render(load);
+    const { store, node } = renderTable(load);
     const snapshot = store.customized;
     const update = jest.spyOn(node, 'forceUpdate');
     try {
@@ -269,25 +266,24 @@ describe('PerformanceTable customization request lifecycle', () => {
     const saveGate = deferred();
     const save = jest.fn(() => saveGate.promise);
     const onChange = jest.fn();
-    const { wrapper, store, tree, tableProps, value } = render(load, {
+    const { container, rerender, store, tree, tableProps, value } = renderTable(load, {
       columns: stableColumns, rowSelection: selection ? { onChange } : undefined,
       data: [{ key: '1', name: 'First', secret: 'hidden-data', age: 42 }],
     });
     const saveContext = { ...value, getConfig: key => key === 'tableCustomizedSave' ? save : value.getConfig(key) };
     await act(async () => { await tick(); });
-    wrapper.setProps(tree(tableProps, saveContext).props);
+    rerender(tree(tableProps, saveContext));
     const snapshot = store.customized;
     const check = selected => {
-      wrapper.update();
       expect(store.originalColumns.map(column => column.key)).toEqual(selected ? ['rowSelection', 'age', 'name', 'secret'] : ['age', 'name', 'secret']);
       const name = store.originalColumns.find(column => column.key === 'name');
       expect(name.width).toBe(200);
       expect(name.title).toBe(title);
       expect(name.render).toBe(renderer);
       expect(store.originalColumns.find(column => column.key === 'secret').hidden).toBe(true);
-      expect(wrapper.text()).not.toMatch(/Secret|hidden-data/);
-      const host = wrapper.find('strong').first().getDOMNode().closest('[role="grid"]');
-      const cell = wrapper.find('strong').first().getDOMNode().closest('[role="gridcell"]');
+      expect(container.textContent).not.toMatch(/Secret|hidden-data/);
+      const host = within(container).getByText('First', { selector: 'strong' }).closest('[role="grid"]');
+      const cell = within(container).getByText('First', { selector: 'strong' }).closest('[role="gridcell"]');
       expect(cell.style.width).toBe('200px');
       expect(host.textContent.indexOf('Age')).toBeLessThan(host.textContent.indexOf('Name'));
       expect(store.customized).toBe(snapshot);
@@ -297,24 +293,24 @@ describe('PerformanceTable customization request lifecycle', () => {
     };
     check(selection);
     if (selection) {
-      wrapper.find('input[type="checkbox"]').last().simulate('change', { target: { checked: true }, nativeEvent: { shiftKey: false } });
+      fireEvent.click(within(container).getAllByRole('checkbox').at(-1));
       expect(onChange.mock.calls[0][0]).toEqual(['1']);
     }
     store.saveCustomizedDebounce();
     let next = { ...tableProps, rowSelection: undefined };
-    wrapper.setProps(tree(next, saveContext).props);
+    rerender(tree(next, saveContext));
     check(false);
-    expect(wrapper.find('input[type="checkbox"]')).toHaveLength(0);
+    expect(within(container).queryAllByRole('checkbox')).toHaveLength(0);
     for (const patch of [{ sortColumn: 'name' }, { sortType: 'asc' }, { sortType: 'desc' }, { customizedColumnProps: ['width', 'hidden'] }]) {
       next = { ...next, ...patch };
-      wrapper.setProps(tree(next, saveContext).props);
+      rerender(tree(next, saveContext));
       check(false);
     }
     const pending = store.saveCustomizedDebounce.flush();
     expect(save).toHaveBeenCalledTimes(1);
     expect(save.mock.calls[0]).toEqual(['first', snapshot, 'PerformanceTable', undefined]);
     expect(save.mock.calls[0][1]).toBe(snapshot);
-    wrapper.setProps(tree({ ...next, sortType: 'asc' }, saveContext).props);
+    rerender(tree({ ...next, sortType: 'asc' }, saveContext));
     await act(async () => { saveGate.resolve('saved'); await expect(pending).resolves.toBe('saved'); });
     check(false);
     expect(save).toHaveBeenCalledTimes(1);
@@ -327,14 +323,14 @@ describe('PerformanceTable customization request lifecycle', () => {
       Object.freeze({ key: 'name', dataIndex: 'name', title: 'Name', width: 100 }),
       Object.freeze({ key: 'secret', dataIndex: 'secret', title: 'Secret', width: 100 }),
     ]);
-    const { wrapper, store, tree, tableProps } = render(load, {
+    const { container, rerender, store, tree, tableProps } = renderTable(load, {
       columns: stableColumns,
       data: [{ key: '1', name: 'First', secret: 'hidden-data' }],
     });
     let next = tableProps;
     for (const patch of [{ sortColumn: 'name' }, { sortType: 'asc' }, { rowSelection: undefined }, { customizedColumnProps: ['width', 'hidden'] }]) {
       next = { ...next, ...patch };
-      wrapper.setProps(tree(next).props);
+      rerender(tree(next));
       expect(load).toHaveBeenCalledTimes(1);
       expect(store.loading).toBe(true);
     }
@@ -342,13 +338,12 @@ describe('PerformanceTable customization request lifecycle', () => {
       gate.resolve({ columns: { name: { width: 220 }, secret: { hidden: true } } });
       await tick();
     });
-    wrapper.update();
     expect(store.loading).toBe(false);
     expect(store.originalColumns.map(column => column.key)).toEqual(['name', 'secret']);
     expect(store.originalColumns[0].width).toBe(220);
-    expect(wrapper.find('[role="gridcell"]').hostNodes().someWhere(cell => cell.text() === 'First' && cell.getDOMNode().style.width === '220px')).toBe(true);
-    expect(wrapper.text()).not.toMatch(/Secret|hidden-data/);
-    expect(wrapper.find('input[type="checkbox"]')).toHaveLength(0);
+    expect(within(container).getAllByRole('gridcell').some(cell => cell.textContent === 'First' && cell.style.width === '220px')).toBe(true);
+    expect(container.textContent).not.toMatch(/Secret|hidden-data/);
+    expect(within(container).queryAllByRole('checkbox')).toHaveLength(0);
     expect(load).toHaveBeenCalledTimes(1);
     expect(stableColumns[0].width).toBe(100);
   });

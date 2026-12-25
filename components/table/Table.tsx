@@ -839,8 +839,20 @@ export default class Table<T> extends Component<TableProps<T>, TableState<T>> {
     return recordKey === undefined ? index : recordKey;
   };
 
-  getPopupContainer = () => {
-    return this.wrapper;
+  getPopupContainer = (trigger?: Element | Text | null) => {
+    // A forced popup can mount before React attaches the parent table's ref.
+    if (this.wrapper) {
+      return this.wrapper;
+    }
+    const wrapperClass = `${this.getPrefixCls()}-wrapper`;
+    let element = trigger?.parentElement;
+    while (element) {
+      if (element.classList.contains(wrapperClass)) {
+        return element;
+      }
+      element = element.parentElement;
+    }
+    return trigger?.ownerDocument?.body || document.body;
   };
 
   renderRowSelection(columns: ColumnProps<T>[], locale: TableLocale) {

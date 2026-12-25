@@ -1,218 +1,357 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components-pro/code-area/demo/basic.md correctly 1`] = `
-<div
-  class="c7n-row"
-  style="margin-left:-5px;margin-right:-5px"
->
+<DocumentFragment>
   <div
-    class="c7n-col-8"
-    style="padding-left:5px;padding-right:5px"
+    class="c7n-row"
+    style="margin-left:-5px;margin-right:-5px"
   >
     <div
-      class="c7n-pro-code-area-wrapper"
+      class="c7n-col-8"
+      style="padding-left:5px;padding-right:5px"
     >
-      <label>
-        <div
-          class="react-codemirror2 c7n-pro-code-area"
-        />
-      </label>
-    </div>
-    <span />
-  </div>
-  <div
-    class="c7n-col-8"
-    style="padding-left:5px;padding-right:5px"
-  >
-    <div
-      class="c7n-pro-code-area-wrapper c7n-pro-code-area-readonly"
-    >
-      <label>
-        <div
-          class="react-codemirror2 c7n-pro-code-area"
-        />
-      </label>
-    </div>
-    <span />
-    <label
-      class="c7n-pro-switch-wrapper"
-    >
-      <input
-        checked=""
-        class="c7n-pro-switch"
-        type="checkbox"
-        value="true"
-      />
-      <span
-        class="c7n-pro-switch-label"
+      <div
+        class="c7n-pro-code-area-wrapper c7n-pro-code-area-empty"
       >
-        只读
-      </span>
-    </label>
-    <span />
-  </div>
-  <div
-    class="c7n-col-8"
-    style="padding-left:5px;padding-right:5px"
-  >
-    <div
-      class="c7n-pro-code-area-wrapper c7n-pro-code-area-disabled"
-    >
-      <label>
         <div
-          class="react-codemirror2 c7n-pro-code-area"
+          class="c7n-pro-code-area-header c7n-pro-code-area-header-light"
+        >
+          <div
+            class="c7n-pro-code-area-header-switch"
+          >
+            <label
+              class="c7n-pro-switch-wrapper c7n-pro-switch-checked"
+            >
+              <input
+                checked=""
+                class="c7n-pro-switch"
+                type="checkbox"
+                value="true"
+              />
+              <span
+                class="c7n-pro-switch-label"
+              >
+                <span
+                  class="c7n-pro-switch-label-content"
+                >
+                  <i
+                    class="icon icon-wb_sunny"
+                  />
+                </span>
+              </span>
+            </label>
+          </div>
+        </div>
+        <label>
+          <span>
+            <div
+              class="react-codemirror2 c7n-pro-code-area"
+            />
+          </span>
+        </label>
+      </div>
+    </div>
+    <div
+      class="c7n-col-8"
+      style="padding-left:5px;padding-right:5px"
+    >
+      <div
+        class="c7n-pro-code-area-wrapper c7n-pro-code-area-readonly"
+      >
+        <label>
+          <span>
+            <div
+              class="react-codemirror2 c7n-pro-code-area"
+            />
+          </span>
+        </label>
+      </div>
+      <label
+        class="c7n-pro-switch-wrapper c7n-pro-switch-checked"
+      >
+        <input
+          checked=""
+          class="c7n-pro-switch"
+          type="checkbox"
+          value="true"
         />
+        <span
+          class="c7n-pro-switch-label"
+        >
+          <span
+            class="c7n-pro-switch-label-content"
+          >
+            只读
+          </span>
+        </span>
       </label>
     </div>
-    <span />
-    <label
-      class="c7n-pro-switch-wrapper"
+    <div
+      class="c7n-col-8"
+      style="padding-left:5px;padding-right:5px"
     >
-      <input
-        checked=""
-        class="c7n-pro-switch"
-        type="checkbox"
-        value="true"
-      />
-      <span
-        class="c7n-pro-switch-label"
+      <div
+        class="c7n-pro-code-area-wrapper c7n-pro-code-area-disabled"
       >
-        禁用
-      </span>
-    </label>
-    <span />
+        <label>
+          <span>
+            <div
+              class="react-codemirror2 c7n-pro-code-area c7n-pro-code-area-disabled"
+            />
+          </span>
+        </label>
+      </div>
+      <label
+        class="c7n-pro-switch-wrapper c7n-pro-switch-checked"
+      >
+        <input
+          checked=""
+          class="c7n-pro-switch"
+          type="checkbox"
+          value="true"
+        />
+        <span
+          class="c7n-pro-switch-label"
+        >
+          <span
+            class="c7n-pro-switch-label-content"
+          >
+            禁用
+          </span>
+        </span>
+      </label>
+    </div>
   </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/code-area/demo/controlled.md correctly 1`] = `
-Array [
+<DocumentFragment>
   <div
     class="c7n-pro-code-area-wrapper"
   >
     <label>
-      <div
-        class="react-codemirror2 c7n-pro-code-area"
-      />
+      <span>
+        <div
+          class="react-codemirror2 c7n-pro-code-area"
+        />
+      </span>
     </label>
-  </div>,
-  <span />,
-]
+  </div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/code-area/demo/dataset.md correctly 1`] = `
-Array [
+<DocumentFragment>
   <div
-    class="c7n-pro-code-area-wrapper c7n-pro-code-area-required c7n-pro-code-area-readonly"
+    class="c7n-pro-code-area-wrapper c7n-pro-code-area-required c7n-pro-code-area-required-colors c7n-pro-code-area-readonly"
   >
     <label>
-      <div
-        class="react-codemirror2 c7n-pro-code-area"
-      />
+      <span>
+        <div
+          class="react-codemirror2 c7n-pro-code-area"
+        />
+      </span>
     </label>
-  </div>,
-  <span />,
-]
+  </div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/code-area/demo/html-format.md correctly 1`] = `
-<div>
-  <h4>
-    HTML
-  </h4>
-  <div
-    class="c7n-pro-code-area-wrapper c7n-pro-code-area-required"
-  >
-    <label>
-      <div
-        class="react-codemirror2 c7n-pro-code-area"
-      />
-    </label>
+<DocumentFragment>
+  <div>
+    <h4>
+      HTML
+    </h4>
+    <div
+      class="c7n-pro-code-area-wrapper c7n-pro-code-area-required c7n-pro-code-area-required-colors"
+    >
+      <label>
+        <span>
+          <div
+            class="react-codemirror2 c7n-pro-code-area"
+          />
+        </span>
+      </label>
+    </div>
   </div>
-  <span />
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/code-area/demo/js-format.md correctly 1`] = `
-<div>
-  <h4>
-    Javascript
-  </h4>
-  <div
-    class="c7n-pro-code-area-wrapper c7n-pro-code-area-required"
-  >
-    <label>
-      <div
-        class="react-codemirror2 c7n-pro-code-area"
-      />
-    </label>
+<DocumentFragment>
+  <div>
+    <h4>
+      Javascript
+    </h4>
+    <div
+      class="c7n-pro-code-area-wrapper c7n-pro-code-area-required c7n-pro-code-area-required-colors"
+    >
+      <label>
+        <span>
+          <div
+            class="react-codemirror2 c7n-pro-code-area"
+          />
+        </span>
+      </label>
+    </div>
   </div>
-  <span />
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/code-area/demo/json-format.md correctly 1`] = `
-<div>
-  <h4>
-    JSON
-  </h4>
-  <div
-    class="c7n-pro-code-area-wrapper c7n-pro-code-area-required"
-  >
-    <label>
-      <div
-        class="react-codemirror2 c7n-pro-code-area"
-      />
-    </label>
+<DocumentFragment>
+  <div>
+    <h4>
+      JSON
+    </h4>
+    <div
+      class="c7n-pro-code-area-wrapper c7n-pro-code-area-required c7n-pro-code-area-required-colors"
+    >
+      <label>
+        <span>
+          <div
+            class="react-codemirror2 c7n-pro-code-area"
+          />
+        </span>
+      </label>
+    </div>
   </div>
-  <span />
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/code-area/demo/theme.md correctly 1`] = `
-<div>
-  <div
-    class="c7n-pro-code-area-wrapper c7n-pro-code-area-required"
-  >
-    <label>
-      <div
-        class="react-codemirror2 c7n-pro-code-area"
+<DocumentFragment>
+  <div>
+    <div
+      class="c7n-pro-code-area-wrapper c7n-pro-code-area-required c7n-pro-code-area-required-colors"
+    >
+      <label>
+        <span>
+          <div
+            class="react-codemirror2 c7n-pro-code-area"
+          />
+        </span>
+      </label>
+    </div>
+    <label
+      class="c7n-pro-switch-wrapper"
+    >
+      <input
+        class="c7n-pro-switch"
+        type="checkbox"
+        value="true"
       />
+      <span
+        class="c7n-pro-switch-label"
+      >
+        <span
+          class="c7n-pro-switch-label-content"
+        >
+          neat
+        </span>
+      </span>
     </label>
   </div>
-  <span />
-  <label
-    class="c7n-pro-switch-wrapper"
-  >
-    <input
-      class="c7n-pro-switch"
-      type="checkbox"
-      value="true"
-    />
-    <span
-      class="c7n-pro-switch-label"
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/code-area/demo/title.md correctly 1`] = `
+<DocumentFragment>
+  <div>
+    <div
+      class="c7n-pro-code-area-wrapper c7n-pro-code-area-required c7n-pro-code-area-required-colors"
     >
-      idea
-    </span>
-  </label>
-  <span />
-</div>
+      <div
+        class="c7n-pro-code-area-header c7n-pro-code-area-header-light"
+      >
+        <div
+          class="c7n-pro-code-area-header-title"
+        >
+          <div
+            style="display:flex;justify-content:space-between;width:100%"
+          >
+            <div
+              style="display:flex;align-items:center;justify-content:flex-start"
+            >
+              <div>
+                代码区
+              </div>
+              <i
+                class="icon icon-baseline-arrow_drop_down"
+                style="margin-left:4px"
+              />
+            </div>
+            <button
+              class="c7n-pro-btn-wrapper c7n-pro-btn-sm c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-gray"
+              type="button"
+            >
+              <span>
+                <span>
+                  Button
+                </span>
+              </span>
+              <div
+                class="c7n-ripple-wrapper"
+              />
+            </button>
+          </div>
+        </div>
+        <div
+          class="c7n-pro-code-area-header-switch"
+        >
+          <label
+            class="c7n-pro-switch-wrapper c7n-pro-switch-checked"
+          >
+            <input
+              checked=""
+              class="c7n-pro-switch"
+              type="checkbox"
+              value="true"
+            />
+            <span
+              class="c7n-pro-switch-label"
+            >
+              <span
+                class="c7n-pro-switch-label-content"
+              >
+                <i
+                  class="icon icon-wb_sunny"
+                />
+              </span>
+            </span>
+          </label>
+        </div>
+      </div>
+      <label>
+        <span>
+          <div
+            class="react-codemirror2 c7n-pro-code-area"
+          />
+        </span>
+      </label>
+    </div>
+  </div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/code-area/demo/yaml-format.md correctly 1`] = `
-<div>
-  <h4>
-    YAML
-  </h4>
-  <div
-    class="c7n-pro-code-area-wrapper c7n-pro-code-area-required"
-  >
-    <label>
-      <div
-        class="react-codemirror2 c7n-pro-code-area"
-      />
-    </label>
+<DocumentFragment>
+  <div>
+    <h4>
+      YAML
+    </h4>
+    <div
+      class="c7n-pro-code-area-wrapper c7n-pro-code-area-required c7n-pro-code-area-required-colors"
+    >
+      <label>
+        <span>
+          <div
+            class="react-codemirror2 c7n-pro-code-area"
+          />
+        </span>
+      </label>
+    </div>
   </div>
-  <span />
-</div>
+</DocumentFragment>
 `;

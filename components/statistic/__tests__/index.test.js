@@ -1,51 +1,50 @@
 import React from 'react';
-import MockDate from 'mockdate';
 import moment from 'moment';
-import { mount } from 'enzyme';
+import { act, fireEvent, render } from '../../../tests/helpers/test-utils';
 import Statistic from '..';
 import { formatTimeStr } from '../utils';
-import { sleep } from '../../../tests/utils';
-import mountTest from '../../../tests/shared/mountTest';
+import mountTest from '../../../tests/helpers/mountTest';
 
 describe('Statistic', () => {
   mountTest(Statistic);
   mountTest(Statistic.Countdown);
 
-  beforeAll(() => {
-    MockDate.set(moment('2018-11-28 00:00:00').valueOf());
+  beforeEach(() => {
+    jest.useFakeTimers().setSystemTime(new Date(2018, 10, 28));
   });
 
-  afterAll(() => {
-    MockDate.reset();
+  afterEach(() => {
+    jest.useRealTimers();
   });
 
   it('`-` is not a number', () => {
-    const wrapper = mount(<Statistic value="-" />);
-    expect(wrapper.find('.c7n-statistic-content').text()).toEqual('-');
+    const { getByText } = render(<Statistic value="-" />);
+    expect(getByText('-')).toBeVisible();
   });
 
   it('customize formatter', () => {
     const formatter = jest.fn(() => 93);
-    const wrapper = mount(<Statistic value={1128} formatter={formatter} />);
+    const { getByText } = render(<Statistic value={1128} formatter={formatter} />);
     expect(formatter).toHaveBeenCalledWith(1128);
-    expect(wrapper.find('.c7n-statistic-content-value').text()).toEqual('93');
+    expect(getByText('93')).toBeVisible();
   });
 
   it('groupSeparator', () => {
-    const wrapper = mount(<Statistic value={1128} groupSeparator="__TEST__" />);
-    expect(wrapper.find('.c7n-statistic-content-value').text()).toEqual('1__TEST__128');
+    const { getByText } = render(<Statistic value={1128} groupSeparator="__TEST__" />);
+    expect(getByText('1__TEST__128')).toBeVisible();
   });
 
   it('not a number', () => {
-    const wrapper = mount(<Statistic value="bamboo" />);
-    expect(wrapper.find('.c7n-statistic-content-value').text()).toEqual('bamboo');
+    const { getByText } = render(<Statistic value="bamboo" />);
+    expect(getByText('bamboo')).toBeVisible();
   });
 
   it('support negetive number', () => {
-    const wrapper = mount(
+    const { container } = render(
       <Statistic title="Account Balance (CNY)" value={-112893.12345} precision={2} />,
     );
-    expect(wrapper.render()).toMatchSnapshot();
+    expect(container.querySelector('.c7n-statistic-content-value')).toHaveTextContent('-112,893.12');
+    expect(container.firstChild).toMatchSnapshot();
   });
 
   describe('Countdown', () => {
@@ -58,37 +57,37 @@ describe('Statistic', () => {
         ['HH:mm:ss:SSS', '59:28:09:003'],
         ['DD-HH:mm:ss', '02-11:28:09'],
       ].forEach(([format, value]) => {
-        const wrapper = mount(<Statistic.Countdown format={format} value={now} />);
-        expect(wrapper.find('.c7n-statistic-content-value').text()).toEqual(value);
+        const { getByText, unmount } = render(<Statistic.Countdown format={format} value={now} />);
+        expect(getByText(value)).toBeVisible();
+        unmount();
       });
     });
 
-    it('time going', async () => {
+    it('does not finish before the deadline', () => {
       const now = Date.now() + 1000;
       const onFinish = jest.fn();
-      const wrapper = mount(<Statistic.Countdown value={now} onFinish={onFinish} />);
-      wrapper.update();
-      await sleep(10);
+      render(<Statistic.Countdown value={now} onFinish={onFinish} />);
+      act(() => jest.advanceTimersByTime(100));
       expect(onFinish).not.toHaveBeenCalled();
     });
 
     it('responses hover events', () => {
       const onMouseEnter = jest.fn();
       const onMouseLeave = jest.fn();
-      const wrapper = mount(<Statistic onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave} />);
-      wrapper.simulate('mouseenter');
+      const { container } = render(<Statistic onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave} />);
+      fireEvent.mouseEnter(container.firstChild);
       expect(onMouseEnter).toHaveBeenCalled();
-      wrapper.simulate('mouseleave');
+      fireEvent.mouseLeave(container.firstChild);
       expect(onMouseLeave).toHaveBeenCalled();
     });
 
     it('responses hover events for Countdown', () => {
       const onMouseEnter = jest.fn();
       const onMouseLeave = jest.fn();
-      const wrapper = mount(<Statistic.Countdown onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave} />);
-      wrapper.simulate('mouseenter');
+      const { container } = render(<Statistic.Countdown onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave} />);
+      fireEvent.mouseEnter(container.firstChild);
       expect(onMouseEnter).toHaveBeenCalled();
-      wrapper.simulate('mouseleave');
+      fireEvent.mouseLeave(container.firstChild);
       expect(onMouseLeave).toHaveBeenCalled();
     });
 
@@ -96,23 +95,17 @@ describe('Statistic', () => {
       it('not call if time already passed', () => {
         const now = Date.now() - 1000;
         const onFinish = jest.fn();
-        const wrapper = mount(<Statistic.Countdown value={now} onFinish={onFinish} />);
-        wrapper.update();
+        render(<Statistic.Countdown value={now} onFinish={onFinish} />);
+        act(() => jest.advanceTimersByTime(100));
         expect(onFinish).not.toHaveBeenCalled();
       });
 
-      it('called if finished', async () => {
-        jest.useFakeTimers();
+      it('calls onFinish once after the deadline', () => {
         const now = Date.now() + 10;
         const onFinish = jest.fn();
-        const wrapper = mount(<Statistic.Countdown value={now} onFinish={onFinish} />);
-        wrapper.update();
-
-        MockDate.set(moment('2019-11-28 00:00:00').valueOf());
-        jest.runAllTimers();
-
-        expect(onFinish).toHaveBeenCalled();
-        jest.useFakeTimers();
+        render(<Statistic.Countdown value={now} onFinish={onFinish} />);
+        act(() => jest.advanceTimersByTime(100));
+        expect(onFinish).toHaveBeenCalledTimes(1);
       });
     });
   });

@@ -1,5 +1,5 @@
-import React from 'react';
-import { mount } from 'enzyme';
+import React, { createRef } from 'react';
+import { act, render } from '../../../tests/helpers/test-utils';
 import Table from '../Table';
 import DataSet from '../../data-set';
 
@@ -13,35 +13,37 @@ describe('TableStore group reaction lifecycle', () => {
     const first = createDataSet('first');
     const next = createDataSet('next');
     const groups = [{ name: 'category', type: 'row' }];
-    const wrapper = mount(<Table dataSet={first} groups={groups} columns={[]} queryBar="none" pagination={false} />);
-    const store = wrapper.instance().tableStore;
+    const ref = createRef();
+    const view = (dataSet, currentGroups) => <Table ref={ref} dataSet={dataSet} groups={currentGroups} columns={[]} queryBar="none" pagination={false} />;
+    const { rerender, unmount } = render(view(first, groups));
+    const store = ref.current.tableStore;
     const initGroups = jest.spyOn(store, 'initGroups');
     try {
       expect(store.groupedData.map(group => group.value)).toEqual(['first']);
-      first.loadData([{ category: 'loaded' }]);
+      act(() => first.loadData([{ category: 'loaded' }]));
       expect(initGroups).toHaveBeenCalledTimes(1);
       expect(store.groupedData.map(group => group.value)).toEqual(['loaded']);
-      wrapper.setProps({ dataSet: next });
+      rerender(view(next, groups));
       expect(store.groupedData.map(group => group.value)).toEqual(['next']);
       initGroups.mockClear();
-      first.loadData([{ category: 'detached' }]);
+      act(() => first.loadData([{ category: 'detached' }]));
       expect(initGroups).not.toHaveBeenCalled();
-      next.loadData([{ category: 'active' }]);
+      act(() => next.loadData([{ category: 'active' }]));
       expect(initGroups).toHaveBeenCalledTimes(1);
       expect(store.groupedData.map(group => group.value)).toEqual(['active']);
-      wrapper.setProps({ groups: [] });
+      rerender(view(next, []));
       initGroups.mockClear();
-      next.loadData([{ category: 'ungrouped' }]);
+      act(() => next.loadData([{ category: 'ungrouped' }]));
       expect(initGroups).not.toHaveBeenCalled();
       expect(store.groupedData).toHaveLength(0);
-      wrapper.setProps({ groups });
+      rerender(view(next, groups));
       expect(store.groupedData.map(group => group.value)).toEqual(['ungrouped']);
-      wrapper.unmount();
+      unmount();
       initGroups.mockClear();
-      next.loadData([{ category: 'after unmount' }]);
+      act(() => next.loadData([{ category: 'after unmount' }]));
       expect(initGroups).not.toHaveBeenCalled();
     } finally {
-      if (wrapper.exists()) wrapper.unmount();
+      unmount();
       initGroups.mockRestore();
     }
   });

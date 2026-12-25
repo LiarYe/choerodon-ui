@@ -1,7 +1,6 @@
 import React from 'react';
-import { render, mount } from 'enzyme';
+import { act, render, screen } from '../../../tests/helpers/test-utils';
 import List from '../list';
-import Checkbox from '../../checkbox';
 
 const listCommonProps = {
   prefixCls: 'c7n-transfer-list',
@@ -23,8 +22,9 @@ const listCommonProps = {
 
 describe('List', () => {
   it('should render correctly', () => {
-    const wrapper = render(<List {...listCommonProps} />);
-    expect(wrapper).toMatchSnapshot();
+    render(<List {...listCommonProps} render={item => item.title} />);
+    expect(screen.getByText('a')).toBeVisible();
+    expect(screen.getByText('c').closest('li').querySelector('input')).toBeDisabled();
   });
 
   it('reveals all nearby rows on a single root notification with the legacy observer', () => {
@@ -47,13 +47,12 @@ describe('List', () => {
     try {
       const elementType = React.forwardRef((props, ref) => <section {...props} ref={ref} />);
       const lazy = { elementType, debounce: true, throttle: 1000 };
-      wrapper = mount(<div style={{ overflow: 'auto' }}><List {...listCommonProps} lazy={lazy} render={item => item.key} /></div>);
-      const root = wrapper.getDOMNode();
+      wrapper = render(<div style={{ overflow: 'auto' }}><List {...listCommonProps} lazy={lazy} render={item => item.key} /></div>);
+      const root = wrapper.container.firstElementChild;
       const rows = Array.from(root.querySelectorAll('.LazyLoad'));
-      observers.find(observer => observer.root === root).emit(rows);
+      act(() => observers.find(observer => observer.root === root).emit(rows));
       expect(root.querySelectorAll('li')).toHaveLength(0);
-      observers.find(observer => !observer.root).emit([root]);
-      wrapper.update();
+      act(() => observers.find(observer => !observer.root).emit([root]));
       expect(rows.map(row => row.textContent)).toEqual(['a', 'b', 'c']);
     } finally {
       if (wrapper) wrapper.unmount();
@@ -68,10 +67,10 @@ describe('List', () => {
 
   it.each([Plain, ClassWrapper])('renders each row once for wrappers without a DOM ref', elementType => {
     const lazy = { elementType, onContentVisible: jest.fn() };
-    const wrapper = mount(<List {...listCommonProps} lazy={lazy} render={item => item.key} />);
+    const wrapper = render(<List {...listCommonProps} lazy={lazy} render={item => item.key} />);
     try {
-      expect(wrapper.getDOMNode().querySelectorAll('section.is-visible > li')).toHaveLength(3);
-      wrapper.setProps({ checkedKeys: [] });
+      expect(wrapper.container.querySelectorAll('section.is-visible > li')).toHaveLength(3);
+      wrapper.rerender(<List {...listCommonProps} checkedKeys={[]} lazy={lazy} render={item => item.key} />);
       expect(lazy.onContentVisible).toHaveBeenCalledTimes(3);
     } finally {
       wrapper.unmount();
@@ -79,8 +78,7 @@ describe('List', () => {
   });
 
   it('should check top Checkbox while all available items are checked', () => {
-    const wrapper = mount(<List {...listCommonProps} checkedKeys={['a', 'b']} />);
-    expect(wrapper.find('.c7n-transfer-list-header').find(Checkbox).prop('checked'))
-      .toBeTruthy();
+    const wrapper = render(<List {...listCommonProps} checkedKeys={['a', 'b']} />);
+    expect(wrapper.container.querySelector('.c7n-transfer-list-header input[type="checkbox"]')).toBeChecked();
   });
 });

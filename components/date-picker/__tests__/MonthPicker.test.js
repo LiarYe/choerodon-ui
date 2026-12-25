@@ -1,5 +1,5 @@
 import DatePicker from '..';
-import focusTest from '../../../tests/shared/focusTest';
+import focusTest from '../../../tests/helpers/focusTest';
 
 const { MonthPicker } = DatePicker;
 

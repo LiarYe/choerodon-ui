@@ -1,9 +1,90 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`renders ./components-pro/cascader/demo/async.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="c7n-row"
+  >
+    <div
+      class="c7n-col-12"
+    >
+      <span
+        class="c7n-pro-cascader-wrapper c7n-pro-cascader-suffix-button c7n-pro-cascader-border c7n-pro-cascader-not-editable"
+      >
+        <input
+          name="id"
+          type="hidden"
+          value="2"
+        />
+        <label>
+          <input
+            autocomplete="off"
+            class="c7n-pro-cascader"
+            readonly=""
+            type="text"
+            value="2"
+          />
+          <div
+            class="c7n-pro-cascader-suffix c7n-pro-cascader-allow-clear"
+          >
+            <i
+              class="icon icon-baseline-arrow_drop_down c7n-pro-cascader-trigger"
+            />
+          </div>
+          <div
+            class="c7n-pro-cascader-inner-button c7n-pro-cascader-clear-button"
+          >
+            <i
+              class="icon icon-close"
+            />
+          </div>
+        </label>
+      </span>
+    </div>
+    <div
+      class="c7n-col-12"
+    >
+      <span
+        class="c7n-pro-cascader-wrapper c7n-pro-cascader-empty c7n-pro-cascader-suffix-button c7n-pro-cascader-border c7n-pro-cascader-not-editable"
+      >
+        <input
+          name="id2"
+          type="hidden"
+          value=""
+        />
+        <label>
+          <input
+            autocomplete="off"
+            class="c7n-pro-cascader"
+            readonly=""
+            type="text"
+            value=""
+          />
+          <div
+            class="c7n-pro-cascader-suffix c7n-pro-cascader-allow-clear"
+          >
+            <i
+              class="icon icon-baseline-arrow_drop_down c7n-pro-cascader-trigger"
+            />
+          </div>
+          <div
+            class="c7n-pro-cascader-inner-button c7n-pro-cascader-clear-button"
+          >
+            <i
+              class="icon icon-close"
+            />
+          </div>
+        </label>
+      </span>
+    </div>
+  </div>
+</DocumentFragment>
+`;
 
 exports[`renders ./components-pro/cascader/demo/basic.md correctly 1`] = `
-Array [
+<DocumentFragment>
   <span
-    class="c7n-pro-cascader-wrapper c7n-pro-cascader-suffix-button c7n-pro-cascader-not-editable"
+    class="c7n-pro-cascader-wrapper c7n-pro-cascader-suffix-button c7n-pro-cascader-border c7n-pro-cascader-not-editable"
   >
     <input
       name="id"
@@ -16,8 +97,15 @@ Array [
         class="c7n-pro-cascader"
         readonly=""
         type="text"
-        value="2,7"
+        value="2/7"
       />
+      <div
+        class="c7n-pro-cascader-suffix c7n-pro-cascader-allow-clear"
+      >
+        <i
+          class="icon icon-baseline-arrow_drop_down c7n-pro-cascader-trigger"
+        />
+      </div>
       <div
         class="c7n-pro-cascader-inner-button c7n-pro-cascader-clear-button"
       >
@@ -25,23 +113,15 @@ Array [
           class="icon icon-close"
         />
       </div>
-      <div
-        class="c7n-pro-cascader-suffix"
-      >
-        <i
-          class="icon icon-baseline-arrow_drop_down c7n-pro-cascader-trigger"
-        />
-      </div>
     </label>
-  </span>,
-  <span />,
-]
+  </span>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/cascader/demo/basicController.md correctly 1`] = `
-Array [
+<DocumentFragment>
   <span
-    class="c7n-pro-cascader-wrapper c7n-pro-cascader-suffix-button c7n-pro-cascader-not-editable"
+    class="c7n-pro-cascader-wrapper c7n-pro-cascader-suffix-button c7n-pro-cascader-border c7n-pro-cascader-not-editable"
   >
     <input
       type="hidden"
@@ -52,11 +132,17 @@ Array [
         autocomplete="off"
         class="c7n-pro-cascader"
         options="[object Object],[object Object]"
-        placeholder="Please select"
         readonly=""
         type="text"
         value="Zhejiang/Hangzhou/West Lake"
       />
+      <div
+        class="c7n-pro-cascader-suffix c7n-pro-cascader-allow-clear"
+      >
+        <i
+          class="icon icon-baseline-arrow_drop_down c7n-pro-cascader-trigger"
+        />
+      </div>
       <div
         class="c7n-pro-cascader-inner-button c7n-pro-cascader-clear-button"
       >
@@ -64,23 +150,110 @@ Array [
           class="icon icon-close"
         />
       </div>
+    </label>
+  </span>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/cascader/demo/changeOnSelect.md correctly 1`] = `
+<DocumentFragment>
+  <span
+    class="c7n-pro-cascader-wrapper c7n-pro-cascader-suffix-button c7n-pro-cascader-border c7n-pro-cascader-not-editable"
+  >
+    <input
+      name="id"
+      type="hidden"
+      value="2/7"
+    />
+    <label>
+      <input
+        autocomplete="off"
+        class="c7n-pro-cascader"
+        readonly=""
+        type="text"
+        value="2/7"
+      />
       <div
-        class="c7n-pro-cascader-suffix"
+        class="c7n-pro-cascader-suffix c7n-pro-cascader-allow-clear"
       >
         <i
           class="icon icon-baseline-arrow_drop_down c7n-pro-cascader-trigger"
         />
       </div>
+      <div
+        class="c7n-pro-cascader-inner-button c7n-pro-cascader-clear-button"
+      >
+        <i
+          class="icon icon-close"
+        />
+      </div>
     </label>
-  </span>,
-  <span />,
-]
+  </span>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/cascader/demo/checkable.md correctly 1`] = `
+<DocumentFragment>
+  <span
+    class="c7n-pro-cascader-wrapper c7n-pro-cascader-empty c7n-pro-cascader-suffix-button c7n-pro-cascader-multiple c7n-pro-cascader-border c7n-pro-cascader-not-editable"
+  >
+    <input
+      class="c7n-pro-cascader-multiple-value"
+      style="width:auto"
+      value=""
+    />
+    <div
+      class="c7n-pro-cascader-placeholder"
+    >
+      <span
+        class="c7n-pro-cascader-placeholder-inner"
+      >
+        Please select
+      </span>
+    </div>
+    <label>
+      <div
+        class="c7n-pro-cascader"
+      >
+        <ul>
+          <li
+            class="c7n-pro-cascader-multiple-input-wrap"
+          >
+            <input
+              autocomplete="off"
+              class="c7n-pro-cascader-multiple-input"
+              options="[object Object],[object Object]"
+              readonly=""
+              style="position:absolute;left:0;top:0;z-index:-1"
+              type="text"
+              value=""
+            />
+          </li>
+        </ul>
+      </div>
+      <div
+        class="c7n-pro-cascader-suffix c7n-pro-cascader-allow-clear"
+      >
+        <i
+          class="icon icon-baseline-arrow_drop_down c7n-pro-cascader-trigger"
+        />
+      </div>
+      <div
+        class="c7n-pro-cascader-inner-button c7n-pro-cascader-clear-button"
+      >
+        <i
+          class="icon icon-close"
+        />
+      </div>
+    </label>
+  </span>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/cascader/demo/disabled.md correctly 1`] = `
-Array [
+<DocumentFragment>
   <span
-    class="c7n-pro-cascader-wrapper c7n-pro-cascader-suffix-button c7n-pro-cascader-not-editable"
+    class="c7n-pro-cascader-wrapper c7n-pro-cascader-suffix-button c7n-pro-cascader-border c7n-pro-cascader-not-editable"
   >
     <input
       type="hidden"
@@ -91,11 +264,17 @@ Array [
         autocomplete="off"
         class="c7n-pro-cascader"
         options="[object Object],[object Object]"
-        placeholder="Please select"
         readonly=""
         type="text"
         value="Zhejiang/Hangzhou/West Lake"
       />
+      <div
+        class="c7n-pro-cascader-suffix c7n-pro-cascader-allow-clear"
+      >
+        <i
+          class="icon icon-baseline-arrow_drop_down c7n-pro-cascader-trigger"
+        />
+      </div>
       <div
         class="c7n-pro-cascader-inner-button c7n-pro-cascader-clear-button"
       >
@@ -103,23 +282,15 @@ Array [
           class="icon icon-close"
         />
       </div>
-      <div
-        class="c7n-pro-cascader-suffix"
-      >
-        <i
-          class="icon icon-baseline-arrow_drop_down c7n-pro-cascader-trigger"
-        />
-      </div>
     </label>
-  </span>,
-  <span />,
-]
+  </span>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/cascader/demo/hover.md correctly 1`] = `
-Array [
+<DocumentFragment>
   <span
-    class="c7n-pro-cascader-wrapper c7n-pro-cascader-empty c7n-pro-cascader-suffix-button c7n-pro-cascader-not-editable"
+    class="c7n-pro-cascader-wrapper c7n-pro-cascader-empty c7n-pro-cascader-suffix-button c7n-pro-cascader-border c7n-pro-cascader-not-editable"
   >
     <input
       name="id"
@@ -135,33 +306,33 @@ Array [
         value=""
       />
       <div
+        class="c7n-pro-cascader-suffix c7n-pro-cascader-allow-clear"
+      >
+        <i
+          class="icon icon-baseline-arrow_drop_down c7n-pro-cascader-trigger"
+        />
+      </div>
+      <div
         class="c7n-pro-cascader-inner-button c7n-pro-cascader-clear-button"
       >
         <i
           class="icon icon-close"
         />
       </div>
-      <div
-        class="c7n-pro-cascader-suffix"
-      >
-        <i
-          class="icon icon-baseline-arrow_drop_down c7n-pro-cascader-trigger"
-        />
-      </div>
     </label>
-  </span>,
-  <span />,
-]
+  </span>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/cascader/demo/multiple.md correctly 1`] = `
-Array [
+<DocumentFragment>
   <span
-    class="c7n-pro-cascader-wrapper c7n-pro-cascader-suffix-button c7n-pro-cascader-multiple c7n-pro-cascader-not-editable"
+    class="c7n-pro-cascader-wrapper c7n-pro-cascader-suffix-button c7n-pro-cascader-multiple c7n-pro-cascader-border c7n-pro-cascader-not-editable"
   >
     <input
       class="c7n-pro-cascader-multiple-value"
       name="id"
+      style="width:auto"
       value="2,7"
     />
     <label>
@@ -173,24 +344,33 @@ Array [
             class="c7n-pro-cascader-multiple-block"
           >
             <div>
-              2,7
+              2/7
             </div>
             <i
               class="icon icon-cancel"
               tabindex="-1"
             />
           </li>
-          <li>
+          <li
+            class="c7n-pro-cascader-multiple-input-wrap"
+          >
             <input
               autocomplete="off"
               class="c7n-pro-cascader-multiple-input"
               readonly=""
-              style="position:absolute;left:0;top:0;z-index:-1"
+              style="position:absolute;left:0;top:0;z-index:-1;caret-color:transparent"
               type="text"
               value=""
             />
           </li>
         </ul>
+      </div>
+      <div
+        class="c7n-pro-cascader-suffix c7n-pro-cascader-allow-clear"
+      >
+        <i
+          class="icon icon-baseline-arrow_drop_down c7n-pro-cascader-trigger"
+        />
       </div>
       <div
         class="c7n-pro-cascader-inner-button c7n-pro-cascader-clear-button"
@@ -199,23 +379,208 @@ Array [
           class="icon icon-close"
         />
       </div>
+    </label>
+  </span>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/cascader/demo/option-renderer.md correctly 1`] = `
+<DocumentFragment>
+  <span
+    class="c7n-pro-cascader-wrapper c7n-pro-cascader-suffix-button c7n-pro-cascader-border"
+  >
+    <input
+      name="id"
+      type="hidden"
+      value="2/7"
+    />
+    <span
+      class="c7n-pro-cascader-rendered-value"
+    >
+      <span
+        class="c7n-pro-cascader-rendered-value-inner"
+      >
+        <div
+          style="width:100%"
+        >
+          <i
+            class="icon icon-badge"
+          />
+           2/7
+        </div>
+      </span>
+    </span>
+    <label>
+      <input
+        autocomplete="off"
+        class="c7n-pro-cascader"
+        style="text-indent:-100000px;color:transparent"
+        type="text"
+        value=" "
+      />
       <div
-        class="c7n-pro-cascader-suffix"
+        class="c7n-pro-cascader-suffix c7n-pro-cascader-allow-clear"
       >
         <i
           class="icon icon-baseline-arrow_drop_down c7n-pro-cascader-trigger"
         />
       </div>
+      <div
+        class="c7n-pro-cascader-inner-button c7n-pro-cascader-clear-button"
+      >
+        <i
+          class="icon icon-close"
+        />
+      </div>
     </label>
-  </span>,
-  <span />,
-]
+  </span>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/cascader/demo/placement.md correctly 1`] = `
+<DocumentFragment>
+  <span
+    class="c7n-pro-cascader-wrapper c7n-pro-cascader-suffix-button c7n-pro-cascader-border c7n-pro-cascader-not-editable"
+  >
+    <input
+      type="hidden"
+      value="zhejiang/hangzhou/xihu"
+    />
+    <label>
+      <input
+        autocomplete="off"
+        class="c7n-pro-cascader"
+        options="[object Object],[object Object]"
+        readonly=""
+        type="text"
+        value="Zhejiang/Hangzhou/West Lake"
+      />
+      <div
+        class="c7n-pro-cascader-suffix c7n-pro-cascader-allow-clear"
+      >
+        <i
+          class="icon icon-baseline-arrow_drop_down c7n-pro-cascader-trigger"
+        />
+      </div>
+      <div
+        class="c7n-pro-cascader-inner-button c7n-pro-cascader-clear-button"
+      >
+        <i
+          class="icon icon-close"
+        />
+      </div>
+    </label>
+  </span>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/cascader/demo/sameValue.md correctly 1`] = `
+<DocumentFragment>
+  <span
+    class="c7n-pro-cascader-wrapper c7n-pro-cascader-suffix-button c7n-pro-cascader-border"
+  >
+    <input
+      name="id"
+      type="hidden"
+      value="zhejiang/hangzhou/xihu"
+    />
+    <label>
+      <input
+        autocomplete="off"
+        class="c7n-pro-cascader"
+        type="text"
+        value="Zhejiang/Hangzhou/West Lake"
+      />
+      <div
+        class="c7n-pro-cascader-suffix c7n-pro-cascader-allow-clear"
+      >
+        <i
+          class="icon icon-baseline-arrow_drop_down c7n-pro-cascader-trigger"
+        />
+      </div>
+      <div
+        class="c7n-pro-cascader-inner-button c7n-pro-cascader-clear-button"
+      >
+        <i
+          class="icon icon-close"
+        />
+      </div>
+    </label>
+  </span>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/cascader/demo/searchable.md correctly 1`] = `
+<DocumentFragment>
+  <span
+    class="c7n-pro-cascader-wrapper c7n-pro-cascader-suffix-button c7n-pro-cascader-border"
+  >
+    <input
+      name="id"
+      type="hidden"
+      value="2/7"
+    />
+    <label>
+      <input
+        autocomplete="off"
+        class="c7n-pro-cascader"
+        type="text"
+        value="2/7"
+      />
+      <div
+        class="c7n-pro-cascader-suffix c7n-pro-cascader-allow-clear"
+      >
+        <i
+          class="icon icon-baseline-arrow_drop_down c7n-pro-cascader-trigger"
+        />
+      </div>
+      <div
+        class="c7n-pro-cascader-inner-button c7n-pro-cascader-clear-button"
+      >
+        <i
+          class="icon icon-close"
+        />
+      </div>
+    </label>
+  </span>
+  <span
+    class="c7n-pro-cascader-wrapper c7n-pro-cascader-suffix-button c7n-pro-cascader-border"
+  >
+    <input
+      name="id"
+      type="hidden"
+      value="2/7"
+    />
+    <label>
+      <input
+        autocomplete="off"
+        class="c7n-pro-cascader"
+        type="text"
+        value="2/7"
+      />
+      <div
+        class="c7n-pro-cascader-suffix c7n-pro-cascader-allow-clear"
+      >
+        <i
+          class="icon icon-baseline-arrow_drop_down c7n-pro-cascader-trigger"
+        />
+      </div>
+      <div
+        class="c7n-pro-cascader-inner-button c7n-pro-cascader-clear-button"
+      >
+        <i
+          class="icon icon-close"
+        />
+      </div>
+    </label>
+  </span>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/cascader/demo/singleMenue.md correctly 1`] = `
-Array [
+<DocumentFragment>
   <span
-    class="c7n-pro-cascader-wrapper c7n-pro-cascader-suffix-button c7n-pro-cascader-not-editable"
+    class="c7n-pro-cascader-wrapper c7n-pro-cascader-suffix-button c7n-pro-cascader-border c7n-pro-cascader-not-editable"
   >
     <input
       name="id"
@@ -228,8 +593,15 @@ Array [
         class="c7n-pro-cascader"
         readonly=""
         type="text"
-        value="2,7"
+        value="2/7"
       />
+      <div
+        class="c7n-pro-cascader-suffix c7n-pro-cascader-allow-clear"
+      >
+        <i
+          class="icon icon-baseline-arrow_drop_down c7n-pro-cascader-trigger"
+        />
+      </div>
       <div
         class="c7n-pro-cascader-inner-button c7n-pro-cascader-clear-button"
       >
@@ -237,15 +609,7 @@ Array [
           class="icon icon-close"
         />
       </div>
-      <div
-        class="c7n-pro-cascader-suffix"
-      >
-        <i
-          class="icon icon-baseline-arrow_drop_down c7n-pro-cascader-trigger"
-        />
-      </div>
     </label>
-  </span>,
-  <span />,
-]
+  </span>
+</DocumentFragment>
 `;

@@ -1,161 +1,88 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components/breadcrumb/demo/basic.md correctly 1`] = `
-<div
-  class="c7n-breadcrumb"
->
-  <span>
-    <span
-      class="c7n-breadcrumb-link"
-    >
-      Home
-    </span>
-    <span
-      class="c7n-breadcrumb-separator"
-    >
-      /
-    </span>
-  </span>
-  <span>
-    <span
-      class="c7n-breadcrumb-link"
-    >
-      <a
-        href=""
+<DocumentFragment>
+  <div
+    class="c7n-breadcrumb"
+  >
+    <span>
+      <span
+        class="c7n-breadcrumb-link"
       >
-        Application Center
-      </a>
-    </span>
-    <span
-      class="c7n-breadcrumb-separator"
-    >
-      /
-    </span>
-  </span>
-  <span>
-    <span
-      class="c7n-breadcrumb-link"
-    >
-      <a
-        href=""
+        Home
+      </span>
+      <span
+        class="c7n-breadcrumb-separator"
       >
-        Application List
-      </a>
+        /
+      </span>
     </span>
-    <span
-      class="c7n-breadcrumb-separator"
-    >
-      /
-    </span>
-  </span>
-  <span>
-    <span
-      class="c7n-breadcrumb-link"
-    >
-      An Application
-    </span>
-    <span
-      class="c7n-breadcrumb-separator"
-    >
-      /
-    </span>
-  </span>
-</div>
-`;
-
-exports[`renders ./components/breadcrumb/demo/overlay.md correctly 1`] = `
-<div
-  class="c7n-breadcrumb"
->
-  <span>
-    <span
-      class="c7n-breadcrumb-link"
-    >
-      首页
-    </span>
-    <span
-      class="c7n-breadcrumb-separator"
-    >
-      &gt;
-    </span>
-  </span>
-  <span>
-    <span
-      class="c7n-breadcrumb-link"
-    >
-      <a
-        href=""
-      >
-        办公用品
-      </a>
-    </span>
-    <span
-      class="c7n-breadcrumb-separator"
-    >
-      &gt;
-    </span>
-  </span>
-  <span>
-    <span
-      class="c7n-breadcrumb-overlay-link c7n-dropdown-trigger"
-    >
+    <span>
       <span
         class="c7n-breadcrumb-link"
       >
         <a
           href=""
         >
-          办公设备
+          Application Center
         </a>
       </span>
-      <i
-        class="icon icon-arrow_drop_down"
-      />
-      <i
-        class="c7n-breadcrumb-overlay-cover"
-      />
+      <span
+        class="c7n-breadcrumb-separator"
+      >
+        /
+      </span>
     </span>
-    <span
-      class="c7n-breadcrumb-separator"
-    >
-      &gt;
+    <span>
+      <span
+        class="c7n-breadcrumb-link"
+      >
+        <a
+          href=""
+        >
+          Application List
+        </a>
+      </span>
+      <span
+        class="c7n-breadcrumb-separator"
+      >
+        /
+      </span>
     </span>
-  </span>
-  <span>
-    <span
-      class="c7n-breadcrumb-link"
-    >
-      会议音频视频
+    <span>
+      <span
+        class="c7n-breadcrumb-link"
+      >
+        An Application
+      </span>
+      <span
+        class="c7n-breadcrumb-separator"
+      >
+        /
+      </span>
     </span>
-    <span
-      class="c7n-breadcrumb-separator"
-    >
-      &gt;
-    </span>
-  </span>
-</div>
+  </div>
+</DocumentFragment>
 `;
 
-exports[`renders ./components/breadcrumb/demo/overlay-list.md correctly 1`] = `
-<div
-  class="c7n-breadcrumb"
->
-  <span>
-    <span
-      class="c7n-breadcrumb-link"
-    >
-      首页
+exports[`renders ./components/breadcrumb/demo/overlay.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="c7n-breadcrumb"
+  >
+    <span>
+      <span
+        class="c7n-breadcrumb-link"
+      >
+        首页
+      </span>
+      <span
+        class="c7n-breadcrumb-separator"
+      >
+        &gt;
+      </span>
     </span>
-    <span
-      class="c7n-breadcrumb-separator"
-    >
-      &gt;
-    </span>
-  </span>
-  <span>
-    <span
-      class="c7n-breadcrumb-overlay-link c7n-breadcrumb-overlay-menu c7n-dropdown-trigger"
-    >
+    <span>
       <span
         class="c7n-breadcrumb-link"
       >
@@ -165,45 +92,124 @@ exports[`renders ./components/breadcrumb/demo/overlay-list.md correctly 1`] = `
           办公用品
         </a>
       </span>
-      <i
-        class="c7n-breadcrumb-overlay-cover"
-      />
-    </span>
-    <span
-      class="c7n-breadcrumb-separator"
-    >
-      &gt;
-    </span>
-  </span>
-  <span>
-    <span
-      class="c7n-breadcrumb-link"
-    >
-      <a
-        href=""
+      <span
+        class="c7n-breadcrumb-separator"
       >
-        办公设备
-      </a>
+        &gt;
+      </span>
     </span>
-    <span
-      class="c7n-breadcrumb-separator"
-    >
-      &gt;
+    <span>
+      <span
+        class="c7n-breadcrumb-overlay-link c7n-dropdown-trigger"
+      >
+        <span
+          class="c7n-breadcrumb-link"
+        >
+          <a
+            href=""
+          >
+            办公设备
+          </a>
+        </span>
+        <i
+          class="icon icon-arrow_drop_down"
+        />
+        <i
+          class="c7n-breadcrumb-overlay-cover"
+        />
+      </span>
+      <span
+        class="c7n-breadcrumb-separator"
+      >
+        &gt;
+      </span>
     </span>
-  </span>
-  <span>
-    <span
-      class="c7n-breadcrumb-link"
-    >
-      会议音频视频
+    <span>
+      <span
+        class="c7n-breadcrumb-link"
+      >
+        会议音频视频
+      </span>
+      <span
+        class="c7n-breadcrumb-separator"
+      >
+        &gt;
+      </span>
     </span>
-    <span
-      class="c7n-breadcrumb-separator"
-    >
-      &gt;
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/breadcrumb/demo/overlay-list.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="c7n-breadcrumb"
+  >
+    <span>
+      <span
+        class="c7n-breadcrumb-link"
+      >
+        首页
+      </span>
+      <span
+        class="c7n-breadcrumb-separator"
+      >
+        &gt;
+      </span>
     </span>
-  </span>
-</div>
+    <span>
+      <span
+        class="c7n-breadcrumb-overlay-link c7n-breadcrumb-overlay-menu c7n-dropdown-trigger"
+      >
+        <span
+          class="c7n-breadcrumb-link"
+        >
+          <a
+            href=""
+          >
+            办公用品
+          </a>
+        </span>
+        <i
+          class="c7n-breadcrumb-overlay-cover"
+        />
+      </span>
+      <span
+        class="c7n-breadcrumb-separator"
+      >
+        &gt;
+      </span>
+    </span>
+    <span>
+      <span
+        class="c7n-breadcrumb-link"
+      >
+        <a
+          href=""
+        >
+          办公设备
+        </a>
+      </span>
+      <span
+        class="c7n-breadcrumb-separator"
+      >
+        &gt;
+      </span>
+    </span>
+    <span>
+      <span
+        class="c7n-breadcrumb-link"
+      >
+        会议音频视频
+      </span>
+      <span
+        class="c7n-breadcrumb-separator"
+      >
+        &gt;
+      </span>
+    </span>
+  </div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/breadcrumb/demo/router.md correctly 1`] = `
@@ -300,110 +306,114 @@ exports[`renders ./components/breadcrumb/demo/router-4.md correctly 1`] = `
 `;
 
 exports[`renders ./components/breadcrumb/demo/separator.md correctly 1`] = `
-<div
-  class="c7n-breadcrumb"
->
-  <span>
-    <span
-      class="c7n-breadcrumb-link"
-    >
-      Home
+<DocumentFragment>
+  <div
+    class="c7n-breadcrumb"
+  >
+    <span>
+      <span
+        class="c7n-breadcrumb-link"
+      >
+        Home
+      </span>
+      <span
+        class="c7n-breadcrumb-separator"
+      >
+        &gt;
+      </span>
     </span>
-    <span
-      class="c7n-breadcrumb-separator"
-    >
-      &gt;
+    <span>
+      <a
+        class="c7n-breadcrumb-link"
+        href=""
+      >
+        Application Center
+      </a>
+      <span
+        class="c7n-breadcrumb-separator"
+      >
+        &gt;
+      </span>
     </span>
-  </span>
-  <span>
-    <a
-      class="c7n-breadcrumb-link"
-      href=""
-    >
-      Application Center
-    </a>
-    <span
-      class="c7n-breadcrumb-separator"
-    >
-      &gt;
+    <span>
+      <a
+        class="c7n-breadcrumb-link"
+        href=""
+      >
+        Application List
+      </a>
+      <span
+        class="c7n-breadcrumb-separator"
+      >
+        &gt;
+      </span>
     </span>
-  </span>
-  <span>
-    <a
-      class="c7n-breadcrumb-link"
-      href=""
-    >
-      Application List
-    </a>
-    <span
-      class="c7n-breadcrumb-separator"
-    >
-      &gt;
+    <span>
+      <span
+        class="c7n-breadcrumb-link"
+      >
+        An Application
+      </span>
+      <span
+        class="c7n-breadcrumb-separator"
+      >
+        &gt;
+      </span>
     </span>
-  </span>
-  <span>
-    <span
-      class="c7n-breadcrumb-link"
-    >
-      An Application
-    </span>
-    <span
-      class="c7n-breadcrumb-separator"
-    >
-      &gt;
-    </span>
-  </span>
-</div>
+  </div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/breadcrumb/demo/withIcon.md correctly 1`] = `
-<div
-  class="c7n-breadcrumb"
->
-  <span>
-    <a
-      class="c7n-breadcrumb-link"
-      href=""
-    >
-      <i
-        class="icon icon-home"
-      />
-    </a>
-    <span
-      class="c7n-breadcrumb-separator"
-    >
-      /
-    </span>
-  </span>
-  <span>
-    <a
-      class="c7n-breadcrumb-link"
-      href=""
-    >
-      <i
-        class="icon icon-user"
-      />
-      <span>
-        Application List
+<DocumentFragment>
+  <div
+    class="c7n-breadcrumb"
+  >
+    <span>
+      <a
+        class="c7n-breadcrumb-link"
+        href=""
+      >
+        <i
+          class="icon icon-home"
+        />
+      </a>
+      <span
+        class="c7n-breadcrumb-separator"
+      >
+        /
       </span>
-    </a>
-    <span
-      class="c7n-breadcrumb-separator"
-    >
-      /
     </span>
-  </span>
-  <span>
-    <span
-      class="c7n-breadcrumb-link"
-    >
-      Application
+    <span>
+      <a
+        class="c7n-breadcrumb-link"
+        href=""
+      >
+        <i
+          class="icon icon-user"
+        />
+        <span>
+          Application List
+        </span>
+      </a>
+      <span
+        class="c7n-breadcrumb-separator"
+      >
+        /
+      </span>
     </span>
-    <span
-      class="c7n-breadcrumb-separator"
-    >
-      /
+    <span>
+      <span
+        class="c7n-breadcrumb-link"
+      >
+        Application
+      </span>
+      <span
+        class="c7n-breadcrumb-separator"
+      >
+        /
+      </span>
     </span>
-  </span>
-</div>
+  </div>
+</DocumentFragment>
 `;

@@ -6,6 +6,7 @@ const rewriteSource = require('./rewriteSource');
 const pkg = require('../../package.json');
 
 const libDir = process.env.LIB_DIR || 'components';
+const compiled = libDir === 'lib' || libDir === 'es';
 
 function processDemo({ types: t }) {
   return {
@@ -31,9 +32,9 @@ module.exports = {
       require.resolve('babel-plugin-import'),
       {
         libraryName: 'choerodon-ui/pro',
-        libraryDirectory: '../../../../components-pro',
+        libraryDirectory: compiled ? libDir : '../../../../components-pro',
       },
-    ], require.resolve('@babel/plugin-transform-modules-commonjs'));
+    ], require.resolve('@babel/plugin-transform-dynamic-import'), require.resolve('@babel/plugin-transform-modules-commonjs'));
 
     const babelSupport =
       path.endsWith('.ts') ||
@@ -53,9 +54,9 @@ module.exports = {
       .update('\0', 'utf8')
       .update(filename)
       .update('\0', 'utf8')
-      .update(configString)
+      .update(typeof configString === 'string' ? configString : JSON.stringify(configString))
       .update('\0', 'utf8')
-      .update(options.instrument ? 'instrument' : '')
+      .update(options && options.instrument ? 'instrument' : '')
       .update('\0', 'utf8')
       .update(fs.readFileSync(__filename))
       .update(fs.readFileSync(require.resolve('../getBabelCommonConfig')))

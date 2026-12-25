@@ -18,8 +18,8 @@ describe('Notification.placement', () => {
         const nodes = document.querySelectorAll(`.c7n-notification-${placement}`);
         expect(nodes).toHaveLength(1);
         const style = window.getComputedStyle(nodes[0]);
-        expect(style.top).toBe(placement.startsWith('top') ? `${top}px` : '');
-        expect(style.bottom).toBe(placement.startsWith('bottom') ? `${bottom}px` : '');
+        expect(style.top).toBe(placement.startsWith('top') ? `${top}px` : 'auto');
+        expect(style.bottom).toBe(placement.startsWith('bottom') ? `${bottom}px` : 'auto');
         expect(style[placement.endsWith('Left') ? 'left' : 'right']).toBe('0px');
       });
     });

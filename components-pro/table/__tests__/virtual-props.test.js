@@ -1,10 +1,7 @@
-import React from 'react';
-import { mount } from 'enzyme';
-import { Droppable } from 'choerodon-ui/lib/drag-drop-context';
+import React, { createRef } from 'react';
 import { autorun } from 'mobx';
-import { act } from 'react-dom/test-utils';
+import { fireEvent, render, waitFor } from '../../../tests/helpers/test-utils';
 import Table from '../Table';
-import VirtualWrapper from '../VirtualWrapper';
 import DataSet from '../../data-set';
 
 describe('Table cross-instance reactive props', () => {
@@ -14,8 +11,10 @@ describe('Table cross-instance reactive props', () => {
       fields: [{ name: 'name', type: 'string' }],
       data: [{ name: 'first' }, { name: 'second' }],
     });
-    const wrapper = mount(
+    const ref = createRef();
+    const view = props => (
       <Table
+        ref={ref}
         id="first-table"
         dataSet={dataSet}
         columns={[{ name: 'name' }]}
@@ -24,39 +23,44 @@ describe('Table cross-instance reactive props', () => {
         style={{ height: 300 }}
         queryBar="none"
         pagination={false}
-      />,
+        {...props}
+      />
     );
+    const { container, rerender, unmount } = render(view({}));
     try {
-      expect(wrapper.find(VirtualWrapper).length).toBe(virtual ? 1 : 0);
-      expect(wrapper.find(Droppable).prop('droppableId')).toBe('first-table');
-      expect(wrapper.text()).toContain('first');
-      wrapper.setProps({ id: 'next-table', rowHeight: 40 });
-      expect(wrapper.find(Droppable).prop('droppableId')).toBe('next-table');
-      expect(wrapper.instance().tableStore.rowHeight).toBe(40);
-      wrapper.setProps({ id: undefined });
-      expect(wrapper.find(Droppable).prop('droppableId')).toBe('table');
+      expect(container.querySelectorAll('.c7n-pro-table-tbody-wrapper')).toHaveLength(virtual ? 1 : 0);
+      expect(container.querySelector('[data-rfd-droppable-id]')).toHaveAttribute('data-rfd-droppable-id', 'first-table');
+      expect(container.textContent).toContain('first');
+      rerender(view({ id: 'next-table', rowHeight: 40 }));
+      expect(container.querySelector('[data-rfd-droppable-id]')).toHaveAttribute('data-rfd-droppable-id', 'next-table');
+      expect(ref.current.tableStore.rowHeight).toBe(40);
+      rerender(view({ id: undefined }));
+      expect(container.querySelector('[data-rfd-droppable-id]')).toHaveAttribute('data-rfd-droppable-id', 'table');
     } finally {
-      wrapper.unmount();
+      unmount();
     }
   });
 
   it('keeps virtual render callbacks reactive when dataSet and rendering props change', () => {
     const first = new DataSet({ fields: [{ name: 'name' }], data: [{ name: 'first' }] });
     const next = new DataSet({ fields: [{ name: 'name' }], data: [{ name: 'next' }] });
-    const wrapper = mount(<Table dataSet={first} columns={[{ name: 'name' }]} virtual style={{ height: 300 }} queryBar="none" pagination={false} />);
+    const ref = createRef();
+    const columns = [{ name: 'name' }];
+    const view = props => <Table ref={ref} dataSet={first} columns={columns} virtual style={{ height: 300 }} queryBar="none" pagination={false} {...props} />;
+    const { container, rerender, unmount } = render(view({}));
     const values = [];
-    const dispose = autorun(() => values.push(wrapper.instance().tableStore.props.id));
+    const dispose = autorun(() => values.push(ref.current.tableStore.props.id));
     try {
-      expect(wrapper.find(VirtualWrapper)).toHaveLength(1);
-      expect(wrapper.text()).toContain('first');
-      wrapper.setProps({ dataSet: next, id: 'updated', rowHeight: 45 });
-      expect(wrapper.text()).toContain('next');
-      expect(wrapper.text()).not.toContain('first');
+      expect(container.querySelectorAll('.c7n-pro-table-tbody-wrapper')).toHaveLength(1);
+      expect(container.textContent).toContain('first');
+      rerender(view({ dataSet: next, id: 'updated', rowHeight: 45 }));
+      expect(container.textContent).toContain('next');
+      expect(container.textContent).not.toContain('first');
       expect(values).toEqual([undefined, 'updated']);
-      expect(wrapper.instance().tableStore.rowHeight).toBe(45);
+      expect(ref.current.tableStore.rowHeight).toBe(45);
     } finally {
       dispose();
-      wrapper.unmount();
+      unmount();
     }
   });
 
@@ -67,60 +71,52 @@ describe('Table cross-instance reactive props', () => {
       data: Array.from({ length: 60 }, (_, index) => ({ name: `${prefix}-${index}` })),
     });
     const first = createDataSet('first');
-    const host = document.createElement('div');
-    document.body.appendChild(host);
     const onScrollTop = jest.fn();
-    const wrapper = mount(
+    const ref = createRef();
+    const view = props => (
       <Table
+        ref={ref}
         dataSet={first}
         columns={[{ name: 'name' }]}
         virtual
         style={{ height: 120 }}
         queryBar="none"
         pagination={false}
-      />,
-      { attachTo: host },
+        {...props}
+      />
     );
+    const { container, rerender, unmount } = render(view({}));
     try {
-      const table = wrapper.instance();
+      const table = ref.current;
       const tableStore = table.tableStore;
       const scrollNode = table.tableBodyWrap;
       Object.defineProperty(scrollNode, 'clientHeight', { configurable: true, value: 120 });
       expect(tableStore.overflowY).toBe(true);
-      expect(wrapper.text()).toContain('first-0');
-      expect(wrapper.text()).not.toContain('first-30');
+      expect(container.textContent).toContain('first-0');
+      expect(container.textContent).not.toContain('first-30');
 
       scrollNode.scrollTop = tableStore.virtualRowHeight * 30;
-      await act(async () => {
-        scrollNode.dispatchEvent(new Event('scroll', { bubbles: true }));
-        await new Promise(resolve => setTimeout(resolve, 30));
-      });
-      wrapper.update();
-      expect(tableStore.lastScrollTop).toBe(scrollNode.scrollTop);
+      fireEvent.scroll(scrollNode);
+      await waitFor(() => expect(tableStore.lastScrollTop).toBe(scrollNode.scrollTop));
       expect(tableStore.virtualVisibleStartIndex).toBe(30);
-      expect(wrapper.text()).toContain('first-30');
-      expect(wrapper.text()).not.toContain('first-0');
+      expect(container.textContent).toContain('first-30');
+      expect(container.textContent).not.toContain('first-0');
 
       const next = createDataSet('next');
-      wrapper.setProps({ dataSet: next, rowHeight: 42, onScrollTop });
+      rerender(view({ dataSet: next, rowHeight: 42, onScrollTop }));
       expect(tableStore.rowHeight).toBe(42);
-      expect(wrapper.text()).toContain('next-');
-      expect(wrapper.text()).not.toContain('first-');
+      expect(container.textContent).toContain('next-');
+      expect(container.textContent).not.toContain('first-');
 
       scrollNode.scrollTop = tableStore.virtualRowHeight * 45;
-      await act(async () => {
-        scrollNode.dispatchEvent(new Event('scroll', { bubbles: true }));
-        await new Promise(resolve => setTimeout(resolve, 30));
-      });
-      wrapper.update();
-      expect(tableStore.lastScrollTop).toBe(scrollNode.scrollTop);
+      fireEvent.scroll(scrollNode);
+      await waitFor(() => expect(tableStore.lastScrollTop).toBe(scrollNode.scrollTop));
       expect(tableStore.virtualVisibleStartIndex).toBe(45);
-      expect(wrapper.text()).toContain('next-45');
-      expect(wrapper.text()).not.toContain('next-0');
+      expect(container.textContent).toContain('next-45');
+      expect(container.textContent).not.toContain('next-0');
       expect(onScrollTop).toHaveBeenCalledWith(scrollNode.scrollTop, expect.any(Function));
     } finally {
-      wrapper.unmount();
-      host.remove();
+      unmount();
     }
   });
 });

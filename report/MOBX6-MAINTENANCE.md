@@ -79,7 +79,7 @@
 ## 关键项目入口
 
 - 依赖与 peer：`package.json`
-- MobX 源码门禁：`scripts/test-mobx-source.js`、`tests/mobx-source-manifest.json`、`.jest.mobx-source.js`
+- MobX 源码门禁使用 `scripts/test-mobx-source.js`、`tests/mobx/source-manifest.json` 和 `.jest.mobx-source.js`。报告写入 `.jest-cache/mobx-source-gate`。
 - 类组件响应性桥接：`components-pro/core/ViewComponent.tsx`
 - 配置响应性 helper：`components-dataset/mobx-helper/observableConfig.ts`
 - Map 安全浅转换：`components-dataset/mobx-helper/mapToObject.ts`

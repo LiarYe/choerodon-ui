@@ -1,73 +1,46 @@
 import React from 'react';
-import { mount } from 'enzyme';
-import Checkbox from '../index';
+import { render, screen, userEvent } from '../../../tests/helpers/test-utils';
+import Checkbox from '..';
 
-describe('CheckboxGroup', () => {
-  it('should work basically', () => {
+describe('Checkbox.Group', () => {
+  it('reports which options are checked after each selection', async () => {
+    const user = userEvent.setup();
     const onChange = jest.fn();
-    const wrapper = mount(
-      <Checkbox.Group options={['Apple', 'Pear', 'Orange']} onChange={onChange} />,
-    );
-    wrapper
-      .find('.c7n-checkbox-input')
-      .at(0)
-      .simulate('change');
-    expect(onChange).toHaveBeenCalledWith(['Apple']);
-    wrapper
-      .find('.c7n-checkbox-input')
-      .at(1)
-      .simulate('change');
-    expect(onChange).toHaveBeenCalledWith(['Apple', 'Pear']);
-    wrapper
-      .find('.c7n-checkbox-input')
-      .at(2)
-      .simulate('change');
-    expect(onChange).toHaveBeenCalledWith(['Apple', 'Pear', 'Orange']);
-    wrapper
-      .find('.c7n-checkbox-input')
-      .at(1)
-      .simulate('change');
-    expect(onChange).toHaveBeenCalledWith(['Apple', 'Orange']);
+    render(<Checkbox.Group options={['Apple', 'Pear', 'Orange']} onChange={onChange} />);
+    for (const [name, checked] of [
+      ['Apple', ['Apple']], ['Pear', ['Apple', 'Pear']],
+      ['Orange', ['Apple', 'Pear', 'Orange']], ['Pear', ['Apple', 'Orange']],
+    ]) {
+      // Each click operates on the selection left by the previous click.
+      // eslint-disable-next-line no-await-in-loop
+      await user.click(screen.getByRole('checkbox', { name }));
+      expect(onChange).toHaveBeenLastCalledWith(checked);
+    }
+    expect(screen.getByRole('checkbox', { name: 'Pear' })).not.toBeChecked();
+    expect(onChange).toHaveBeenCalledTimes(4);
   });
 
-  it('does not trigger onChange callback of both Checkbox and CheckboxGroup when CheckboxGroup is disabled', () => {
-    const onChangeGroup = jest.fn();
-
-    const options = [{ label: 'Apple', value: 'Apple' }, { label: 'Pear', value: 'Pear' }];
-
-    const groupWrapper = mount(
-      <Checkbox.Group options={options} onChange={onChangeGroup} disabled />,
-    );
-    groupWrapper
-      .find('.c7n-checkbox-input')
-      .at(0)
-      .simulate('change');
-    expect(onChangeGroup).not.toHaveBeenCalled();
-    groupWrapper
-      .find('.c7n-checkbox-input')
-      .at(1)
-      .simulate('change');
-    expect(onChangeGroup).not.toHaveBeenCalled();
+  it('does not select any option in a disabled group', async () => {
+    const user = userEvent.setup();
+    const onChange = jest.fn();
+    render(<Checkbox.Group disabled options={['Apple', 'Pear']} onChange={onChange} />);
+    for (const option of screen.getAllByRole('checkbox')) {
+      expect(option).toBeDisabled();
+      // The same user controls each click in order.
+      // eslint-disable-next-line no-await-in-loop
+      await user.click(option);
+      expect(option).not.toBeChecked();
+    }
+    expect(onChange).not.toHaveBeenCalled();
   });
 
-  it('does not prevent onChange callback from Checkbox when CheckboxGroup is not disabled', () => {
-    const onChangeGroup = jest.fn();
-
-    const options = [
-      { label: 'Apple', value: 'Apple' },
-      { label: 'Orange', value: 'Orange', disabled: true },
-    ];
-
-    const groupWrapper = mount(<Checkbox.Group options={options} onChange={onChangeGroup} />);
-    groupWrapper
-      .find('.c7n-checkbox-input')
-      .at(0)
-      .simulate('change');
-    expect(onChangeGroup).toHaveBeenCalledWith(['Apple']);
-    groupWrapper
-      .find('.c7n-checkbox-input')
-      .at(1)
-      .simulate('change');
-    expect(onChangeGroup).toHaveBeenCalledWith(['Apple']);
+  it('allows an enabled option while ignoring a disabled option', async () => {
+    const user = userEvent.setup();
+    const onChange = jest.fn();
+    render(<Checkbox.Group options={['Apple', { label: 'Orange', value: 'Orange', disabled: true }]} onChange={onChange} />);
+    await user.click(screen.getByRole('checkbox', { name: 'Apple' }));
+    await user.click(screen.getByRole('checkbox', { name: 'Orange' }));
+    expect(onChange.mock.calls).toEqual([[['Apple']]]);
+    expect(screen.getByRole('checkbox', { name: 'Orange' })).toBeDisabled();
   });
 });

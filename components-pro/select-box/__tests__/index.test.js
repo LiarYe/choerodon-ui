@@ -1,55 +1,41 @@
 import React from 'react';
-import { mount } from 'enzyme';
+import { render, screen, userEvent } from '../../../tests/helpers/test-utils';
 import SelectBox from '..';
 import DataSet from '../../data-set';
 
-describe('Select-Box-pro', () => {
-  beforeEach(() => {
-    jest.useFakeTimers();
-  });
-
-  afterEach(() => {
-    jest.useRealTimers();
-  });
-  const optionData = [
-    { text: 'Jack', value: 'jack' },
-    { text: 'Huazhen', value: 'huazhen' },
-    { text: 'Lucy', value: 'lucy' },
-    { text: 'Niu', value: 'jiaqin' },
-    { text: 'Shao', value: 'shao' },
-  ];
-
-  const data = [
-    {
-      name: 'huazhen',
-    },
-  ];
-  const optionDs = new DataSet({
-    data: optionData,
+function createDataSet() {
+  const options = new DataSet({
+    data: [
+      { text: 'Jack', value: 'jack' }, { text: 'Huazhen', value: 'huazhen' },
+      { text: 'Lucy', value: 'lucy' }, { text: 'Niu', value: 'jiaqin' }, { text: 'Shao', value: 'shao' },
+    ],
     selection: 'single',
   });
-  const ds = new DataSet({
-    data,
-    fields: [{ name: 'name', textField: 'text', valueField: 'value', options: optionDs }],
+  return new DataSet({
+    data: [{ name: 'huazhen' }],
+    fields: [{ name: 'name', textField: 'text', valueField: 'value', options }],
   });
-  it('dataset set SelectBox dataSet render Huazhen radio onchecked', () => {
-    const wrapper = mount(<SelectBox dataSet={ds} name="name" />);
-    jest.runAllTimers();
-    expect(wrapper.find('input').length).toBe(5);
+}
+
+describe('Pro SelectBox', () => {
+  it('renders options and checks only the bound selection', () => {
+    render(<SelectBox dataSet={createDataSet()} name="name" />);
+    expect(screen.getAllByRole('radio')).toHaveLength(5);
+    expect(screen.getAllByRole('radio', { checked: true })).toEqual([screen.getByRole('radio', { name: 'Huazhen' })]);
   });
-  it('dataset set SelectBox only has one checked', () => {
-    const wrapper = mount(<SelectBox dataSet={ds} name="name" />);
-    jest.runAllTimers();
-    expect(
-      wrapper
-        .find('input')
-        .at(1)
-        .prop('checked'),
-    ).toBe(true);
+
+  it('writes a user selection to the DataSet', async () => {
+    const user = userEvent.setup();
+    const dataSet = createDataSet();
+    render(<SelectBox dataSet={dataSet} name="name" />);
+    await user.click(screen.getByRole('radio', { name: 'Lucy' }));
+    expect(dataSet.current.get('name')).toBe('lucy');
+    expect(screen.getByRole('radio', { name: 'Huazhen' })).not.toBeChecked();
   });
-  it('dataset set SelectBox disabled test', () => {
-    const wrapper = mount(<SelectBox disabled dataSet={ds} name="name" />);
-    jest.runAllTimers();
-    expect(wrapper.find('.c7n-pro-radio-disabled').length).toBe(5);
+
+  it('disables each bound option', () => {
+    render(<SelectBox disabled dataSet={createDataSet()} name="name" />);
+    expect(screen.getAllByRole('radio')).toHaveLength(5);
+    screen.getAllByRole('radio').forEach(option => expect(option).toBeDisabled());
   });
 });

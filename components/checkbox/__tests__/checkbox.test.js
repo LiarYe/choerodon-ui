@@ -1,7 +1,7 @@
 import React from 'react';
-import { shallow } from 'enzyme';
+import { fireEvent, render } from '../../../tests/helpers/test-utils';
 import Checkbox from '..';
-import focusTest from '../../../tests/shared/focusTest';
+import focusTest from '../../../tests/helpers/focusTest';
 
 describe('Checkbox', () => {
   focusTest(Checkbox);
@@ -10,12 +10,12 @@ describe('Checkbox', () => {
     const onMouseEnter = jest.fn();
     const onMouseLeave = jest.fn();
 
-    const wrapper = shallow(<Checkbox onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave} />);
+    const { getByRole } = render(<Checkbox onMouseEnter={onMouseEnter} onMouseLeave={onMouseLeave} />);
 
-    wrapper.simulate('mouseenter');
+    fireEvent.mouseEnter(getByRole('checkbox'));
     expect(onMouseEnter).toHaveBeenCalled();
 
-    wrapper.simulate('mouseleave');
+    fireEvent.mouseLeave(getByRole('checkbox'));
     expect(onMouseLeave).toHaveBeenCalled();
   });
 });

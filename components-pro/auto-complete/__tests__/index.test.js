@@ -1,107 +1,52 @@
 import React from 'react';
-import { mount } from 'enzyme';
+import { fireEvent, render, screen, within } from '../../../tests/helpers/test-utils';
 import AutoComplete from '..';
 import DataSet from '../../data-set';
 
-let options = null;
-let ds = null;
-let data = null;
+function setup(values, suffixes) {
+  const options = new DataSet({
+    fields: [{ name: 'value', type: 'string' }, { name: 'meaning', type: 'string' }],
+    data: values.map(value => ({ value, meaning: value })),
+  });
+  const dataSet = new DataSet({
+    data: [{ user: '1' }],
+    fields: [{ name: 'user', type: 'string', label: '用户' }],
+  });
+  const onInput = suffixes && (event => {
+    const { value } = event.target;
+    options.loadData(value.includes('@') ? [] : suffixes.map(suffix => ({
+      value: value + suffix, meaning: value + suffix,
+    })));
+  });
+  render(<AutoComplete dataSet={dataSet} options={options} name="user" onInput={onInput} />);
+  return { dataSet, input: screen.getByRole('textbox') };
+}
 
 describe('AutoComplete', () => {
-  beforeEach(() => {
-    data = [
-      {
-        user: '1',
-      },
-    ];
-    options = new DataSet({
-      fields: [{
-        name: 'value', type: 'string',
-      }, {
-        name: 'meaning', type: 'string',
-      }],
-      data: [{
-        value: '1',
-        meaning: '1',
-      }, {
-        value: '12',
-        meaning: '12',
-      }, {
-        value: '123',
-        meaning: '123',
-      }],
-    });
-
-    ds = new DataSet({
-      data,
-      fields: [{ name: 'user', type: 'string', textField: 'text', label: '用户' }],
-    });
-    jest.useFakeTimers();
+  it('displays the initial DataSet value', () => {
+    const { input } = setup(['1', '12', '123']);
+    expect(input).toHaveValue('1');
   });
 
-  afterEach(() => {
-    jest.useRealTimers();
+  it('filters suggestions as the user types and commits the chosen value', async () => {
+    const { dataSet, input } = setup(['1', '12', '123']);
+    fireEvent.click(input);
+    const menu = await screen.findByRole('menu');
+    const suggestions = () => within(menu).getAllByRole('menuitem').map(item => item.textContent);
+    expect(suggestions()).toEqual(['1', '12', '123']);
+    fireEvent.change(input, { target: { value: '12' } });
+    expect(suggestions()).toEqual(['12', '123']);
+    fireEvent.click(within(menu).getByText('123'));
+    expect(dataSet.current.get('user')).toBe('123');
   });
 
-  it('dataset set AutoComplete value', () => {
-    const wrapper = mount(
-      <AutoComplete dataSet={ds} options={options} name="user" />,
-    );
-    jest.runAllTimers();
-    expect(
-      wrapper
-        .find('input')
-        .at(0)
-        .prop('value'),
-    ).toBe('1');
+  it('shows dynamically supplied suggestions', async () => {
+    const { input } = setup([], ['@qq.com', '@163.com', '@hand-china.com']);
+    fireEvent.click(input);
+    fireEvent.input(input, { target: { value: '12' } });
+    const menu = await screen.findByRole('menu');
+    expect(within(menu).getAllByRole('menuitem').map(item => item.textContent)).toEqual([
+      '12@qq.com', '12@163.com', '12@hand-china.com',
+    ]);
   });
-
-
-  it('AutoComplete choose value to dataSet', () => {
-    const wrapper = mount(
-      <AutoComplete dataSet={ds} options={options} name="user" />,
-    );
-    jest.runAllTimers();
-    wrapper.find('.c7n-pro-auto-complete').simulate('click');
-    expect(wrapper.find('MenuItem').length).toBe(3);
-    wrapper.find('.c7n-pro-auto-complete').simulate('change', { target: { value: '12' } });
-    expect(wrapper.find('MenuItem').length).toBe(2);
-    expect(wrapper.find('MenuItem').at(0).prop('value').get('value')).toBe('12');
-    expect(wrapper.find('MenuItem').at(1).prop('value').get('value')).toBe('123');
-  });
-
-
-  it('AutoComplete options change', () => {
-    options = new DataSet({
-      fields: [{
-        name: 'value', type: 'string',
-      }, {
-        name: 'meaning', type: 'string',
-      }],
-    });
-
-    const handeInput = (v) => {
-      const value = v.target.value;
-      const suffixList = ['@qq.com', '@163.com', '@hand-china.com'];
-      if (value.indexOf('@') !== -1) {
-        options.loadData([]);
-      } else {
-        options.loadData(suffixList.map(suffix => ({
-          value: `${value}${suffix}`,
-          meaning: `${value}${suffix}`,
-        })));
-      }
-    };
-
-    const wrapper = mount(
-      <AutoComplete dataSet={ds} options={options} name="user" onInput={handeInput} />,
-    );
-    jest.runAllTimers();
-    wrapper.find('.c7n-pro-auto-complete').simulate('click');
-    wrapper.find('.c7n-pro-auto-complete').simulate('input', { target: { value: '12' } });
-    expect(wrapper.find('MenuItem').length).toBe(3);
-    expect(wrapper.find('MenuItem').at(0).prop('value').get('value')).toBe('12@qq.com');
-    expect(wrapper.find('MenuItem').at(1).prop('value').get('value')).toBe('12@163.com');
-  });
-
 });

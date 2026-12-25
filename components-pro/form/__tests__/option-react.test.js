@@ -1,5 +1,5 @@
 import React from 'react';
-import { mount } from 'enzyme';
+import { act, fireEvent, render, screen } from '../../../tests/helpers/test-utils';
 import { isObservable } from 'mobx';
 import { renderToStaticMarkup } from 'react-dom/server';
 import Form from '..';
@@ -54,18 +54,21 @@ describe('Form option React nodes', () => {
     expect(options.get(5).get('disabled')).toBe(true);
   });
 
-  it('renders and updates a NumberField nested inside a Form SelectBox option', () => {
+  it('renders and updates a NumberField nested inside a Form SelectBox option', async () => {
     const onChange = jest.fn();
-    const render = value => (
+    const form = value => (
       <Form><SelectBox><Option value="size"><NumberField value={value} onChange={onChange} /></Option></SelectBox></Form>
     );
-    const wrapper = mount(render(3));
-    expect(wrapper.find('input.c7n-pro-input-number').prop('value')).toBe('3');
-    wrapper.setProps({ children: render(7).props.children });
-    expect(wrapper.find('input.c7n-pro-input-number').prop('value')).toBe('7');
-    wrapper.find('input.c7n-pro-input-number').simulate('change', { target: { value: '9' } });
-    wrapper.find('input.c7n-pro-input-number').simulate('blur');
+    const { rerender } = render(form(3));
+    const editor = screen.getByRole('textbox');
+    expect(editor).toHaveValue('3');
+    rerender(form(7));
+    expect(editor).toHaveValue('7');
+    await act(async () => {
+      editor.focus();
+      fireEvent.change(editor, { target: { value: '9' } });
+      editor.blur();
+    });
     expect(onChange).toHaveBeenCalled();
-    wrapper.unmount();
   });
 });

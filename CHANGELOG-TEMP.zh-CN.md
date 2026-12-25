@@ -1,3 +1,21 @@
+## 2026-12-25
+
+- 修复基础 Table 首次强制挂载弹层时，表格外层 ref 尚未就绪导致找不到挂载容器的问题。先从触发节点查找所属表格容器，找不到时回退到所在文档的 `body`。
+- 修复 Pro Lov 在打开弹窗、失焦同步和自动选中唯一结果时，后台查询失败可能产生未处理的 Promise 拒绝的问题。保留 DataSet 的失败反馈，继续抛出其他异常。【master 同样存在】
+- 修复纯 Node 环境加载 Pro 入口时直接读取富文本 CSS 的问题。Quill 编辑器和图片预览的样式仅在存在 DOM 时加载，浏览器版 Pro CSS 仍保留这两套样式。【master 同样存在】
+- 将 React 19 单测统一到 Jest 30 和 React Testing Library，退役 Enzyme 和 React 16 测试链路。将可复用的 `tests-react19` 用例迁入组件 `__tests__` 和正式 `tests/`，按用途整理公共测试和辅助文件，暂时保留原临时目录并移出正式检查范围。
+- 统一 `npm test` 入口，支持按组件、组件包和测试目标执行，支持一次运行 DOM 和 Node 测试，并保留独立的 MobX 源码检查。新增全量 JSON 测试报告和 HTML、LCOV、JSON 覆盖率报告，同步更新 CircleCI、Travis 和站点测试入口，清理已入库的旧 MobX 生成报告。
+- 修复 `lib`、`es` 测试可能绕过编译产物的问题。被测模块从对应构建目录加载，缺失时直接报错，测试夹具和 demo 仍从源码目录读取。【master 同样存在】
+- 将 `npm run tsc` 分为四个组件包的源码编译和正式测试的类型检查，测试类型检查不生成同名 JS。新增只做类型检查的 `npm run typecheck`，避免仓库级默认扫描将测试纳入编译。【master 同样存在】
+- 更新 ESLint 的 React 版本检测和正式测试、测试工具的校验范围，同步 Git 忽略规则，保留 Pro 和 Dataset 部分旧 JS 测试的历史忽略设置。
+- 修复发布构建可能编入测试文件的问题，统一排除测试、mock、快照和 demo。【master 同样存在】
+- 增加同名产物冲突检测，限定 Dataset 只复制三个 Axios JS 辅助模块，并将 npm 发布清单中的 Pro 范围限定为构建目录和公开入口。
+- 将带语言包的基础库和 Pro UMD 入口限定为扫描语言目录直属的语言文件，防止嵌套测试和测试依赖进入 bundle。
+- 按固定顺序同步生成发布用的 Less 和 Pro 入口，保留默认主题 `defaultVars`。
+- 修复 `es` 版本入口仍读取 `package.json`、`lib` 版本入口重写后仍引用原 Source Map 的问题。`lib` 和 `es` 均内联版本值并移除对应的失效 Source Map。【master 同样存在】
+- 统一 `test-all` 和 `test-all-skip` 的构建步骤，增加对 UMD 加载、Less、纯 Node CommonJS 入口和 npm 文件清单的核验。`test-all-skip` 保留构建和产物校验，跳过 lint、类型检查、MobX 源码检查和 Jest。
+- 补充单测维护指南、迁移状态和逐套件记录，更新中英文 README 及 React 19、MobX 维护文档，移除旧的站点启动内存排查笔记。
+
 ## 2026-12-23
 
 - 修复基础 Modal 在退场动画期间重新打开时重复计算滚动锁，导致最终关闭或卸载后页面仍无法滚动的问题；按 Dialog 实例管理滚动锁，移除旧的 `componentWillMount` 初始化，并补充关闭和卸载回归用例。【master 同样存在】

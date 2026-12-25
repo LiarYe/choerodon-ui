@@ -1,6 +1,5 @@
-import React from 'react';
-import { mount } from 'enzyme';
-import { act } from 'react-dom/test-utils';
+import React, { createRef } from 'react';
+import { act, render, screen } from '../../../tests/helpers/test-utils';
 import { isAction, isComputedProp } from 'mobx';
 import Lov from '../Lov';
 import DataSet from '../../data-set';
@@ -14,8 +13,10 @@ describe('Lov migration semantics', () => {
       data: [{ first: 'a', second: 'b' }],
     });
     const onSearchMatcherChange = jest.fn();
-    const wrapper = mount(<Lov dataSet={dataSet} name="first" onSearchMatcherChange={onSearchMatcherChange} />);
-    const instance = wrapper.instance();
+    const ref = createRef();
+    const view = props => <Lov ref={ref} dataSet={dataSet} onSearchMatcherChange={onSearchMatcherChange} {...props} />;
+    const { rerender, unmount } = render(view({ name: 'first' }));
+    const instance = ref.current;
     try {
       expect(isComputedProp(instance, 'options')).toBe(true);
       expect(instance.options).toBe(first);
@@ -34,16 +35,16 @@ describe('Lov migration semantics', () => {
       const suffix = document.createElement('span');
       act(() => { saveSuffixRef(suffix); });
       expect(instance.suffixRef).toBe(suffix);
-      wrapper.setProps({ name: 'second', mode: 'button', readOnly: true });
+      rerender(view({ name: 'second', mode: 'button', readOnly: true }));
       expect(instance.options).toBe(second);
       expect(instance.getValue()).toBe('b');
       expect(instance.readOnly).toBe(true);
-      expect(wrapper.find('button').length).toBeGreaterThan(0);
-      wrapper.setProps({ mode: undefined, readOnly: false });
+      expect(screen.getAllByRole('button').length).toBeGreaterThan(0);
+      rerender(view({ name: 'second', readOnly: false }));
       expect(instance.readOnly).toBe(false);
-      expect(wrapper.find('input[type="text"]').length).toBe(1);
+      expect(screen.getByRole('textbox')).toBeVisible();
     } finally {
-      wrapper.unmount();
+      unmount();
     }
   });
 });

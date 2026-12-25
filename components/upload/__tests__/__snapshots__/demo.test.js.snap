@@ -1,678 +1,1207 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components/upload/demo/avatar.md correctly 1`] = `
-<span
-  class="avatar-uploader"
->
-  <div
-    class="c7n-upload c7n-upload-select c7n-upload-select-picture-card"
-    style="display:"
-  />
-</span>
+<DocumentFragment>
+  <span
+    class="avatar-uploader"
+  >
+    <div
+      class="c7n-upload c7n-upload-select c7n-upload-select-picture-card"
+    />
+  </span>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/upload/demo/basic.md correctly 1`] = `
-<span
-  class=""
->
-  <div
-    class="c7n-upload c7n-upload-select c7n-upload-select-text"
-    style="display:"
-  />
-  <div
-    class="c7n-upload-list c7n-upload-list-text"
-  />
-</span>
-`;
-
-exports[`renders ./components/upload/demo/defaultFileList.md correctly 1`] = `
-<span
-  class=""
->
-  <div
-    class="c7n-upload c7n-upload-select c7n-upload-select-text"
-    style="display:"
-  />
-  <div
-    class="c7n-upload-list c7n-upload-list-text"
-  >
-    <div
-      class="c7n-upload-list-item c7n-upload-list-item-done"
-    >
-      <div
-        class="c7n-upload-list-item-info"
-      >
-        <span>
-          <i
-            class="icon icon-attach_file"
-          />
-          <a
-            class="c7n-upload-list-item-name"
-            href="http://www.baidu.com/xxx.png"
-            rel="noopener noreferrer"
-            target="_blank"
-            title="xxx.png"
-          >
-            xxx.png
-          </a>
-        </span>
-      </div>
-      <i
-        class="icon icon-close"
-        title="Remove file"
-      />
-    </div>
-    <div
-      class="c7n-upload-list-item c7n-upload-list-item-done"
-    >
-      <div
-        class="c7n-upload-list-item-info"
-      >
-        <span>
-          <i
-            class="icon icon-attach_file"
-          />
-          <a
-            class="c7n-upload-list-item-name"
-            href="http://www.baidu.com/yyy.png"
-            rel="noopener noreferrer"
-            target="_blank"
-            title="yyy.png"
-          >
-            yyy.png
-          </a>
-        </span>
-      </div>
-      <i
-        class="icon icon-close"
-        title="Remove file"
-      />
-    </div>
-    <div
-      class="c7n-upload-list-item c7n-upload-list-item-error"
-    >
-      <div
-        class="c7n-upload-list-item-info"
-      >
-        <span>
-          <i
-            class="icon icon-attach_file"
-          />
-          <a
-            class="c7n-upload-list-item-name"
-            href="http://www.baidu.com/zzz.png"
-            rel="noopener noreferrer"
-            target="_blank"
-            title="zzz.png"
-          >
-            zzz.png
-          </a>
-        </span>
-      </div>
-      <i
-        class="icon icon-close"
-        title="Remove file"
-      />
-    </div>
-  </div>
-</span>
-`;
-
-exports[`renders ./components/upload/demo/drag.md correctly 1`] = `
-<span
-  class=""
->
-  <div
-    class="c7n-upload c7n-upload-drag"
-  />
-  <div
-    class="c7n-upload-list c7n-upload-list-text"
-  />
-</span>
-`;
-
-exports[`renders ./components/upload/demo/drag-picture-card.md correctly 1`] = `
-<div
-  class="clearfix"
->
-  <span
-    class=""
-  >
-    <div
-      class="c7n-upload-list c7n-upload-list-picture-card c7n-upload-list-drag"
-      data-rbd-droppable-context-id="0"
-      data-rbd-droppable-id="droppable"
-      style="background:;border:;display:inline-flex;max-width:100%;flex-wrap:wrap;overflow:auto"
-    >
-      <div
-        aria-describedby="rbd-hidden-text-0-hidden-text-0"
-        class="c7n-upload-list-item c7n-upload-list-item-done"
-        data-rbd-drag-handle-context-id="0"
-        data-rbd-drag-handle-draggable-id="-1"
-        data-rbd-draggable-context-id="0"
-        data-rbd-draggable-id="-1"
-        draggable="false"
-        role="button"
-        tabindex="0"
-      >
-        <div
-          class="c7n-upload-list-item-info"
-        >
-          <span>
-            <a
-              class="c7n-upload-list-item-thumbnail"
-              href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <img
-                alt="xxx.png"
-                src="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
-              />
-            </a>
-            <a
-              class="c7n-upload-list-item-name"
-              href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
-              rel="noopener noreferrer"
-              target="_blank"
-              title="xxx.png"
-            >
-              xxx.png
-            </a>
-          </span>
-        </div>
-        <span
-          class="c7n-upload-list-item-actions"
-        >
-          <a
-            href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
-            rel="noopener noreferrer"
-            target="_blank"
-            title="Preview file"
-          >
-            <i
-              class="icon icon-visibility"
-            />
-          </a>
-          <i
-            class="icon icon-delete"
-            title="Remove file"
-          />
-        </span>
-      </div>
-      <div
-        aria-describedby="rbd-hidden-text-0-hidden-text-0"
-        class="c7n-upload-list-item c7n-upload-list-item-done"
-        data-rbd-drag-handle-context-id="0"
-        data-rbd-drag-handle-draggable-id="-2"
-        data-rbd-draggable-context-id="0"
-        data-rbd-draggable-id="-2"
-        draggable="false"
-        role="button"
-        tabindex="0"
-      >
-        <div
-          class="c7n-upload-list-item-info"
-        >
-          <span>
-            <a
-              class="c7n-upload-list-item-thumbnail"
-              href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <img
-                alt="xxx.png"
-                src="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
-              />
-            </a>
-            <a
-              class="c7n-upload-list-item-name"
-              href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
-              rel="noopener noreferrer"
-              target="_blank"
-              title="xxx.png"
-            >
-              xxx.png
-            </a>
-          </span>
-        </div>
-        <span
-          class="c7n-upload-list-item-actions"
-        >
-          <a
-            href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
-            rel="noopener noreferrer"
-            target="_blank"
-            title="Preview file"
-          >
-            <i
-              class="icon icon-visibility"
-            />
-          </a>
-          <i
-            class="icon icon-delete"
-            title="Remove file"
-          />
-        </span>
-      </div>
-      <div
-        aria-describedby="rbd-hidden-text-0-hidden-text-0"
-        class="c7n-upload-list-item c7n-upload-list-item-done"
-        data-rbd-drag-handle-context-id="0"
-        data-rbd-drag-handle-draggable-id="-3"
-        data-rbd-draggable-context-id="0"
-        data-rbd-draggable-id="-3"
-        draggable="false"
-        role="button"
-        tabindex="0"
-      >
-        <div
-          class="c7n-upload-list-item-info"
-        >
-          <span>
-            <a
-              class="c7n-upload-list-item-thumbnail"
-              href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <img
-                alt="xxx.png"
-                src="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
-              />
-            </a>
-            <a
-              class="c7n-upload-list-item-name"
-              href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
-              rel="noopener noreferrer"
-              target="_blank"
-              title="xxx.png"
-            >
-              xxx.png
-            </a>
-          </span>
-        </div>
-        <span
-          class="c7n-upload-list-item-actions"
-        >
-          <a
-            href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
-            rel="noopener noreferrer"
-            target="_blank"
-            title="Preview file"
-          >
-            <i
-              class="icon icon-visibility"
-            />
-          </a>
-          <i
-            class="icon icon-delete"
-            title="Remove file"
-          />
-        </span>
-      </div>
-      <div
-        aria-describedby="rbd-hidden-text-0-hidden-text-0"
-        class="c7n-upload-list-item c7n-upload-list-item-done"
-        data-rbd-drag-handle-context-id="0"
-        data-rbd-drag-handle-draggable-id="-4"
-        data-rbd-draggable-context-id="0"
-        data-rbd-draggable-id="-4"
-        draggable="false"
-        role="button"
-        tabindex="0"
-      >
-        <div
-          class="c7n-upload-list-item-info"
-        >
-          <span>
-            <a
-              class="c7n-upload-list-item-thumbnail"
-              href="https://s1.ax1x.com/2020/07/05/Up8j76.jpg"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <img
-                alt="test.jpg"
-                src="https://s1.ax1x.com/2020/07/05/Up8j76.jpg"
-              />
-            </a>
-            <a
-              class="c7n-upload-list-item-name"
-              href="https://s1.ax1x.com/2020/07/05/Up8j76.jpg"
-              rel="noopener noreferrer"
-              target="_blank"
-              title="test.jpg"
-            >
-              test.jpg
-            </a>
-          </span>
-        </div>
-        <span
-          class="c7n-upload-list-item-actions"
-        >
-          <a
-            href="https://s1.ax1x.com/2020/07/05/Up8j76.jpg"
-            rel="noopener noreferrer"
-            target="_blank"
-            title="Preview file"
-          >
-            <i
-              class="icon icon-visibility"
-            />
-          </a>
-          <i
-            class="icon icon-delete"
-            title="Remove file"
-          />
-        </span>
-      </div>
-    </div>
-    <div
-      class="c7n-upload c7n-upload-select c7n-upload-select-picture-card c7n-upload-drag-btn"
-      style="display:"
-    />
-  </span>
-</div>
-`;
-
-exports[`renders ./components/upload/demo/fileList.md correctly 1`] = `
-<span
-  class=""
->
-  <div
-    class="c7n-upload c7n-upload-select c7n-upload-select-text"
-    style="display:"
-  />
-  <div
-    class="c7n-upload-list c7n-upload-list-text"
-  >
-    <div
-      class="c7n-upload-list-item c7n-upload-list-item-done"
-    >
-      <div
-        class="c7n-upload-list-item-info"
-      >
-        <span>
-          <i
-            class="icon icon-attach_file"
-          />
-          <a
-            class="c7n-upload-list-item-name"
-            href="http://www.baidu.com/xxx.png"
-            rel="noopener noreferrer"
-            target="_blank"
-            title="xxx.png"
-          >
-            xxx.png
-          </a>
-        </span>
-      </div>
-      <i
-        class="icon icon-close"
-        title="Remove file"
-      />
-    </div>
-  </div>
-</span>
-`;
-
-exports[`renders ./components/upload/demo/picture-card.md correctly 1`] = `
-<div
-  class="clearfix"
->
-  <span
-    class=""
-  >
-    <div
-      class="c7n-upload-list c7n-upload-list-picture-card"
-    >
-      <div
-        class="c7n-upload-list-item c7n-upload-list-item-done"
-      >
-        <div
-          class="c7n-upload-list-item-info"
-        >
-          <span>
-            <a
-              class="c7n-upload-list-item-thumbnail"
-              href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <img
-                alt="xxx.png"
-                src="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
-              />
-            </a>
-            <a
-              class="c7n-upload-list-item-name"
-              href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
-              rel="noopener noreferrer"
-              target="_blank"
-              title="xxx.png"
-            >
-              xxx.png
-            </a>
-          </span>
-        </div>
-        <span
-          class="c7n-upload-list-item-actions"
-        >
-          <a
-            href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
-            rel="noopener noreferrer"
-            target="_blank"
-            title="Preview file"
-          >
-            <i
-              class="icon icon-visibility"
-            />
-          </a>
-          <i
-            class="icon icon-delete"
-            title="Remove file"
-          />
-        </span>
-      </div>
-    </div>
-    <div
-      class="c7n-upload c7n-upload-select c7n-upload-select-picture-card"
-      style="display:"
-    />
-  </span>
-</div>
-`;
-
-exports[`renders ./components/upload/demo/picture-style.md correctly 1`] = `
-<div>
-  <span
-    class=""
-  >
-    <div
-      class="c7n-upload c7n-upload-select c7n-upload-select-picture"
-      style="display:"
-    />
-    <div
-      class="c7n-upload-list c7n-upload-list-picture"
-    >
-      <div
-        class="c7n-upload-list-item c7n-upload-list-item-done"
-      >
-        <div
-          class="c7n-upload-list-item-info"
-        >
-          <span>
-            <a
-              class="c7n-upload-list-item-thumbnail"
-              href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <img
-                alt="xxx.png"
-                src="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
-              />
-            </a>
-            <a
-              class="c7n-upload-list-item-name"
-              href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
-              rel="noopener noreferrer"
-              target="_blank"
-              title="xxx.png"
-            >
-              xxx.png
-            </a>
-          </span>
-        </div>
-        <i
-          class="icon icon-close"
-          title="Remove file"
-        />
-      </div>
-      <div
-        class="c7n-upload-list-item c7n-upload-list-item-done"
-      >
-        <div
-          class="c7n-upload-list-item-info"
-        >
-          <span>
-            <a
-              class="c7n-upload-list-item-thumbnail"
-              href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <img
-                alt="yyy.png"
-                src="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
-              />
-            </a>
-            <a
-              class="c7n-upload-list-item-name"
-              href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
-              rel="noopener noreferrer"
-              target="_blank"
-              title="yyy.png"
-            >
-              yyy.png
-            </a>
-          </span>
-        </div>
-        <i
-          class="icon icon-close"
-          title="Remove file"
-        />
-      </div>
-    </div>
-  </span>
-  <br />
-  <br />
-  <span
-    class="upload-list-inline"
-  >
-    <div
-      class="c7n-upload c7n-upload-select c7n-upload-select-picture"
-      style="display:"
-    />
-    <div
-      class="c7n-upload-list c7n-upload-list-picture"
-    >
-      <div
-        class="c7n-upload-list-item c7n-upload-list-item-done"
-      >
-        <div
-          class="c7n-upload-list-item-info"
-        >
-          <span>
-            <a
-              class="c7n-upload-list-item-thumbnail"
-              href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <img
-                alt="xxx.png"
-                src="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
-              />
-            </a>
-            <a
-              class="c7n-upload-list-item-name"
-              href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
-              rel="noopener noreferrer"
-              target="_blank"
-              title="xxx.png"
-            >
-              xxx.png
-            </a>
-          </span>
-        </div>
-        <i
-          class="icon icon-close"
-          title="Remove file"
-        />
-      </div>
-      <div
-        class="c7n-upload-list-item c7n-upload-list-item-done"
-      >
-        <div
-          class="c7n-upload-list-item-info"
-        >
-          <span>
-            <a
-              class="c7n-upload-list-item-thumbnail"
-              href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <img
-                alt="yyy.png"
-                src="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
-              />
-            </a>
-            <a
-              class="c7n-upload-list-item-name"
-              href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
-              rel="noopener noreferrer"
-              target="_blank"
-              title="yyy.png"
-            >
-              yyy.png
-            </a>
-          </span>
-        </div>
-        <i
-          class="icon icon-close"
-          title="Remove file"
-        />
-      </div>
-    </div>
-  </span>
-</div>
-`;
-
-exports[`renders ./components/upload/demo/upload-manually.md correctly 1`] = `
-<div>
+<DocumentFragment>
   <span
     class=""
   >
     <div
       class="c7n-upload c7n-upload-select c7n-upload-select-text"
-      style="display:"
     />
     <div
       class="c7n-upload-list c7n-upload-list-text"
     />
   </span>
-  <button
-    class="c7n-btn upload-demo-start c7n-btn-primary c7n-btn-flat"
-    disabled=""
-    type="button"
+</DocumentFragment>
+`;
+
+exports[`renders ./components/upload/demo/defaultFileList.md correctly 1`] = `
+<DocumentFragment>
+  <span
+    class=""
   >
-    <span>
-      Start Upload
+    <div
+      class="c7n-upload c7n-upload-select c7n-upload-select-text"
+    />
+    <div
+      class="c7n-upload-list c7n-upload-list-text"
+    >
+      <div
+        class="c7n-upload-list-item c7n-upload-list-item-done"
+      >
+        <div
+          class="c7n-upload-list-item-info"
+        >
+          <span
+            class="c7n-upload-list-item-span"
+          >
+            <span
+              class="c7n-upload-list-item-text"
+            >
+              <svg
+                class="c7n-upload-icon-file"
+                version="1.1"
+                viewBox="0 0 20 20"
+                xmlns="http://www.w3.org/2000/svg"
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+              >
+                <title>
+                  icon/image
+                </title>
+                <g
+                  fill="none"
+                  fill-rule="evenodd"
+                  id="OCR"
+                  stroke="none"
+                  stroke-width="1"
+                >
+                  <g
+                    fill-rule="nonzero"
+                    id="icon/image"
+                  >
+                    <rect
+                      fill="#000000"
+                      height="20"
+                      id="矩形"
+                      opacity="0"
+                      width="20"
+                      x="0"
+                      y="0"
+                    />
+                    <path
+                      d="M17.8125001,2.91328125 L17.8125001,17.0867187 C17.8125001,17.2792397 17.736171,17.4639052 17.6000381,17.6000381 C17.4639052,17.736171 17.2792397,17.8125001 17.0867187,17.8125001 L2.91328125,17.8125001 C2.72077621,17.8125001 2.5361408,17.7361024 2.40001917,17.5999808 C2.26389755,17.4638592 2.18749997,17.2792238 2.18749997,17.0867187 L2.18749997,2.91328125 C2.18749997,2.72077621 2.26389755,2.5361408 2.40001917,2.40001917 C2.5361408,2.26389755 2.72077621,2.18749997 2.91328125,2.18749997 L17.0867187,2.18749997 C17.2792238,2.18749997 17.4638592,2.26389755 17.5999808,2.40001917 C17.7361024,2.5361408 17.8125001,2.72077621 17.8125001,2.91328125 Z"
+                      fill="#99E3F3"
+                      id="路径"
+                    />
+                    <path
+                      d="M11.5316406,5.73730469 C11.5316406,6.60024961 12.2311957,7.29980469 13.0941406,7.29980469 C13.9570855,7.29980469 14.6566406,6.60024961 14.6566406,5.73730469 C14.6566406,4.87435977 13.9570855,4.17480469 13.0941406,4.17480469 C12.2311957,4.17480469 11.5316406,4.87435977 11.5316406,5.73730469 L11.5316406,5.73730469 Z"
+                      fill="#FFFFFF"
+                      id="路径"
+                    />
+                    <path
+                      d="M17.6916016,17.4880859 C17.557038,17.691011 17.3296196,17.8128633 17.0861328,17.8125008 L8.15292969,17.8125008 C8.16362058,17.7841064 8.17668775,17.7566654 8.19199219,17.7304687 L10.7837891,13.2408203 L12.5416016,10.1966797 C12.6385962,10.0286942 12.8178394,9.92521244 13.0118164,9.92521244 C13.2057934,9.92521244 13.3850366,10.0286942 13.4820312,10.1966797 L17.6916016,17.4880859 Z"
+                      fill="#4CCDEA"
+                      id="路径"
+                    />
+                    <path
+                      d="M13.3425781,17.8125 L2.91289063,17.8125 C2.72045327,17.8125 2.53591822,17.7359531 2.39988109,17.5998427 C2.26384395,17.4637323 2.18749997,17.2791561 2.18749997,17.0867187 L2.18749997,14.609375 L6.25957031,7.55664062 C6.53554687,7.07832031 7.22578125,7.07832031 7.50175781,7.55664062 L10.7830078,13.2402344 L13.2474609,17.5080078 C13.3017538,17.60102 13.3342732,17.7051221 13.3425781,17.8125 Z"
+                      fill="#E5F7FC"
+                      id="路径"
+                    />
+                  </g>
+                </g>
+              </svg>
+              <a
+                class="c7n-upload-list-item-name"
+                href="http://www.baidu.com/xxx.png"
+                rel="noopener noreferrer"
+                target="_blank"
+                title="xxx.png"
+              >
+                xxx.png
+              </a>
+            </span>
+            <div
+              class="c7n-upload-actions"
+            >
+              <i
+                class="icon icon-close"
+                title="Remove file"
+              />
+            </div>
+          </span>
+        </div>
+      </div>
+      <div
+        class="c7n-upload-list-item c7n-upload-list-item-done"
+      >
+        <div
+          class="c7n-upload-list-item-info"
+        >
+          <span
+            class="c7n-upload-list-item-span"
+          >
+            <span
+              class="c7n-upload-list-item-text"
+            >
+              <svg
+                class="c7n-upload-icon-file"
+                version="1.1"
+                viewBox="0 0 20 20"
+                xmlns="http://www.w3.org/2000/svg"
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+              >
+                <title>
+                  icon/image
+                </title>
+                <g
+                  fill="none"
+                  fill-rule="evenodd"
+                  id="OCR"
+                  stroke="none"
+                  stroke-width="1"
+                >
+                  <g
+                    fill-rule="nonzero"
+                    id="icon/image"
+                  >
+                    <rect
+                      fill="#000000"
+                      height="20"
+                      id="矩形"
+                      opacity="0"
+                      width="20"
+                      x="0"
+                      y="0"
+                    />
+                    <path
+                      d="M17.8125001,2.91328125 L17.8125001,17.0867187 C17.8125001,17.2792397 17.736171,17.4639052 17.6000381,17.6000381 C17.4639052,17.736171 17.2792397,17.8125001 17.0867187,17.8125001 L2.91328125,17.8125001 C2.72077621,17.8125001 2.5361408,17.7361024 2.40001917,17.5999808 C2.26389755,17.4638592 2.18749997,17.2792238 2.18749997,17.0867187 L2.18749997,2.91328125 C2.18749997,2.72077621 2.26389755,2.5361408 2.40001917,2.40001917 C2.5361408,2.26389755 2.72077621,2.18749997 2.91328125,2.18749997 L17.0867187,2.18749997 C17.2792238,2.18749997 17.4638592,2.26389755 17.5999808,2.40001917 C17.7361024,2.5361408 17.8125001,2.72077621 17.8125001,2.91328125 Z"
+                      fill="#99E3F3"
+                      id="路径"
+                    />
+                    <path
+                      d="M11.5316406,5.73730469 C11.5316406,6.60024961 12.2311957,7.29980469 13.0941406,7.29980469 C13.9570855,7.29980469 14.6566406,6.60024961 14.6566406,5.73730469 C14.6566406,4.87435977 13.9570855,4.17480469 13.0941406,4.17480469 C12.2311957,4.17480469 11.5316406,4.87435977 11.5316406,5.73730469 L11.5316406,5.73730469 Z"
+                      fill="#FFFFFF"
+                      id="路径"
+                    />
+                    <path
+                      d="M17.6916016,17.4880859 C17.557038,17.691011 17.3296196,17.8128633 17.0861328,17.8125008 L8.15292969,17.8125008 C8.16362058,17.7841064 8.17668775,17.7566654 8.19199219,17.7304687 L10.7837891,13.2408203 L12.5416016,10.1966797 C12.6385962,10.0286942 12.8178394,9.92521244 13.0118164,9.92521244 C13.2057934,9.92521244 13.3850366,10.0286942 13.4820312,10.1966797 L17.6916016,17.4880859 Z"
+                      fill="#4CCDEA"
+                      id="路径"
+                    />
+                    <path
+                      d="M13.3425781,17.8125 L2.91289063,17.8125 C2.72045327,17.8125 2.53591822,17.7359531 2.39988109,17.5998427 C2.26384395,17.4637323 2.18749997,17.2791561 2.18749997,17.0867187 L2.18749997,14.609375 L6.25957031,7.55664062 C6.53554687,7.07832031 7.22578125,7.07832031 7.50175781,7.55664062 L10.7830078,13.2402344 L13.2474609,17.5080078 C13.3017538,17.60102 13.3342732,17.7051221 13.3425781,17.8125 Z"
+                      fill="#E5F7FC"
+                      id="路径"
+                    />
+                  </g>
+                </g>
+              </svg>
+              <a
+                class="c7n-upload-list-item-name"
+                href="http://www.baidu.com/yyy.png"
+                rel="noopener noreferrer"
+                target="_blank"
+                title="yyy.png"
+              >
+                yyy.png
+              </a>
+            </span>
+            <div
+              class="c7n-upload-actions"
+            >
+              <i
+                class="icon icon-close"
+                title="Remove file"
+              />
+            </div>
+          </span>
+        </div>
+      </div>
+      <div
+        class="c7n-upload-list-item c7n-upload-list-item-error"
+      >
+        <div
+          class="c7n-upload-list-item-info"
+        >
+          <span
+            class="c7n-upload-list-item-span"
+          >
+            <span
+              class="c7n-upload-list-item-text"
+            >
+              <svg
+                class="c7n-upload-icon-file"
+                version="1.1"
+                viewBox="0 0 20 20"
+                xmlns="http://www.w3.org/2000/svg"
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+              >
+                <title>
+                  icon/image
+                </title>
+                <g
+                  fill="none"
+                  fill-rule="evenodd"
+                  id="OCR"
+                  stroke="none"
+                  stroke-width="1"
+                >
+                  <g
+                    fill-rule="nonzero"
+                    id="icon/image"
+                  >
+                    <rect
+                      fill="#000000"
+                      height="20"
+                      id="矩形"
+                      opacity="0"
+                      width="20"
+                      x="0"
+                      y="0"
+                    />
+                    <path
+                      d="M17.8125001,2.91328125 L17.8125001,17.0867187 C17.8125001,17.2792397 17.736171,17.4639052 17.6000381,17.6000381 C17.4639052,17.736171 17.2792397,17.8125001 17.0867187,17.8125001 L2.91328125,17.8125001 C2.72077621,17.8125001 2.5361408,17.7361024 2.40001917,17.5999808 C2.26389755,17.4638592 2.18749997,17.2792238 2.18749997,17.0867187 L2.18749997,2.91328125 C2.18749997,2.72077621 2.26389755,2.5361408 2.40001917,2.40001917 C2.5361408,2.26389755 2.72077621,2.18749997 2.91328125,2.18749997 L17.0867187,2.18749997 C17.2792238,2.18749997 17.4638592,2.26389755 17.5999808,2.40001917 C17.7361024,2.5361408 17.8125001,2.72077621 17.8125001,2.91328125 Z"
+                      fill="#99E3F3"
+                      id="路径"
+                    />
+                    <path
+                      d="M11.5316406,5.73730469 C11.5316406,6.60024961 12.2311957,7.29980469 13.0941406,7.29980469 C13.9570855,7.29980469 14.6566406,6.60024961 14.6566406,5.73730469 C14.6566406,4.87435977 13.9570855,4.17480469 13.0941406,4.17480469 C12.2311957,4.17480469 11.5316406,4.87435977 11.5316406,5.73730469 L11.5316406,5.73730469 Z"
+                      fill="#FFFFFF"
+                      id="路径"
+                    />
+                    <path
+                      d="M17.6916016,17.4880859 C17.557038,17.691011 17.3296196,17.8128633 17.0861328,17.8125008 L8.15292969,17.8125008 C8.16362058,17.7841064 8.17668775,17.7566654 8.19199219,17.7304687 L10.7837891,13.2408203 L12.5416016,10.1966797 C12.6385962,10.0286942 12.8178394,9.92521244 13.0118164,9.92521244 C13.2057934,9.92521244 13.3850366,10.0286942 13.4820312,10.1966797 L17.6916016,17.4880859 Z"
+                      fill="#4CCDEA"
+                      id="路径"
+                    />
+                    <path
+                      d="M13.3425781,17.8125 L2.91289063,17.8125 C2.72045327,17.8125 2.53591822,17.7359531 2.39988109,17.5998427 C2.26384395,17.4637323 2.18749997,17.2791561 2.18749997,17.0867187 L2.18749997,14.609375 L6.25957031,7.55664062 C6.53554687,7.07832031 7.22578125,7.07832031 7.50175781,7.55664062 L10.7830078,13.2402344 L13.2474609,17.5080078 C13.3017538,17.60102 13.3342732,17.7051221 13.3425781,17.8125 Z"
+                      fill="#E5F7FC"
+                      id="路径"
+                    />
+                  </g>
+                </g>
+              </svg>
+              <a
+                class="c7n-upload-list-item-name"
+                href="http://www.baidu.com/zzz.png"
+                rel="noopener noreferrer"
+                target="_blank"
+                title="zzz.png"
+              >
+                zzz.png
+              </a>
+            </span>
+            <div
+              class="c7n-upload-actions"
+            >
+              <i
+                class="icon icon-close"
+                title="Remove file"
+              />
+            </div>
+          </span>
+        </div>
+      </div>
+    </div>
+  </span>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/upload/demo/drag.md correctly 1`] = `
+<DocumentFragment>
+  <span
+    class=""
+  >
+    <div
+      class="c7n-upload c7n-upload-drag"
+    />
+    <div
+      class="c7n-upload-list c7n-upload-list-text"
+    />
+  </span>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/upload/demo/drag-picture-card.md correctly 1`] = `
+<DocumentFragment>
+  <link
+    as="image"
+    href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+    rel="preload"
+  />
+  <link
+    as="image"
+    href="https://s1.ax1x.com/2020/07/05/Up8j76.jpg"
+    rel="preload"
+  />
+  <div
+    class="clearfix"
+  >
+    <span
+      class=""
+    >
+      <div
+        class="c7n-upload-list c7n-upload-list-picture-card c7n-upload-list-drag"
+        data-rfd-droppable-context-id="_R_5_"
+        data-rfd-droppable-id="droppable"
+        style="display:inline-flex;max-width:100%;flex-wrap:wrap;overflow:auto"
+      >
+        <div
+          aria-describedby="rfd-hidden-text-_R_5_-hidden-text-_R_l_"
+          class="c7n-upload-list-item c7n-upload-list-item-done"
+          data-rfd-drag-handle-context-id="_R_5_"
+          data-rfd-drag-handle-draggable-id="-1"
+          data-rfd-draggable-context-id="_R_5_"
+          data-rfd-draggable-id="-1"
+          draggable="false"
+          role="button"
+          tabindex="0"
+        >
+          <div
+            class="c7n-upload-list-item-info"
+          >
+            <span
+              class="c7n-upload-list-item-span"
+            >
+              <span
+                class="c7n-upload-list-item-picture-card"
+              >
+                <a
+                  class="c7n-upload-list-item-thumbnail"
+                  href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <img
+                    alt="xxx.png"
+                    src="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+                  />
+                </a>
+              </span>
+              <a
+                class="c7n-upload-list-item-file-name"
+                filename="xxx.png"
+                href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                xxx.png
+              </a>
+              <div
+                class="c7n-upload-list-item-actions"
+              >
+                <span
+                  class="c7n-upload-reupload-action"
+                />
+                <span
+                  class="c7n-upload-other-actions"
+                >
+                  <a
+                    href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    title="Preview file"
+                  >
+                    <i
+                      class="icon icon-visibility"
+                    />
+                  </a>
+                  <a
+                    filename="xxx.png"
+                    href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    <i
+                      class="icon icon-get_app"
+                    />
+                  </a>
+                  <i
+                    class="icon icon-delete c7n-upload-list-item-action-remove"
+                    title="Remove file"
+                  />
+                </span>
+              </div>
+            </span>
+          </div>
+        </div>
+        <div
+          aria-describedby="rfd-hidden-text-_R_5_-hidden-text-_R_l_"
+          class="c7n-upload-list-item c7n-upload-list-item-done"
+          data-rfd-drag-handle-context-id="_R_5_"
+          data-rfd-drag-handle-draggable-id="-2"
+          data-rfd-draggable-context-id="_R_5_"
+          data-rfd-draggable-id="-2"
+          draggable="false"
+          role="button"
+          tabindex="0"
+        >
+          <div
+            class="c7n-upload-list-item-info"
+          >
+            <span
+              class="c7n-upload-list-item-span"
+            >
+              <span
+                class="c7n-upload-list-item-picture-card"
+              >
+                <a
+                  class="c7n-upload-list-item-thumbnail"
+                  href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <img
+                    alt="xxx.png"
+                    src="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+                  />
+                </a>
+              </span>
+              <a
+                class="c7n-upload-list-item-file-name"
+                filename="xxx.png"
+                href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                xxx.png
+              </a>
+              <div
+                class="c7n-upload-list-item-actions"
+              >
+                <span
+                  class="c7n-upload-reupload-action"
+                />
+                <span
+                  class="c7n-upload-other-actions"
+                >
+                  <a
+                    href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    title="Preview file"
+                  >
+                    <i
+                      class="icon icon-visibility"
+                    />
+                  </a>
+                  <a
+                    filename="xxx.png"
+                    href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    <i
+                      class="icon icon-get_app"
+                    />
+                  </a>
+                  <i
+                    class="icon icon-delete c7n-upload-list-item-action-remove"
+                    title="Remove file"
+                  />
+                </span>
+              </div>
+            </span>
+          </div>
+        </div>
+        <div
+          aria-describedby="rfd-hidden-text-_R_5_-hidden-text-_R_l_"
+          class="c7n-upload-list-item c7n-upload-list-item-done"
+          data-rfd-drag-handle-context-id="_R_5_"
+          data-rfd-drag-handle-draggable-id="-3"
+          data-rfd-draggable-context-id="_R_5_"
+          data-rfd-draggable-id="-3"
+          draggable="false"
+          role="button"
+          tabindex="0"
+        >
+          <div
+            class="c7n-upload-list-item-info"
+          >
+            <span
+              class="c7n-upload-list-item-span"
+            >
+              <span
+                class="c7n-upload-list-item-picture-card"
+              >
+                <a
+                  class="c7n-upload-list-item-thumbnail"
+                  href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <img
+                    alt="xxx.png"
+                    src="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+                  />
+                </a>
+              </span>
+              <a
+                class="c7n-upload-list-item-file-name"
+                filename="xxx.png"
+                href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                xxx.png
+              </a>
+              <div
+                class="c7n-upload-list-item-actions"
+              >
+                <span
+                  class="c7n-upload-reupload-action"
+                />
+                <span
+                  class="c7n-upload-other-actions"
+                >
+                  <a
+                    href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    title="Preview file"
+                  >
+                    <i
+                      class="icon icon-visibility"
+                    />
+                  </a>
+                  <a
+                    filename="xxx.png"
+                    href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    <i
+                      class="icon icon-get_app"
+                    />
+                  </a>
+                  <i
+                    class="icon icon-delete c7n-upload-list-item-action-remove"
+                    title="Remove file"
+                  />
+                </span>
+              </div>
+            </span>
+          </div>
+        </div>
+        <div
+          aria-describedby="rfd-hidden-text-_R_5_-hidden-text-_R_l_"
+          class="c7n-upload-list-item c7n-upload-list-item-done"
+          data-rfd-drag-handle-context-id="_R_5_"
+          data-rfd-drag-handle-draggable-id="-4"
+          data-rfd-draggable-context-id="_R_5_"
+          data-rfd-draggable-id="-4"
+          draggable="false"
+          role="button"
+          tabindex="0"
+        >
+          <div
+            class="c7n-upload-list-item-info"
+          >
+            <span
+              class="c7n-upload-list-item-span"
+            >
+              <span
+                class="c7n-upload-list-item-picture-card"
+              >
+                <a
+                  class="c7n-upload-list-item-thumbnail"
+                  href="https://s1.ax1x.com/2020/07/05/Up8j76.jpg"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <img
+                    alt="test.jpg"
+                    src="https://s1.ax1x.com/2020/07/05/Up8j76.jpg"
+                  />
+                </a>
+              </span>
+              <a
+                class="c7n-upload-list-item-file-name"
+                filename="test.jpg"
+                href="https://s1.ax1x.com/2020/07/05/Up8j76.jpg"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                test.jpg
+              </a>
+              <div
+                class="c7n-upload-list-item-actions"
+              >
+                <span
+                  class="c7n-upload-reupload-action"
+                />
+                <span
+                  class="c7n-upload-other-actions"
+                >
+                  <a
+                    href="https://s1.ax1x.com/2020/07/05/Up8j76.jpg"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    title="Preview file"
+                  >
+                    <i
+                      class="icon icon-visibility"
+                    />
+                  </a>
+                  <a
+                    filename="test.jpg"
+                    href="https://s1.ax1x.com/2020/07/05/Up8j76.jpg"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    <i
+                      class="icon icon-get_app"
+                    />
+                  </a>
+                  <i
+                    class="icon icon-delete c7n-upload-list-item-action-remove"
+                    title="Remove file"
+                  />
+                </span>
+              </div>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div
+        class="c7n-upload c7n-upload-select c7n-upload-select-picture-card c7n-upload-drag-btn"
+      />
     </span>
-  </button>
-</div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/upload/demo/fileList.md correctly 1`] = `
+<DocumentFragment>
+  <span
+    class=""
+  >
+    <div
+      class="c7n-upload c7n-upload-select c7n-upload-select-text"
+    />
+    <div
+      class="c7n-upload-list c7n-upload-list-text"
+    >
+      <div
+        class="c7n-upload-list-item c7n-upload-list-item-done"
+      >
+        <div
+          class="c7n-upload-list-item-info"
+        >
+          <span
+            class="c7n-upload-list-item-span"
+          >
+            <span
+              class="c7n-upload-list-item-text"
+            >
+              <svg
+                class="c7n-upload-icon-file"
+                version="1.1"
+                viewBox="0 0 20 20"
+                xmlns="http://www.w3.org/2000/svg"
+                xmlns:xlink="http://www.w3.org/1999/xlink"
+              >
+                <title>
+                  icon/image
+                </title>
+                <g
+                  fill="none"
+                  fill-rule="evenodd"
+                  id="OCR"
+                  stroke="none"
+                  stroke-width="1"
+                >
+                  <g
+                    fill-rule="nonzero"
+                    id="icon/image"
+                  >
+                    <rect
+                      fill="#000000"
+                      height="20"
+                      id="矩形"
+                      opacity="0"
+                      width="20"
+                      x="0"
+                      y="0"
+                    />
+                    <path
+                      d="M17.8125001,2.91328125 L17.8125001,17.0867187 C17.8125001,17.2792397 17.736171,17.4639052 17.6000381,17.6000381 C17.4639052,17.736171 17.2792397,17.8125001 17.0867187,17.8125001 L2.91328125,17.8125001 C2.72077621,17.8125001 2.5361408,17.7361024 2.40001917,17.5999808 C2.26389755,17.4638592 2.18749997,17.2792238 2.18749997,17.0867187 L2.18749997,2.91328125 C2.18749997,2.72077621 2.26389755,2.5361408 2.40001917,2.40001917 C2.5361408,2.26389755 2.72077621,2.18749997 2.91328125,2.18749997 L17.0867187,2.18749997 C17.2792238,2.18749997 17.4638592,2.26389755 17.5999808,2.40001917 C17.7361024,2.5361408 17.8125001,2.72077621 17.8125001,2.91328125 Z"
+                      fill="#99E3F3"
+                      id="路径"
+                    />
+                    <path
+                      d="M11.5316406,5.73730469 C11.5316406,6.60024961 12.2311957,7.29980469 13.0941406,7.29980469 C13.9570855,7.29980469 14.6566406,6.60024961 14.6566406,5.73730469 C14.6566406,4.87435977 13.9570855,4.17480469 13.0941406,4.17480469 C12.2311957,4.17480469 11.5316406,4.87435977 11.5316406,5.73730469 L11.5316406,5.73730469 Z"
+                      fill="#FFFFFF"
+                      id="路径"
+                    />
+                    <path
+                      d="M17.6916016,17.4880859 C17.557038,17.691011 17.3296196,17.8128633 17.0861328,17.8125008 L8.15292969,17.8125008 C8.16362058,17.7841064 8.17668775,17.7566654 8.19199219,17.7304687 L10.7837891,13.2408203 L12.5416016,10.1966797 C12.6385962,10.0286942 12.8178394,9.92521244 13.0118164,9.92521244 C13.2057934,9.92521244 13.3850366,10.0286942 13.4820312,10.1966797 L17.6916016,17.4880859 Z"
+                      fill="#4CCDEA"
+                      id="路径"
+                    />
+                    <path
+                      d="M13.3425781,17.8125 L2.91289063,17.8125 C2.72045327,17.8125 2.53591822,17.7359531 2.39988109,17.5998427 C2.26384395,17.4637323 2.18749997,17.2791561 2.18749997,17.0867187 L2.18749997,14.609375 L6.25957031,7.55664062 C6.53554687,7.07832031 7.22578125,7.07832031 7.50175781,7.55664062 L10.7830078,13.2402344 L13.2474609,17.5080078 C13.3017538,17.60102 13.3342732,17.7051221 13.3425781,17.8125 Z"
+                      fill="#E5F7FC"
+                      id="路径"
+                    />
+                  </g>
+                </g>
+              </svg>
+              <a
+                class="c7n-upload-list-item-name"
+                href="http://www.baidu.com/xxx.png"
+                rel="noopener noreferrer"
+                target="_blank"
+                title="xxx.png"
+              >
+                xxx.png
+              </a>
+            </span>
+            <div
+              class="c7n-upload-actions"
+            >
+              <i
+                class="icon icon-close"
+                title="Remove file"
+              />
+            </div>
+          </span>
+        </div>
+      </div>
+    </div>
+  </span>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/upload/demo/picture-card.md correctly 1`] = `
+<DocumentFragment>
+  <link
+    as="image"
+    href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+    rel="preload"
+  />
+  <div
+    class="clearfix"
+  >
+    <span
+      class=""
+    >
+      <div
+        class="c7n-upload-list c7n-upload-list-picture-card c7n-upload-list-show-name"
+      >
+        <div
+          class="c7n-upload-list-item c7n-upload-list-item-done c7n-upload-list-item-done-reupload"
+        >
+          <div
+            class="c7n-upload-list-item-info"
+          >
+            <span
+              class="c7n-upload-list-item-span"
+            >
+              <span
+                class="c7n-upload-list-item-picture-card"
+              >
+                <a
+                  class="c7n-upload-list-item-thumbnail"
+                  href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <img
+                    alt="xxx.png"
+                    src="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+                  />
+                </a>
+              </span>
+              <a
+                class="c7n-upload-list-item-file-name"
+                filename="xxx.png"
+                href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                xxx.png
+              </a>
+              <div
+                class="c7n-upload-list-item-actions"
+              >
+                <span
+                  class="c7n-upload-reupload-action"
+                >
+                  <span
+                    class="c7n-upload-list-item-reupload-picture-card"
+                    title="重新上传？"
+                  >
+                    Upload again
+                  </span>
+                </span>
+                <span
+                  class="c7n-upload-other-actions"
+                >
+                  <a
+                    href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                    title="Preview file"
+                  >
+                    <i
+                      class="icon icon-visibility"
+                    />
+                  </a>
+                  <a
+                    filename="xxx.png"
+                    href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    <i
+                      class="icon icon-get_app"
+                    />
+                  </a>
+                  <i
+                    class="icon icon-delete c7n-upload-list-item-action-remove"
+                    title="Remove file"
+                  />
+                </span>
+              </div>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div
+        class="c7n-upload c7n-upload-select c7n-upload-select-picture-card"
+      />
+    </span>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/upload/demo/picture-style.md correctly 1`] = `
+<DocumentFragment>
+  <link
+    as="image"
+    href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+    rel="preload"
+  />
+  <div>
+    <span
+      class=""
+    >
+      <div
+        class="c7n-upload c7n-upload-select c7n-upload-select-picture"
+      />
+      <div
+        class="c7n-upload-list c7n-upload-list-picture"
+      >
+        <div
+          class="c7n-upload-list-item c7n-upload-list-item-done"
+        >
+          <div
+            class="c7n-upload-list-item-info"
+          >
+            <span
+              class="c7n-upload-list-item-span"
+            >
+              <span
+                class="c7n-upload-list-item-text"
+              >
+                <a
+                  class="c7n-upload-list-item-thumbnail"
+                  href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <img
+                    alt="xxx.png"
+                    src="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+                  />
+                </a>
+                <a
+                  class="c7n-upload-list-item-name"
+                  href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  title="xxx.png"
+                >
+                  xxx.png
+                </a>
+              </span>
+              <div
+                class="c7n-upload-actions"
+              >
+                <i
+                  class="icon icon-close"
+                  title="Remove file"
+                />
+              </div>
+            </span>
+          </div>
+        </div>
+        <div
+          class="c7n-upload-list-item c7n-upload-list-item-done"
+        >
+          <div
+            class="c7n-upload-list-item-info"
+          >
+            <span
+              class="c7n-upload-list-item-span"
+            >
+              <span
+                class="c7n-upload-list-item-text"
+              >
+                <a
+                  class="c7n-upload-list-item-thumbnail"
+                  href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <img
+                    alt="yyy.png"
+                    src="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+                  />
+                </a>
+                <a
+                  class="c7n-upload-list-item-name"
+                  href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  title="yyy.png"
+                >
+                  yyy.png
+                </a>
+              </span>
+              <div
+                class="c7n-upload-actions"
+              >
+                <i
+                  class="icon icon-close"
+                  title="Remove file"
+                />
+              </div>
+            </span>
+          </div>
+        </div>
+      </div>
+    </span>
+    <br />
+    <br />
+    <span
+      class="upload-list-inline"
+    >
+      <div
+        class="c7n-upload c7n-upload-select c7n-upload-select-picture"
+      />
+      <div
+        class="c7n-upload-list c7n-upload-list-picture"
+      >
+        <div
+          class="c7n-upload-list-item c7n-upload-list-item-done"
+        >
+          <div
+            class="c7n-upload-list-item-info"
+          >
+            <span
+              class="c7n-upload-list-item-span"
+            >
+              <span
+                class="c7n-upload-list-item-text"
+              >
+                <a
+                  class="c7n-upload-list-item-thumbnail"
+                  href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <img
+                    alt="xxx.png"
+                    src="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+                  />
+                </a>
+                <a
+                  class="c7n-upload-list-item-name"
+                  href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  title="xxx.png"
+                >
+                  xxx.png
+                </a>
+              </span>
+              <div
+                class="c7n-upload-actions"
+              >
+                <i
+                  class="icon icon-close"
+                  title="Remove file"
+                />
+              </div>
+            </span>
+          </div>
+        </div>
+        <div
+          class="c7n-upload-list-item c7n-upload-list-item-done"
+        >
+          <div
+            class="c7n-upload-list-item-info"
+          >
+            <span
+              class="c7n-upload-list-item-span"
+            >
+              <span
+                class="c7n-upload-list-item-text"
+              >
+                <a
+                  class="c7n-upload-list-item-thumbnail"
+                  href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <img
+                    alt="yyy.png"
+                    src="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+                  />
+                </a>
+                <a
+                  class="c7n-upload-list-item-name"
+                  href="https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  title="yyy.png"
+                >
+                  yyy.png
+                </a>
+              </span>
+              <div
+                class="c7n-upload-actions"
+              >
+                <i
+                  class="icon icon-close"
+                  title="Remove file"
+                />
+              </div>
+            </span>
+          </div>
+        </div>
+      </div>
+    </span>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/upload/demo/upload-manually.md correctly 1`] = `
+<DocumentFragment>
+  <div>
+    <span
+      class=""
+    >
+      <div
+        class="c7n-upload c7n-upload-select c7n-upload-select-text"
+      />
+      <div
+        class="c7n-upload-list c7n-upload-list-text"
+      />
+    </span>
+    <button
+      class="c7n-btn upload-demo-start c7n-btn-primary c7n-btn-flat"
+      disabled=""
+      type="button"
+    >
+      <span>
+        Start Upload
+      </span>
+    </button>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/upload/demo/viewMode.md correctly 1`] = `
+<DocumentFragment>
+  <div>
+    <div
+      class="upload-view-mode-options"
+    >
+      <span>
+        viewMode: 
+      </span>
+      <div
+        class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
+        style="width:120px"
+      >
+        <div
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-haspopup="true"
+          class="c7n-select-selection
+            c7n-select-selection--single"
+          role="combobox"
+          tabindex="0"
+        >
+          <div
+            class="c7n-select-selection__rendered"
+          >
+            <div
+              class="c7n-select-selection-selected-value"
+              style="display:block;opacity:1"
+              title="popup"
+            >
+              popup
+            </div>
+            <span
+              class="c7n-select-arrow"
+              style="user-select:none;-webkit-user-select:none"
+              unselectable="on"
+            >
+              <i
+                class="icon icon-arrow_drop_down"
+              />
+              <b />
+            </span>
+          </div>
+        </div>
+      </div>
+      <span
+        class="upload-view-mode-label"
+      >
+        listType: 
+      </span>
+      <div
+        class="c7n-select c7n-select-has-value c7n-select-enabled c7n-select-has-border"
+        style="width:140px"
+      >
+        <div
+          aria-autocomplete="list"
+          aria-expanded="false"
+          aria-haspopup="true"
+          class="c7n-select-selection
+            c7n-select-selection--single"
+          role="combobox"
+          tabindex="0"
+        >
+          <div
+            class="c7n-select-selection__rendered"
+          >
+            <div
+              class="c7n-select-selection-selected-value"
+              style="display:block;opacity:1"
+              title="picture-card"
+            >
+              picture-card
+            </div>
+            <span
+              class="c7n-select-arrow"
+              style="user-select:none;-webkit-user-select:none"
+              unselectable="on"
+            >
+              <i
+                class="icon icon-arrow_drop_down"
+              />
+              <b />
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <span
+      class=""
+    >
+      <div
+        class="c7n-upload c7n-upload-select c7n-upload-select-popup-picture-card"
+      />
+    </span>
+  </div>
+</DocumentFragment>
 `;

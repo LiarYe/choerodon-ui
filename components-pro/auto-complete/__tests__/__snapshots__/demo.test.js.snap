@@ -1,9 +1,9 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components-pro/auto-complete/demo/basic.md correctly 1`] = `
-Array [
+<DocumentFragment>
   <span
-    class="c7n-pro-auto-complete-wrapper c7n-pro-auto-complete-empty c7n-pro-auto-complete-suffix-button"
+    class="c7n-pro-auto-complete-wrapper c7n-pro-auto-complete-empty c7n-pro-auto-complete-suffix-button c7n-pro-auto-complete-border"
   >
     <input
       type="hidden"
@@ -17,29 +17,28 @@ Array [
         value=""
       />
       <div
+        class="c7n-pro-auto-complete-suffix c7n-pro-auto-complete-allow-clear"
+      >
+        <i
+          class="icon icon- c7n-pro-auto-complete-trigger"
+        />
+      </div>
+      <div
         class="c7n-pro-auto-complete-inner-button c7n-pro-auto-complete-clear-button"
       >
         <i
           class="icon icon-close"
         />
       </div>
-      <div
-        class="c7n-pro-auto-complete-suffix"
-      >
-        <i
-          class="icon icon- c7n-pro-auto-complete-trigger"
-        />
-      </div>
     </label>
-  </span>,
-  <span />,
-]
+  </span>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/auto-complete/demo/dataSet.md correctly 1`] = `
-Array [
+<DocumentFragment>
   <span
-    class="c7n-pro-auto-complete-wrapper c7n-pro-auto-complete-suffix-button"
+    class="c7n-pro-auto-complete-wrapper c7n-pro-auto-complete-suffix-button c7n-pro-auto-complete-border"
   >
     <input
       name="user"
@@ -54,29 +53,28 @@ Array [
         value="wu"
       />
       <div
+        class="c7n-pro-auto-complete-suffix c7n-pro-auto-complete-allow-clear"
+      >
+        <i
+          class="icon icon- c7n-pro-auto-complete-trigger"
+        />
+      </div>
+      <div
         class="c7n-pro-auto-complete-inner-button c7n-pro-auto-complete-clear-button"
       >
         <i
           class="icon icon-close"
         />
       </div>
-      <div
-        class="c7n-pro-auto-complete-suffix"
-      >
-        <i
-          class="icon icon- c7n-pro-auto-complete-trigger"
-        />
-      </div>
     </label>
-  </span>,
-  <span />,
-]
+  </span>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/auto-complete/demo/dynamicOption.md correctly 1`] = `
-Array [
+<DocumentFragment>
   <span
-    class="c7n-pro-auto-complete-wrapper c7n-pro-auto-complete-empty c7n-pro-auto-complete-suffix-button"
+    class="c7n-pro-auto-complete-wrapper c7n-pro-auto-complete-empty c7n-pro-auto-complete-suffix-button c7n-pro-auto-complete-border"
   >
     <input
       type="hidden"
@@ -90,21 +88,55 @@ Array [
         value=""
       />
       <div
+        class="c7n-pro-auto-complete-suffix c7n-pro-auto-complete-allow-clear"
+      >
+        <i
+          class="icon icon- c7n-pro-auto-complete-trigger"
+        />
+      </div>
+      <div
         class="c7n-pro-auto-complete-inner-button c7n-pro-auto-complete-clear-button"
       >
         <i
           class="icon icon-close"
         />
       </div>
+    </label>
+  </span>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/auto-complete/demo/matcher.md correctly 1`] = `
+<DocumentFragment>
+  <span
+    class="c7n-pro-auto-complete-wrapper c7n-pro-auto-complete-empty c7n-pro-auto-complete-suffix-button c7n-pro-auto-complete-border"
+  >
+    <input
+      type="hidden"
+      value=""
+    />
+    <label>
+      <input
+        autocomplete="off"
+        class="c7n-pro-auto-complete"
+        type="text"
+        value=""
+      />
       <div
-        class="c7n-pro-auto-complete-suffix"
+        class="c7n-pro-auto-complete-suffix c7n-pro-auto-complete-allow-clear"
       >
         <i
           class="icon icon- c7n-pro-auto-complete-trigger"
         />
       </div>
+      <div
+        class="c7n-pro-auto-complete-inner-button c7n-pro-auto-complete-clear-button"
+      >
+        <i
+          class="icon icon-close"
+        />
+      </div>
     </label>
-  </span>,
-  <span />,
-]
+  </span>
+</DocumentFragment>
 `;

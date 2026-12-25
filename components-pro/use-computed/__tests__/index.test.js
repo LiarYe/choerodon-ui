@@ -1,7 +1,7 @@
 import React from 'react';
-import { mount } from 'enzyme';
 import { observable, runInAction } from 'mobx';
 import { observer } from 'mobx-react-lite';
+import { act, render } from '../../../tests/helpers/test-utils';
 import useComputed from '../index';
 
 it('updates observable dependencies and replaces closures when inputs change', () => {
@@ -12,13 +12,13 @@ it('updates observable dependencies and replaces closures when inputs change', (
     const value = useComputed(() => state.value * multiplier, [multiplier]);
     return <span>{value}</span>;
   });
-  const wrapper = mount(<View multiplier={3} />);
-  expect(wrapper.text()).toBe('6');
-  runInAction(() => { state.value = 4; });
-  expect(wrapper.text()).toBe('12');
-  wrapper.setProps({ multiplier: 5 });
-  expect(wrapper.text()).toBe('20');
-  wrapper.unmount();
+  const { getByText, rerender, unmount } = render(<View multiplier={3} />);
+  expect(getByText('6')).toBeVisible();
+  act(() => runInAction(() => { state.value = 4; }));
+  expect(getByText('12')).toBeVisible();
+  rerender(<View multiplier={5} />);
+  expect(getByText('20')).toBeVisible();
+  unmount();
   const count = renders;
   runInAction(() => { state.value = 6; });
   expect(renders).toBe(count);

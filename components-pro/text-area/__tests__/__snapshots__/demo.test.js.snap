@@ -1,9 +1,9 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components-pro/text-area/demo/autoSize.md correctly 1`] = `
-Array [
+<DocumentFragment>
   <div
-    class="c7n-pro-textarea-wrapper c7n-pro-textarea-empty"
+    class="c7n-pro-textarea-wrapper c7n-pro-textarea-border"
   >
     <label>
       <textarea
@@ -11,90 +11,125 @@ Array [
         class="c7n-pro-textarea"
         placeholder="适应文本高度"
         rows="2"
-        style="resize:none"
+        style="transition:none"
         type="text"
-      />
+      >
+        适应文本高度适应文本高1度适应文本高度适应文本高度适应文本高度适应文本高度适应文本高度适应文本高度适应文本高度适应文本高度适应文本高度适应文本高度适应文本高度应文本高度适应文本应文本高度适应文本应文本高度适应文本应文本高度适应文本
+      </textarea>
     </label>
-  </div>,
-  <span />,
-]
+  </div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/text-area/demo/basic.md correctly 1`] = `
-<div
-  class="c7n-row"
-  style="margin-left:-5px;margin-right:-5px"
->
+<DocumentFragment>
   <div
-    class="c7n-col-8"
-    style="padding-left:5px;padding-right:5px"
+    class="c7n-row"
+    style="margin-left:-5px;margin-right:-5px"
   >
     <div
-      class="c7n-pro-textarea-wrapper c7n-pro-textarea-empty"
+      class="c7n-col-8"
+      style="padding-left:5px;padding-right:5px"
     >
-      <label>
-        <textarea
-          autocomplete="off"
-          class="c7n-pro-textarea"
-          placeholder="Basic usage"
-          rows="4"
-          style="resize:none"
-          type="text"
-        />
-      </label>
+      <div
+        class="c7n-pro-textarea-wrapper c7n-pro-textarea-empty c7n-pro-textarea-border"
+      >
+        <label>
+          <textarea
+            autocomplete="off"
+            class="c7n-pro-textarea"
+            placeholder="Basic usage"
+            rows="4"
+            style="resize:none"
+            type="text"
+          />
+        </label>
+      </div>
     </div>
-    <span />
-  </div>
-  <div
-    class="c7n-col-8"
-    style="padding-left:5px;padding-right:5px"
-  >
     <div
-      class="c7n-pro-textarea-wrapper c7n-pro-textarea-readonly c7n-pro-textarea-empty"
+      class="c7n-col-8"
+      style="padding-left:5px;padding-right:5px"
     >
-      <label>
-        <textarea
-          autocomplete="off"
-          class="c7n-pro-textarea"
-          placeholder="readOnly"
-          readonly=""
-          rows="4"
-          style="resize:none"
-          type="text"
-        />
-      </label>
+      <div
+        class="c7n-pro-textarea-wrapper c7n-pro-textarea-empty c7n-pro-textarea-readonly c7n-pro-textarea-border"
+      >
+        <label>
+          <textarea
+            autocomplete="off"
+            class="c7n-pro-textarea"
+            placeholder="readOnly"
+            readonly=""
+            rows="4"
+            style="resize:none"
+            type="text"
+          />
+        </label>
+      </div>
     </div>
-    <span />
-  </div>
-  <div
-    class="c7n-col-8"
-    style="padding-left:5px;padding-right:5px"
-  >
     <div
-      class="c7n-pro-textarea-wrapper c7n-pro-textarea-disabled c7n-pro-textarea-empty"
+      class="c7n-col-8"
+      style="padding-left:5px;padding-right:5px"
     >
-      <label>
-        <textarea
-          autocomplete="off"
-          class="c7n-pro-textarea"
-          disabled=""
-          placeholder="disabled"
-          readonly=""
-          rows="4"
-          style="resize:none"
-          type="text"
-        />
-      </label>
+      <div
+        class="c7n-pro-textarea-wrapper c7n-pro-textarea-disabled c7n-pro-textarea-empty c7n-pro-textarea-border"
+      >
+        <label>
+          <textarea
+            autocomplete="off"
+            class="c7n-pro-textarea"
+            disabled=""
+            placeholder="disabled"
+            readonly=""
+            rows="4"
+            style="resize:none"
+            type="text"
+          />
+        </label>
+      </div>
     </div>
-    <span />
   </div>
-</div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/text-area/demo/clear.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="c7n-pro-textarea-wrapper c7n-pro-textarea-border"
+    style="margin-bottom:0.2rem"
+  >
+    <label>
+      <textarea
+        autocomplete="off"
+        class="c7n-pro-textarea"
+        maxlength="50"
+        placeholder="适应文本高度"
+        rows="4"
+        style="resize:both;transition:none"
+        type="text"
+      >
+        默认值
+      </textarea>
+      <div
+        class="c7n-pro-textarea-length-info"
+      >
+        3/50
+      </div>
+      <div
+        class="c7n-pro-textarea-inner-button c7n-pro-textarea-clear-button"
+      >
+        <i
+          class="icon icon-close"
+        />
+      </div>
+    </label>
+  </div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/text-area/demo/controlled.md correctly 1`] = `
-Array [
+<DocumentFragment>
   <div
-    class="c7n-pro-textarea-wrapper"
+    class="c7n-pro-textarea-wrapper c7n-pro-textarea-border"
   >
     <label>
       <textarea
@@ -107,15 +142,15 @@ Array [
         default
       </textarea>
     </label>
-  </div>,
-  <span />,
-]
+  </div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/text-area/demo/dataset.md correctly 1`] = `
-Array [
+<DocumentFragment>
   <div
-    class="c7n-pro-textarea-wrapper c7n-pro-textarea-required"
+    class="c7n-pro-textarea-wrapper c7n-pro-textarea-required c7n-pro-textarea-required-colors c7n-pro-textarea-border"
+    style="width:200px"
   >
     <label>
       <textarea
@@ -123,84 +158,82 @@ Array [
         class="c7n-pro-textarea"
         name="content"
         rows="4"
-        style="resize:both;transition:none"
+        style="height:200px;resize:both;transition:none"
         type="text"
       >
         textarea
       </textarea>
     </label>
-  </div>,
-  <span />,
-]
+  </div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/text-area/demo/resizable.md correctly 1`] = `
-<div
-  class="c7n-row"
-  style="margin-left:-5px;margin-right:-5px"
->
+<DocumentFragment>
   <div
-    class="c7n-col-8"
-    style="padding-left:5px;padding-right:5px"
+    class="c7n-row"
+    style="margin-left:-5px;margin-right:-5px"
   >
     <div
-      class="c7n-pro-textarea-wrapper c7n-pro-textarea-empty"
+      class="c7n-col-8"
+      style="padding-left:5px;padding-right:5px"
     >
-      <label>
-        <textarea
-          autocomplete="off"
-          class="c7n-pro-textarea"
-          cols="40"
-          placeholder="resize both"
-          rows="4"
-          style="resize:both;transition:none"
-          type="text"
-        />
-      </label>
+      <div
+        class="c7n-pro-textarea-wrapper c7n-pro-textarea-empty c7n-pro-textarea-border"
+      >
+        <label>
+          <textarea
+            autocomplete="off"
+            class="c7n-pro-textarea"
+            cols="40"
+            placeholder="resize both"
+            rows="4"
+            style="resize:both;transition:none"
+            type="text"
+          />
+        </label>
+      </div>
     </div>
-    <span />
-  </div>
-  <div
-    class="c7n-col-8"
-    style="padding-left:5px;padding-right:5px"
-  >
     <div
-      class="c7n-pro-textarea-wrapper c7n-pro-textarea-empty"
+      class="c7n-col-8"
+      style="padding-left:5px;padding-right:5px"
     >
-      <label>
-        <textarea
-          autocomplete="off"
-          class="c7n-pro-textarea"
-          cols="40"
-          placeholder="resize vertical"
-          rows="4"
-          style="resize:vertical;transition:none"
-          type="text"
-        />
-      </label>
+      <div
+        class="c7n-pro-textarea-wrapper c7n-pro-textarea-empty c7n-pro-textarea-border"
+      >
+        <label>
+          <textarea
+            autocomplete="off"
+            class="c7n-pro-textarea"
+            cols="40"
+            placeholder="resize vertical"
+            rows="4"
+            style="resize:vertical;transition:none"
+            type="text"
+          />
+        </label>
+      </div>
     </div>
-    <span />
-  </div>
-  <div
-    class="c7n-col-8"
-    style="padding-left:5px;padding-right:5px"
-  >
     <div
-      class="c7n-pro-textarea-wrapper c7n-pro-textarea-empty"
+      class="c7n-col-8"
+      style="padding-left:5px;padding-right:5px"
     >
-      <label>
-        <textarea
-          autocomplete="off"
-          class="c7n-pro-textarea"
-          cols="40"
-          placeholder="resize horizontal"
-          rows="4"
-          style="resize:horizontal;transition:none"
-          type="text"
-        />
-      </label>
+      <div
+        class="c7n-pro-textarea-wrapper c7n-pro-textarea-empty c7n-pro-textarea-border"
+      >
+        <label>
+          <textarea
+            autocomplete="off"
+            class="c7n-pro-textarea"
+            cols="40"
+            placeholder="resize horizontal"
+            rows="4"
+            style="resize:horizontal;transition:none"
+            type="text"
+          />
+        </label>
+      </div>
     </div>
-    <span />
   </div>
-</div>
+</DocumentFragment>
 `;

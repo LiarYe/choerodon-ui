@@ -1,6 +1,5 @@
-import React from 'react';
-import { mount } from 'enzyme';
-import { act } from 'react-dom/test-utils';
+import React, { createRef } from 'react';
+import { act, render } from '../../../tests/helpers/test-utils';
 import Attachment from '../Attachment';
 import ConfigProvider from '../../../components/config-provider';
 import DataSet from '../../data-set';
@@ -19,54 +18,53 @@ const files = name => [{ uid: name, name: `${name}.txt` }];
 const flush = async () => { await act(async () => { await Promise.resolve(); }); };
 
 it('styles the editable attachment list root, not the file input, on focus', () => {
-  const wrapper = mount(<Attachment viewMode="list" sortable={false} />);
+  const ref = createRef();
+  const { container } = render(<Attachment ref={ref} viewMode="list" sortable={false} />);
+  const input = container.querySelector('input[type="file"]');
+  const button = input.closest('button');
+  const root = container.querySelector('.c7n-pro-attachment-list-wrapper');
+  const focus = jest.spyOn(input, 'focus');
   try {
-    const root = wrapper.getDOMNode();
-    const input = wrapper.find('input[type="file"]');
-    const button = input.closest('button');
-    const focused = `${wrapper.instance().prefixCls}-focused`;
-    const focus = jest.spyOn(input.getDOMNode(), 'focus');
-    wrapper.instance().focus();
+    act(() => ref.current.focus());
     expect(focus).toHaveBeenCalled();
-    button.simulate('focus');
-    expect(root.classList.contains(focused)).toBe(true);
-    expect(input.getDOMNode().classList.contains(focused)).toBe(false);
-    button.simulate('blur');
-    expect(root.classList.contains(focused)).toBe(false);
+    act(() => button.focus());
+    expect(root).toHaveClass('c7n-pro-attachment-focused');
+    expect(input).not.toHaveClass('c7n-pro-attachment-focused');
+    act(() => button.blur());
+    expect(root).not.toHaveClass('c7n-pro-attachment-focused');
   } finally {
-    wrapper.unmount();
+    focus.mockRestore();
   }
 });
 
 describe('Attachment request ownership', () => {
-  let wrapper;
+  let view;
+  const attachment = createRef();
   let requests;
   let fetchList;
   let fetchCount;
   let onAttachmentsChange;
   let config;
 
-  const render = props => (
+  const element = props => (
     <ConfigProvider attachment={config}>
-      <Attachment value="A" readOnly sortable={false} onAttachmentsChange={onAttachmentsChange} {...props} />
+      <Attachment ref={attachment} value="A" readOnly sortable={false} onAttachmentsChange={onAttachmentsChange} {...props} />
     </ConfigProvider>
   );
   const start = async props => {
-    act(() => { wrapper = mount(render(props)); });
+    view = render(element(props));
     await flush();
-    return wrapper.find(Attachment).instance();
+    return attachment.current;
   };
   const update = async props => {
-    act(() => { wrapper.setProps({ children: render(props).props.children }); });
+    view.rerender(element(props));
     await flush();
-    wrapper.update();
   };
   const settle = async (index, value, reject = false) => {
     await act(async () => {
       requests[index][reject ? 'reject' : 'resolve'](value);
       await Promise.resolve();
     });
-    if (wrapper) wrapper.update();
   };
 
   beforeEach(() => {
@@ -79,8 +77,8 @@ describe('Attachment request ownership', () => {
   });
 
   afterEach(() => {
-    if (wrapper) wrapper.unmount();
-    wrapper = undefined;
+    if (view) view.unmount();
+    view = undefined;
     jest.restoreAllMocks();
   });
 
@@ -89,10 +87,10 @@ describe('Attachment request ownership', () => {
     await update({ value: 'B' });
     expect(fetchList.mock.calls.map(([p]) => p.attachmentUUID)).toEqual(['A', 'B']);
     await settle(1, files('B'));
-    expect(wrapper.text()).toContain('B.txt');
+    expect(view.container).toHaveTextContent('B.txt');
     await settle(0, files('A'));
-    expect(wrapper.text()).toContain('B.txt');
-    expect(wrapper.text()).not.toContain('A.txt');
+    expect(view.container).toHaveTextContent('B.txt');
+    expect(view.container).not.toHaveTextContent('A.txt');
     expect(onAttachmentsChange.mock.calls.map(([items]) => items.map(item => item.name))).toEqual([['B.txt']]);
   });
 
@@ -100,20 +98,20 @@ describe('Attachment request ownership', () => {
     await start();
     await settle(0, files('A'));
     await update({ value: 'B' });
-    expect(wrapper.text()).not.toContain('A.txt');
+    expect(view.container).not.toHaveTextContent('A.txt');
     await settle(1, files('B'));
-    expect(wrapper.text()).toContain('B.txt');
+    expect(view.container).toHaveTextContent('B.txt');
   });
 
   it('fetches B count after A count has loaded', async () => {
     await start({ viewMode: 'popup' });
     await settle(0, 7);
-    expect(wrapper.text()).toContain('7');
+    expect(view.container).toHaveTextContent('7');
     await update({ value: 'B', viewMode: 'popup' });
     expect(fetchCount.mock.calls.map(([p]) => p.attachmentUUID)).toEqual(['A', 'B']);
-    expect(wrapper.text()).not.toContain('7');
+    expect(view.container).not.toHaveTextContent('7');
     await settle(1, 2);
-    expect(wrapper.text()).toContain('2');
+    expect(view.container).toHaveTextContent('2');
     expect(onAttachmentsChange).not.toHaveBeenCalled();
   });
 
@@ -122,8 +120,8 @@ describe('Attachment request ownership', () => {
     await update({ value: 'B', viewMode: 'popup' });
     await settle(requests.length - 1, 2);
     await settle(0, 7);
-    expect(wrapper.text()).toContain('2');
-    expect(wrapper.text()).not.toContain('7');
+    expect(view.container).toHaveTextContent('2');
+    expect(view.container).not.toHaveTextContent('7');
   });
 
   it.each(['list', 'popup'])('does not write pending %s into a new record or field', async viewMode => {
@@ -144,8 +142,8 @@ describe('Attachment request ownership', () => {
     expect(nextChange).not.toHaveBeenCalled();
     expect(onAttachmentsChange).not.toHaveBeenCalled();
     expect(ds.get(0).attachmentCaches).toBeUndefined();
-    if (viewMode === 'list') expect(wrapper.text()).toContain('E.txt');
-    else expect(wrapper.text()).toContain('1');
+    if (viewMode === 'list') expect(view.container).toHaveTextContent('E.txt');
+    else expect(view.container).toHaveTextContent('1');
   });
 
   it.each(['list', 'popup'])('rejects an earlier A generation after A to B to A', async viewMode => {
@@ -155,8 +153,8 @@ describe('Attachment request ownership', () => {
     await settle(2, viewMode === 'list' ? files('latest') : 2);
     await settle(0, viewMode === 'list' ? files('old') : 7);
     await settle(1, viewMode === 'list' ? files('B') : 8);
-    expect(wrapper.text()).toContain(viewMode === 'list' ? 'latest.txt' : '2');
-    expect(wrapper.text()).not.toContain(viewMode === 'list' ? 'old.txt' : '7');
+    expect(view.container).toHaveTextContent(viewMode === 'list' ? 'latest.txt' : '2');
+    expect(view.container).not.toHaveTextContent(viewMode === 'list' ? 'old.txt' : '7');
     expect(onAttachmentsChange).toHaveBeenCalledTimes(viewMode === 'list' ? 1 : 0);
   });
 
@@ -170,7 +168,7 @@ describe('Attachment request ownership', () => {
     const next = binding === 'record' ? { ...initial, record: ds.get(1) } : { ...initial, name: 'files' };
     await update(next);
     await settle(0, files('old'));
-    expect(wrapper.text()).not.toContain('old.txt');
+    expect(view.container).not.toHaveTextContent('old.txt');
     expect(onAttachmentsChange).not.toHaveBeenCalled();
     expect(ds.getField('files').getAttachments(ds.get(0))).toBeUndefined();
     expect(ds.getField('files').getAttachments(ds.get(1))).toBeUndefined();
@@ -182,16 +180,16 @@ describe('Attachment request ownership', () => {
     await flush();
     await settle(1, files('latest'));
     await settle(0, files('old'));
-    expect(wrapper.text()).toContain('latest.txt');
-    expect(wrapper.text()).not.toContain('old.txt');
+    expect(view.container).toHaveTextContent('latest.txt');
+    expect(view.container).not.toHaveTextContent('old.txt');
     expect(onAttachmentsChange).toHaveBeenCalledTimes(1);
   });
 
   it.each(['list', 'popup'])('ignores %s resolution after unmount', async viewMode => {
     const instance = await start({ viewMode });
     const before = instance.observableProps.count;
-    wrapper.unmount();
-    wrapper = undefined;
+    view.unmount();
+    view = undefined;
     await settle(0, viewMode === 'list' ? files('A') : 7);
     expect(instance.observableProps.attachments).toBeUndefined();
     expect(instance.observableProps.count).toBe(before);
@@ -203,8 +201,8 @@ describe('Attachment request ownership', () => {
     await update({ value: 'B', attachments: files('controlled') });
     onAttachmentsChange.mockClear();
     await settle(0, files('A'));
-    expect(wrapper.text()).toContain('controlled.txt');
-    expect(wrapper.text()).not.toContain('A.txt');
+    expect(view.container).toHaveTextContent('controlled.txt');
+    expect(view.container).not.toHaveTextContent('A.txt');
     expect(onAttachmentsChange).not.toHaveBeenCalled();
     expect(fetchList).toHaveBeenCalledTimes(1);
   });
@@ -214,17 +212,17 @@ describe('Attachment request ownership', () => {
     await update({ value: 'B', viewMode: 'popup', count: 0 });
     await settle(0, 7);
     expect(instance.count).toBe(0);
-    expect(wrapper.text()).not.toContain('7');
+    expect(view.container).not.toHaveTextContent('7');
     expect(fetchCount).toHaveBeenCalledTimes(1);
   });
 
   it('does not emit a change just for receiving controlled attachments', async () => {
     await start({ attachments: files('controlled') });
-    expect(wrapper.text()).toContain('controlled.txt');
+    expect(view.container).toHaveTextContent('controlled.txt');
     expect(fetchList).not.toHaveBeenCalled();
     expect(onAttachmentsChange).not.toHaveBeenCalled();
     await update({ value: 'B', attachments: [] });
-    expect(wrapper.text()).not.toContain('controlled.txt');
+    expect(view.container).not.toHaveTextContent('controlled.txt');
     expect(onAttachmentsChange).not.toHaveBeenCalled();
   });
 
@@ -268,7 +266,7 @@ describe('Attachment request ownership', () => {
     const field = ds.getField('files');
     expect(field.fetchingList).toBeDefined();
     await expect(field.fetchingList).rejects.toBe(failure);
-    expect(wrapper.find(Attachment).instance().attachments).toBeUndefined();
+    expect(attachment.current.attachments).toBeUndefined();
   });
 
   it.each(['standalone', 'Field'].reduce((rows, binding) => rows.concat(
@@ -311,7 +309,6 @@ describe('Attachment request ownership', () => {
       if (ds) {
         act(() => { ds.current.init('files', value); });
         await flush();
-        wrapper.update();
       } else await update(props(value));
     };
     const instance = await start(props('A'));
@@ -348,12 +345,12 @@ describe('Attachment request ownership', () => {
     expect(instance.countRequest).toBe(currentRequest);
     await settleRange(current, end, viewMode === 'list' ? [...files('C'), ...files('C2'), ...files('C3')] : 3);
     expect(instance.count).toBe(3);
-    expect(wrapper.text()).toContain(viewMode === 'list' ? 'C.txt' : '3');
+    expect(view.container).toHaveTextContent(viewMode === 'list' ? 'C.txt' : '3');
     const last = requests.length;
     await change('D');
     expect(requests.length).toBeGreaterThan(last);
-    wrapper.unmount();
-    wrapper = undefined;
+    view.unmount();
+    view = undefined;
     const before = [instance.observableProps.attachments, instance.observableProps.count];
     const changes = onAttachmentsChange.mock.calls.length;
     await settleRange(last, requests.length, reason, true);
@@ -381,11 +378,11 @@ describe('Attachment request ownership', () => {
     const current = requests.length - 1;
     await settle(stale, new Error('stale failure'), true);
     await settle(current, viewMode === 'list' ? files('C') : 3);
-    expect(wrapper.text()).toContain(viewMode === 'list' ? 'C.txt' : '3');
+    expect(view.container).toHaveTextContent(viewMode === 'list' ? 'C.txt' : '3');
     await update({ value: 'D', viewMode });
     const last = requests.length - 1;
-    wrapper.unmount();
-    wrapper = undefined;
+    view.unmount();
+    view = undefined;
     await settle(last, new Error('unmounted failure'), true);
     expect(onAttachmentsChange).toHaveBeenCalledTimes(viewMode === 'list' ? 1 : 0);
   });

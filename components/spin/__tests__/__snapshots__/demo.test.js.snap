@@ -1,293 +1,322 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components/spin/demo/basic.md correctly 1`] = `
-<div
-  class="c7n-spin c7n-spin-spinning"
->
+<DocumentFragment>
   <div
-    class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-default c7n-spin-dot"
+    class="c7n-spin c7n-spin-spinning"
   >
     <div
-      class="c7n-progress-inner"
+      class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-default c7n-spin-dot"
     >
-      <svg
-        viewBox="0 0 50 50"
+      <div
+        class="c7n-progress-inner"
       >
-        <circle
-          cx="25"
-          cy="25"
-          r="20"
-        />
-      </svg>
+        <svg
+          viewBox="0 0 50 50"
+        >
+          <circle
+            cx="25"
+            cy="25"
+            r="20"
+          />
+        </svg>
+      </div>
     </div>
   </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/spin/demo/custom-indicator.md correctly 1`] = `
-<div>
-  <div
-    class="c7n-spin c7n-spin-sm c7n-spin-spinning"
-  >
-    <span
-      class="custom-spin-dot c7n-spin-dot"
+<DocumentFragment>
+  <div>
+    <div
+      class="c7n-spin c7n-spin-sm c7n-spin-spinning"
     >
-      <i />
-      <i />
-      <i />
-      <i />
-    </span>
-  </div>
-  <div
-    class="c7n-spin c7n-spin-spinning"
-  >
-    <span
-      class="custom-spin-dot c7n-spin-dot"
+      <span
+        class="custom-spin-dot c7n-spin-dot"
+      >
+        <i />
+        <i />
+        <i />
+        <i />
+      </span>
+    </div>
+    <div
+      class="c7n-spin c7n-spin-spinning"
     >
-      <i />
-      <i />
-      <i />
-      <i />
-    </span>
-  </div>
-  <div
-    class="c7n-spin c7n-spin-lg c7n-spin-spinning"
-  >
-    <span
-      class="custom-spin-dot c7n-spin-dot"
+      <span
+        class="custom-spin-dot c7n-spin-dot"
+      >
+        <i />
+        <i />
+        <i />
+        <i />
+      </span>
+    </div>
+    <div
+      class="c7n-spin c7n-spin-lg c7n-spin-spinning"
     >
-      <i />
-      <i />
-      <i />
-      <i />
-    </span>
+      <span
+        class="custom-spin-dot c7n-spin-dot"
+      >
+        <i />
+        <i />
+        <i />
+        <i />
+      </span>
+    </div>
   </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/spin/demo/delayAndDebounce.md correctly 1`] = `
-<div>
-  <div
-    class="c7n-spin-nested-loading"
-  >
+<DocumentFragment>
+  <div>
     <div
-      class="c7n-spin-container"
+      class="c7n-spin-nested-loading"
     >
       <div
-        class="c7n-alert c7n-alert-info c7n-alert-with-description c7n-alert-no-icon"
+        class="c7n-spin-container"
       >
-        <span
-          class="c7n-alert-message"
+        <div
+          class="c7n-alert c7n-alert-info c7n-alert-with-description c7n-alert-no-icon"
+          lang="en"
         >
-          Alert message title
-        </span>
-        <span
-          class="c7n-alert-description"
-        >
-          Further details about the context of this alert.
-        </span>
+          <div
+            class="c7n-alert-content"
+          >
+            <span
+              class="c7n-alert-message"
+            >
+              Alert message title
+            </span>
+            <span
+              class="c7n-alert-description"
+            >
+              Further details about the context of this alert.
+            </span>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-  <div
-    style="margin-top:16px"
-  >
-    Loading state：
-    <span
-      class="c7n-switch"
-      tabindex="0"
+    <div
+      style="margin-top: 16px;"
     >
+      Loading state：
       <span
-        class="c7n-switch-inner"
-      />
-    </span>
+        class="c7n-switch"
+        tabindex="0"
+      >
+        <span
+          class="c7n-switch-inner"
+        />
+      </span>
+    </div>
   </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/spin/demo/inside.md correctly 1`] = `
-<div
-  class="example"
->
+<DocumentFragment>
   <div
-    class="c7n-spin c7n-spin-spinning"
+    class="example"
   >
     <div
-      class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-default c7n-spin-dot"
+      class="c7n-spin c7n-spin-spinning"
     >
       <div
-        class="c7n-progress-inner"
+        class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-default c7n-spin-dot"
       >
-        <svg
-          viewBox="0 0 50 50"
+        <div
+          class="c7n-progress-inner"
         >
-          <circle
-            cx="25"
-            cy="25"
-            r="20"
-          />
-        </svg>
+          <svg
+            viewBox="0 0 50 50"
+          >
+            <circle
+              cx="25"
+              cy="25"
+              r="20"
+            />
+          </svg>
+        </div>
       </div>
     </div>
   </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/spin/demo/nested.md correctly 1`] = `
-<div>
+<DocumentFragment>
+  <div>
+    <div
+      class="c7n-spin-nested-loading"
+    >
+      <div
+        class="c7n-spin-container"
+      >
+        <div
+          class="c7n-alert c7n-alert-info c7n-alert-with-description c7n-alert-no-icon"
+          lang="en"
+        >
+          <div
+            class="c7n-alert-content"
+          >
+            <span
+              class="c7n-alert-message"
+            >
+              Alert message title
+            </span>
+            <span
+              class="c7n-alert-description"
+            >
+              Further details about the context of this alert.
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      style="margin-top: 16px;"
+    >
+      Loading state：
+      <span
+        class="c7n-switch"
+        tabindex="0"
+      >
+        <span
+          class="c7n-switch-inner"
+        />
+      </span>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/spin/demo/size.md correctly 1`] = `
+<DocumentFragment>
+  <div>
+    <div
+      class="c7n-spin c7n-spin-sm c7n-spin-spinning"
+    >
+      <div
+        class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small c7n-spin-dot"
+      >
+        <div
+          class="c7n-progress-inner"
+        >
+          <svg
+            viewBox="0 0 50 50"
+          >
+            <circle
+              cx="25"
+              cy="25"
+              r="20"
+            />
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-spin c7n-spin-spinning"
+    >
+      <div
+        class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-default c7n-spin-dot"
+      >
+        <div
+          class="c7n-progress-inner"
+        >
+          <svg
+            viewBox="0 0 50 50"
+          >
+            <circle
+              cx="25"
+              cy="25"
+              r="20"
+            />
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div
+      class="c7n-spin c7n-spin-lg c7n-spin-spinning"
+    >
+      <div
+        class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-large c7n-spin-dot"
+      >
+        <div
+          class="c7n-progress-inner"
+        >
+          <svg
+            viewBox="0 0 50 50"
+          >
+            <circle
+              cx="25"
+              cy="25"
+              r="20"
+            />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/spin/demo/tip.md correctly 1`] = `
+<DocumentFragment>
   <div
     class="c7n-spin-nested-loading"
   >
     <div
-      class="c7n-spin-container"
+      class="c7n-spin c7n-spin-spinning c7n-spin-show-text"
+    >
+      <div
+        class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-default c7n-spin-dot"
+      >
+        <div
+          class="c7n-progress-inner"
+        >
+          <svg
+            viewBox="0 0 50 50"
+          >
+            <circle
+              cx="25"
+              cy="25"
+              r="20"
+            />
+          </svg>
+        </div>
+      </div>
+      <div
+        class="c7n-spin-text"
+      >
+        Loading...
+      </div>
+    </div>
+    <div
+      class="c7n-spin-container c7n-spin-blur"
     >
       <div
         class="c7n-alert c7n-alert-info c7n-alert-with-description c7n-alert-no-icon"
+        lang="en"
       >
-        <span
-          class="c7n-alert-message"
+        <div
+          class="c7n-alert-content"
         >
-          Alert message title
-        </span>
-        <span
-          class="c7n-alert-description"
-        >
-          Further details about the context of this alert.
-        </span>
+          <span
+            class="c7n-alert-message"
+          >
+            Alert message title
+          </span>
+          <span
+            class="c7n-alert-description"
+          >
+            Further details about the context of this alert.
+          </span>
+        </div>
       </div>
     </div>
   </div>
-  <div
-    style="margin-top:16px"
-  >
-    Loading state：
-    <span
-      class="c7n-switch"
-      tabindex="0"
-    >
-      <span
-        class="c7n-switch-inner"
-      />
-    </span>
-  </div>
-</div>
-`;
-
-exports[`renders ./components/spin/demo/size.md correctly 1`] = `
-<div>
-  <div
-    class="c7n-spin c7n-spin-sm c7n-spin-spinning"
-  >
-    <div
-      class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small c7n-spin-dot"
-    >
-      <div
-        class="c7n-progress-inner"
-      >
-        <svg
-          viewBox="0 0 50 50"
-        >
-          <circle
-            cx="25"
-            cy="25"
-            r="20"
-          />
-        </svg>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-spin c7n-spin-spinning"
-  >
-    <div
-      class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-default c7n-spin-dot"
-    >
-      <div
-        class="c7n-progress-inner"
-      >
-        <svg
-          viewBox="0 0 50 50"
-        >
-          <circle
-            cx="25"
-            cy="25"
-            r="20"
-          />
-        </svg>
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-spin c7n-spin-lg c7n-spin-spinning"
-  >
-    <div
-      class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-large c7n-spin-dot"
-    >
-      <div
-        class="c7n-progress-inner"
-      >
-        <svg
-          viewBox="0 0 50 50"
-        >
-          <circle
-            cx="25"
-            cy="25"
-            r="20"
-          />
-        </svg>
-      </div>
-    </div>
-  </div>
-</div>
-`;
-
-exports[`renders ./components/spin/demo/tip.md correctly 1`] = `
-<div
-  class="c7n-spin-nested-loading"
->
-  <div
-    class="c7n-spin c7n-spin-spinning c7n-spin-show-text"
-  >
-    <div
-      class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-default c7n-spin-dot"
-    >
-      <div
-        class="c7n-progress-inner"
-      >
-        <svg
-          viewBox="0 0 50 50"
-        >
-          <circle
-            cx="25"
-            cy="25"
-            r="20"
-          />
-        </svg>
-      </div>
-    </div>
-    <div
-      class="c7n-spin-text"
-    >
-      Loading...
-    </div>
-  </div>
-  <div
-    class="c7n-spin-container c7n-spin-blur"
-  >
-    <div
-      class="c7n-alert c7n-alert-info c7n-alert-with-description c7n-alert-no-icon"
-    >
-      <span
-        class="c7n-alert-message"
-      >
-        Alert message title
-      </span>
-      <span
-        class="c7n-alert-description"
-      >
-        Further details about the context of this alert.
-      </span>
-    </div>
-  </div>
-</div>
+</DocumentFragment>
 `;

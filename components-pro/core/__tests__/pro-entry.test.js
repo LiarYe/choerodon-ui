@@ -1,5 +1,5 @@
 import React from 'react';
-import { mount } from 'enzyme';
+import { render } from '../../../tests/helpers/test-utils';
 import * as Pro from '../../index';
 import Mentions from '../../mentions';
 import TextArea from '../../text-area/TextArea';
@@ -14,10 +14,10 @@ describe('Pro entry observer inheritance', () => {
       { mentionsKey: '@', value: 'first' },
       { mentionsKey: '@', value: 'second' },
     ]);
-    const wrapper = mount(<Pro.Mentions value="@first" />);
-    expect(wrapper.find('textarea').prop('value')).toBe('@first');
-    wrapper.setProps({ value: '@second' });
-    expect(wrapper.find('textarea').prop('value')).toBe('@second');
-    wrapper.unmount();
+    const { getByRole, rerender, unmount } = render(<Pro.Mentions value="@first" />);
+    expect(getByRole('textbox')).toHaveValue('@first');
+    rerender(<Pro.Mentions value="@second" />);
+    expect(getByRole('textbox')).toHaveValue('@second');
+    unmount();
   });
 });

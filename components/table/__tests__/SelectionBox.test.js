@@ -1,5 +1,5 @@
 import React from 'react';
-import { mount } from 'enzyme';
+import { act, render, screen } from '../../../tests/helpers/test-utils';
 import createStore from '../createStore';
 import SelectionBox from '../SelectionBox';
 
@@ -12,7 +12,7 @@ const getDefaultStore = selectedRowKeys => {
 
 describe('SelectionBox', () => {
   it('unchecked by selectedRowKeys ', () => {
-    const wrapper = mount(
+    render(
       <SelectionBox
         store={getDefaultStore()}
         rowIndex="1"
@@ -22,11 +22,11 @@ describe('SelectionBox', () => {
       />,
     );
 
-    expect(wrapper.state()).toEqual({ checked: false });
+    expect(screen.getByRole('checkbox')).not.toBeChecked();
   });
 
   it('checked by selectedRowKeys ', () => {
-    const wrapper = mount(
+    render(
       <SelectionBox
         store={getDefaultStore(['1'])}
         rowIndex="1"
@@ -36,11 +36,11 @@ describe('SelectionBox', () => {
       />,
     );
 
-    expect(wrapper.state()).toEqual({ checked: true });
+    expect(screen.getByRole('checkbox')).toBeChecked();
   });
 
   it('checked by defaultSelection', () => {
-    const wrapper = mount(
+    render(
       <SelectionBox
         store={getDefaultStore()}
         rowIndex="1"
@@ -50,12 +50,12 @@ describe('SelectionBox', () => {
       />,
     );
 
-    expect(wrapper.state()).toEqual({ checked: true });
+    expect(screen.getByRole('checkbox')).toBeChecked();
   });
 
   it('checked when store change', () => {
     const store = getDefaultStore();
-    const wrapper = mount(
+    render(
       <SelectionBox
         store={store}
         rowIndex="1"
@@ -65,12 +65,12 @@ describe('SelectionBox', () => {
       />,
     );
 
-    store.setState({
+    act(() => store.setState({
       selectedRowKeys: ['1'],
       selectionDirty: true,
-    });
+    }));
 
-    expect(wrapper.state()).toEqual({ checked: true });
+    expect(screen.getByRole('checkbox')).toBeChecked();
   });
 
   it('passes props to Checkbox', () => {
@@ -78,7 +78,7 @@ describe('SelectionBox', () => {
       name: 'testName',
       id: 'testId',
     };
-    const wrapper = mount(
+    render(
       <SelectionBox
         store={getDefaultStore()}
         rowIndex="1"
@@ -88,10 +88,8 @@ describe('SelectionBox', () => {
         {...checkboxProps}
       />,
     );
-    wrapper.find('Checkbox').forEach(box => {
-      expect(box.props().name).toEqual(checkboxProps.name);
-      expect(box.props().id).toEqual(checkboxProps.id);
-    });
+    expect(screen.getByRole('checkbox')).toHaveAttribute('name', checkboxProps.name);
+    expect(screen.getByRole('checkbox')).toHaveAttribute('id', checkboxProps.id);
   });
 
   it('passes props to Radios', () => {
@@ -99,7 +97,7 @@ describe('SelectionBox', () => {
       name: 'testName',
       id: 'testId',
     };
-    const wrapper = mount(
+    render(
       <SelectionBox
         store={getDefaultStore()}
         rowIndex="1"
@@ -110,9 +108,7 @@ describe('SelectionBox', () => {
         {...radioProps}
       />,
     );
-    wrapper.find('Radio').forEach(radio => {
-      expect(radio.props().name).toEqual(radioProps.name);
-      expect(radio.props().id).toEqual(radioProps.id);
-    });
+    expect(screen.getByRole('radio')).toHaveAttribute('name', radioProps.name);
+    expect(screen.getByRole('radio')).toHaveAttribute('id', radioProps.id);
   });
 });

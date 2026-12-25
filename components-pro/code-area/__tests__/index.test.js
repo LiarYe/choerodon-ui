@@ -1,149 +1,40 @@
 import React from 'react';
-import jsdom from 'jsdom';
-import { mount } from 'enzyme';
-import JSFormatter from '../formatters/JSFormatter';
+import { act, fireEvent, render } from '../../../tests/helpers/test-utils';
 import CodeArea from '..';
-import DataSet from '../../data-set';
-// eslint-disable-next-line import/no-named-as-default
+import JSFormatter from '../formatters/JSFormatter';
 import JSONFormatter from '../formatters/JSONFormatter';
-
+import DataSet from '../../data-set';
+import 'codemirror/mode/javascript/javascript';
 import '../lint/json';
 
-if (typeof window !== 'undefined') {
-  // eslint-disable-next-line global-require
-  require('codemirror/mode/javascript/javascript');
-}
+describe('CodeArea-pro formatters', () => {
+  const cases = [
+    ['JSON', JSONFormatter, { name: 'javascript', json: true }, '{"value":1}', 'Home', 'End', 36, 35, false, /"value": 1/],
+    ['JavaScript', JSFormatter, 'javascript', 'const value={name:"sample"}', 'Alt-F', 'Alt-R', 70, 82, true, /const value =/],
+  ];
 
-describe('CodeArea-pro', () => {
-  beforeEach(() => {
-    jest.useFakeTimers();
-    const { JSDOM } = jsdom;
-    const doc = new JSDOM('<!doctype html><html><body></body></html>');
-    global.document = doc;
-    global.window = doc.defaultView;
-    global.document.body.createTextRange = function() {
-      return {
-        setEnd: () => {},
-        setStart: () => {},
-        getBoundingClientRect: () => ({ right: 0 }),
-        getClientRects: () => {
-          return {
-            length: 0,
-            left: 0,
-            right: 0,
-          };
-        },
-      };
-    };
-  });
-
-  afterEach(() => {
-    jest.useRealTimers();
-  });
-
-  it('the codeArea json formatter and lint test', () => {
-    const options = { mode: { name: 'javascript', json: true } };
-    const jsonText = `{
-      "compilerOptions": {
-        "strictNullChecks": true,
-        "moduleResolution": "node",
-        "allowSyntheticDefaultImports": true,
-        "experimentalDecorators": true,
-        "jsx": "preserve",
-        "noUnusedParameters": true,
-        "noUnusedLocals": true,
-        "declaration": true,
-        "target": "es6",
-        "lib": [
-          "dom",
-          "dom.iterable",
-          "es7",
-          "es2017.object"
-        ]
-      },
-      "exclude": [
-        "node_modules",
-        "lib",
-        "es"
-      ]
-    }
-    `;
-
-    const jsonStyle = { height: 500 };
-
-    const ds = new DataSet({
-      autoCreate: true,
-      fields: [{ name: 'content', type: 'string', defaultValue: jsonText, required: true }],
-    });
-
-    const wrapper = mount(
-      <CodeArea
-        dataSet={ds}
-        name="content"
-        style={jsonStyle}
-        formatter={JSONFormatter}
-        options={options}
-        formatHotKey="Home"
-        unFormatHotKey="End"
-      />,
+  it.each(cases)('formats %s through real editor shortcuts', (_, formatter, mode, raw, formatHotKey, unFormatHotKey, formatCode, rawCode, altKey, formatted) => {
+    const editorDidMount = jest.fn();
+    const dataSet = new DataSet({ data: [{ content: raw }] });
+    const { container } = render(
+      <CodeArea name="content" dataSet={dataSet} style={{ height: 500 }} formatter={formatter}
+        options={{ mode }} formatHotKey={formatHotKey} unFormatHotKey={unFormatHotKey} editorDidMount={editorDidMount} />,
     );
-    wrapper.find('CodeArea').simulate('focus');
-    wrapper.find('CodeArea').simulate('keydown', { key: 'Home' });
-    wrapper.find('CodeArea').simulate('keydown', { key: 'End' });
-    expect(wrapper).toMatchSnapshot();
-  });
-  it('the codeArea javascript formatter and lint test', () => {
-    const options = { mode: 'javascript' };
-
-    const jsText = `function getOptions() {
-      var options = {
-        "compilerOptions": {
-          "strictNullChecks": true,
-          "moduleResolution": "node",
-          "allowSyntheticDefaultImports": true,
-          "experimentalDecorators": true,
-          "jsx": "preserve",
-          "noUnusedParameters": true,
-          "noUnusedLocals": true,
-          "declaration": true,
-          "target": "es6",
-          "lib": [
-            "dom",
-            "dom.iterable",
-            "es7",
-            "es2017.object"
-          ]
-        },
-        "exclude": [
-          "node_modules",
-          "lib",
-          "es"
-        ]
-      };
-
-      return options;
+    const [editor] = editorDidMount.mock.calls[0];
+    expect(editor.getWrapperElement()).toBe(container.querySelector('.CodeMirror'));
+    expect(editor.getWrapperElement()).toHaveStyle({ height: '500px' });
+    expect(editor.getOption('mode')).toEqual(mode);
+    expect(editor.getOption('lint')).toBe(true);
+    const input = editor.getInputField();
+    act(() => { editor.setValue(raw); input.focus(); });
+    fireEvent.keyDown(input, { keyCode: formatCode, altKey });
+    expect(editor.getValue()).toMatch(formatted);
+    const getRaw = jest.spyOn(formatter, 'getRaw');
+    try {
+      fireEvent.keyDown(input, { keyCode: rawCode, altKey });
+      expect(getRaw).toHaveBeenCalledWith(expect.stringMatching(formatted));
+    } finally {
+      getRaw.mockRestore();
     }
-    `;
-
-    const jsStyle = { height: 500 };
-
-    const ds = new DataSet({
-      autoCreate: true,
-      fields: [{ name: 'content', type: 'string', defaultValue: jsText, required: true }],
-    });
-
-    const wrapper = mount(
-      <CodeArea
-        dataSet={ds}
-        name="content"
-        style={jsStyle}
-        formatter={JSFormatter}
-        options={options}
-      />,
-    );
-    wrapper.find('CodeArea').simulate('focus');
-    wrapper.find('CodeArea').simulate('keydown', { key: 'Home' });
-    wrapper.find('CodeArea').simulate('keydown', { key: 'End' });
-    expect(wrapper).toMatchSnapshot();
   });
 });

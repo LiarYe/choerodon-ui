@@ -1,346 +1,386 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components/avatar/demo/badge.md correctly 1`] = `
-<div>
-  <span
-    style="margin-right:24px"
-  >
+<DocumentFragment>
+  <div>
     <span
-      class="c7n-badge"
+      style="margin-right: 24px;"
     >
       <span
-        class="c7n-avatar c7n-avatar-square c7n-avatar-icon"
-      >
-        <i
-          class="icon icon-person"
-        />
-      </span>
-      <sup
-        class="c7n-scroll-number c7n-badge-count"
-        title="1"
+        class="c7n-badge"
       >
         <span
-          class="c7n-scroll-number-only"
-          style="transition:none;-ms-transform:translateY(-1100%);-webkit-transform:translateY(-1100%);transform:translateY(-1100%)"
+          class="c7n-avatar c7n-avatar-square c7n-avatar-icon"
         >
-          <p
-            class=""
-          >
-            0
-          </p>
-          <p
-            class=""
-          >
-            1
-          </p>
-          <p
-            class=""
-          >
-            2
-          </p>
-          <p
-            class=""
-          >
-            3
-          </p>
-          <p
-            class=""
-          >
-            4
-          </p>
-          <p
-            class=""
-          >
-            5
-          </p>
-          <p
-            class=""
-          >
-            6
-          </p>
-          <p
-            class=""
-          >
-            7
-          </p>
-          <p
-            class=""
-          >
-            8
-          </p>
-          <p
-            class=""
-          >
-            9
-          </p>
-          <p
-            class=""
-          >
-            0
-          </p>
-          <p
-            class="current"
-          >
-            1
-          </p>
-          <p
-            class=""
-          >
-            2
-          </p>
-          <p
-            class=""
-          >
-            3
-          </p>
-          <p
-            class=""
-          >
-            4
-          </p>
-          <p
-            class=""
-          >
-            5
-          </p>
-          <p
-            class=""
-          >
-            6
-          </p>
-          <p
-            class=""
-          >
-            7
-          </p>
-          <p
-            class=""
-          >
-            8
-          </p>
-          <p
-            class=""
-          >
-            9
-          </p>
-          <p
-            class=""
-          >
-            0
-          </p>
-          <p
-            class=""
-          >
-            1
-          </p>
-          <p
-            class=""
-          >
-            2
-          </p>
-          <p
-            class=""
-          >
-            3
-          </p>
-          <p
-            class=""
-          >
-            4
-          </p>
-          <p
-            class=""
-          >
-            5
-          </p>
-          <p
-            class=""
-          >
-            6
-          </p>
-          <p
-            class=""
-          >
-            7
-          </p>
-          <p
-            class=""
-          >
-            8
-          </p>
-          <p
-            class=""
-          >
-            9
-          </p>
+          <i
+            class="icon icon-person"
+          />
         </span>
-      </sup>
+        <sup
+          class="c7n-scroll-number c7n-badge-count c7n-badge-zoom-appear"
+          data-show="true"
+          title="1"
+        >
+          <span
+            class="c7n-scroll-number-only"
+            style="transition: none;"
+          >
+            <span
+              class="c7n-scroll-number-only-unit current"
+            >
+              1
+            </span>
+          </span>
+        </sup>
+      </span>
     </span>
-  </span>
-  <span>
-    <span
-      class="c7n-badge"
-    >
+    <span>
       <span
-        class="c7n-avatar c7n-avatar-square c7n-avatar-icon"
+        class="c7n-badge"
       >
-        <i
-          class="icon icon-person"
+        <span
+          class="c7n-avatar c7n-avatar-square c7n-avatar-icon"
+        >
+          <i
+            class="icon icon-person"
+          />
+        </span>
+        <sup
+          class="c7n-scroll-number c7n-badge-dot c7n-badge-zoom-appear"
+          data-show="true"
         />
       </span>
-      <sup
-        class="c7n-scroll-number c7n-badge-dot"
-      />
     </span>
-  </span>
-</div>
+  </div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/avatar/demo/basic.md correctly 1`] = `
-<div>
+<DocumentFragment>
   <div>
-    <span
-      class="c7n-avatar c7n-avatar-circle c7n-avatar-icon"
-      style="width:64px;height:64px;line-height:64px;font-size:32px"
-    >
-      <i
-        class="icon icon-person"
-      />
-    </span>
-    <span
-      class="c7n-avatar c7n-avatar-lg c7n-avatar-circle c7n-avatar-icon"
-    >
-      <i
-        class="icon icon-person"
-      />
-    </span>
-    <span
-      class="c7n-avatar c7n-avatar-circle c7n-avatar-icon"
-    >
-      <i
-        class="icon icon-person"
-      />
-    </span>
-    <span
-      class="c7n-avatar c7n-avatar-sm c7n-avatar-circle c7n-avatar-icon"
-    >
-      <i
-        class="icon icon-person"
-      />
-    </span>
+    <div>
+      <span
+        class="c7n-avatar c7n-avatar-circle c7n-avatar-icon"
+        style="width: 64px; height: 64px; line-height: 64px; font-size: 32px;"
+      >
+        <i
+          class="icon icon-person"
+        />
+      </span>
+      <span
+        class="c7n-avatar c7n-avatar-lg c7n-avatar-circle c7n-avatar-icon"
+      >
+        <i
+          class="icon icon-person"
+        />
+      </span>
+      <span
+        class="c7n-avatar c7n-avatar-circle c7n-avatar-icon"
+      >
+        <i
+          class="icon icon-person"
+        />
+      </span>
+      <span
+        class="c7n-avatar c7n-avatar-sm c7n-avatar-circle c7n-avatar-icon"
+      >
+        <i
+          class="icon icon-person"
+        />
+      </span>
+    </div>
+    <div>
+      <span
+        class="c7n-avatar c7n-avatar-square c7n-avatar-icon"
+        style="width: 64px; height: 64px; line-height: 64px; font-size: 32px;"
+      >
+        <i
+          class="icon icon-person"
+        />
+      </span>
+      <span
+        class="c7n-avatar c7n-avatar-lg c7n-avatar-square c7n-avatar-icon"
+      >
+        <i
+          class="icon icon-person"
+        />
+      </span>
+      <span
+        class="c7n-avatar c7n-avatar-square c7n-avatar-icon"
+      >
+        <i
+          class="icon icon-person"
+        />
+      </span>
+      <span
+        class="c7n-avatar c7n-avatar-sm c7n-avatar-square c7n-avatar-icon"
+      >
+        <i
+          class="icon icon-person"
+        />
+      </span>
+    </div>
   </div>
-  <div>
-    <span
-      class="c7n-avatar c7n-avatar-square c7n-avatar-icon"
-      style="width:64px;height:64px;line-height:64px;font-size:32px"
-    >
-      <i
-        class="icon icon-person"
-      />
-    </span>
-    <span
-      class="c7n-avatar c7n-avatar-lg c7n-avatar-square c7n-avatar-icon"
-    >
-      <i
-        class="icon icon-person"
-      />
-    </span>
-    <span
-      class="c7n-avatar c7n-avatar-square c7n-avatar-icon"
-    >
-      <i
-        class="icon icon-person"
-      />
-    </span>
-    <span
-      class="c7n-avatar c7n-avatar-sm c7n-avatar-square c7n-avatar-icon"
-    >
-      <i
-        class="icon icon-person"
-      />
-    </span>
-  </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/avatar/demo/dynamic.md correctly 1`] = `
-<div>
-  <span
-    class="c7n-avatar c7n-avatar-lg c7n-avatar-circle"
-    style="background-color:#f56a00;vertical-align:middle"
+<DocumentFragment>
+  <div>
+    <span
+      class="c7n-avatar c7n-avatar-lg c7n-avatar-circle"
+      style="background-color: rgb(245, 106, 0); vertical-align: middle;"
+    >
+      <span
+        class="c7n-avatar-string"
+        style="-webkit-transform: scale(-Infinity) translateX(-50%); transform: scale(-Infinity) translateX(-50%);"
+      >
+        U
+      </span>
+    </span>
+    <button
+      class="c7n-btn c7n-btn-sm c7n-btn-flat"
+      style="margin-left: 16px; vertical-align: middle;"
+      type="button"
+    >
+      <span>
+        Change
+      </span>
+      <div
+        class="c7n-ripple-wrapper"
+      />
+    </button>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components/avatar/demo/group.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="c7n-avatar-group"
   >
     <span
-      class="c7n-avatar-string"
+      class="c7n-avatar c7n-avatar-circle c7n-avatar-image"
     >
-      U
+      <img
+        src="https://zos.alipayobjects.com/rmsportal/ODTLcjxAfvqbxHnVXCYX.png"
+      />
     </span>
-  </span>
-  <button
-    class="c7n-btn c7n-btn-sm c7n-btn-flat"
-    style="margin-left:16px;vertical-align:middle"
-    type="button"
+    <span
+      class="c7n-avatar c7n-avatar-circle"
+      style="background-color: rgb(245, 106, 0);"
+    >
+      <span
+        class="c7n-avatar-string"
+        style="-webkit-transform: scale(-Infinity) translateX(-50%); transform: scale(-Infinity) translateX(-50%);"
+      >
+        K
+      </span>
+    </span>
+    <span
+      class="c7n-avatar c7n-avatar-circle c7n-avatar-icon"
+      style="background-color: rgb(135, 208, 104);"
+    >
+      <i
+        class="icon icon-person"
+      />
+    </span>
+    <span
+      class="c7n-avatar c7n-avatar-circle c7n-avatar-icon"
+      style="background-color: rgb(24, 144, 255);"
+    >
+      <i
+        class="icon icon-event_available-o"
+      />
+    </span>
+  </div>
+  <div
+    class="c7n-divider c7n-divider-horizontal"
+  />
+  <div
+    class="c7n-avatar-group"
   >
-    <span>
-      Change
+    <span
+      class="c7n-avatar c7n-avatar-circle c7n-avatar-image"
+      style="width: 64px; height: 64px; line-height: 64px; font-size: 18px;"
+    >
+      <img
+        src="https://zos.alipayobjects.com/rmsportal/ODTLcjxAfvqbxHnVXCYX.png"
+      />
     </span>
-    <div
-      class="c7n-ripple-wrapper"
-    />
-  </button>
-</div>
+    <span
+      class="c7n-avatar c7n-avatar-circle"
+      style="width: 64px; height: 64px; line-height: 64px; font-size: 18px; background-color: rgb(245, 106, 0);"
+    >
+      <span
+        class="c7n-avatar-string"
+        style="line-height: 64px; -webkit-transform: scale(-Infinity) translateX(-50%); transform: scale(-Infinity) translateX(-50%);"
+      >
+        K
+      </span>
+    </span>
+    <span
+      class="c7n-avatar c7n-avatar-circle c7n-avatar-icon"
+      style="width: 64px; height: 64px; line-height: 64px; font-size: 32px; background-color: rgb(135, 208, 104);"
+    >
+      <i
+        class="icon icon-person"
+      />
+    </span>
+    <span
+      class="c7n-avatar c7n-avatar-circle c7n-avatar-icon"
+      style="width: 64px; height: 64px; line-height: 64px; font-size: 32px; background-color: rgb(24, 144, 255);"
+    >
+      <i
+        class="icon icon-event_available-o"
+      />
+    </span>
+  </div>
+  <div
+    class="c7n-divider c7n-divider-horizontal"
+  />
+  <div
+    class="c7n-avatar-group"
+  >
+    <span
+      class="c7n-avatar c7n-avatar-lg c7n-avatar-circle c7n-avatar-image"
+    >
+      <img
+        src="https://zos.alipayobjects.com/rmsportal/ODTLcjxAfvqbxHnVXCYX.png"
+      />
+    </span>
+    <span
+      class="c7n-avatar c7n-avatar-lg c7n-avatar-circle"
+      style="background-color: rgb(245, 106, 0);"
+    >
+      <span
+        class="c7n-avatar-string"
+        style="-webkit-transform: scale(-Infinity) translateX(-50%); transform: scale(-Infinity) translateX(-50%);"
+      >
+        K
+      </span>
+    </span>
+    <span
+      class="c7n-avatar-group-popover-mask"
+    >
+      <span
+        class="c7n-avatar c7n-avatar-lg c7n-avatar-circle c7n-avatar-icon"
+        style="background-color: rgb(135, 208, 104);"
+      >
+        <i
+          class="icon icon-person"
+        />
+      </span>
+      <span
+        class="c7n-avatar-group-popover-number c7n-avatar-group-popover-number-lg"
+        data-contentlength="2"
+      >
+        +2
+      </span>
+    </span>
+  </div>
+  <div
+    class="c7n-divider c7n-divider-horizontal"
+  />
+  <div
+    class="c7n-avatar-group"
+  >
+    <span
+      class="c7n-avatar c7n-avatar-sm c7n-avatar-circle c7n-avatar-image"
+    >
+      <img
+        src="https://zos.alipayobjects.com/rmsportal/ODTLcjxAfvqbxHnVXCYX.png"
+      />
+    </span>
+    <span
+      class="c7n-avatar c7n-avatar-sm c7n-avatar-circle"
+      style="background-color: rgb(245, 106, 0);"
+    >
+      <span
+        class="c7n-avatar-string"
+        style="-webkit-transform: scale(-Infinity) translateX(-50%); transform: scale(-Infinity) translateX(-50%);"
+      >
+        K
+      </span>
+    </span>
+    <span
+      class="c7n-avatar-group-popover-mask"
+    >
+      <span
+        class="c7n-avatar c7n-avatar-sm c7n-avatar-circle c7n-avatar-icon"
+        style="background-color: rgb(135, 208, 104);"
+      >
+        <i
+          class="icon icon-person"
+        />
+      </span>
+      <span
+        class="c7n-avatar-group-popover-number c7n-avatar-group-popover-number-sm"
+        data-contentlength="2"
+      >
+        +2
+      </span>
+    </span>
+  </div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/avatar/demo/type.md correctly 1`] = `
-<div>
-  <span
-    class="c7n-avatar c7n-avatar-circle c7n-avatar-icon"
-  >
-    <i
-      class="icon icon-person"
-    />
-  </span>
-  <span
-    class="c7n-avatar c7n-avatar-circle"
-  >
+<DocumentFragment>
+  <div>
     <span
-      class="c7n-avatar-string"
+      class="c7n-avatar c7n-avatar-circle c7n-avatar-icon"
     >
-      U
+      <i
+        class="icon icon-person"
+      />
     </span>
-  </span>
-  <span
-    class="c7n-avatar c7n-avatar-circle"
-  >
     <span
-      class="c7n-avatar-string"
+      class="c7n-avatar c7n-avatar-circle"
     >
-      USER
+      <span
+        class="c7n-avatar-string"
+        style="-webkit-transform: scale(-Infinity) translateX(-50%); transform: scale(-Infinity) translateX(-50%);"
+      >
+        U
+      </span>
     </span>
-  </span>
-  <span
-    class="c7n-avatar c7n-avatar-circle c7n-avatar-image"
-  >
-    <img
-      src="https://zos.alipayobjects.com/rmsportal/ODTLcjxAfvqbxHnVXCYX.png"
-    />
-  </span>
-  <span
-    class="c7n-avatar c7n-avatar-circle"
-    style="color:#f56a00;background-color:#fde3cf"
-  >
     <span
-      class="c7n-avatar-string"
+      class="c7n-avatar c7n-avatar-circle"
     >
-      U
+      <span
+        class="c7n-avatar-string"
+        style="-webkit-transform: scale(-Infinity) translateX(-50%); transform: scale(-Infinity) translateX(-50%);"
+      >
+        USER
+      </span>
     </span>
-  </span>
-  <span
-    class="c7n-avatar c7n-avatar-circle c7n-avatar-icon"
-    style="background-color:#87d068"
-  >
-    <i
-      class="icon icon-user"
-    />
-  </span>
-</div>
+    <span
+      class="c7n-avatar c7n-avatar-circle c7n-avatar-image"
+    >
+      <img
+        src="https://zos.alipayobjects.com/rmsportal/ODTLcjxAfvqbxHnVXCYX.png"
+      />
+    </span>
+    <span
+      class="c7n-avatar c7n-avatar-circle"
+      style="color: rgb(245, 106, 0); background-color: rgb(253, 227, 207);"
+    >
+      <span
+        class="c7n-avatar-string"
+        style="-webkit-transform: scale(-Infinity) translateX(-50%); transform: scale(-Infinity) translateX(-50%);"
+      >
+        U
+      </span>
+    </span>
+    <span
+      class="c7n-avatar c7n-avatar-circle c7n-avatar-icon"
+      style="background-color: rgb(135, 208, 104);"
+    >
+      <i
+        class="icon icon-user"
+      />
+    </span>
+  </div>
+</DocumentFragment>
 `;

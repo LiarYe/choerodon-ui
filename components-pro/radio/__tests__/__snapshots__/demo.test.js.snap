@@ -1,317 +1,332 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components-pro/radio/demo/basic.md correctly 1`] = `
-<div>
-  <label
-    class="c7n-pro-radio-wrapper"
-  >
-    <input
-      checked=""
-      class="c7n-pro-radio"
-      name="base"
-      type="radio"
-      value="A"
-    />
-    <span
-      class="c7n-pro-radio-inner"
-    />
-    <span
-      class="c7n-pro-radio-label"
+<DocumentFragment>
+  <form>
+    <label
+      class="c7n-pro-radio-wrapper"
     >
-      A
-    </span>
-  </label>
-  <span />
-  <label
-    class="c7n-pro-radio-wrapper"
-  >
-    <input
-      class="c7n-pro-radio"
-      name="base"
-      type="radio"
-      value="B"
-    />
-    <span
-      class="c7n-pro-radio-inner"
-    />
-    <span
-      class="c7n-pro-radio-label"
+      <input
+        checked=""
+        class="c7n-pro-radio"
+        name="base"
+        type="radio"
+        value="A"
+      />
+      <span
+        class="c7n-pro-radio-inner"
+      />
+      <span
+        class="c7n-pro-radio-label"
+      >
+        A
+      </span>
+    </label>
+    <label
+      class="c7n-pro-radio-wrapper"
     >
-      B
-    </span>
-  </label>
-  <span />
-  <label
-    class="c7n-pro-radio-wrapper"
-  >
-    <input
-      class="c7n-pro-radio"
-      name="base"
-      type="radio"
-      value="C"
-    />
-    <span
-      class="c7n-pro-radio-inner"
-    />
-    <span
-      class="c7n-pro-radio-label"
+      <input
+        class="c7n-pro-radio"
+        name="base"
+        type="radio"
+        value="B"
+      />
+      <span
+        class="c7n-pro-radio-inner"
+      />
+      <span
+        class="c7n-pro-radio-label"
+      >
+        B
+      </span>
+    </label>
+    <label
+      class="c7n-pro-radio-wrapper"
     >
-      C
-    </span>
-  </label>
-  <span />
-</div>
+      <input
+        class="c7n-pro-radio"
+        name="base"
+        type="radio"
+        value="C"
+      />
+      <span
+        class="c7n-pro-radio-inner"
+      />
+      <span
+        class="c7n-pro-radio-label"
+      >
+        C
+      </span>
+    </label>
+  </form>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/radio/demo/button.md correctly 1`] = `
-<div>
-  <label
-    class="c7n-pro-radio-wrapper c7n-pro-radio-button"
-  >
-    <input
-      checked=""
-      class="c7n-pro-radio"
-      name="base"
-      type="radio"
-      value="A"
-    />
-    <span
-      class="c7n-pro-radio-inner"
-    />
-    <span
-      class="c7n-pro-radio-label"
+<DocumentFragment>
+  <form>
+    <label
+      class="c7n-pro-radio-wrapper c7n-pro-radio-button"
     >
-      A
-    </span>
-  </label>
-  <span />
-  <label
-    class="c7n-pro-radio-wrapper c7n-pro-radio-button"
-  >
-    <input
-      class="c7n-pro-radio"
-      name="base"
-      type="radio"
-      value="B"
-    />
-    <span
-      class="c7n-pro-radio-inner"
-    />
-    <span
-      class="c7n-pro-radio-label"
+      <input
+        checked=""
+        class="c7n-pro-radio"
+        name="base"
+        type="radio"
+        value="A"
+      />
+      <span
+        class="c7n-pro-radio-inner"
+      />
+      <span
+        class="c7n-pro-radio-label"
+      >
+        A
+      </span>
+    </label>
+    <label
+      class="c7n-pro-radio-wrapper c7n-pro-radio-button"
     >
-      B
-    </span>
-  </label>
-  <span />
-  <label
-    class="c7n-pro-radio-wrapper c7n-pro-radio-button"
-  >
-    <input
-      class="c7n-pro-radio"
-      name="base"
-      type="radio"
-      value="C"
-    />
-    <span
-      class="c7n-pro-radio-inner"
-    />
-    <span
-      class="c7n-pro-radio-label"
+      <input
+        class="c7n-pro-radio"
+        name="base"
+        type="radio"
+        value="B"
+      />
+      <span
+        class="c7n-pro-radio-inner"
+      />
+      <span
+        class="c7n-pro-radio-label"
+      >
+        B
+      </span>
+    </label>
+    <label
+      class="c7n-pro-radio-wrapper c7n-pro-radio-button"
     >
-      C
-    </span>
-  </label>
-  <span />
-</div>
+      <input
+        class="c7n-pro-radio"
+        name="base"
+        type="radio"
+        value="C"
+      />
+      <span
+        class="c7n-pro-radio-inner"
+      />
+      <span
+        class="c7n-pro-radio-label"
+      >
+        C
+      </span>
+    </label>
+  </form>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/radio/demo/controlled.md correctly 1`] = `
-<div>
-  <label
-    class="c7n-pro-radio-wrapper"
-  >
-    <input
-      checked=""
-      class="c7n-pro-radio"
-      name="controlled"
-      type="radio"
-      value="A"
-    />
-    <span
-      class="c7n-pro-radio-inner"
-    />
-    <span
-      class="c7n-pro-radio-label"
+<DocumentFragment>
+  <form>
+    <label
+      class="c7n-pro-radio-wrapper c7n-pro-radio-checked"
     >
-      A
-    </span>
-  </label>
-  <span />
-  <label
-    class="c7n-pro-radio-wrapper"
-  >
-    <input
-      class="c7n-pro-radio"
-      name="controlled"
-      type="radio"
-      value="B"
-    />
-    <span
-      class="c7n-pro-radio-inner"
-    />
-    <span
-      class="c7n-pro-radio-label"
+      <input
+        checked=""
+        class="c7n-pro-radio"
+        name="controlled"
+        type="radio"
+        value="A"
+      />
+      <span
+        class="c7n-pro-radio-inner"
+      />
+      <span
+        class="c7n-pro-radio-label"
+      >
+        A
+      </span>
+    </label>
+    <label
+      class="c7n-pro-radio-wrapper"
     >
-      B
-    </span>
-  </label>
-  <span />
-  <label
-    class="c7n-pro-radio-wrapper"
-  >
-    <input
-      class="c7n-pro-radio"
-      name="controlled"
-      type="radio"
-      value="C"
-    />
-    <span
-      class="c7n-pro-radio-inner"
-    />
-    <span
-      class="c7n-pro-radio-label"
+      <input
+        class="c7n-pro-radio"
+        name="controlled"
+        type="radio"
+        value="B"
+      />
+      <span
+        class="c7n-pro-radio-inner"
+      />
+      <span
+        class="c7n-pro-radio-label"
+      >
+        B
+      </span>
+    </label>
+    <label
+      class="c7n-pro-radio-wrapper"
     >
-      C
-    </span>
-  </label>
-  <span />
-</div>
+      <input
+        class="c7n-pro-radio"
+        name="controlled"
+        type="radio"
+        value="C"
+      />
+      <span
+        class="c7n-pro-radio-inner"
+      />
+      <span
+        class="c7n-pro-radio-label"
+      >
+        C
+      </span>
+    </label>
+  </form>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/radio/demo/dataset.md correctly 1`] = `
-<div>
-  <label
-    class="c7n-pro-radio-wrapper"
-  >
-    <input
-      checked=""
-      class="c7n-pro-radio"
-      name="bind"
-      type="radio"
-      value="A"
-    />
-    <span
-      class="c7n-pro-radio-inner"
-    />
-    <span
-      class="c7n-pro-radio-label"
+<DocumentFragment>
+  <form>
+    <label
+      class="c7n-pro-radio-wrapper c7n-pro-radio-checked"
     >
-      A
-    </span>
-  </label>
-  <span />
-  <label
-    class="c7n-pro-radio-wrapper"
-  >
-    <input
-      class="c7n-pro-radio"
-      name="bind"
-      type="radio"
-      value="B"
-    />
-    <span
-      class="c7n-pro-radio-inner"
-    />
-    <span
-      class="c7n-pro-radio-label"
+      <input
+        checked=""
+        class="c7n-pro-radio"
+        name="bind"
+        type="radio"
+        value="A"
+      />
+      <span
+        class="c7n-pro-radio-inner"
+      />
+      <span
+        class="c7n-pro-radio-label"
+      >
+        A
+      </span>
+    </label>
+    <label
+      class="c7n-pro-radio-wrapper"
     >
-      B
-    </span>
-  </label>
-  <span />
-  <label
-    class="c7n-pro-radio-wrapper"
-  >
-    <input
-      class="c7n-pro-radio"
-      name="bind"
-      type="radio"
-      value="C"
-    />
-    <span
-      class="c7n-pro-radio-inner"
-    />
-    <span
-      class="c7n-pro-radio-label"
+      <input
+        class="c7n-pro-radio"
+        name="bind"
+        type="radio"
+        value="B"
+      />
+      <span
+        class="c7n-pro-radio-inner"
+      />
+      <span
+        class="c7n-pro-radio-label"
+      >
+        B
+      </span>
+    </label>
+    <label
+      class="c7n-pro-radio-wrapper"
     >
-      C
-    </span>
-  </label>
-  <span />
-</div>
+      <input
+        class="c7n-pro-radio"
+        name="bind"
+        type="radio"
+        value="C"
+      />
+      <span
+        class="c7n-pro-radio-inner"
+      />
+      <span
+        class="c7n-pro-radio-label"
+      >
+        C
+      </span>
+    </label>
+  </form>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/radio/demo/readonly.md correctly 1`] = `
-<div>
-  <label
-    class="c7n-pro-radio-wrapper c7n-pro-radio-disabled"
-  >
-    <input
-      class="c7n-pro-radio"
-      disabled=""
-      name="rd"
-      type="radio"
-      value="on"
-    />
-    <span
-      class="c7n-pro-radio-inner"
-    />
-    <span
-      class="c7n-pro-radio-label"
+<DocumentFragment>
+  <form>
+    <label
+      class="c7n-pro-radio-wrapper c7n-pro-radio-disabled c7n-pro-radio-empty"
     >
-      A
-    </span>
-  </label>
-  <span />
-  <label
-    class="c7n-pro-radio-wrapper c7n-pro-radio-readonly"
-  >
-    <input
-      class="c7n-pro-radio"
-      name="rd"
-      type="radio"
-      value="on"
-    />
-    <span
-      class="c7n-pro-radio-inner"
-    />
-    <span
-      class="c7n-pro-radio-label"
+      <input
+        class="c7n-pro-radio"
+        disabled=""
+        name="rd"
+        type="radio"
+        value="on"
+      />
+      <span
+        class="c7n-pro-radio-inner"
+      />
+      <span
+        class="c7n-pro-radio-label"
+      >
+        A
+      </span>
+    </label>
+    <label
+      class="c7n-pro-radio-wrapper c7n-pro-radio-disabled c7n-pro-radio-empty c7n-pro-radio-checked"
     >
-      B
-    </span>
-  </label>
-  <span />
-  <label
-    class="c7n-pro-radio-wrapper c7n-pro-radio-readonly"
-  >
-    <input
-      checked=""
-      class="c7n-pro-radio"
-      name="rd"
-      type="radio"
-      value="C"
-    />
-    <span
-      class="c7n-pro-radio-inner"
-    />
-    <span
-      class="c7n-pro-radio-label"
+      <input
+        checked=""
+        class="c7n-pro-radio"
+        disabled=""
+        name="rd2"
+        type="radio"
+        value="on"
+      />
+      <span
+        class="c7n-pro-radio-inner"
+      />
+      <span
+        class="c7n-pro-radio-label"
+      >
+        B
+      </span>
+    </label>
+    <label
+      class="c7n-pro-radio-wrapper c7n-pro-radio-empty c7n-pro-radio-readonly"
     >
-      C
-    </span>
-  </label>
-  <span />
-</div>
+      <input
+        class="c7n-pro-radio"
+        name="rd"
+        type="radio"
+        value="on"
+      />
+      <span
+        class="c7n-pro-radio-inner"
+      />
+      <span
+        class="c7n-pro-radio-label"
+      >
+        C
+      </span>
+    </label>
+    <label
+      class="c7n-pro-radio-wrapper c7n-pro-radio-readonly c7n-pro-radio-checked"
+    >
+      <input
+        checked=""
+        class="c7n-pro-radio"
+        name="rd"
+        type="radio"
+        value="C"
+      />
+      <span
+        class="c7n-pro-radio-inner"
+      />
+      <span
+        class="c7n-pro-radio-label"
+      >
+        C
+      </span>
+    </label>
+  </form>
+</DocumentFragment>
 `;

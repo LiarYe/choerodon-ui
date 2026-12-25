@@ -1,3 +1,3 @@
-import demoTest from '../../../tests/shared/demoTest';
+import demoTest from '../../../tests/helpers/demoTest';
 
-demoTest('modal-provider-pro', { skip: true });
+demoTest('modal-provider-pro', { client: ['basic'] });

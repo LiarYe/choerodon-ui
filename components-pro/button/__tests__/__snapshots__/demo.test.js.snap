@@ -1,67 +1,1131 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components-pro/button/demo/block.md correctly 1`] = `
-<div>
-  <button
-    class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-primary c7n-pro-btn-block"
-    type="button"
-  >
-    <span>
-      flat按钮
-    </span>
-    <div
-      class="c7n-ripple-wrapper"
-    />
-  </button>
-  <button
-    class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-primary c7n-pro-btn-block"
-    type="button"
-  >
-    <span>
-      raised按钮
-    </span>
-    <div
-      class="c7n-ripple-wrapper"
-    />
-  </button>
-  <button
-    class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-link c7n-pro-btn-primary c7n-pro-btn-block"
-    type="button"
-  >
-    <span>
-      link按钮
-    </span>
-  </button>
-</div>
+<DocumentFragment>
+  <div>
+    <button
+      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-primary c7n-pro-btn-block"
+      type="button"
+    >
+      <span>
+        <span>
+          flat按钮
+        </span>
+      </span>
+      <div
+        class="c7n-ripple-wrapper"
+      />
+    </button>
+    <button
+      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-primary c7n-pro-btn-block"
+      type="button"
+    >
+      <span>
+        <span>
+          raised按钮
+        </span>
+      </span>
+      <div
+        class="c7n-ripple-wrapper"
+      />
+    </button>
+    <button
+      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-link c7n-pro-btn-primary c7n-pro-btn-block"
+      type="button"
+    >
+      <span>
+        <span>
+          link按钮
+        </span>
+      </span>
+    </button>
+  </div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/button/demo/color.md correctly 1`] = `
-<div>
-  <label
-    class="c7n-pro-switch-wrapper"
-  >
-    <input
-      checked=""
-      class="c7n-pro-switch"
-      type="checkbox"
-      value="true"
-    />
-    <span
-      class="c7n-pro-switch-label"
-    >
-      Loading
-    </span>
-  </label>
+<DocumentFragment>
   <div>
-    <div
-      style="margin:20px 0"
+    <label
+      class="c7n-pro-switch-wrapper c7n-pro-switch-checked"
     >
-      Background Color(With raised funcType)
+      <input
+        checked=""
+        class="c7n-pro-switch"
+        type="checkbox"
+        value="true"
+      />
+      <span
+        class="c7n-pro-switch-label"
+      >
+        <span
+          class="c7n-pro-switch-label-content"
+        >
+          Loading
+        </span>
+      </span>
+    </label>
+    <div>
+      <div
+        style="margin:20px 0"
+      >
+        Background Color(With raised funcType)
+      </div>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-primary c7n-pro-btn-loading"
+        type="button"
+      >
+        <div
+          class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
+          trim="both"
+        >
+          <div
+            class="c7n-progress-inner"
+          >
+            <svg
+              viewBox="0 0 50 50"
+            >
+              <circle
+                cx="25"
+                cy="25"
+                r="20"
+              />
+            </svg>
+          </div>
+        </div>
+        <span>
+          <span>
+            Primary
+          </span>
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-secondary c7n-pro-btn-loading"
+        type="button"
+      >
+        <div
+          class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
+          trim="both"
+        >
+          <div
+            class="c7n-progress-inner"
+          >
+            <svg
+              viewBox="0 0 50 50"
+            >
+              <circle
+                cx="25"
+                cy="25"
+                r="20"
+              />
+            </svg>
+          </div>
+        </div>
+        <span>
+          <span>
+            secondary
+          </span>
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default c7n-pro-btn-loading"
+        type="button"
+      >
+        <div
+          class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
+          trim="both"
+        >
+          <div
+            class="c7n-progress-inner"
+          >
+            <svg
+              viewBox="0 0 50 50"
+            >
+              <circle
+                cx="25"
+                cy="25"
+                r="20"
+              />
+            </svg>
+          </div>
+        </div>
+        <span>
+          <span>
+            Default
+          </span>
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-gray c7n-pro-btn-loading"
+        type="button"
+      >
+        <div
+          class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
+          trim="both"
+        >
+          <div
+            class="c7n-progress-inner"
+          >
+            <svg
+              viewBox="0 0 50 50"
+            >
+              <circle
+                cx="25"
+                cy="25"
+                r="20"
+              />
+            </svg>
+          </div>
+        </div>
+        <span>
+          <span>
+            Gray
+          </span>
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-blue c7n-pro-btn-loading"
+        type="button"
+      >
+        <div
+          class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
+          trim="both"
+        >
+          <div
+            class="c7n-progress-inner"
+          >
+            <svg
+              viewBox="0 0 50 50"
+            >
+              <circle
+                cx="25"
+                cy="25"
+                r="20"
+              />
+            </svg>
+          </div>
+        </div>
+        <span>
+          <span>
+            Blue
+          </span>
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-green c7n-pro-btn-loading"
+        type="button"
+      >
+        <div
+          class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
+          trim="both"
+        >
+          <div
+            class="c7n-progress-inner"
+          >
+            <svg
+              viewBox="0 0 50 50"
+            >
+              <circle
+                cx="25"
+                cy="25"
+                r="20"
+              />
+            </svg>
+          </div>
+        </div>
+        <span>
+          <span>
+            Green
+          </span>
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-red c7n-pro-btn-loading"
+        type="button"
+      >
+        <div
+          class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
+          trim="both"
+        >
+          <div
+            class="c7n-progress-inner"
+          >
+            <svg
+              viewBox="0 0 50 50"
+            >
+              <circle
+                cx="25"
+                cy="25"
+                r="20"
+              />
+            </svg>
+          </div>
+        </div>
+        <span>
+          <span>
+            Red
+          </span>
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <br />
+      <br />
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-yellow c7n-pro-btn-loading"
+        type="button"
+      >
+        <div
+          class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
+          trim="both"
+        >
+          <div
+            class="c7n-progress-inner"
+          >
+            <svg
+              viewBox="0 0 50 50"
+            >
+              <circle
+                cx="25"
+                cy="25"
+                r="20"
+              />
+            </svg>
+          </div>
+        </div>
+        <span>
+          <span>
+            Yellow
+          </span>
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-purple c7n-pro-btn-loading"
+        type="button"
+      >
+        <div
+          class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
+          trim="both"
+        >
+          <div
+            class="c7n-progress-inner"
+          >
+            <svg
+              viewBox="0 0 50 50"
+            >
+              <circle
+                cx="25"
+                cy="25"
+                r="20"
+              />
+            </svg>
+          </div>
+        </div>
+        <span>
+          <span>
+            Purple
+          </span>
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-dark c7n-pro-btn-loading"
+        type="button"
+      >
+        <div
+          class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
+          trim="both"
+        >
+          <div
+            class="c7n-progress-inner"
+          >
+            <svg
+              viewBox="0 0 50 50"
+            >
+              <circle
+                cx="25"
+                cy="25"
+                r="20"
+              />
+            </svg>
+          </div>
+        </div>
+        <span>
+          <span>
+            Dark
+          </span>
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
     </div>
+    <div>
+      <div
+        style="margin:20px 0"
+      >
+        Font Color(With flat funcType)
+      </div>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-primary c7n-pro-btn-loading"
+        type="button"
+      >
+        <div
+          class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
+          trim="both"
+        >
+          <div
+            class="c7n-progress-inner"
+          >
+            <svg
+              viewBox="0 0 50 50"
+            >
+              <circle
+                cx="25"
+                cy="25"
+                r="20"
+              />
+            </svg>
+          </div>
+        </div>
+        <span>
+          <span>
+            Primary
+          </span>
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-loading"
+        type="button"
+      >
+        <div
+          class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
+          trim="both"
+        >
+          <div
+            class="c7n-progress-inner"
+          >
+            <svg
+              viewBox="0 0 50 50"
+            >
+              <circle
+                cx="25"
+                cy="25"
+                r="20"
+              />
+            </svg>
+          </div>
+        </div>
+        <span>
+          <span>
+            Default
+          </span>
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-gray c7n-pro-btn-loading"
+        type="button"
+      >
+        <div
+          class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
+          trim="both"
+        >
+          <div
+            class="c7n-progress-inner"
+          >
+            <svg
+              viewBox="0 0 50 50"
+            >
+              <circle
+                cx="25"
+                cy="25"
+                r="20"
+              />
+            </svg>
+          </div>
+        </div>
+        <span>
+          <span>
+            Gray
+          </span>
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-blue c7n-pro-btn-loading"
+        type="button"
+      >
+        <div
+          class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
+          trim="both"
+        >
+          <div
+            class="c7n-progress-inner"
+          >
+            <svg
+              viewBox="0 0 50 50"
+            >
+              <circle
+                cx="25"
+                cy="25"
+                r="20"
+              />
+            </svg>
+          </div>
+        </div>
+        <span>
+          <span>
+            Blue
+          </span>
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-green c7n-pro-btn-loading"
+        type="button"
+      >
+        <div
+          class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
+          trim="both"
+        >
+          <div
+            class="c7n-progress-inner"
+          >
+            <svg
+              viewBox="0 0 50 50"
+            >
+              <circle
+                cx="25"
+                cy="25"
+                r="20"
+              />
+            </svg>
+          </div>
+        </div>
+        <span>
+          <span>
+            Green
+          </span>
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-red c7n-pro-btn-loading"
+        type="button"
+      >
+        <div
+          class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
+          trim="both"
+        >
+          <div
+            class="c7n-progress-inner"
+          >
+            <svg
+              viewBox="0 0 50 50"
+            >
+              <circle
+                cx="25"
+                cy="25"
+                r="20"
+              />
+            </svg>
+          </div>
+        </div>
+        <span>
+          <span>
+            Red
+          </span>
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <br />
+      <br />
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-yellow c7n-pro-btn-loading"
+        type="button"
+      >
+        <div
+          class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
+          trim="both"
+        >
+          <div
+            class="c7n-progress-inner"
+          >
+            <svg
+              viewBox="0 0 50 50"
+            >
+              <circle
+                cx="25"
+                cy="25"
+                r="20"
+              />
+            </svg>
+          </div>
+        </div>
+        <span>
+          <span>
+            Yellow
+          </span>
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-purple c7n-pro-btn-loading"
+        type="button"
+      >
+        <div
+          class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
+          trim="both"
+        >
+          <div
+            class="c7n-progress-inner"
+          >
+            <svg
+              viewBox="0 0 50 50"
+            >
+              <circle
+                cx="25"
+                cy="25"
+                r="20"
+              />
+            </svg>
+          </div>
+        </div>
+        <span>
+          <span>
+            Purple
+          </span>
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-dark c7n-pro-btn-loading"
+        type="button"
+      >
+        <div
+          class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
+          trim="both"
+        >
+          <div
+            class="c7n-progress-inner"
+          >
+            <svg
+              viewBox="0 0 50 50"
+            >
+              <circle
+                cx="25"
+                cy="25"
+                r="20"
+              />
+            </svg>
+          </div>
+        </div>
+        <span>
+          <span>
+            Dark
+          </span>
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/button/demo/disable.md correctly 1`] = `
+<DocumentFragment>
+  <div>
     <button
-      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-primary c7n-pro-btn-loading"
+      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
       type="button"
     >
+      <span>
+        <span>
+          默认可选择按钮
+        </span>
+      </span>
+      <div
+        class="c7n-ripple-wrapper"
+      />
+    </button>
+    <button
+      class="c7n-pro-btn-wrapper c7n-pro-btn-disabled c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
+      disabled=""
+      type="button"
+    >
+      <span>
+        <span>
+          不可选择按钮
+        </span>
+      </span>
+    </button>
+    <button
+      class="c7n-pro-btn-wrapper c7n-pro-btn-disabled c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-primary"
+      disabled=""
+      type="button"
+    >
+      <span>
+        <span>
+          不可选择按钮
+        </span>
+      </span>
+    </button>
+    <br />
+    <br />
+    <button
+      class="c7n-pro-btn-wrapper c7n-pro-btn-disabled c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-primary"
+      disabled=""
+      type="button"
+    >
+      <span>
+        <span>
+          不可选择按钮
+        </span>
+      </span>
+    </button>
+    <button
+      class="c7n-pro-btn-wrapper c7n-pro-btn-disabled c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
+      disabled=""
+      type="button"
+    >
+      <i
+        class="icon icon-save"
+      />
+    </button>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/button/demo/funcType.md correctly 1`] = `
+<DocumentFragment>
+  <div>
+    <button
+      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
+      type="button"
+    >
+      <span>
+        <span>
+          默认raised按钮
+        </span>
+      </span>
+      <div
+        class="c7n-ripple-wrapper"
+      />
+    </button>
+    <button
+      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default"
+      type="button"
+    >
+      <span>
+        <span>
+          flat按钮
+        </span>
+      </span>
+      <div
+        class="c7n-ripple-wrapper"
+      />
+    </button>
+    <button
+      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
+      type="button"
+    >
+      <span>
+        <span>
+          raised按钮
+        </span>
+      </span>
+      <div
+        class="c7n-ripple-wrapper"
+      />
+    </button>
+    <button
+      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-link c7n-pro-btn-default"
+      type="button"
+    >
+      <span>
+        <span>
+          link按钮
+        </span>
+      </span>
+    </button>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/button/demo/href.md correctly 1`] = `
+<DocumentFragment>
+  <div>
+    <a
+      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
+      href="https://choerodon.io"
+      target="_blank"
+    >
+      <span>
+        <span>
+          跳转按钮
+        </span>
+      </span>
+      <div
+        class="c7n-ripple-wrapper"
+      />
+    </a>
+    <a
+      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default"
+      href="https://choerodon.io"
+      target="_blank"
+    >
+      <span>
+        <span>
+          跳转按钮
+        </span>
+      </span>
+      <div
+        class="c7n-ripple-wrapper"
+      />
+    </a>
+    <a
+      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
+      href="https://choerodon.io"
+      target="_blank"
+    >
+      <i
+        class="icon icon-link"
+      />
+      <div
+        class="c7n-ripple-wrapper"
+      />
+    </a>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/button/demo/icon.md correctly 1`] = `
+<DocumentFragment>
+  <div>
+    <div
+      class="c7n-row"
+    >
+      <div
+        class=""
+      >
+        <button
+          class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default c7n-pro-btn-icon-only"
+          type="button"
+        >
+          <i
+            class="icon icon-save"
+          />
+          <div
+            class="c7n-ripple-wrapper"
+          />
+        </button>
+        <button
+          class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default c7n-pro-btn-icon-only"
+          type="button"
+        >
+          <i
+            class="icon icon-save"
+          />
+          <div
+            class="c7n-ripple-wrapper"
+          />
+        </button>
+        <button
+          class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-primary"
+          type="button"
+        >
+          <i
+            class="icon icon-save"
+          />
+          <span>
+            <span>
+              保存
+            </span>
+          </span>
+          <div
+            class="c7n-ripple-wrapper"
+          />
+        </button>
+        <button
+          class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default c7n-pro-btn-icon-only"
+          type="button"
+        >
+          <i
+            class="icon icon-sync"
+          />
+          <div
+            class="c7n-ripple-wrapper"
+          />
+        </button>
+        <button
+          class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
+          type="button"
+        >
+          <i
+            class="icon icon-sync"
+          />
+          <div
+            class="c7n-ripple-wrapper"
+          />
+        </button>
+        <button
+          class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-primary c7n-pro-btn-icon-only"
+          type="button"
+        >
+          <i
+            class="icon icon-search"
+          />
+          <div
+            class="c7n-ripple-wrapper"
+          />
+        </button>
+        <button
+          class="c7n-pro-btn-wrapper c7n-pro-btn-disabled c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
+          disabled=""
+          style="color:#e12330"
+          type="button"
+        >
+          <i
+            class="icon icon-close"
+          />
+        </button>
+      </div>
+    </div>
+    <h3>
+      iconPlacement='end'
+    </h3>
+    <div
+      class="c7n-row"
+    >
+      <div
+        class=""
+      >
+        <button
+          class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-primary c7n-pro-btn-icon-end"
+          type="button"
+        >
+          <span>
+            <span>
+              保存
+            </span>
+          </span>
+          <i
+            class="icon icon-save"
+          />
+          <div
+            class="c7n-ripple-wrapper"
+          />
+        </button>
+        <button
+          class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default c7n-pro-btn-icon-end"
+          style="max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+          type="button"
+        >
+          <span>
+            <span>
+              内容超长时显示气泡&lt;点击改变样式&gt;
+            </span>
+          </span>
+          <i
+            class="icon icon-search"
+          />
+          <div
+            class="c7n-ripple-wrapper"
+          />
+        </button>
+        <span
+          class="c7n-pro-btn-wrapper c7n-pro-btn-disabled c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default c7n-pro-btn-icon-end c7n-pro-btn-disabled-wrapper"
+          style="max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+        >
+          <button
+            disabled=""
+            style="width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis"
+            type="button"
+          >
+            <span>
+              <span>
+                内容超长时显示气泡&lt;点击改变样式&gt;
+              </span>
+            </span>
+            <i
+              class="icon icon-search"
+            />
+          </button>
+        </span>
+      </div>
+      <div
+        class=""
+      >
+        <button
+          class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-primary c7n-pro-btn-loading c7n-pro-btn-icon-end"
+          type="button"
+        >
+          <span>
+            <span>
+              保存
+            </span>
+          </span>
+          <i
+            class="icon icon-save"
+            style="color:transparent;background-color:transparent;transition:none;position:absolute"
+          />
+          <div
+            class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
+            trim="both"
+          >
+            <div
+              class="c7n-progress-inner"
+            >
+              <svg
+                viewBox="0 0 50 50"
+              >
+                <circle
+                  cx="25"
+                  cy="25"
+                  r="20"
+                />
+              </svg>
+            </div>
+          </div>
+          <div
+            class="c7n-ripple-wrapper"
+          />
+        </button>
+        <button
+          class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default c7n-pro-btn-loading c7n-pro-btn-icon-end"
+          style="max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+          type="button"
+        >
+          <span>
+            <span>
+              内容超长时显示气泡&lt;点击改变样式&gt;
+            </span>
+          </span>
+          <i
+            class="icon icon-search"
+            style="color:transparent;background-color:transparent;transition:none;position:absolute"
+          />
+          <div
+            class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
+            trim="both"
+          >
+            <div
+              class="c7n-progress-inner"
+            >
+              <svg
+                viewBox="0 0 50 50"
+              >
+                <circle
+                  cx="25"
+                  cy="25"
+                  r="20"
+                />
+              </svg>
+            </div>
+          </div>
+          <div
+            class="c7n-ripple-wrapper"
+          />
+        </button>
+        <span
+          class="c7n-pro-btn-wrapper c7n-pro-btn-disabled c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default c7n-pro-btn-loading c7n-pro-btn-icon-end c7n-pro-btn-disabled-wrapper"
+          style="max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+        >
+          <button
+            disabled=""
+            style="width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis"
+            type="button"
+          >
+            <span>
+              <span>
+                内容超长时显示气泡&lt;点击改变样式&gt;
+              </span>
+            </span>
+            <i
+              class="icon icon-search"
+              style="color:transparent;background-color:transparent;transition:none;position:absolute"
+            />
+            <div
+              class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
+              trim="both"
+            >
+              <div
+                class="c7n-progress-inner"
+              >
+                <svg
+                  viewBox="0 0 50 50"
+                >
+                  <circle
+                    cx="25"
+                    cy="25"
+                    r="20"
+                  />
+                </svg>
+              </div>
+            </div>
+          </button>
+        </span>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/button/demo/loading.md correctly 1`] = `
+<DocumentFragment>
+  <div>
+    <button
+      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default c7n-pro-btn-loading"
+      type="button"
+    >
+      <i
+        class="icon icon-save"
+        style="color:transparent;background-color:transparent;transition:none;position:absolute"
+      />
       <div
         class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
         trim="both"
@@ -81,15 +1145,112 @@ exports[`renders ./components-pro/button/demo/color.md correctly 1`] = `
         </div>
       </div>
       <span>
-        Primary
+        <span>
+          保存
+        </span>
       </span>
+      <div
+        class="c7n-ripple-wrapper"
+      />
+    </button>
+    <button
+      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-primary c7n-pro-btn-loading"
+      type="button"
+    >
+      <i
+        class="icon icon-save"
+        style="color:transparent;background-color:transparent;transition:none;position:absolute"
+      />
+      <div
+        class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
+        trim="both"
+      >
+        <div
+          class="c7n-progress-inner"
+        >
+          <svg
+            viewBox="0 0 50 50"
+          >
+            <circle
+              cx="25"
+              cy="25"
+              r="20"
+            />
+          </svg>
+        </div>
+      </div>
+      <span>
+        <span>
+          保存
+        </span>
+      </span>
+      <div
+        class="c7n-ripple-wrapper"
+      />
+    </button>
+    <button
+      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default c7n-pro-btn-icon-only c7n-pro-btn-loading"
+      type="button"
+    >
+      <i
+        class="icon icon-save"
+        style="color:transparent;background-color:transparent;transition:none;position:absolute"
+      />
+      <div
+        class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
+        trim="both"
+      >
+        <div
+          class="c7n-progress-inner"
+        >
+          <svg
+            viewBox="0 0 50 50"
+          >
+            <circle
+              cx="25"
+              cy="25"
+              r="20"
+            />
+          </svg>
+        </div>
+      </div>
+      <div
+        class="c7n-ripple-wrapper"
+      />
+    </button>
+    <button
+      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-primary c7n-pro-btn-icon-only c7n-pro-btn-loading"
+      type="button"
+    >
+      <i
+        class="icon icon-save"
+        style="color:transparent;background-color:transparent;transition:none;position:absolute"
+      />
+      <div
+        class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
+        trim="both"
+      >
+        <div
+          class="c7n-progress-inner"
+        >
+          <svg
+            viewBox="0 0 50 50"
+          >
+            <circle
+              cx="25"
+              cy="25"
+              r="20"
+            />
+          </svg>
+        </div>
+      </div>
       <div
         class="c7n-ripple-wrapper"
       />
     </button>
     <button
       class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default c7n-pro-btn-loading"
-      type="button"
+      type="submit"
     >
       <div
         class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
@@ -110,123 +1271,9 @@ exports[`renders ./components-pro/button/demo/color.md correctly 1`] = `
         </div>
       </div>
       <span>
-        Default
-      </span>
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-    <button
-      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-gray c7n-pro-btn-loading"
-      type="button"
-    >
-      <div
-        class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
-        trim="both"
-      >
-        <div
-          class="c7n-progress-inner"
-        >
-          <svg
-            viewBox="0 0 50 50"
-          >
-            <circle
-              cx="25"
-              cy="25"
-              r="20"
-            />
-          </svg>
-        </div>
-      </div>
-      <span>
-        Gray
-      </span>
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-    <button
-      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-blue c7n-pro-btn-loading"
-      type="button"
-    >
-      <div
-        class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
-        trim="both"
-      >
-        <div
-          class="c7n-progress-inner"
-        >
-          <svg
-            viewBox="0 0 50 50"
-          >
-            <circle
-              cx="25"
-              cy="25"
-              r="20"
-            />
-          </svg>
-        </div>
-      </div>
-      <span>
-        Blue
-      </span>
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-    <button
-      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-green c7n-pro-btn-loading"
-      type="button"
-    >
-      <div
-        class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
-        trim="both"
-      >
-        <div
-          class="c7n-progress-inner"
-        >
-          <svg
-            viewBox="0 0 50 50"
-          >
-            <circle
-              cx="25"
-              cy="25"
-              r="20"
-            />
-          </svg>
-        </div>
-      </div>
-      <span>
-        Green
-      </span>
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-    <button
-      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-red c7n-pro-btn-loading"
-      type="button"
-    >
-      <div
-        class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
-        trim="both"
-      >
-        <div
-          class="c7n-progress-inner"
-        >
-          <svg
-            viewBox="0 0 50 50"
-          >
-            <circle
-              cx="25"
-              cy="25"
-              r="20"
-            />
-          </svg>
-        </div>
-      </div>
-      <span>
-        Red
+        <span>
+          数据源状态
+        </span>
       </span>
       <div
         class="c7n-ripple-wrapper"
@@ -235,896 +1282,195 @@ exports[`renders ./components-pro/button/demo/color.md correctly 1`] = `
     <br />
     <br />
     <button
-      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-yellow c7n-pro-btn-loading"
+      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
       type="button"
     >
-      <div
-        class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
-        trim="both"
-      >
-        <div
-          class="c7n-progress-inner"
-        >
-          <svg
-            viewBox="0 0 50 50"
-          >
-            <circle
-              cx="25"
-              cy="25"
-              r="20"
-            />
-          </svg>
-        </div>
-      </div>
       <span>
-        Yellow
-      </span>
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-    <button
-      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-purple c7n-pro-btn-loading"
-      type="button"
-    >
-      <div
-        class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
-        trim="both"
-      >
-        <div
-          class="c7n-progress-inner"
-        >
-          <svg
-            viewBox="0 0 50 50"
-          >
-            <circle
-              cx="25"
-              cy="25"
-              r="20"
-            />
-          </svg>
-        </div>
-      </div>
-      <span>
-        Purple
-      </span>
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-    <button
-      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-dark c7n-pro-btn-loading"
-      type="button"
-    >
-      <div
-        class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
-        trim="both"
-      >
-        <div
-          class="c7n-progress-inner"
-        >
-          <svg
-            viewBox="0 0 50 50"
-          >
-            <circle
-              cx="25"
-              cy="25"
-              r="20"
-            />
-          </svg>
-        </div>
-      </div>
-      <span>
-        Dark
+        <span>
+          wait promise
+        </span>
       </span>
       <div
         class="c7n-ripple-wrapper"
       />
     </button>
   </div>
-  <div>
-    <div
-      style="margin:20px 0"
-    >
-      Font Color(With flat funcType)
-    </div>
-    <button
-      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-primary c7n-pro-btn-loading"
-      type="button"
-    >
-      <div
-        class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
-        trim="both"
-      >
-        <div
-          class="c7n-progress-inner"
-        >
-          <svg
-            viewBox="0 0 50 50"
-          >
-            <circle
-              cx="25"
-              cy="25"
-              r="20"
-            />
-          </svg>
-        </div>
-      </div>
-      <span>
-        Primary
-      </span>
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-    <button
-      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-loading"
-      type="button"
-    >
-      <div
-        class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
-        trim="both"
-      >
-        <div
-          class="c7n-progress-inner"
-        >
-          <svg
-            viewBox="0 0 50 50"
-          >
-            <circle
-              cx="25"
-              cy="25"
-              r="20"
-            />
-          </svg>
-        </div>
-      </div>
-      <span>
-        Default
-      </span>
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-    <button
-      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-gray c7n-pro-btn-loading"
-      type="button"
-    >
-      <div
-        class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
-        trim="both"
-      >
-        <div
-          class="c7n-progress-inner"
-        >
-          <svg
-            viewBox="0 0 50 50"
-          >
-            <circle
-              cx="25"
-              cy="25"
-              r="20"
-            />
-          </svg>
-        </div>
-      </div>
-      <span>
-        Gray
-      </span>
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-    <button
-      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-blue c7n-pro-btn-loading"
-      type="button"
-    >
-      <div
-        class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
-        trim="both"
-      >
-        <div
-          class="c7n-progress-inner"
-        >
-          <svg
-            viewBox="0 0 50 50"
-          >
-            <circle
-              cx="25"
-              cy="25"
-              r="20"
-            />
-          </svg>
-        </div>
-      </div>
-      <span>
-        Blue
-      </span>
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-    <button
-      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-green c7n-pro-btn-loading"
-      type="button"
-    >
-      <div
-        class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
-        trim="both"
-      >
-        <div
-          class="c7n-progress-inner"
-        >
-          <svg
-            viewBox="0 0 50 50"
-          >
-            <circle
-              cx="25"
-              cy="25"
-              r="20"
-            />
-          </svg>
-        </div>
-      </div>
-      <span>
-        Green
-      </span>
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-    <button
-      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-red c7n-pro-btn-loading"
-      type="button"
-    >
-      <div
-        class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
-        trim="both"
-      >
-        <div
-          class="c7n-progress-inner"
-        >
-          <svg
-            viewBox="0 0 50 50"
-          >
-            <circle
-              cx="25"
-              cy="25"
-              r="20"
-            />
-          </svg>
-        </div>
-      </div>
-      <span>
-        Red
-      </span>
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-    <br />
-    <br />
-    <button
-      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-yellow c7n-pro-btn-loading"
-      type="button"
-    >
-      <div
-        class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
-        trim="both"
-      >
-        <div
-          class="c7n-progress-inner"
-        >
-          <svg
-            viewBox="0 0 50 50"
-          >
-            <circle
-              cx="25"
-              cy="25"
-              r="20"
-            />
-          </svg>
-        </div>
-      </div>
-      <span>
-        Yellow
-      </span>
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-    <button
-      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-purple c7n-pro-btn-loading"
-      type="button"
-    >
-      <div
-        class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
-        trim="both"
-      >
-        <div
-          class="c7n-progress-inner"
-        >
-          <svg
-            viewBox="0 0 50 50"
-          >
-            <circle
-              cx="25"
-              cy="25"
-              r="20"
-            />
-          </svg>
-        </div>
-      </div>
-      <span>
-        Purple
-      </span>
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-    <button
-      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-dark c7n-pro-btn-loading"
-      type="button"
-    >
-      <div
-        class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
-        trim="both"
-      >
-        <div
-          class="c7n-progress-inner"
-        >
-          <svg
-            viewBox="0 0 50 50"
-          >
-            <circle
-              cx="25"
-              cy="25"
-              r="20"
-            />
-          </svg>
-        </div>
-      </div>
-      <span>
-        Dark
-      </span>
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-  </div>
-</div>
-`;
-
-exports[`renders ./components-pro/button/demo/disable.md correctly 1`] = `
-<div>
-  <button
-    class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
-    type="button"
-  >
-    <span>
-      默认可选择按钮
-    </span>
-    <div
-      class="c7n-ripple-wrapper"
-    />
-  </button>
-  <button
-    class="c7n-pro-btn-wrapper c7n-pro-btn-disabled c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
-    disabled=""
-    type="button"
-  >
-    <span>
-      不可选择按钮
-    </span>
-  </button>
-  <button
-    class="c7n-pro-btn-wrapper c7n-pro-btn-disabled c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-primary"
-    disabled=""
-    type="button"
-  >
-    <span>
-      不可选择按钮
-    </span>
-  </button>
-  <br />
-  <br />
-  <button
-    class="c7n-pro-btn-wrapper c7n-pro-btn-disabled c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-primary"
-    disabled=""
-    type="button"
-  >
-    <span>
-      不可选择按钮
-    </span>
-  </button>
-  <button
-    class="c7n-pro-btn-wrapper c7n-pro-btn-disabled c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
-    disabled=""
-    type="button"
-  >
-    <i
-      class="icon icon-save"
-    />
-  </button>
-</div>
-`;
-
-exports[`renders ./components-pro/button/demo/funcType.md correctly 1`] = `
-<div>
-  <button
-    class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
-    type="button"
-  >
-    <span>
-      默认raised按钮
-    </span>
-    <div
-      class="c7n-ripple-wrapper"
-    />
-  </button>
-  <button
-    class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default"
-    type="button"
-  >
-    <span>
-      flat按钮
-    </span>
-    <div
-      class="c7n-ripple-wrapper"
-    />
-  </button>
-  <button
-    class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
-    type="button"
-  >
-    <span>
-      raised按钮
-    </span>
-    <div
-      class="c7n-ripple-wrapper"
-    />
-  </button>
-  <button
-    class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-link c7n-pro-btn-default"
-    type="button"
-  >
-    <span>
-      link按钮
-    </span>
-  </button>
-</div>
-`;
-
-exports[`renders ./components-pro/button/demo/href.md correctly 1`] = `
-<div>
-  <a
-    class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
-    href="https://choerodon.io"
-    target="_blank"
-  >
-    <span>
-      跳转按钮
-    </span>
-    <div
-      class="c7n-ripple-wrapper"
-    />
-  </a>
-  <a
-    class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default"
-    href="https://choerodon.io"
-    target="_blank"
-  >
-    <span>
-      跳转按钮
-    </span>
-    <div
-      class="c7n-ripple-wrapper"
-    />
-  </a>
-  <a
-    class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
-    href="https://choerodon.io"
-    target="_blank"
-  >
-    <i
-      class="icon icon-link"
-    />
-    <div
-      class="c7n-ripple-wrapper"
-    />
-  </a>
-</div>
-`;
-
-exports[`renders ./components-pro/button/demo/icon.md correctly 1`] = `
-<div>
-  <button
-    class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default c7n-pro-btn-icon-only"
-    type="button"
-  >
-    <i
-      class="icon icon-save"
-    />
-    <div
-      class="c7n-ripple-wrapper"
-    />
-  </button>
-  <button
-    class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default c7n-pro-btn-icon-only"
-    type="button"
-  >
-    <i
-      class="icon icon-save"
-    />
-    <div
-      class="c7n-ripple-wrapper"
-    />
-  </button>
-  <button
-    class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-primary"
-    type="button"
-  >
-    <i
-      class="icon icon-save"
-    />
-    <span>
-      保存
-    </span>
-    <div
-      class="c7n-ripple-wrapper"
-    />
-  </button>
-  <button
-    class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default c7n-pro-btn-icon-only"
-    type="button"
-  >
-    <i
-      class="icon icon-sync"
-    />
-    <div
-      class="c7n-ripple-wrapper"
-    />
-  </button>
-  <button
-    class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
-    type="button"
-  >
-    <i
-      class="icon icon-sync"
-    />
-    <div
-      class="c7n-ripple-wrapper"
-    />
-  </button>
-  <button
-    class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-primary c7n-pro-btn-icon-only"
-    type="button"
-  >
-    <i
-      class="icon icon-search"
-    />
-    <div
-      class="c7n-ripple-wrapper"
-    />
-  </button>
-  <button
-    class="c7n-pro-btn-wrapper c7n-pro-btn-disabled c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
-    disabled=""
-    style="color:#e12330"
-    type="button"
-  >
-    <i
-      class="icon icon-close"
-    />
-  </button>
-</div>
-`;
-
-exports[`renders ./components-pro/button/demo/loading.md correctly 1`] = `
-<div>
-  <button
-    class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default c7n-pro-btn-loading"
-    type="button"
-  >
-    <div
-      class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
-      trim="both"
-    >
-      <div
-        class="c7n-progress-inner"
-      >
-        <svg
-          viewBox="0 0 50 50"
-        >
-          <circle
-            cx="25"
-            cy="25"
-            r="20"
-          />
-        </svg>
-      </div>
-    </div>
-    <span>
-      保存
-    </span>
-    <div
-      class="c7n-ripple-wrapper"
-    />
-  </button>
-  <button
-    class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-primary c7n-pro-btn-loading"
-    type="button"
-  >
-    <div
-      class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
-      trim="both"
-    >
-      <div
-        class="c7n-progress-inner"
-      >
-        <svg
-          viewBox="0 0 50 50"
-        >
-          <circle
-            cx="25"
-            cy="25"
-            r="20"
-          />
-        </svg>
-      </div>
-    </div>
-    <span>
-      保存
-    </span>
-    <div
-      class="c7n-ripple-wrapper"
-    />
-  </button>
-  <button
-    class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default c7n-pro-btn-icon-only c7n-pro-btn-loading"
-    type="button"
-  >
-    <div
-      class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
-      trim="both"
-    >
-      <div
-        class="c7n-progress-inner"
-      >
-        <svg
-          viewBox="0 0 50 50"
-        >
-          <circle
-            cx="25"
-            cy="25"
-            r="20"
-          />
-        </svg>
-      </div>
-    </div>
-    <div
-      class="c7n-ripple-wrapper"
-    />
-  </button>
-  <button
-    class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-primary c7n-pro-btn-icon-only c7n-pro-btn-loading"
-    type="button"
-  >
-    <div
-      class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
-      trim="both"
-    >
-      <div
-        class="c7n-progress-inner"
-      >
-        <svg
-          viewBox="0 0 50 50"
-        >
-          <circle
-            cx="25"
-            cy="25"
-            r="20"
-          />
-        </svg>
-      </div>
-    </div>
-    <div
-      class="c7n-ripple-wrapper"
-    />
-  </button>
-  <button
-    class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default c7n-pro-btn-loading"
-    type="submit"
-  >
-    <div
-      class="c7n-progress c7n-progress-loading c7n-progress-status-normal c7n-progress-show-info c7n-progress-small"
-      trim="both"
-    >
-      <div
-        class="c7n-progress-inner"
-      >
-        <svg
-          viewBox="0 0 50 50"
-        >
-          <circle
-            cx="25"
-            cy="25"
-            r="20"
-          />
-        </svg>
-      </div>
-    </div>
-    <span>
-      数据源状态
-    </span>
-    <div
-      class="c7n-ripple-wrapper"
-    />
-  </button>
-  <br />
-  <br />
-  <button
-    class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
-    type="button"
-  >
-    <span>
-      wait promise
-    </span>
-    <div
-      class="c7n-ripple-wrapper"
-    />
-  </button>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/button/demo/size.md correctly 1`] = `
-<div>
+<DocumentFragment>
+  <div>
+    <div>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
+        type="button"
+      >
+        <i
+          class="icon icon-search"
+        />
+        <span>
+          <span>
+            默认raised按钮
+          </span>
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-btn-lg c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
+        type="button"
+      >
+        <i
+          class="icon icon-search"
+        />
+        <span>
+          <span>
+            大raised按钮
+          </span>
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-btn-sm c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
+        type="button"
+      >
+        <i
+          class="icon icon-search"
+        />
+        <span>
+          <span>
+            小raised按钮
+          </span>
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+    </div>
+    <div>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default"
+        type="button"
+      >
+        <span>
+          <span>
+            flat按钮
+          </span>
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-btn-lg c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default"
+        type="button"
+      >
+        <span>
+          <span>
+            大flat按钮
+          </span>
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-btn-sm c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default"
+        type="button"
+      >
+        <span>
+          <span>
+            小flat按钮
+          </span>
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+    </div>
+    <div>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
+        type="button"
+      >
+        <i
+          class="icon icon-search"
+        />
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-btn-lg c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
+        type="button"
+      >
+        <i
+          class="icon icon-search"
+        />
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+      <button
+        class="c7n-pro-btn-wrapper c7n-pro-btn-sm c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
+        type="button"
+      >
+        <i
+          class="icon icon-search"
+        />
+        <div
+          class="c7n-ripple-wrapper"
+        />
+      </button>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/button/demo/throttle.md correctly 1`] = `
+<DocumentFragment>
   <div>
     <button
       class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
       type="button"
     >
-      <i
-        class="icon icon-search"
-      />
       <span>
-        默认raised按钮
+        <span>
+          节流按钮0
+        </span>
       </span>
       <div
         class="c7n-ripple-wrapper"
       />
     </button>
     <button
-      class="c7n-pro-btn-wrapper c7n-pro-btn-lg c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
+      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
       type="button"
     >
-      <i
-        class="icon icon-search"
-      />
       <span>
-        大raised按钮
-      </span>
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-    <button
-      class="c7n-pro-btn-wrapper c7n-pro-btn-sm c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
-      type="button"
-    >
-      <i
-        class="icon icon-search"
-      />
-      <span>
-        小raised按钮
+        <span>
+          去抖按钮0
+        </span>
       </span>
       <div
         class="c7n-ripple-wrapper"
       />
     </button>
   </div>
-  <div>
-    <button
-      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default"
-      type="button"
-    >
-      <span>
-        flat按钮
-      </span>
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-    <button
-      class="c7n-pro-btn-wrapper c7n-pro-btn-lg c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default"
-      type="button"
-    >
-      <span>
-        大flat按钮
-      </span>
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-    <button
-      class="c7n-pro-btn-wrapper c7n-pro-btn-sm c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default"
-      type="button"
-    >
-      <span>
-        小flat按钮
-      </span>
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-  </div>
-  <div>
-    <button
-      class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
-      type="button"
-    >
-      <i
-        class="icon icon-search"
-      />
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-    <button
-      class="c7n-pro-btn-wrapper c7n-pro-btn-lg c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
-      type="button"
-    >
-      <i
-        class="icon icon-search"
-      />
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-    <button
-      class="c7n-pro-btn-wrapper c7n-pro-btn-sm c7n-pro-btn c7n-pro-btn-flat c7n-pro-btn-default c7n-pro-btn-icon-only"
-      type="button"
-    >
-      <i
-        class="icon icon-search"
-      />
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-  </div>
-</div>
-`;
-
-exports[`renders ./components-pro/button/demo/throttle.md correctly 1`] = `
-<div>
-  <button
-    class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
-    type="button"
-  >
-    <span>
-      节流按钮0
-    </span>
-    <div
-      class="c7n-ripple-wrapper"
-    />
-  </button>
-  <button
-    class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
-    type="button"
-  >
-    <span>
-      去抖按钮0
-    </span>
-    <div
-      class="c7n-ripple-wrapper"
-    />
-  </button>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/button/demo/tooltip.md correctly 1`] = `
-Array [
+<DocumentFragment>
+  <div
+    style="margin:20px 0"
+  >
+    基础文字气泡
+  </div>
   <span
     class="c7n-pro-btn-wrapper c7n-pro-btn-disabled c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default c7n-pro-btn-disabled-wrapper"
   >
@@ -1133,30 +1479,80 @@ Array [
       type="button"
     >
       <span>
-        始终显示气泡的按钮
+        <span>
+          始终显示气泡的按钮
+        </span>
       </span>
     </button>
-  </span>,
+  </span>
   <button
     class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
     style="max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
     type="button"
   >
     <span>
-      内容超长时显示气泡&lt;点击改变样式&gt;
+      <span>
+        内容超长时显示气泡&lt;点击改变样式&gt;
+      </span>
     </span>
     <div
       class="c7n-ripple-wrapper"
     />
-  </button>,
+  </button>
   <a
     class="c7n-pro-btn-wrapper c7n-pro-btn-disabled c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
     disabled=""
     target="_blank"
   >
     <span>
-      跳转按钮
+      <span>
+        跳转按钮
+      </span>
     </span>
-  </a>,
-]
+  </a>
+  <div
+    style="margin:20px 0"
+  >
+    拓展Tooltip属性的文字气泡（支持自定义气泡内容）
+  </div>
+  <span
+    class="c7n-pro-btn-wrapper c7n-pro-btn-disabled c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default c7n-pro-btn-disabled-wrapper"
+  >
+    <button
+      disabled=""
+      type="button"
+    >
+      <span>
+        <span>
+          始终显示气泡的按钮
+        </span>
+      </span>
+    </button>
+  </span>
+  <button
+    class="c7n-pro-btn-wrapper c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
+    style="max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+    type="button"
+  >
+    <span>
+      <span>
+        内容超长时显示气泡&lt;点击改变样式&gt;
+      </span>
+    </span>
+    <div
+      class="c7n-ripple-wrapper"
+    />
+  </button>
+  <a
+    class="c7n-pro-btn-wrapper c7n-pro-btn-disabled c7n-pro-btn c7n-pro-btn-raised c7n-pro-btn-default"
+    disabled=""
+    target="_blank"
+  >
+    <span>
+      <span>
+        跳转按钮
+      </span>
+    </span>
+  </a>
+</DocumentFragment>
 `;

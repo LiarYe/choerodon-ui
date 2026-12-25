@@ -1,5 +1,5 @@
-import React from 'react';
-import { mount } from 'enzyme';
+import React, { createRef, useContext } from 'react';
+import { act, render, renderHook, screen } from '../../../tests/helpers/test-utils';
 import Upload from '../../upload/Upload';
 import Table from '../../table/Table';
 import DataSet from '../../data-set';
@@ -7,43 +7,47 @@ import FormContext from '../../form/FormContext';
 
 describe('Upload and Table lifecycle regressions', () => {
   it('updates Upload props, context and form registration while preserving file list semantics', () => {
-    const context = FormContext._currentValue;
+    const { result: { current: context } } = renderHook(() => useContext(FormContext));
     const firstForm = { addField: jest.fn(), removeField: jest.fn() };
     const nextForm = { addField: jest.fn(), removeField: jest.fn() };
     const makeContext = (prefix, formNode) => ({ ...context, formNode, getProPrefixCls: (suffix, custom) => custom || `${prefix}-${suffix}` });
     const initial = [{ uid: 'initial', name: 'initial.txt' }];
-    const upload = <Upload defaultFileList={initial} accept={['.txt']} action="/first" showUploadList={false}>First</Upload>;
-    const wrapper = mount(<FormContext.Provider value={makeContext('first', firstForm)}>{upload}</FormContext.Provider>);
-    const instance = wrapper.find(Upload).instance();
+    const ref = createRef();
+    const upload = <Upload ref={ref} defaultFileList={initial} accept={['.txt']} action="/first" showUploadList={false}>First</Upload>;
+    const firstContext = makeContext('first', firstForm);
+    const nextContext = makeContext('second', nextForm);
+    const view = (value, child) => <FormContext.Provider value={value}>{child}</FormContext.Provider>;
+    const { container, rerender, unmount } = render(view(firstContext, upload));
+    const input = () => container.querySelector('input[type="file"]');
+    const instance = ref.current;
     try {
       expect(firstForm.addField).toHaveBeenCalledWith(instance);
-      expect(wrapper.find('input').prop('accept')).toBe('.txt');
+      expect(input()).toHaveAttribute('accept', '.txt');
       const files = [{ uid: 'next', name: 'next.txt' }, { uid: 'next', name: 'duplicate.txt' }];
       const updated = React.cloneElement(upload, { accept: ['.pdf'], action: '/next', multiple: true, disabled: true, uploadFileList: files }, 'Next');
-      wrapper.setProps({ children: updated });
-      expect(wrapper.find('input').prop('accept')).toBe('.pdf');
-      expect(wrapper.find('input').prop('action')).toBe('/next');
-      expect(wrapper.find('input').prop('multiple')).toBe(true);
-      expect(wrapper.find('button').first().prop('disabled')).toBe(true);
-      expect(wrapper.text()).toContain('Next');
+      rerender(view(firstContext, updated));
+      expect(input()).toHaveAttribute('accept', '.pdf');
+      expect(input()).toHaveAttribute('action', '/next');
+      expect(input()).toHaveAttribute('multiple');
+      expect(screen.getByRole('button', { name: 'Next' })).toBeDisabled();
       expect(instance.fileList.map(file => file.name)).toEqual(['next.txt']);
-      wrapper.setProps({ value: makeContext('second', nextForm) });
-      expect(wrapper.find('div.second-upload').exists()).toBe(true);
+      rerender(view(nextContext, updated));
+      expect(container.querySelector('div.second-upload')).toBeInTheDocument();
       expect(firstForm.removeField).toHaveBeenCalledWith(instance);
       expect(nextForm.addField).toHaveBeenCalledWith(instance);
-      wrapper.setProps({ children: upload });
-      expect(wrapper.find('input').prop('accept')).toBe('.txt');
-      expect(wrapper.find('input').prop('multiple')).toBe(false);
-      expect(wrapper.find('button').first().prop('disabled')).toBe(false);
+      rerender(view(nextContext, upload));
+      expect(input()).toHaveAttribute('accept', '.txt');
+      expect(input()).not.toHaveAttribute('multiple');
+      expect(screen.getByRole('button', { name: 'First' })).toBeEnabled();
       expect(instance.fileList.map(file => file.name)).toEqual(['next.txt']);
-      wrapper.setProps({ children: React.cloneElement(upload, { uploadFileList: [] }) });
+      rerender(view(nextContext, React.cloneElement(upload, { uploadFileList: [] })));
       expect(instance.fileList).toHaveLength(0);
       nextForm.removeField.mockClear();
-      wrapper.unmount();
+      unmount();
       expect(nextForm.removeField).toHaveBeenCalledTimes(1);
       expect(nextForm.removeField).toHaveBeenCalledWith(instance);
     } finally {
-      if (wrapper.exists()) wrapper.unmount();
+      if (ref.current) unmount();
     }
   });
 
@@ -56,14 +60,17 @@ describe('Upload and Table lifecycle regressions', () => {
   ])('rebinds create listeners from expanded=%s to %s with dataset replacement=%s', (initialExpanded, nextExpanded, replace) => {
     const first = new DataSet({ paging: false });
     const next = replace ? new DataSet({ paging: false }) : first;
-    const wrapper = mount(<Table dataSet={first} columns={[]} queryBar="none" pagination={false} defaultRowExpanded={initialExpanded} />);
-    const instance = wrapper.instance();
+    const ref = createRef();
+    const columns = [];
+    const view = (dataSet, defaultRowExpanded, className) => <Table ref={ref} dataSet={dataSet} columns={columns} queryBar="none" pagination={false} defaultRowExpanded={defaultRowExpanded} className={className} />;
+    const { rerender, unmount } = render(view(first, initialExpanded));
+    const instance = ref.current;
     const handler = instance.handleDataSetCreate;
     const listeners = dataSet => (dataSet.events.create || []).filter(([fn]) => fn === handler);
     const expanded = jest.spyOn(instance, 'initDefaultExpandedRows');
     try {
       expect(listeners(first)).toHaveLength(initialExpanded ? 1 : 0);
-      wrapper.setProps({ dataSet: next, defaultRowExpanded: nextExpanded });
+      rerender(view(next, nextExpanded));
       expect(listeners(next)).toHaveLength(nextExpanded ? 1 : 0);
       if (replace) expect(listeners(first)).toHaveLength(0);
       expanded.mockClear();
@@ -71,12 +78,13 @@ describe('Upload and Table lifecycle regressions', () => {
         first.create({});
         expect(expanded).not.toHaveBeenCalled();
       }
-      const record = next.create({});
+      let record;
+      act(() => { record = next.create({}); });
       expect(expanded).toHaveBeenCalledTimes(nextExpanded ? 1 : 0);
       if (nextExpanded) expect(expanded).toHaveBeenCalledWith(record);
-      wrapper.setProps({ className: 'updated' });
+      rerender(view(next, nextExpanded, 'updated'));
       expect(listeners(next)).toHaveLength(nextExpanded ? 1 : 0);
-      wrapper.unmount();
+      unmount();
       expect(listeners(first)).toHaveLength(0);
       expect(listeners(next)).toHaveLength(0);
       expanded.mockClear();
@@ -84,23 +92,26 @@ describe('Upload and Table lifecycle regressions', () => {
       if (replace) next.create({});
       expect(expanded).not.toHaveBeenCalled();
     } finally {
-      if (wrapper.exists()) wrapper.unmount();
+      if (ref.current) unmount();
       expanded.mockRestore();
     }
   });
 
   it.each([{ editMode: 'inline' }, { clipboard: { copy: true } }])('preserves independent create subscription for %j', props => {
     const dataSet = new DataSet({ paging: false });
-    const wrapper = mount(<Table {...props} dataSet={dataSet} columns={[]} queryBar="none" pagination={false} defaultRowExpanded />);
-    const handler = wrapper.instance().handleDataSetCreate;
+    const ref = createRef();
+    const columns = [];
+    const view = defaultRowExpanded => <Table {...props} ref={ref} dataSet={dataSet} columns={columns} queryBar="none" pagination={false} defaultRowExpanded={defaultRowExpanded} />;
+    const { rerender, unmount } = render(view(true));
+    const handler = ref.current.handleDataSetCreate;
     const listeners = () => (dataSet.events.create || []).filter(([fn]) => fn === handler);
     try {
-      wrapper.setProps({ defaultRowExpanded: false });
+      rerender(view(false));
       expect(listeners()).toHaveLength(1);
-      wrapper.unmount();
+      unmount();
       expect(listeners()).toHaveLength(0);
     } finally {
-      if (wrapper.exists()) wrapper.unmount();
+      if (ref.current) unmount();
     }
   });
 });

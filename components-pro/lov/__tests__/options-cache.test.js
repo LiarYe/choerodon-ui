@@ -1,7 +1,5 @@
 import React from 'react';
-import { mount } from 'enzyme';
-import toJson from 'enzyme-to-json';
-import format from 'pretty-format';
+import { render, screen } from '../../../tests/helpers/test-utils';
 import { autorun, observable, onBecomeUnobserved, runInAction } from 'mobx';
 import Lov from '..';
 import DataSet from '../../data-set';
@@ -16,20 +14,16 @@ it('keeps record option caches private and fully serializes a mounted Lov', () =
       { name: 'code_description', type: 'string', bind: 'code.description' },
     ],
   });
-  const wrapper = mount(<Lov dataSet={ds} name="code" mode="button" />);
-  try {
-    expect(wrapper.find('button')).toHaveLength(2);
-    expect(ds.length).toBe(1);
-    expect(ds.current).not.toHaveProperty('computedFieldOptions');
-    const serialized = format(toJson(wrapper), {
-      plugins: [format.plugins.ReactTestComponent, format.plugins.ReactElement, format.plugins.DOMElement, format.plugins.DOMCollection],
-    });
-    expect(serialized).toContain('LOV_CODE');
-    expect(serialized).toContain('code_description');
-    expect(serialized).not.toContain('observing_');
-  } finally {
-    wrapper.unmount();
-  }
+  const { container } = render(<Lov dataSet={ds} name="code" mode="button" />);
+  expect(screen.getAllByRole('button')).toHaveLength(2);
+  expect(ds.length).toBe(1);
+  expect(ds.current).not.toHaveProperty('computedFieldOptions');
+  expect(ds.getField('code').get('lovCode')).toBe('LOV_CODE');
+  expect(ds.getField('code_description').get('bind')).toBe('code.description');
+  const serialized = JSON.stringify(ds.current.toData());
+  expect(serialized).not.toContain('computedFieldOptions');
+  expect(serialized).not.toContain('observing_');
+  expect(container.innerHTML).not.toContain('observing_');
 });
 
 it('releases computed dependencies after disposal and recomputes on observation', () => {

@@ -1,1055 +1,1568 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components/steps/demo/customized-progress-dot.md correctly 1`] = `
-<div
-  class="c7n-steps c7n-steps-horizontal c7n-steps-label-vertical c7n-steps-dot"
->
-  <div
-    class="c7n-steps-item c7n-steps-item-finish"
-  >
+<DocumentFragment>
+  <div>
     <div
-      class="c7n-steps-item-tail"
-    />
-    <div
-      class="c7n-steps-item-icon"
-    >
-      <span
-        class="c7n-steps-icon"
-      >
-        <span
-          class="c7n-steps-icon-dot"
-        />
-      </span>
-    </div>
-    <div
-      class="c7n-steps-item-content"
+      class="c7n-steps c7n-steps-horizontal c7n-steps-label-vertical c7n-steps-dot"
     >
       <div
-        class="c7n-steps-item-title"
+        class="c7n-steps-item c7n-steps-item-finish"
       >
-        Finished
+        <div
+          class="c7n-steps-item-tail"
+        />
+        <div
+          class="c7n-steps-item-icon"
+        >
+          <span
+            class="c7n-steps-icon"
+          >
+            <span
+              class="c7n-steps-icon-dot"
+            />
+          </span>
+        </div>
+        <div
+          class="c7n-steps-item-content"
+        >
+          <div
+            class="c7n-steps-item-title"
+          >
+            Finished
+          </div>
+          <div
+            class="c7n-steps-item-description"
+          >
+            You can hover on the dot.
+          </div>
+        </div>
       </div>
       <div
-        class="c7n-steps-item-description"
+        class="c7n-steps-item c7n-steps-item-process"
       >
-        You can hover on the dot.
+        <div
+          class="c7n-steps-item-tail"
+        />
+        <div
+          class="c7n-steps-item-icon"
+        >
+          <span
+            class="c7n-steps-icon"
+          >
+            <span
+              class="c7n-steps-icon-dot"
+            />
+          </span>
+        </div>
+        <div
+          class="c7n-steps-item-content"
+        >
+          <div
+            class="c7n-steps-item-title"
+          >
+            In Progress
+          </div>
+          <div
+            class="c7n-steps-item-description"
+          >
+            You can hover on the dot.
+          </div>
+        </div>
+      </div>
+      <div
+        class="c7n-steps-item c7n-steps-item-wait"
+      >
+        <div
+          class="c7n-steps-item-tail"
+        />
+        <div
+          class="c7n-steps-item-icon"
+        >
+          <span
+            class="c7n-steps-icon"
+          >
+            <span
+              class="c7n-steps-icon-dot"
+            />
+          </span>
+        </div>
+        <div
+          class="c7n-steps-item-content"
+        >
+          <div
+            class="c7n-steps-item-title"
+          >
+            Waiting
+          </div>
+          <div
+            class="c7n-steps-item-description"
+          >
+            You can hover on the dot.
+          </div>
+        </div>
+      </div>
+      <div
+        class="c7n-steps-item c7n-steps-item-wait"
+      >
+        <div
+          class="c7n-steps-item-tail"
+        />
+        <div
+          class="c7n-steps-item-icon"
+        >
+          <span
+            class="c7n-steps-icon"
+          >
+            <span
+              class="c7n-steps-icon-dot"
+            />
+          </span>
+        </div>
+        <div
+          class="c7n-steps-item-content"
+        >
+          <div
+            class="c7n-steps-item-title"
+          >
+            Waiting
+          </div>
+          <div
+            class="c7n-steps-item-description"
+          >
+            You can hover on the dot.
+          </div>
+        </div>
       </div>
     </div>
   </div>
-  <div
-    class="c7n-steps-item c7n-steps-item-process"
-  >
-    <div
-      class="c7n-steps-item-tail"
-    />
-    <div
-      class="c7n-steps-item-icon"
-    >
-      <span
-        class="c7n-steps-icon"
-      >
-        <span
-          class="c7n-steps-icon-dot"
-        />
-      </span>
-    </div>
-    <div
-      class="c7n-steps-item-content"
-    >
-      <div
-        class="c7n-steps-item-title"
-      >
-        In Progress
-      </div>
-      <div
-        class="c7n-steps-item-description"
-      >
-        You can hover on the dot.
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-steps-item c7n-steps-item-wait"
-  >
-    <div
-      class="c7n-steps-item-tail"
-    />
-    <div
-      class="c7n-steps-item-icon"
-    >
-      <span
-        class="c7n-steps-icon"
-      >
-        <span
-          class="c7n-steps-icon-dot"
-        />
-      </span>
-    </div>
-    <div
-      class="c7n-steps-item-content"
-    >
-      <div
-        class="c7n-steps-item-title"
-      >
-        Waiting
-      </div>
-      <div
-        class="c7n-steps-item-description"
-      >
-        You can hover on the dot.
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-steps-item c7n-steps-item-wait"
-  >
-    <div
-      class="c7n-steps-item-tail"
-    />
-    <div
-      class="c7n-steps-item-icon"
-    >
-      <span
-        class="c7n-steps-icon"
-      >
-        <span
-          class="c7n-steps-icon-dot"
-        />
-      </span>
-    </div>
-    <div
-      class="c7n-steps-item-content"
-    >
-      <div
-        class="c7n-steps-item-title"
-      >
-        Waiting
-      </div>
-      <div
-        class="c7n-steps-item-description"
-      >
-        You can hover on the dot.
-      </div>
-    </div>
-  </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/steps/demo/error.md correctly 1`] = `
-<div
-  class="c7n-steps c7n-steps-horizontal c7n-steps-label-horizontal"
->
-  <div
-    class="c7n-steps-item c7n-steps-item-finish c7n-steps-next-error"
-  >
+<DocumentFragment>
+  <div>
     <div
-      class="c7n-steps-item-tail"
-    />
-    <div
-      class="c7n-steps-item-icon"
-    >
-      <span
-        class="icon icon-check"
-      />
-    </div>
-    <div
-      class="c7n-steps-item-content"
+      class="c7n-steps c7n-steps-horizontal c7n-steps-label-horizontal"
     >
       <div
-        class="c7n-steps-item-title"
+        class="c7n-steps-item c7n-steps-item-finish c7n-steps-next-error"
       >
-        Finished
+        <div
+          class="c7n-steps-item-tail"
+        />
+        <div
+          class="c7n-steps-item-icon"
+        >
+          <span
+            class="c7n-steps-icon icon icon-check"
+          />
+        </div>
+        <div
+          class="c7n-steps-item-content"
+        >
+          <div
+            class="c7n-steps-item-title"
+          >
+            Finished
+          </div>
+          <div
+            class="c7n-steps-item-description"
+          >
+            This is a description
+          </div>
+        </div>
       </div>
       <div
-        class="c7n-steps-item-description"
+        class="c7n-steps-item c7n-steps-item-error"
       >
-        This is a description
+        <div
+          class="c7n-steps-item-tail"
+        />
+        <div
+          class="c7n-steps-item-icon"
+        >
+          <span
+            class="c7n-steps-icon icon icon-close"
+          />
+        </div>
+        <div
+          class="c7n-steps-item-content"
+        >
+          <div
+            class="c7n-steps-item-title"
+          >
+            In Process
+          </div>
+          <div
+            class="c7n-steps-item-description"
+          >
+            This is a description
+          </div>
+        </div>
+      </div>
+      <div
+        class="c7n-steps-item c7n-steps-item-wait"
+      >
+        <div
+          class="c7n-steps-item-tail"
+        />
+        <div
+          class="c7n-steps-item-icon"
+        >
+          <span
+            class="c7n-steps-icon"
+          >
+            3
+          </span>
+        </div>
+        <div
+          class="c7n-steps-item-content"
+        >
+          <div
+            class="c7n-steps-item-title"
+          >
+            Waiting
+          </div>
+          <div
+            class="c7n-steps-item-description"
+          >
+            This is a description
+          </div>
+        </div>
       </div>
     </div>
   </div>
-  <div
-    class="c7n-steps-item c7n-steps-item-error"
-  >
-    <div
-      class="c7n-steps-item-tail"
-    />
-    <div
-      class="c7n-steps-item-icon"
-    >
-      <span
-        class="icon icon-close"
-      />
-    </div>
-    <div
-      class="c7n-steps-item-content"
-    >
-      <div
-        class="c7n-steps-item-title"
-      >
-        In Process
-      </div>
-      <div
-        class="c7n-steps-item-description"
-      >
-        This is a description
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-steps-item c7n-steps-item-wait"
-  >
-    <div
-      class="c7n-steps-item-tail"
-    />
-    <div
-      class="c7n-steps-item-icon"
-    >
-      <span
-        class="c7n-steps-icon"
-      >
-        3
-      </span>
-    </div>
-    <div
-      class="c7n-steps-item-content"
-    >
-      <div
-        class="c7n-steps-item-title"
-      >
-        Waiting
-      </div>
-      <div
-        class="c7n-steps-item-description"
-      >
-        This is a description
-      </div>
-    </div>
-  </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/steps/demo/group.md correctly 1`] = `
-<div
-  class="c7n-steps c7n-steps-horizontal group-demo c7n-steps-label-horizontal"
->
-  <div
-    class="c7n-steps c7n-steps-horizontal c7n-steps-group c7n-steps-label-horizontal"
-  >
+<DocumentFragment>
+  <div>
     <div
-      class="c7n-steps-header"
+      class="c7n-steps c7n-steps-horizontal group-demo c7n-steps-label-horizontal"
     >
-      <i
-        class="icon icon-instance c7n-steps-header-icon"
-      />
-      <span
-        class="c7n-steps-header-title"
-      >
-        必填项
-      </span>
-    </div>
-    <div
-      class="c7n-steps-item c7n-steps-item-process"
-    >
-      <div
-        class="c7n-steps-item-tail"
-      />
-      <div
-        class="c7n-steps-item-icon"
-      >
-        <span
-          class="c7n-steps-icon"
-        >
-          1
-        </span>
-      </div>
-      <div
-        class="c7n-steps-item-content"
-      >
+      <div>
         <div
-          class="c7n-steps-item-title"
+          class="c7n-steps c7n-steps-horizontal c7n-steps-group c7n-steps-label-horizontal"
         >
-          标题名称
+          <div
+            class="c7n-steps-header"
+          >
+            <i
+              class="icon icon-instance c7n-steps-header-icon"
+            />
+            <span
+              class="c7n-steps-header-title"
+            >
+              必填项
+            </span>
+          </div>
+          <div
+            class="c7n-steps-item c7n-steps-item-process"
+          >
+            <div
+              class="c7n-steps-item-tail"
+            />
+            <div
+              class="c7n-steps-item-icon"
+            >
+              <span
+                class="c7n-steps-icon"
+              >
+                1
+              </span>
+            </div>
+            <div
+              class="c7n-steps-item-content"
+            >
+              <div
+                class="c7n-steps-item-title"
+              >
+                标题名称
+              </div>
+            </div>
+          </div>
+          <div
+            class="c7n-steps-item c7n-steps-item-wait"
+          >
+            <div
+              class="c7n-steps-item-tail"
+            />
+            <div
+              class="c7n-steps-item-icon"
+            >
+              <span
+                class="c7n-steps-icon"
+              >
+                2
+              </span>
+            </div>
+            <div
+              class="c7n-steps-item-content"
+            >
+              <div
+                class="c7n-steps-item-title"
+              >
+                标题名称
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-    <div
-      class="c7n-steps-item c7n-steps-item-wait"
-    >
-      <div
-        class="c7n-steps-item-tail"
-      />
-      <div
-        class="c7n-steps-item-icon"
-      >
-        <span
-          class="c7n-steps-icon"
-        >
-          2
-        </span>
-      </div>
-      <div
-        class="c7n-steps-item-content"
-      >
+      <div>
         <div
-          class="c7n-steps-item-title"
+          class="c7n-steps c7n-steps-horizontal c7n-steps-group group-next c7n-steps-label-horizontal"
         >
-          标题名称
+          <div
+            class="c7n-steps-header"
+          >
+            <i
+              class="icon icon-mail_modal c7n-steps-header-icon"
+            />
+            <span
+              class="c7n-steps-header-title"
+            >
+              选填项
+            </span>
+          </div>
+          <div
+            class="c7n-steps-item c7n-steps-item-wait"
+          >
+            <div
+              class="c7n-steps-item-tail"
+            />
+            <div
+              class="c7n-steps-item-icon"
+            >
+              <span
+                class="c7n-steps-icon"
+              >
+                3
+              </span>
+            </div>
+            <div
+              class="c7n-steps-item-content"
+            >
+              <div
+                class="c7n-steps-item-title"
+              >
+                标题名称
+              </div>
+            </div>
+          </div>
+          <div
+            class="c7n-steps-item c7n-steps-item-wait"
+          >
+            <div
+              class="c7n-steps-item-tail"
+            />
+            <div
+              class="c7n-steps-item-icon"
+            >
+              <span
+                class="c7n-steps-icon"
+              >
+                4
+              </span>
+            </div>
+            <div
+              class="c7n-steps-item-content"
+            >
+              <div
+                class="c7n-steps-item-title"
+              >
+                标题名称
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </div>
-  <div
-    class="c7n-steps c7n-steps-horizontal c7n-steps-group group-next c7n-steps-label-horizontal"
-  >
-    <div
-      class="c7n-steps-header"
-    >
-      <i
-        class="icon icon-mail_modal c7n-steps-header-icon"
-      />
-      <span
-        class="c7n-steps-header-title"
-      >
-        选填项
-      </span>
-    </div>
-    <div
-      class="c7n-steps-item c7n-steps-item-wait"
-    >
-      <div
-        class="c7n-steps-item-tail"
-      />
-      <div
-        class="c7n-steps-item-icon"
-      >
-        <span
-          class="c7n-steps-icon"
-        >
-          3
-        </span>
-      </div>
-      <div
-        class="c7n-steps-item-content"
-      >
-        <div
-          class="c7n-steps-item-title"
-        >
-          标题名称
-        </div>
-      </div>
-    </div>
-    <div
-      class="c7n-steps-item c7n-steps-item-wait"
-    >
-      <div
-        class="c7n-steps-item-tail"
-      />
-      <div
-        class="c7n-steps-item-icon"
-      >
-        <span
-          class="c7n-steps-icon"
-        >
-          4
-        </span>
-      </div>
-      <div
-        class="c7n-steps-item-content"
-      >
-        <div
-          class="c7n-steps-item-title"
-        >
-          标题名称
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/steps/demo/icon.md correctly 1`] = `
-<div
-  class="c7n-steps c7n-steps-horizontal c7n-steps-label-horizontal"
->
-  <div
-    class="c7n-steps-item c7n-steps-item-finish c7n-steps-item-custom"
-  >
+<DocumentFragment>
+  <div>
     <div
-      class="c7n-steps-item-tail"
-    />
-    <div
-      class="c7n-steps-item-icon"
-    >
-      <span
-        class="c7n-steps-icon"
-      >
-        <i
-          class="icon icon-person_outline"
-        />
-      </span>
-    </div>
-    <div
-      class="c7n-steps-item-content"
+      class="c7n-steps c7n-steps-horizontal c7n-steps-label-horizontal"
     >
       <div
-        class="c7n-steps-item-title"
+        class="c7n-steps-item c7n-steps-item-finish c7n-steps-item-custom"
       >
-        Login
+        <div
+          class="c7n-steps-item-tail"
+        />
+        <div
+          class="c7n-steps-item-icon"
+        >
+          <span
+            class="c7n-steps-icon"
+          >
+            <i
+              class="icon icon-person_outline"
+            />
+          </span>
+        </div>
+        <div
+          class="c7n-steps-item-content"
+        >
+          <div
+            class="c7n-steps-item-title"
+          >
+            Login
+          </div>
+        </div>
+      </div>
+      <div
+        class="c7n-steps-item c7n-steps-item-finish c7n-steps-item-custom"
+      >
+        <div
+          class="c7n-steps-item-tail"
+        />
+        <div
+          class="c7n-steps-item-icon"
+        >
+          <span
+            class="c7n-steps-icon"
+          >
+            <i
+              class="icon icon-panorama_vertical"
+            />
+          </span>
+        </div>
+        <div
+          class="c7n-steps-item-content"
+        >
+          <div
+            class="c7n-steps-item-title"
+          >
+            Verification
+          </div>
+        </div>
+      </div>
+      <div
+        class="c7n-steps-item c7n-steps-item-process c7n-steps-item-custom"
+      >
+        <div
+          class="c7n-steps-item-tail"
+        />
+        <div
+          class="c7n-steps-item-icon"
+        >
+          <span
+            class="c7n-steps-icon"
+          >
+            <i
+              class="icon icon-schedule"
+            />
+          </span>
+        </div>
+        <div
+          class="c7n-steps-item-content"
+        >
+          <div
+            class="c7n-steps-item-title"
+          >
+            Pay
+          </div>
+        </div>
+      </div>
+      <div
+        class="c7n-steps-item c7n-steps-item-wait c7n-steps-item-custom"
+      >
+        <div
+          class="c7n-steps-item-tail"
+        />
+        <div
+          class="c7n-steps-item-icon"
+        >
+          <span
+            class="c7n-steps-icon"
+          >
+            <i
+              class="icon icon-tag_faces"
+            />
+          </span>
+        </div>
+        <div
+          class="c7n-steps-item-content"
+        >
+          <div
+            class="c7n-steps-item-title"
+          >
+            Done
+          </div>
+        </div>
       </div>
     </div>
   </div>
-  <div
-    class="c7n-steps-item c7n-steps-item-finish c7n-steps-item-custom"
-  >
-    <div
-      class="c7n-steps-item-tail"
-    />
-    <div
-      class="c7n-steps-item-icon"
-    >
-      <span
-        class="c7n-steps-icon"
-      >
-        <i
-          class="icon icon-panorama_vertical"
-        />
-      </span>
-    </div>
-    <div
-      class="c7n-steps-item-content"
-    >
+</DocumentFragment>
+`;
+
+exports[`renders ./components/steps/demo/navigation.md correctly 1`] = `
+<DocumentFragment>
+  <div>
+    <div>
       <div
-        class="c7n-steps-item-title"
+        class="c7n-steps c7n-steps-horizontal c7n-steps-label-horizontal c7n-steps-navigation"
       >
-        Verification
+        <div
+          class="c7n-steps-navigation-container"
+        >
+          <div
+            class="c7n-steps-item c7n-steps-item-process"
+            style="cursor: pointer;"
+          >
+            <div
+              class="c7n-steps-item-tail"
+            />
+            <div
+              class="c7n-steps-item-icon"
+            >
+              <span
+                class="c7n-steps-icon"
+              >
+                1
+              </span>
+            </div>
+            <div
+              class="c7n-steps-item-content"
+            >
+              <div
+                class="c7n-steps-item-title"
+              >
+                导航-1
+                <i
+                  class="icon icon-navigate_next c7n-steps-item-title-icon"
+                />
+              </div>
+            </div>
+          </div>
+          <div
+            class="c7n-steps-item c7n-steps-item-wait"
+            style="cursor: pointer;"
+          >
+            <div
+              class="c7n-steps-item-tail"
+            />
+            <div
+              class="c7n-steps-item-icon"
+            >
+              <span
+                class="c7n-steps-icon"
+              >
+                2
+              </span>
+            </div>
+            <div
+              class="c7n-steps-item-content"
+            >
+              <div
+                class="c7n-steps-item-title"
+              >
+                导航-2
+                <i
+                  class="icon icon-navigate_next c7n-steps-item-title-icon"
+                />
+              </div>
+            </div>
+          </div>
+          <div
+            class="c7n-steps-item c7n-steps-item-wait"
+            style="cursor: pointer;"
+          >
+            <div
+              class="c7n-steps-item-tail"
+            />
+            <div
+              class="c7n-steps-item-icon"
+            >
+              <span
+                class="c7n-steps-icon"
+              >
+                3
+              </span>
+            </div>
+            <div
+              class="c7n-steps-item-content"
+            >
+              <div
+                class="c7n-steps-item-title"
+              >
+                导航-3
+                <i
+                  class="icon icon-navigate_next c7n-steps-item-title-icon"
+                />
+              </div>
+            </div>
+          </div>
+          <div
+            class="c7n-steps-item c7n-steps-item-wait"
+            style="cursor: pointer;"
+          >
+            <div
+              class="c7n-steps-item-tail"
+            />
+            <div
+              class="c7n-steps-item-icon"
+            >
+              <span
+                class="c7n-steps-icon"
+              >
+                4
+              </span>
+            </div>
+            <div
+              class="c7n-steps-item-content"
+            >
+              <div
+                class="c7n-steps-item-title"
+              >
+                导航-4
+                <i
+                  class="icon icon-navigate_next c7n-steps-item-title-icon"
+                />
+              </div>
+            </div>
+          </div>
+          <div
+            class="c7n-steps-item c7n-steps-item-wait"
+            style="cursor: pointer;"
+          >
+            <div
+              class="c7n-steps-item-tail"
+            />
+            <div
+              class="c7n-steps-item-icon"
+            >
+              <span
+                class="c7n-steps-icon"
+              >
+                5
+              </span>
+            </div>
+            <div
+              class="c7n-steps-item-content"
+            >
+              <div
+                class="c7n-steps-item-title"
+              >
+                导航-5
+                <i
+                  class="icon icon-navigate_next c7n-steps-item-title-icon"
+                />
+              </div>
+            </div>
+          </div>
+          <div
+            class="c7n-steps-item c7n-steps-item-wait"
+            style="cursor: pointer;"
+          >
+            <div
+              class="c7n-steps-item-tail"
+            />
+            <div
+              class="c7n-steps-item-icon"
+            >
+              <span
+                class="c7n-steps-icon"
+              >
+                6
+              </span>
+            </div>
+            <div
+              class="c7n-steps-item-content"
+            >
+              <div
+                class="c7n-steps-item-title"
+              >
+                导航-6
+                <i
+                  class="icon icon-navigate_next c7n-steps-item-title-icon"
+                />
+              </div>
+            </div>
+          </div>
+          <div
+            class="c7n-steps-item c7n-steps-item-wait"
+            style="cursor: pointer;"
+          >
+            <div
+              class="c7n-steps-item-tail"
+            />
+            <div
+              class="c7n-steps-item-icon"
+            >
+              <span
+                class="c7n-steps-icon"
+              >
+                7
+              </span>
+            </div>
+            <div
+              class="c7n-steps-item-content"
+            >
+              <div
+                class="c7n-steps-item-title"
+              >
+                导航-7
+                <i
+                  class="icon icon-navigate_next c7n-steps-item-title-icon"
+                />
+              </div>
+            </div>
+          </div>
+          <div
+            class="c7n-steps-item c7n-steps-item-wait"
+            style="cursor: pointer;"
+          >
+            <div
+              class="c7n-steps-item-tail"
+            />
+            <div
+              class="c7n-steps-item-icon"
+            >
+              <span
+                class="c7n-steps-icon"
+              >
+                8
+              </span>
+            </div>
+            <div
+              class="c7n-steps-item-content"
+            >
+              <div
+                class="c7n-steps-item-title"
+              >
+                导航-8
+                <i
+                  class="icon icon-navigate_next c7n-steps-item-title-icon"
+                />
+              </div>
+            </div>
+          </div>
+          <div
+            class="c7n-steps-item c7n-steps-item-wait"
+            style="cursor: pointer;"
+          >
+            <div
+              class="c7n-steps-item-tail"
+            />
+            <div
+              class="c7n-steps-item-icon"
+            >
+              <span
+                class="c7n-steps-icon"
+              >
+                9
+              </span>
+            </div>
+            <div
+              class="c7n-steps-item-content"
+            >
+              <div
+                class="c7n-steps-item-title"
+              >
+                导航-9
+                <i
+                  class="icon icon-navigate_next c7n-steps-item-title-icon"
+                />
+              </div>
+            </div>
+          </div>
+          <div
+            class="c7n-steps-item c7n-steps-item-wait"
+            style="cursor: pointer;"
+          >
+            <div
+              class="c7n-steps-item-tail"
+            />
+            <div
+              class="c7n-steps-item-icon"
+            >
+              <span
+                class="c7n-steps-icon"
+              >
+                10
+              </span>
+            </div>
+            <div
+              class="c7n-steps-item-content"
+            >
+              <div
+                class="c7n-steps-item-title"
+              >
+                导航-10
+                <i
+                  class="icon icon-navigate_next c7n-steps-item-title-icon"
+                />
+              </div>
+            </div>
+          </div>
+          <div
+            class="c7n-steps-item c7n-steps-item-wait"
+            style="cursor: pointer;"
+          >
+            <div
+              class="c7n-steps-item-tail"
+            />
+            <div
+              class="c7n-steps-item-icon"
+            >
+              <span
+                class="c7n-steps-icon"
+              >
+                11
+              </span>
+            </div>
+            <div
+              class="c7n-steps-item-content"
+            >
+              <div
+                class="c7n-steps-item-title"
+              >
+                导航-11
+                <i
+                  class="icon icon-navigate_next c7n-steps-item-title-icon"
+                />
+              </div>
+            </div>
+          </div>
+          <div
+            class="c7n-steps-item c7n-steps-item-wait"
+            style="cursor: pointer;"
+          >
+            <div
+              class="c7n-steps-item-tail"
+            />
+            <div
+              class="c7n-steps-item-icon"
+            >
+              <span
+                class="c7n-steps-icon"
+              >
+                12
+              </span>
+            </div>
+            <div
+              class="c7n-steps-item-content"
+            >
+              <div
+                class="c7n-steps-item-title"
+              >
+                导航-12
+                <i
+                  class="icon icon-navigate_next c7n-steps-item-title-icon"
+                />
+              </div>
+            </div>
+          </div>
+          <div
+            class="c7n-steps-item c7n-steps-item-wait"
+            style="cursor: pointer;"
+          >
+            <div
+              class="c7n-steps-item-tail"
+            />
+            <div
+              class="c7n-steps-item-icon"
+            >
+              <span
+                class="c7n-steps-icon"
+              >
+                13
+              </span>
+            </div>
+            <div
+              class="c7n-steps-item-content"
+            >
+              <div
+                class="c7n-steps-item-title"
+              >
+                导航-13
+                <i
+                  class="icon icon-navigate_next c7n-steps-item-title-icon"
+                />
+              </div>
+            </div>
+          </div>
+          <div
+            class="c7n-steps-item c7n-steps-item-wait"
+            style="cursor: pointer;"
+          >
+            <div
+              class="c7n-steps-item-tail"
+            />
+            <div
+              class="c7n-steps-item-icon"
+            >
+              <span
+                class="c7n-steps-icon"
+              >
+                14
+              </span>
+            </div>
+            <div
+              class="c7n-steps-item-content"
+            >
+              <div
+                class="c7n-steps-item-title"
+              >
+                导航-14
+                <i
+                  class="icon icon-navigate_next c7n-steps-item-title-icon"
+                />
+              </div>
+            </div>
+          </div>
+          <div
+            class="c7n-steps-item c7n-steps-item-wait"
+            style="cursor: pointer;"
+          >
+            <div
+              class="c7n-steps-item-tail"
+            />
+            <div
+              class="c7n-steps-item-icon"
+            >
+              <span
+                class="c7n-steps-icon"
+              >
+                15
+              </span>
+            </div>
+            <div
+              class="c7n-steps-item-content"
+            >
+              <div
+                class="c7n-steps-item-title"
+              >
+                导航-15
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-  <div
-    class="c7n-steps-item c7n-steps-item-process c7n-steps-item-custom"
-  >
     <div
-      class="c7n-steps-item-tail"
-    />
-    <div
-      class="c7n-steps-item-icon"
+      class="steps-content"
     >
-      <span
-        class="c7n-steps-icon"
+      1
+    </div>
+    <div
+      class="steps-action"
+    >
+      <button
+        class="c7n-btn c7n-btn-primary c7n-btn-flat"
+        type="button"
       >
-        <i
-          class="icon icon-schedule"
+        <span>
+          Next
+        </span>
+        <div
+          class="c7n-ripple-wrapper"
         />
-      </span>
-    </div>
-    <div
-      class="c7n-steps-item-content"
-    >
-      <div
-        class="c7n-steps-item-title"
-      >
-        Pay
-      </div>
+      </button>
     </div>
   </div>
-  <div
-    class="c7n-steps-item c7n-steps-item-wait c7n-steps-item-custom"
-  >
-    <div
-      class="c7n-steps-item-tail"
-    />
-    <div
-      class="c7n-steps-item-icon"
-    >
-      <span
-        class="c7n-steps-icon"
-      >
-        <i
-          class="icon icon-tag_faces"
-        />
-      </span>
-    </div>
-    <div
-      class="c7n-steps-item-content"
-    >
-      <div
-        class="c7n-steps-item-title"
-      >
-        Done
-      </div>
-    </div>
-  </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/steps/demo/progress-dot.md correctly 1`] = `
-<div
-  class="c7n-steps c7n-steps-horizontal c7n-steps-label-vertical c7n-steps-dot"
->
-  <div
-    class="c7n-steps-item c7n-steps-item-finish"
-  >
+<DocumentFragment>
+  <div>
     <div
-      class="c7n-steps-item-tail"
-    />
-    <div
-      class="c7n-steps-item-icon"
-    >
-      <span
-        class="c7n-steps-icon"
-      >
-        <span
-          class="c7n-steps-icon-dot"
-        />
-      </span>
-    </div>
-    <div
-      class="c7n-steps-item-content"
+      class="c7n-steps c7n-steps-horizontal c7n-steps-label-vertical c7n-steps-dot"
     >
       <div
-        class="c7n-steps-item-title"
+        class="c7n-steps-item c7n-steps-item-finish"
       >
-        Finished
+        <div
+          class="c7n-steps-item-tail"
+        />
+        <div
+          class="c7n-steps-item-icon"
+        >
+          <span
+            class="c7n-steps-icon"
+          >
+            <span
+              class="c7n-steps-icon-dot"
+            />
+          </span>
+        </div>
+        <div
+          class="c7n-steps-item-content"
+        >
+          <div
+            class="c7n-steps-item-title"
+          >
+            Finished
+          </div>
+          <div
+            class="c7n-steps-item-description"
+          >
+            This is a description.
+          </div>
+        </div>
       </div>
       <div
-        class="c7n-steps-item-description"
+        class="c7n-steps-item c7n-steps-item-process"
       >
-        This is a description.
+        <div
+          class="c7n-steps-item-tail"
+        />
+        <div
+          class="c7n-steps-item-icon"
+        >
+          <span
+            class="c7n-steps-icon"
+          >
+            <span
+              class="c7n-steps-icon-dot"
+            />
+          </span>
+        </div>
+        <div
+          class="c7n-steps-item-content"
+        >
+          <div
+            class="c7n-steps-item-title"
+          >
+            In Progress
+          </div>
+          <div
+            class="c7n-steps-item-description"
+          >
+            This is a description.
+          </div>
+        </div>
+      </div>
+      <div
+        class="c7n-steps-item c7n-steps-item-wait"
+      >
+        <div
+          class="c7n-steps-item-tail"
+        />
+        <div
+          class="c7n-steps-item-icon"
+        >
+          <span
+            class="c7n-steps-icon"
+          >
+            <span
+              class="c7n-steps-icon-dot"
+            />
+          </span>
+        </div>
+        <div
+          class="c7n-steps-item-content"
+        >
+          <div
+            class="c7n-steps-item-title"
+          >
+            Waiting
+          </div>
+          <div
+            class="c7n-steps-item-description"
+          >
+            This is a description.
+          </div>
+        </div>
       </div>
     </div>
   </div>
-  <div
-    class="c7n-steps-item c7n-steps-item-process"
-  >
-    <div
-      class="c7n-steps-item-tail"
-    />
-    <div
-      class="c7n-steps-item-icon"
-    >
-      <span
-        class="c7n-steps-icon"
-      >
-        <span
-          class="c7n-steps-icon-dot"
-        />
-      </span>
-    </div>
-    <div
-      class="c7n-steps-item-content"
-    >
-      <div
-        class="c7n-steps-item-title"
-      >
-        In Progress
-      </div>
-      <div
-        class="c7n-steps-item-description"
-      >
-        This is a description.
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-steps-item c7n-steps-item-wait"
-  >
-    <div
-      class="c7n-steps-item-tail"
-    />
-    <div
-      class="c7n-steps-item-icon"
-    >
-      <span
-        class="c7n-steps-icon"
-      >
-        <span
-          class="c7n-steps-icon-dot"
-        />
-      </span>
-    </div>
-    <div
-      class="c7n-steps-item-content"
-    >
-      <div
-        class="c7n-steps-item-title"
-      >
-        Waiting
-      </div>
-      <div
-        class="c7n-steps-item-description"
-      >
-        This is a description.
-      </div>
-    </div>
-  </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/steps/demo/simple.md correctly 1`] = `
-<div
-  class="c7n-steps c7n-steps-horizontal c7n-steps-label-horizontal"
->
-  <div
-    class="c7n-steps-item c7n-steps-item-finish"
-  >
+<DocumentFragment>
+  <div>
     <div
-      class="c7n-steps-item-tail"
-    />
-    <div
-      class="c7n-steps-item-icon"
-    >
-      <span
-        class="icon icon-check"
-      />
-    </div>
-    <div
-      class="c7n-steps-item-content"
+      class="c7n-steps c7n-steps-horizontal c7n-steps-label-horizontal"
     >
       <div
-        class="c7n-steps-item-title"
+        class="c7n-steps-item c7n-steps-item-finish"
       >
-        Finished
+        <div
+          class="c7n-steps-item-tail"
+        />
+        <div
+          class="c7n-steps-item-icon"
+        >
+          <span
+            class="c7n-steps-icon icon icon-check"
+          />
+        </div>
+        <div
+          class="c7n-steps-item-content"
+        >
+          <div
+            class="c7n-steps-item-title"
+          >
+            Finished
+          </div>
+          <div
+            class="c7n-steps-item-description"
+          >
+            This is a description.
+          </div>
+        </div>
       </div>
       <div
-        class="c7n-steps-item-description"
+        class="c7n-steps-item c7n-steps-item-process"
       >
-        This is a description.
+        <div
+          class="c7n-steps-item-tail"
+        />
+        <div
+          class="c7n-steps-item-icon"
+        >
+          <span
+            class="c7n-steps-icon"
+          >
+            2
+          </span>
+        </div>
+        <div
+          class="c7n-steps-item-content"
+        >
+          <div
+            class="c7n-steps-item-title"
+          >
+            In Progress
+          </div>
+          <div
+            class="c7n-steps-item-description"
+          >
+            This is a description.
+          </div>
+        </div>
+      </div>
+      <div
+        class="c7n-steps-item c7n-steps-item-wait"
+      >
+        <div
+          class="c7n-steps-item-tail"
+        />
+        <div
+          class="c7n-steps-item-icon"
+        >
+          <span
+            class="c7n-steps-icon"
+          >
+            3
+          </span>
+        </div>
+        <div
+          class="c7n-steps-item-content"
+        >
+          <div
+            class="c7n-steps-item-title"
+          >
+            Waiting
+          </div>
+          <div
+            class="c7n-steps-item-description"
+          >
+            This is a description.
+          </div>
+        </div>
       </div>
     </div>
   </div>
-  <div
-    class="c7n-steps-item c7n-steps-item-process"
-  >
-    <div
-      class="c7n-steps-item-tail"
-    />
-    <div
-      class="c7n-steps-item-icon"
-    >
-      <span
-        class="c7n-steps-icon"
-      >
-        2
-      </span>
-    </div>
-    <div
-      class="c7n-steps-item-content"
-    >
-      <div
-        class="c7n-steps-item-title"
-      >
-        In Progress
-      </div>
-      <div
-        class="c7n-steps-item-description"
-      >
-        This is a description.
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-steps-item c7n-steps-item-wait"
-  >
-    <div
-      class="c7n-steps-item-tail"
-    />
-    <div
-      class="c7n-steps-item-icon"
-    >
-      <span
-        class="c7n-steps-icon"
-      >
-        3
-      </span>
-    </div>
-    <div
-      class="c7n-steps-item-content"
-    >
-      <div
-        class="c7n-steps-item-title"
-      >
-        Waiting
-      </div>
-      <div
-        class="c7n-steps-item-description"
-      >
-        This is a description.
-      </div>
-    </div>
-  </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/steps/demo/small-size.md correctly 1`] = `
-<div
-  class="c7n-steps c7n-steps-horizontal c7n-steps-small c7n-steps-label-horizontal"
->
-  <div
-    class="c7n-steps-item c7n-steps-item-finish"
-  >
+<DocumentFragment>
+  <div>
     <div
-      class="c7n-steps-item-tail"
-    />
-    <div
-      class="c7n-steps-item-icon"
-    >
-      <span
-        class="icon icon-check"
-      />
-    </div>
-    <div
-      class="c7n-steps-item-content"
+      class="c7n-steps c7n-steps-horizontal c7n-steps-small c7n-steps-label-horizontal"
     >
       <div
-        class="c7n-steps-item-title"
+        class="c7n-steps-item c7n-steps-item-finish"
       >
-        Finished
+        <div
+          class="c7n-steps-item-tail"
+        />
+        <div
+          class="c7n-steps-item-icon"
+        >
+          <span
+            class="c7n-steps-icon icon icon-check"
+          />
+        </div>
+        <div
+          class="c7n-steps-item-content"
+        >
+          <div
+            class="c7n-steps-item-title"
+          >
+            Finished
+          </div>
+        </div>
+      </div>
+      <div
+        class="c7n-steps-item c7n-steps-item-process"
+      >
+        <div
+          class="c7n-steps-item-tail"
+        />
+        <div
+          class="c7n-steps-item-icon"
+        >
+          <span
+            class="c7n-steps-icon"
+          >
+            2
+          </span>
+        </div>
+        <div
+          class="c7n-steps-item-content"
+        >
+          <div
+            class="c7n-steps-item-title"
+          >
+            In Progress
+          </div>
+        </div>
+      </div>
+      <div
+        class="c7n-steps-item c7n-steps-item-wait"
+      >
+        <div
+          class="c7n-steps-item-tail"
+        />
+        <div
+          class="c7n-steps-item-icon"
+        >
+          <span
+            class="c7n-steps-icon"
+          >
+            3
+          </span>
+        </div>
+        <div
+          class="c7n-steps-item-content"
+        >
+          <div
+            class="c7n-steps-item-title"
+          >
+            Waiting
+          </div>
+        </div>
       </div>
     </div>
   </div>
-  <div
-    class="c7n-steps-item c7n-steps-item-process"
-  >
-    <div
-      class="c7n-steps-item-tail"
-    />
-    <div
-      class="c7n-steps-item-icon"
-    >
-      <span
-        class="c7n-steps-icon"
-      >
-        2
-      </span>
-    </div>
-    <div
-      class="c7n-steps-item-content"
-    >
-      <div
-        class="c7n-steps-item-title"
-      >
-        In Progress
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-steps-item c7n-steps-item-wait"
-  >
-    <div
-      class="c7n-steps-item-tail"
-    />
-    <div
-      class="c7n-steps-item-icon"
-    >
-      <span
-        class="c7n-steps-icon"
-      >
-        3
-      </span>
-    </div>
-    <div
-      class="c7n-steps-item-content"
-    >
-      <div
-        class="c7n-steps-item-title"
-      >
-        Waiting
-      </div>
-    </div>
-  </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/steps/demo/step-next.md correctly 1`] = `
-<div>
-  <div
-    class="c7n-steps c7n-steps-horizontal c7n-steps-label-horizontal"
-  >
-    <div
-      class="c7n-steps-item c7n-steps-item-process"
-    >
+<DocumentFragment>
+  <div>
+    <div>
       <div
-        class="c7n-steps-item-tail"
-      />
-      <div
-        class="c7n-steps-item-icon"
-      >
-        <span
-          class="c7n-steps-icon"
-        >
-          1
-        </span>
-      </div>
-      <div
-        class="c7n-steps-item-content"
+        class="c7n-steps c7n-steps-horizontal c7n-steps-label-horizontal"
       >
         <div
-          class="c7n-steps-item-title"
+          class="c7n-steps-item c7n-steps-item-process"
         >
-          First
+          <div
+            class="c7n-steps-item-tail"
+          />
+          <div
+            class="c7n-steps-item-icon"
+          >
+            <span
+              class="c7n-steps-icon"
+            >
+              1
+            </span>
+          </div>
+          <div
+            class="c7n-steps-item-content"
+          >
+            <div
+              class="c7n-steps-item-title"
+            >
+              First
+            </div>
+          </div>
+        </div>
+        <div
+          class="c7n-steps-item c7n-steps-item-wait"
+        >
+          <div
+            class="c7n-steps-item-tail"
+          />
+          <div
+            class="c7n-steps-item-icon"
+          >
+            <span
+              class="c7n-steps-icon"
+            >
+              2
+            </span>
+          </div>
+          <div
+            class="c7n-steps-item-content"
+          >
+            <div
+              class="c7n-steps-item-title"
+            >
+              Second
+            </div>
+          </div>
+        </div>
+        <div
+          class="c7n-steps-item c7n-steps-item-wait"
+        >
+          <div
+            class="c7n-steps-item-tail"
+          />
+          <div
+            class="c7n-steps-item-icon"
+          >
+            <span
+              class="c7n-steps-icon"
+            >
+              3
+            </span>
+          </div>
+          <div
+            class="c7n-steps-item-content"
+          >
+            <div
+              class="c7n-steps-item-title"
+            >
+              Last
+            </div>
+          </div>
         </div>
       </div>
     </div>
     <div
-      class="c7n-steps-item c7n-steps-item-wait"
+      class="steps-content"
     >
-      <div
-        class="c7n-steps-item-tail"
-      />
-      <div
-        class="c7n-steps-item-icon"
-      >
-        <span
-          class="c7n-steps-icon"
-        >
-          2
-        </span>
-      </div>
-      <div
-        class="c7n-steps-item-content"
-      >
-        <div
-          class="c7n-steps-item-title"
-        >
-          Second
-        </div>
-      </div>
+      First-content
     </div>
     <div
-      class="c7n-steps-item c7n-steps-item-wait"
+      class="steps-action"
     >
-      <div
-        class="c7n-steps-item-tail"
-      />
-      <div
-        class="c7n-steps-item-icon"
+      <button
+        class="c7n-btn c7n-btn-primary c7n-btn-flat"
+        type="button"
       >
-        <span
-          class="c7n-steps-icon"
-        >
-          3
+        <span>
+          Next
         </span>
-      </div>
-      <div
-        class="c7n-steps-item-content"
-      >
         <div
-          class="c7n-steps-item-title"
-        >
-          Last
-        </div>
-      </div>
+          class="c7n-ripple-wrapper"
+        />
+      </button>
     </div>
   </div>
-  <div
-    class="steps-content"
-  >
-    First-content
-  </div>
-  <div
-    class="steps-action"
-  >
-    <button
-      class="c7n-btn c7n-btn-primary c7n-btn-flat"
-      type="button"
-    >
-      <span>
-        Next
-      </span>
-      <div
-        class="c7n-ripple-wrapper"
-      />
-    </button>
-  </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/steps/demo/vertical.md correctly 1`] = `
-<div
-  class="c7n-steps c7n-steps-vertical"
->
-  <div
-    class="c7n-steps-item c7n-steps-item-finish"
-  >
+<DocumentFragment>
+  <div>
     <div
-      class="c7n-steps-item-tail"
-    />
-    <div
-      class="c7n-steps-item-icon"
-    >
-      <span
-        class="icon icon-check"
-      />
-    </div>
-    <div
-      class="c7n-steps-item-content"
+      class="c7n-steps c7n-steps-vertical"
     >
       <div
-        class="c7n-steps-item-title"
+        class="c7n-steps-item c7n-steps-item-finish"
       >
-        Finished
+        <div
+          class="c7n-steps-item-tail"
+        />
+        <div
+          class="c7n-steps-item-icon"
+        >
+          <span
+            class="c7n-steps-icon icon icon-check"
+          />
+        </div>
+        <div
+          class="c7n-steps-item-content"
+        >
+          <div
+            class="c7n-steps-item-title"
+          >
+            Finished
+          </div>
+          <div
+            class="c7n-steps-item-description"
+          >
+            This is a description.
+          </div>
+        </div>
       </div>
       <div
-        class="c7n-steps-item-description"
+        class="c7n-steps-item c7n-steps-item-process"
       >
-        This is a description.
+        <div
+          class="c7n-steps-item-tail"
+        />
+        <div
+          class="c7n-steps-item-icon"
+        >
+          <span
+            class="c7n-steps-icon"
+          >
+            2
+          </span>
+        </div>
+        <div
+          class="c7n-steps-item-content"
+        >
+          <div
+            class="c7n-steps-item-title"
+          >
+            In Progress
+          </div>
+          <div
+            class="c7n-steps-item-description"
+          >
+            This is a description.
+          </div>
+        </div>
+      </div>
+      <div
+        class="c7n-steps-item c7n-steps-item-wait"
+      >
+        <div
+          class="c7n-steps-item-tail"
+        />
+        <div
+          class="c7n-steps-item-icon"
+        >
+          <span
+            class="c7n-steps-icon"
+          >
+            3
+          </span>
+        </div>
+        <div
+          class="c7n-steps-item-content"
+        >
+          <div
+            class="c7n-steps-item-title"
+          >
+            Waiting
+          </div>
+          <div
+            class="c7n-steps-item-description"
+          >
+            This is a description.
+          </div>
+        </div>
       </div>
     </div>
   </div>
-  <div
-    class="c7n-steps-item c7n-steps-item-process"
-  >
-    <div
-      class="c7n-steps-item-tail"
-    />
-    <div
-      class="c7n-steps-item-icon"
-    >
-      <span
-        class="c7n-steps-icon"
-      >
-        2
-      </span>
-    </div>
-    <div
-      class="c7n-steps-item-content"
-    >
-      <div
-        class="c7n-steps-item-title"
-      >
-        In Progress
-      </div>
-      <div
-        class="c7n-steps-item-description"
-      >
-        This is a description.
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-steps-item c7n-steps-item-wait"
-  >
-    <div
-      class="c7n-steps-item-tail"
-    />
-    <div
-      class="c7n-steps-item-icon"
-    >
-      <span
-        class="c7n-steps-icon"
-      >
-        3
-      </span>
-    </div>
-    <div
-      class="c7n-steps-item-content"
-    >
-      <div
-        class="c7n-steps-item-title"
-      >
-        Waiting
-      </div>
-      <div
-        class="c7n-steps-item-description"
-      >
-        This is a description.
-      </div>
-    </div>
-  </div>
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components/steps/demo/vertical-small.md correctly 1`] = `
-<div
-  class="c7n-steps c7n-steps-vertical c7n-steps-small"
->
-  <div
-    class="c7n-steps-item c7n-steps-item-finish"
-  >
+<DocumentFragment>
+  <div>
     <div
-      class="c7n-steps-item-tail"
-    />
-    <div
-      class="c7n-steps-item-icon"
-    >
-      <span
-        class="icon icon-check"
-      />
-    </div>
-    <div
-      class="c7n-steps-item-content"
+      class="c7n-steps c7n-steps-vertical c7n-steps-small"
     >
       <div
-        class="c7n-steps-item-title"
+        class="c7n-steps-item c7n-steps-item-finish"
       >
-        Finished
+        <div
+          class="c7n-steps-item-tail"
+        />
+        <div
+          class="c7n-steps-item-icon"
+        >
+          <span
+            class="c7n-steps-icon icon icon-check"
+          />
+        </div>
+        <div
+          class="c7n-steps-item-content"
+        >
+          <div
+            class="c7n-steps-item-title"
+          >
+            Finished
+          </div>
+          <div
+            class="c7n-steps-item-description"
+          >
+            This is a description.
+          </div>
+        </div>
       </div>
       <div
-        class="c7n-steps-item-description"
+        class="c7n-steps-item c7n-steps-item-process"
       >
-        This is a description.
+        <div
+          class="c7n-steps-item-tail"
+        />
+        <div
+          class="c7n-steps-item-icon"
+        >
+          <span
+            class="c7n-steps-icon"
+          >
+            2
+          </span>
+        </div>
+        <div
+          class="c7n-steps-item-content"
+        >
+          <div
+            class="c7n-steps-item-title"
+          >
+            In Progress
+          </div>
+          <div
+            class="c7n-steps-item-description"
+          >
+            This is a description.
+          </div>
+        </div>
+      </div>
+      <div
+        class="c7n-steps-item c7n-steps-item-wait"
+      >
+        <div
+          class="c7n-steps-item-tail"
+        />
+        <div
+          class="c7n-steps-item-icon"
+        >
+          <span
+            class="c7n-steps-icon"
+          >
+            3
+          </span>
+        </div>
+        <div
+          class="c7n-steps-item-content"
+        >
+          <div
+            class="c7n-steps-item-title"
+          >
+            Waiting
+          </div>
+          <div
+            class="c7n-steps-item-description"
+          >
+            This is a description.
+          </div>
+        </div>
       </div>
     </div>
   </div>
-  <div
-    class="c7n-steps-item c7n-steps-item-process"
-  >
-    <div
-      class="c7n-steps-item-tail"
-    />
-    <div
-      class="c7n-steps-item-icon"
-    >
-      <span
-        class="c7n-steps-icon"
-      >
-        2
-      </span>
-    </div>
-    <div
-      class="c7n-steps-item-content"
-    >
-      <div
-        class="c7n-steps-item-title"
-      >
-        In Progress
-      </div>
-      <div
-        class="c7n-steps-item-description"
-      >
-        This is a description.
-      </div>
-    </div>
-  </div>
-  <div
-    class="c7n-steps-item c7n-steps-item-wait"
-  >
-    <div
-      class="c7n-steps-item-tail"
-    />
-    <div
-      class="c7n-steps-item-icon"
-    >
-      <span
-        class="c7n-steps-icon"
-      >
-        3
-      </span>
-    </div>
-    <div
-      class="c7n-steps-item-content"
-    >
-      <div
-        class="c7n-steps-item-title"
-      >
-        Waiting
-      </div>
-      <div
-        class="c7n-steps-item-description"
-      >
-        This is a description.
-      </div>
-    </div>
-  </div>
-</div>
+</DocumentFragment>
 `;

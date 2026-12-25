@@ -1,6 +1,5 @@
-import React from 'react';
-import { mount } from 'enzyme';
-import { act } from 'react-dom/test-utils';
+import React, { createRef } from 'react';
+import { act, render } from '../../../tests/helpers/test-utils';
 import { runInAction } from 'mobx';
 import Attachment from '../Attachment';
 import configure, { getConfig } from '../../../components-dataset/configure';
@@ -10,25 +9,35 @@ import DataSet from '../../data-set';
 import AttachmentFile from '../../data-set/AttachmentFile';
 
 describe('Attachment real batch counts', () => {
-  let wrapper;
+  let view;
+  let props;
+  const attachment = createRef();
+  const standalone = () => <Attachment ref={attachment} {...props} />;
+  const mountAttachment = (initial = {}) => {
+    props = initial;
+    view = render(standalone());
+  };
+  const amend = patch => {
+    props = { ...props, ...patch };
+    view.rerender(standalone());
+  };
   let original;
   let batchFetchCount;
   let requests;
 
   const flush = async () => {
     await act(async () => { await Promise.resolve(); });
-    if (wrapper) wrapper.update();
   };
   const batch = async () => {
     act(() => { jest.advanceTimersByTime(200); });
     await flush();
   };
   const start = async value => {
-    act(() => { wrapper = mount(<Attachment value={value} readOnly viewMode="popup" sortable={false} />); });
+    mountAttachment({ value, readOnly: true, viewMode: 'popup', sortable: false });
     await batch();
   };
-  const update = async props => {
-    act(() => { wrapper.setProps(props); });
+  const update = async patch => {
+    amend(patch);
     await batch();
   };
   const settle = async (index, value, reject = false) => {
@@ -46,8 +55,8 @@ describe('Attachment real batch counts', () => {
   });
 
   afterEach(() => {
-    if (wrapper) wrapper.unmount();
-    wrapper = undefined;
+    if (view) view.unmount();
+    view = undefined;
     configure({ attachment: original }, null);
     attachmentStore.merger.cache.reset();
     jest.useRealTimers();
@@ -57,7 +66,7 @@ describe('Attachment real batch counts', () => {
   it('Q07 synchronizes controlled value changes once without querying or mirroring oldValue', async () => {
     await start('sync-A');
     await settle(0, { 'sync-A': 7 });
-    const instance = wrapper.find(Attachment).instance();
+    const instance = attachment.current;
     const sync = jest.spyOn(instance, 'fetchCount');
     await update({ value: 'sync-B', count: 0 });
     expect(sync).toHaveBeenCalledTimes(1);
@@ -71,21 +80,19 @@ describe('Attachment real batch counts', () => {
       fields: [{ name: 'files', type: 'attachment' }, { name: 'other', type: 'attachment' }],
       data: [{ files: 'bound-A', other: 'bound-B' }, { files: 'bound-B' }],
     });
-    act(() => {
-      wrapper = mount(<Attachment dataSet={dataSet} name="files" readOnly viewMode="popup" sortable={false} />);
-    });
+    mountAttachment({ dataSet, name: 'files', readOnly: true, viewMode: 'popup', sortable: false });
     await batch();
     await settle(0, { 'bound-A': 7 });
-    const instance = wrapper.find(Attachment).instance();
+    const instance = attachment.current;
     const sync = jest.spyOn(instance, 'fetchCount');
     act(() => {
       if (change === 'record.set') dataSet.current.set('files', 'bound-B');
       if (change === 'current') dataSet.current = dataSet.get(1);
-      if (change === 'record') wrapper.setProps({ record: dataSet.get(1) });
-      if (change === 'name') wrapper.setProps({ name: 'other' });
+      if (change === 'record') amend({ record: dataSet.get(1) });
+      if (change === 'name') amend({ name: 'other' });
       if (change === 'field') {
         const next = new DataSet({ fields: [{ name: 'files', type: 'attachment' }], data: [{ files: 'bound-B' }] });
-        wrapper.setProps({ dataSet: next });
+        amend({ dataSet: next });
       }
       if (change === 'load') dataSet.loadData([{ files: 'bound-B' }]);
     });
@@ -95,10 +102,10 @@ describe('Attachment real batch counts', () => {
     await settle(1, { 'bound-B': 2 });
     expect(instance.count).toBe(2);
     expect(instance.field.getAttachmentCount(instance.record)).toBe(2);
-    expect(wrapper.text()).not.toContain('7');
+    expect(view.container).not.toHaveTextContent('7');
     sync.mockClear();
-    wrapper.unmount();
-    wrapper = undefined;
+    view.unmount();
+    view = undefined;
     act(() => { dataSet.loadData([{ files: 'after-unmount' }]); });
     await batch();
     expect(sync).not.toHaveBeenCalled();
@@ -106,8 +113,8 @@ describe('Attachment real batch counts', () => {
   });
 
   it('Q07 synchronizes temp UUID commit and viewMode changes without duplicate effects', async () => {
-    act(() => { wrapper = mount(<Attachment sortable={false} />); });
-    const instance = wrapper.find(Attachment).instance();
+    mountAttachment({ sortable: false });
+    const instance = attachment.current;
     const sync = jest.spyOn(instance, 'fetchCount');
     act(() => { runInAction(() => { instance.tempAttachmentUUID = 'temporary'; }); });
     await flush();
@@ -126,8 +133,8 @@ describe('Attachment real batch counts', () => {
     await update({ viewMode: 'popup', count: undefined });
     expect(sync).toHaveBeenCalledTimes(1);
     expect(batchFetchCount.mock.calls.map(([uuids]) => uuids)).toEqual([['temporary']]);
-    wrapper.unmount();
-    wrapper = undefined;
+    view.unmount();
+    view = undefined;
     await settle(0, { temporary: 9 });
     expect(instance.observableProps.count).toBeUndefined();
     sync.mockClear();
@@ -139,12 +146,10 @@ describe('Attachment real batch counts', () => {
 
   it('Q07 handles empty and same UUID reloads without retaining the previous record count', async () => {
     const dataSet = new DataSet({ fields: [{ name: 'files', type: 'attachment' }], data: [{ files: 'reload' }] });
-    act(() => {
-      wrapper = mount(<Attachment dataSet={dataSet} name="files" readOnly viewMode="popup" sortable={false} />);
-    });
+    mountAttachment({ dataSet, name: 'files', readOnly: true, viewMode: 'popup', sortable: false });
     await batch();
     await settle(0, { reload: 7 });
-    const instance = wrapper.find(Attachment).instance();
+    const instance = attachment.current;
     const sync = jest.spyOn(instance, 'fetchCount');
     attachmentStore.merger.cache.reset();
     act(() => { dataSet.loadData([]); });
@@ -164,13 +169,13 @@ describe('Attachment real batch counts', () => {
   it('queries B after loaded A through the real store and merger', async () => {
     await start('batch-A');
     await settle(0, { 'batch-A': 7 });
-    expect(wrapper.text()).toContain('7');
+    expect(view.container).toHaveTextContent('7');
     await update({ value: 'batch-B' });
     expect(batchFetchCount.mock.calls.map(([uuids]) => uuids)).toEqual([['batch-A'], ['batch-B']]);
-    expect(wrapper.text()).not.toContain('7');
+    expect(view.container).not.toHaveTextContent('7');
     await settle(1, { 'batch-B': 2 });
-    expect(wrapper.find(Attachment).instance().count).toBe(2);
-    expect(wrapper.text()).toContain('2');
+    expect(attachment.current.count).toBe(2);
+    expect(view.container).toHaveTextContent('2');
   });
 
   it('keeps B visible after late A and leaves UUID caches separate', async () => {
@@ -178,8 +183,8 @@ describe('Attachment real batch counts', () => {
     await update({ value: 'late-B' });
     await settle(1, { 'late-B': 2 });
     await settle(0, { 'late-A': 7 });
-    expect(wrapper.text()).toContain('2');
-    expect(wrapper.text()).not.toContain('7');
+    expect(view.container).toHaveTextContent('2');
+    expect(view.container).not.toHaveTextContent('7');
     await expect(attachmentStore.fetchCountInBatch({ attachmentUUID: 'late-A' })).resolves.toBe(7);
     await expect(attachmentStore.fetchCountInBatch({ attachmentUUID: 'late-B' })).resolves.toBe(2);
   });
@@ -188,8 +193,8 @@ describe('Attachment real batch counts', () => {
     await start('controlled-A');
     await update({ count: 0 });
     await settle(0, { 'controlled-A': 7 });
-    expect(wrapper.find(Attachment).instance().count).toBe(0);
-    expect(wrapper.text()).not.toContain('7');
+    expect(attachment.current.count).toBe(0);
+    expect(view.container).not.toHaveTextContent('7');
     expect(batchFetchCount).toHaveBeenCalledTimes(1);
   });
 
@@ -203,43 +208,42 @@ describe('Attachment real batch counts', () => {
     await start('retry-A');
     expect(batchFetchCount).toHaveBeenCalledTimes(2);
     await settle(1, { 'retry-A': 3 });
-    expect(wrapper.text()).toContain('3');
+    expect(view.container).toHaveTextContent('3');
   });
 
   it.each([false, true])('routes standalone local loaders with global configured=%s', async global => {
     const local = jest.fn(uuids => Promise.resolve(Object.fromEntries(uuids.map(uuid => [uuid, 7]))));
     configure({ attachment: { ...original, batchFetchCount: global ? batchFetchCount : undefined } }, null);
-    act(() => {
-      wrapper = mount(<ConfigProvider attachment={{ batchFetchCount: local }}><Attachment value="local" readOnly viewMode="popup" sortable={false} /></ConfigProvider>);
-    });
+    view = render(<ConfigProvider attachment={{ batchFetchCount: local }}><Attachment ref={attachment} value="local" readOnly viewMode="popup" sortable={false} /></ConfigProvider>);
     await batch();
     expect(local).toHaveBeenCalledTimes(1);
     expect(batchFetchCount).not.toHaveBeenCalled();
-    expect(wrapper.find(Attachment).instance().count).toBe(7);
+    expect(attachment.current.count).toBe(7);
   });
 
   it('keeps simultaneous Providers and public/private caches and delete updates separate', async () => {
     const first = jest.fn((uuids, { isPublic }) => Promise.resolve(Object.fromEntries(uuids.map(uuid => [uuid, isPublic ? 7 : 2]))));
     const second = jest.fn(uuids => Promise.resolve(Object.fromEntries(uuids.map(uuid => [uuid, 4]))));
-    const render = () => <div>
+    const refs = [createRef(), createRef(), createRef()];
+    const element = () => <div>
       <ConfigProvider attachment={{ batchFetchCount: first }}>
-        <Attachment value="same" isPublic readOnly viewMode="popup" sortable={false} />
-        <Attachment value="same" isPublic={false} readOnly viewMode="popup" sortable={false} />
+        <Attachment ref={refs[0]} value="same" isPublic readOnly viewMode="popup" sortable={false} />
+        <Attachment ref={refs[1]} value="same" isPublic={false} readOnly viewMode="popup" sortable={false} />
       </ConfigProvider>
-      <ConfigProvider attachment={{ batchFetchCount: second }}><Attachment value="same" isPublic readOnly viewMode="popup" sortable={false} /></ConfigProvider>
+      <ConfigProvider attachment={{ batchFetchCount: second }}><Attachment ref={refs[2]} value="same" isPublic readOnly viewMode="popup" sortable={false} /></ConfigProvider>
     </div>;
-    act(() => { wrapper = mount(render()); });
+    view = render(element());
     await batch();
-    const instances = wrapper.find(Attachment).map(node => node.instance());
+    const instances = refs.map(ref => ref.current);
     expect(instances.map(instance => instance.count)).toEqual([7, 2, 4]);
     act(() => {
       instances[0].attachments = [new AttachmentFile({ uid: 'a' }), new AttachmentFile({ uid: 'b' })];
       instances[0].removeAttachment(instances[0].attachments[0]);
     });
-    wrapper.unmount();
-    act(() => { wrapper = mount(render()); });
+    view.unmount();
+    view = render(element());
     await batch();
-    expect(wrapper.find(Attachment).map(node => node.instance().count)).toEqual([1, 2, 4]);
+    expect(refs.map(ref => ref.current.count)).toEqual([1, 2, 4]);
     expect(first).toHaveBeenCalledTimes(2);
     expect(second).toHaveBeenCalledTimes(1);
     expect(batchFetchCount).not.toHaveBeenCalled();
@@ -251,11 +255,9 @@ describe('Attachment real batch counts', () => {
     const dataSet = new DataSet({ fields: [{ name: 'files', type: 'attachment' }], data: [{ files: 'field' }] }, {
       getConfig: key => key === 'attachment' ? { ...original, batchFetchCount: local } : getConfig(key),
     });
-    act(() => {
-      wrapper = mount(<ConfigProvider attachment={{ batchFetchCount: provider }}><Attachment dataSet={dataSet} name="files" readOnly viewMode="popup" sortable={false} /></ConfigProvider>);
-    });
+    view = render(<ConfigProvider attachment={{ batchFetchCount: provider }}><Attachment ref={attachment} dataSet={dataSet} name="files" readOnly viewMode="popup" sortable={false} /></ConfigProvider>);
     await batch();
-    const instance = wrapper.find(Attachment).instance();
+    const instance = attachment.current;
     expect(instance.count).toBe(7);
     act(() => {
       instance.attachments = [new AttachmentFile({ uid: 'a' })];
@@ -269,10 +271,8 @@ describe('Attachment real batch counts', () => {
 
   it('updates the local temporary UUID scope through the upload success path before committing its value', async () => {
     const local = jest.fn(uuids => Promise.resolve(Object.fromEntries(uuids.map(uuid => [uuid, 7]))));
-    act(() => {
-      wrapper = mount(<ConfigProvider attachment={{ batchFetchCount: local }}><Attachment viewMode="popup" sortable={false} /></ConfigProvider>);
-    });
-    const instance = wrapper.find(Attachment).instance();
+    view = render(<ConfigProvider attachment={{ batchFetchCount: local }}><Attachment ref={attachment} viewMode="popup" sortable={false} /></ConfigProvider>);
+    const instance = attachment.current;
     const file = new AttachmentFile({ uid: 'uploaded', status: 'success' });
     act(() => {
       instance.tempAttachmentUUID = 'new-uuid';
@@ -289,11 +289,9 @@ describe('Attachment real batch counts', () => {
 
   it('does not invoke any Provider loader for controlled zero', async () => {
     const local = jest.fn();
-    act(() => {
-      wrapper = mount(<ConfigProvider attachment={{ batchFetchCount: local }}><Attachment value="zero" count={0} readOnly viewMode="popup" sortable={false} /></ConfigProvider>);
-    });
+    view = render(<ConfigProvider attachment={{ batchFetchCount: local }}><Attachment ref={attachment} value="zero" count={0} readOnly viewMode="popup" sortable={false} /></ConfigProvider>);
     await batch();
-    expect(wrapper.find(Attachment).instance().count).toBe(0);
+    expect(attachment.current.count).toBe(0);
     expect(local).not.toHaveBeenCalled();
     expect(batchFetchCount).not.toHaveBeenCalled();
   });

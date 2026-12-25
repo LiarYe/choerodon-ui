@@ -1,14 +1,13 @@
 import React from 'react';
-import { mount } from 'enzyme';
-import { act } from 'react-dom/test-utils';
+import { act } from '../../../tests/helpers/test-utils';
+import { editInput, field, openColorPicker, popup } from './test-palette';
 import { configure, isAction } from 'mobx';
 import ColorPicker from '..';
 import DataSet from '../../data-set';
 import { parseColor, parseGradient } from '../../../components-dataset/utils/color';
 
 describe('ColorPicker footer HEX draft', () => {
-  let wrapper;
-  let container;
+  let view;
   let outside;
 
   beforeAll(() => {
@@ -17,18 +16,12 @@ describe('ColorPicker footer HEX draft', () => {
 
   beforeEach(() => {
     jest.useFakeTimers();
-    container = document.createElement('div');
     outside = document.createElement('button');
-    document.body.appendChild(container);
     document.body.appendChild(outside);
   });
 
   afterEach(() => {
-    if (wrapper) {
-      wrapper.unmount();
-      wrapper = undefined;
-    }
-    container.remove();
+    view?.unmount();
     outside.remove();
     jest.useRealTimers();
     localStorage.clear();
@@ -39,23 +32,14 @@ describe('ColorPicker footer HEX draft', () => {
   });
 
   function open(props = {}) {
-    wrapper = mount(<ColorPicker defaultValue="#123456" {...props} />, { attachTo: container });
-    const picker = wrapper.instance();
-    picker.setPopup(true);
-    wrapper.update();
-    act(() => { wrapper.find('input[name="Hex"]').getDOMNode().focus(); });
-    wrapper.update();
-    return picker;
+    view = openColorPicker({ defaultValue: '#123456', ...props });
+    act(() => field('input[name="Hex"]').focus());
+    return view.picker;
   }
 
   function input(value, event = 'input') {
-    const node = wrapper.find('input[name="Hex"]').getDOMNode();
-    act(() => {
-      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(node, value);
-      node.dispatchEvent(new Event(event, { bubbles: true }));
-    });
-    wrapper.update();
-    expect(wrapper.find('input[name="Hex"]').getDOMNode().value).toBe(value);
+    editInput(field('input[name="Hex"]'), value, event);
+    expect(field('input[name="Hex"]').value).toBe(value);
   }
 
   function blur() {
@@ -63,18 +47,16 @@ describe('ColorPicker footer HEX draft', () => {
       outside.focus();
       jest.advanceTimersByTime(50);
     });
-    wrapper.update();
   }
 
   it('replaces an old HEX draft on controlled value updates without footer focus', () => {
     const onChange = jest.fn();
     const picker = open({ value: '#123456', onChange });
     input('12');
-    wrapper.setProps({ value: '#abcdef80' });
-    wrapper.update();
+    view.rerender(<ColorPicker ref={view.ref} value="#abcdef80" onChange={onChange} />);
     expect(picker.footerHex).toBeUndefined();
     expect(picker.footerHexOriginal).toBeUndefined();
-    expect(wrapper.find('input[name="Hex"]').getDOMNode().value).toBe('abcdef80');
+    expect(field('input[name="Hex"]').value).toBe('abcdef80');
     expect(picker.RGBA).toMatchObject({ r: 171, g: 205, b: 239, a: 128 / 255 });
     expect(onChange).not.toHaveBeenCalled();
   });
@@ -96,9 +78,8 @@ describe('ColorPicker footer HEX draft', () => {
     expect(picker.footerHex).toBeUndefined();
     expect(picker.footerHexOriginal).toBeUndefined();
     expect(onChange).not.toHaveBeenCalled();
-    picker.setPopup(true);
-    wrapper.update();
-    expect(wrapper.find('input[name="Hex"]').prop('value')).toBe('123456');
+    act(() => picker.setPopup(true));
+    expect(field('input[name="Hex"]').value).toBe('123456');
   });
 
   it('clears the DataSet field without a hash after deleting the entire draft and blurring', () => {
@@ -112,11 +93,10 @@ describe('ColorPicker footer HEX draft', () => {
     blur();
     expect(dataSet.current.get('color')).toBeNull();
     expect(picker.getValue()).toBeUndefined();
-    expect(wrapper.find('input.c7n-pro-color-picker').prop('value')).toBe('');
-    picker.setPopup(true);
-    wrapper.update();
-    expect(wrapper.find('input[name="Hex"]').prop('value')).toBe('');
-    expect(wrapper.find('.c7n-pro-color-picker-popup-footer-input-rgba input').map(node => node.prop('value'))).toEqual(['', '', '', '']);
+    expect(view.editor.value).toBe('');
+    act(() => picker.setPopup(true));
+    expect(field('input[name="Hex"]').value).toBe('');
+    expect([...popup().querySelectorAll('.c7n-pro-color-picker-popup-footer-input-rgba input')].map(node => node.value)).toEqual(['', '', '', '']);
   });
 
   it.each(['abc', 'abcdef', 'abcdef80'])('commits valid new HEX %s and its alpha once on blur', value => {
@@ -132,7 +112,7 @@ describe('ColorPicker footer HEX draft', () => {
     expect(onChange).toHaveBeenCalledTimes(1);
     expect(picker.footerHex).toBeUndefined();
     expect(picker.footerHexOriginal).toBeUndefined();
-    picker.setPopup(true);
+    act(() => picker.setPopup(true));
     expect(picker.getValue()).toBe(committed);
   });
 
@@ -144,7 +124,7 @@ describe('ColorPicker footer HEX draft', () => {
   ])('previews HEX alpha from %s and commits %s in HEX format on blur', (original, value) => {
     const onChange = jest.fn();
     const picker = open({ defaultValue: original, onChange });
-    expect(document.activeElement).toBe(wrapper.find('input[name="Hex"]').getDOMNode());
+    expect(document.activeElement).toBe(field('input[name="Hex"]'));
     input('');
     for (let length = 1; length <= value.length; length += 1) {
       const draft = value.slice(0, length);
@@ -167,8 +147,7 @@ describe('ColorPicker footer HEX draft', () => {
     expect(picker.footerHex).toBeUndefined();
     expect(picker.footerHexOriginal).toBeUndefined();
     const committed = picker.getValue();
-    picker.setPopup(true);
-    wrapper.update();
+    act(() => picker.setPopup(true));
     expect(picker.getValue()).toBe(committed);
     expect(picker.RGBA.a).toBe(expected.a);
     expect(picker.HSV.a).toBe(expected.a);
@@ -185,12 +164,11 @@ describe('ColorPicker footer HEX draft', () => {
     expect(picker.getValue()).toBe(original);
     blur();
     expect(picker.getValue()).toBe('#123456');
-    expect(wrapper.find('input.c7n-pro-color-picker').getDOMNode().value).toBe('#123456');
+    expect(view.editor).toHaveValue('#123456');
     expect(onChange).toHaveBeenCalledTimes(1);
-    picker.setPopup(true);
-    wrapper.update();
-    expect(wrapper.find('input[name="Hex"]').getDOMNode().value).toBe('123456');
-    expect(wrapper.find('input[name="a"]').getDOMNode().value).toBe('1');
+    act(() => picker.setPopup(true));
+    expect(field('input[name="Hex"]').value).toBe('123456');
+    expect(field('input[name="a"]').value).toBe('1');
     expect(picker.getValue()).toBe('#123456');
   });
 
@@ -237,7 +215,7 @@ describe('ColorPicker footer HEX draft', () => {
   it('preserves immediate gradient HEX commits and ignores empty footer blur', () => {
     const onChange = jest.fn();
     const picker = open({ gradientMode: 'gradient', defaultValue: 'linear-gradient(90deg, #123456 0%, #abcdef 100%)', onChange });
-    wrapper.find('input[name="Hex"]').simulate('input', { target: { name: 'Hex', value: '00ff00' } });
+    editInput(field('input[name="Hex"]'), '00ff00');
     const committed = picker.getValue();
     expect(parseGradient(committed).stops[0].color).toBe('#00ff00');
     input('');

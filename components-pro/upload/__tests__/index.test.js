@@ -1,93 +1,70 @@
 import React from 'react';
-import { mount } from 'enzyme';
+import { act, fireEvent, render, screen, userEvent, waitFor } from '../../../tests/helpers/test-utils';
 import { setup, teardown } from './mock';
 import Upload from '..';
 
 const props = {
-  headers: {
-    'Access-Control-Allow-Origin': '*',
-  },
-  action: 'http://upload.com',
+  action: 'http://upload.com/',
   multiple: true,
   accept: ['.deb', '.txt', '.pdf', 'image/*'],
   uploadImmediately: false,
 };
-const setupByMount = () => {
-  const wrapper = mount(<Upload {...props} />);
-  return {
-    wrapper,
-    props,
-  };
-};
+const fileInput = container => container.querySelector('input[type="file"]');
+const file = () => new File(['foo'], 'foo.txt', { type: 'text/plain' });
 
-describe('Tree-pro', () => {
-  beforeEach(() => {
-    setup();
-    jest.useFakeTimers();
+describe('Pro Upload', () => {
+  beforeEach(setup);
+  afterEach(teardown);
+
+  it('describes the manual upload action in its tooltip', async () => {
+    const { container } = render(<Upload {...props} />);
+    fireEvent.mouseEnter(container.querySelector('.c7n-pro-btn-icon-only'));
+    expect(await screen.findByText('Click to Upload')).toBeVisible();
   });
 
-  afterEach(() => {
-    teardown();
-    jest.useRealTimers();
+  it('configures the native chooser and opens it from the selection button', () => {
+    const { container } = render(<Upload {...props} />);
+    const chooser = fileInput(container);
+    const click = jest.spyOn(chooser, 'click');
+    expect(chooser).toHaveAttribute('accept', '.deb,.txt,.pdf,image/*');
+    expect(chooser).toHaveAttribute('multiple');
+    fireEvent.click(screen.getAllByRole('button')[0]);
+    expect(click).toHaveBeenCalledTimes(1);
+    expect(chooser).not.toBeVisible();
   });
 
-  it('should have a Tooltip inside  ', () => {
-    const { wrapper } = setupByMount();
-    expect(wrapper.find('Tooltip').prop('title')).toBe('点击上传');
+  it('reports the selected file for immediate upload', async () => {
+    const onFileChange = jest.fn();
+    const { container } = render(<Upload {...props} uploadImmediately onFileChange={onFileChange} />);
+    const originalCreateObjectURL = URL.createObjectURL;
+    URL.createObjectURL = jest.fn(() => 'blob:upload-test');
+    try {
+      await userEvent.upload(fileInput(container), file());
+    } finally {
+      if (originalCreateObjectURL) URL.createObjectURL = originalCreateObjectURL;
+      else delete URL.createObjectURL;
+    }
+    await waitFor(() => expect(onFileChange).toHaveBeenCalledWith([expect.objectContaining({ name: 'foo.txt' })]));
+    expect(screen.getByText('foo.txt')).toBeInTheDocument();
   });
 
-  it('should have a Tooltip inside', () => {
-    const props1 = {
-      headers: {
-        'Access-Control-Allow-Origin': '*',
-      },
-      action: 'http://upload.com/',
-      multiple: true,
-      accept: ['.deb', '.txt', '.pdf', 'image/*'],
-      uploadImmediately: false,
-    };
-    const wrapper = mount(<Upload {...props1} />);
-    wrapper
-      .find('.c7n-pro-btn-icon-only')
-      .first()
-      .simulate('click');
-    expect(wrapper).toMatchSnapshot();
-  });
-
-  it('uplaod the file to the server', () => {
-    const fileChange = jest.fn();
-    global.URL.createObjectURL = jest.fn(() => 'details');
-    const file = new File(['foo'], 'foo.txt', {
-      type: 'text/plain',
+  it('ignores success, progress and failure events for a file no longer in the list', () => {
+    const ref = React.createRef();
+    const onUploadSuccess = jest.fn();
+    const onUploadProgress = jest.fn();
+    const onUploadError = jest.fn();
+    render(<Upload {...props} ref={ref} defaultFileList={[{ uid: 'retained', name: 'retained.txt', type: 'text/plain' }]}
+      onUploadSuccess={onUploadSuccess} onUploadProgress={onUploadProgress} onUploadError={onUploadError} />);
+    const missingFile = { uid: 'missing', name: 'missing.txt' };
+    act(() => {
+      ref.current.handleSuccess(200, {}, missingFile);
+      ref.current.handleProgress(50, missingFile);
+      ref.current.handleError(new Error('late response'), '', {}, missingFile);
     });
-    const props1 = {
-      headers: {
-        'Access-Control-Allow-Origin': '*',
-      },
-      action: 'http://upload.com/',
-      multiple: true,
-      accept: ['.deb', '.txt', '.pdf', 'image/*'],
-      uploadImmediately: true,
-      onFileChange: fileChange,
-    };
-    const wrapper = mount(<Upload {...props1} />);
-    wrapper.find('input').simulate('change', {
-      target: {
-        files: [file],
-      },
-    });
-    expect(fileChange).toHaveBeenCalled();
-  });
-
-  it('return when targetItem is null', () => {
-    const fileList = [{ uid: 'file' }];
-    const wrapper = mount(
-      <Upload type="drag" fileList={fileList}>
-        <button type="button">upload</button>
-      </Upload>,
-    ).instance();
-    expect(wrapper.handleSuccess('', '', { uid: 'fileItem' })).toBe(undefined);
-    expect(wrapper.handleProgress('', { uid: 'fileItem' })).toBe(undefined);
-    expect(wrapper.handleError('', '', '', { uid: 'fileItem' })).toBe(undefined);
+    expect(onUploadSuccess).not.toHaveBeenCalled();
+    expect(onUploadProgress).not.toHaveBeenCalled();
+    expect(onUploadError).not.toHaveBeenCalled();
+    expect(screen.getByText('retained.txt')).toBeInTheDocument();
+    expect(screen.queryByText('missing.txt')).not.toBeInTheDocument();
   });
 });

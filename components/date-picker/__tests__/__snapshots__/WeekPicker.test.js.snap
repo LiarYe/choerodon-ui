@@ -1,52 +1,32 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`WeekPicker should support style prop 1`] = `
 <span
   class="c7n-calendar-picker"
 >
   <span
-    class="c7n-input-wrapper c7n-input-has-suffix c7n-input-has-border"
+    class="c7n-input-affix-wrapper c7n-input-has-border c7n-input-wrapper c7n-input-has-suffix"
     style="width: 400px;"
   >
-    <div
-      class="c7n-input-content"
+    <input
+      class="c7n-input c7n-calendar-picker-input c7n-input"
+      placeholder="Select date"
+      readonly=""
+      style="padding-right: 0px;"
+      type="text"
+      value=""
+    />
+    <span
+      class="c7n-input-suffix"
     >
-      <div
-        class="c7n-input-rendered-wrapper"
+      <span
+        class="c7n-calendar-picker-icon-wrapper"
       >
-        <div
-          class="c7n-input-rendered"
-          style="margin: 0px 0px 0px 0px;"
-        >
-          <input
-            class="c7n-input c7n-calendar-picker-input c7n-input"
-            readonly=""
-            type="text"
-            value=""
-          />
-          <div
-            class="c7n-input-label-wrapper"
-          >
-            <div
-              class="c7n-input-label"
-            >
-              Select date
-            </div>
-          </div>
-        </div>
-        <span
-          class="c7n-input-suffix"
-        >
-          <span
-            class="c7n-calendar-picker-icon-wrapper"
-          >
-            <i
-              class="icon icon-date_range c7n-calendar-picker-icon"
-            />
-          </span>
-        </span>
-      </div>
-    </div>
+        <i
+          class="icon icon-date_range c7n-calendar-picker-icon"
+        />
+      </span>
+    </span>
   </span>
 </span>
 `;

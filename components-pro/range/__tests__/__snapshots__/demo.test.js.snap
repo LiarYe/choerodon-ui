@@ -1,172 +1,421 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`renders ./components-pro/range/demo/basic.md correctly 1`] = `
-<div>
+<DocumentFragment>
   <label
-    class="c7n-pro-range-wrapper"
+    class="c7n-pro-range-wrapper c7n-pro-range-empty c7n-pro-range-border"
   >
-    <input
-      autocomplete="off"
-      class="c7n-pro-range"
-      max="1"
-      min="0"
-      step="0.01"
-      type="range"
-      value="0"
-    />
     <div
-      class="c7n-pro-range-track"
+      class="c7n-pro-range"
     >
       <div
-        class="c7n-pro-range-draghandle"
-        style="left:0"
+        class="c7n-pro-range-rail"
       />
       <div
-        class="c7n-pro-range-selection"
-        style="width:0"
+        class="c7n-pro-range-track"
+        style="left:0%;width:0%"
+      />
+      <div
+        class="c7n-pro-range-step"
+      />
+      <div
+        aria-disabled="false"
+        aria-valuemax="1"
+        aria-valuemin="0"
+        aria-valuenow="0"
+        class="c7n-pro-range-handle"
+        role="slider"
+        style="left:0%"
+        tabindex="0"
+      />
+      <div
+        class="c7n-pro-range-mark"
       />
     </div>
   </label>
-  <span />
   <label
-    class="c7n-pro-range-wrapper c7n-pro-range-disabled"
-    style="margin:0.2rem 0 0 0"
+    class="c7n-pro-range-wrapper c7n-pro-range-disabled c7n-pro-range-readonly c7n-pro-range-border"
   >
-    <input
-      autocomplete="off"
-      class="c7n-pro-range"
-      disabled=""
-      max="100"
-      min="0"
-      step="5"
-      type="range"
-      value="20"
-    />
     <div
-      class="c7n-pro-range-track"
+      class="c7n-pro-range c7n-pro-range-disabled"
+      style="margin:0.2rem 0 0 0"
     >
       <div
-        class="c7n-pro-range-draghandle"
+        class="c7n-pro-range-rail"
+      />
+      <div
+        class="c7n-pro-range-track"
+        style="left:0%;width:20%"
+      />
+      <div
+        class="c7n-pro-range-step"
+      />
+      <div
+        aria-disabled="true"
+        aria-valuemax="100"
+        aria-valuemin="0"
+        aria-valuenow="20"
+        class="c7n-pro-range-handle"
+        role="slider"
         style="left:20%"
       />
       <div
-        class="c7n-pro-range-selection"
-        style="width:20%"
+        class="c7n-pro-range-mark"
       />
     </div>
   </label>
-  <span />
-</div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/range/demo/controlled.md correctly 1`] = `
-<div>
-  <label
-    class="c7n-pro-range-wrapper"
-  >
-    <input
-      autocomplete="off"
-      class="c7n-pro-range"
-      max="50"
-      min="10"
-      name="range"
-      step="1"
-      type="range"
-      value="30"
-    />
-    <div
-      class="c7n-pro-range-track"
+<DocumentFragment>
+  <div>
+    <label
+      class="c7n-pro-range-wrapper c7n-pro-range-border"
     >
       <div
-        class="c7n-pro-range-draghandle"
-        style="left:50%"
-      />
-      <div
-        class="c7n-pro-range-selection"
-        style="width:50%"
-      />
-    </div>
-  </label>
-  <span />
-  <span
-    class="c7n-pro-input-wrapper"
-    style="margin:0.2rem 0 0 0"
-  >
-    <label>
-      <input
-        autocomplete="off"
-        class="c7n-pro-input"
-        readonly=""
-        type="text"
-        value="30"
-      />
+        class="c7n-pro-range"
+      >
+        <div
+          class="c7n-pro-range-rail"
+        />
+        <div
+          class="c7n-pro-range-track"
+          style="left:0%;width:50%"
+        />
+        <div
+          class="c7n-pro-range-step"
+        />
+        <div
+          aria-disabled="false"
+          aria-valuemax="50"
+          aria-valuemin="10"
+          aria-valuenow="30"
+          class="c7n-pro-range-handle"
+          role="slider"
+          style="left:50%"
+          tabindex="0"
+        />
+        <div
+          class="c7n-pro-range-mark"
+        />
+      </div>
     </label>
-  </span>
-  <span />
-</div>
+    <span
+      class="c7n-pro-input-wrapper c7n-pro-input-readonly c7n-pro-input-border"
+      style="margin:0.2rem 0 0 0"
+    >
+      <label>
+        <input
+          autocomplete="off"
+          class="c7n-pro-input"
+          readonly=""
+          type="text"
+          value="30"
+        />
+      </label>
+    </span>
+  </div>
+</DocumentFragment>
 `;
 
 exports[`renders ./components-pro/range/demo/dataset.md correctly 1`] = `
-Array [
+<DocumentFragment>
   <label
-    class="c7n-pro-range-wrapper"
+    class="c7n-pro-range-wrapper c7n-pro-range-border"
   >
-    <input
-      autocomplete="off"
-      class="c7n-pro-range"
-      max="100"
-      min="0"
-      name="range"
-      step="1"
-      type="range"
-      value="20"
-    />
     <div
-      class="c7n-pro-range-track"
+      class="c7n-pro-range"
     >
       <div
-        class="c7n-pro-range-draghandle"
+        class="c7n-pro-range-rail"
+      />
+      <div
+        class="c7n-pro-range-track"
+        style="left:0%;width:11.11111111111111%"
+      />
+      <div
+        class="c7n-pro-range-step"
+      />
+      <div
+        aria-disabled="false"
+        aria-valuemax="100"
+        aria-valuemin="10"
+        aria-valuenow="20"
+        class="c7n-pro-range-handle"
+        role="slider"
         style="left:11.11111111111111%"
+        tabindex="0"
       />
       <div
-        class="c7n-pro-range-selection"
-        style="width:11.11111111111111%"
-      />
-    </div>
-  </label>,
-  <span />,
-]
-`;
-
-exports[`renders ./components-pro/range/demo/verticalRange.md correctly 1`] = `
-<div
-  style="height:200px"
->
-  <label
-    class="c7n-pro-range-wrapper c7n-pro-range-vertical"
-  >
-    <input
-      autocomplete="off"
-      class="c7n-pro-range"
-      max="100"
-      min="0"
-      step="5"
-      type="range"
-      value="0"
-    />
-    <div
-      class="c7n-pro-range-track"
-    >
-      <div
-        class="c7n-pro-range-draghandle"
-        style="bottom:0"
-      />
-      <div
-        class="c7n-pro-range-selection"
-        style="height:0"
+        class="c7n-pro-range-mark"
       />
     </div>
   </label>
-  <span />
-</div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/range/demo/formatTip.md correctly 1`] = `
+<DocumentFragment>
+  <label
+    class="c7n-pro-range-wrapper c7n-pro-range-border"
+  >
+    <div
+      class="c7n-pro-range"
+    >
+      <div
+        class="c7n-pro-range-rail"
+      />
+      <div
+        class="c7n-pro-range-track"
+        style="left:0%;width:11.11111111111111%"
+      />
+      <div
+        class="c7n-pro-range-step"
+      />
+      <div
+        aria-disabled="false"
+        aria-valuemax="100"
+        aria-valuemin="10"
+        aria-valuenow="20"
+        class="c7n-pro-range-handle"
+        role="slider"
+        style="left:11.11111111111111%"
+        tabindex="0"
+      />
+      <div
+        class="c7n-pro-range-mark"
+      />
+    </div>
+  </label>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/range/demo/marks.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    class="range-demo"
+  >
+    <div>
+      <label
+        class="c7n-pro-range-wrapper c7n-pro-range-border"
+      >
+        <div
+          class="c7n-pro-range c7n-pro-range-with-marks"
+        >
+          <div
+            class="c7n-pro-range-rail"
+          />
+          <div
+            class="c7n-pro-range-track"
+            style="left:0%;width:11.11111111111111%"
+          />
+          <div
+            class="c7n-pro-range-step"
+          >
+            <span
+              class="c7n-pro-range-dot"
+              style="left:16.666666666666664%"
+            />
+            <span
+              class="c7n-pro-range-dot"
+              style="left:44.44444444444444%"
+            />
+            <span
+              class="c7n-pro-range-dot"
+              style="left:55.55555555555556%"
+            />
+            <span
+              class="c7n-pro-range-dot"
+              style="left:100%"
+            />
+          </div>
+          <div
+            aria-disabled="false"
+            aria-valuemax="100"
+            aria-valuemin="10"
+            aria-valuenow="20"
+            class="c7n-pro-range-handle"
+            role="slider"
+            style="left:11.11111111111111%"
+            tabindex="0"
+          />
+          <div
+            class="c7n-pro-range-mark"
+          >
+            <span
+              class="c7n-pro-range-mark-text"
+              style="margin-left:-32px;left:16.666666666666664%"
+            >
+              <span>
+                当前进度 25%
+              </span>
+            </span>
+            <span
+              class="c7n-pro-range-mark-text"
+              style="margin-left:-32px;left:44.44444444444444%"
+            >
+              <span>
+                当前进度 50%
+              </span>
+            </span>
+            <span
+              class="c7n-pro-range-mark-text"
+              style="margin-left:-32px;left:55.55555555555556%"
+            >
+              <span>
+                当前进度 60%
+              </span>
+            </span>
+            <span
+              class="c7n-pro-range-mark-text"
+              style="margin-left:-36px;left:100%"
+            >
+              <span>
+                当前进度 100%
+              </span>
+            </span>
+          </div>
+        </div>
+      </label>
+    </div>
+    <div
+      style="height:200px;margin-top:70px"
+    >
+      <label
+        class="c7n-pro-range-wrapper c7n-pro-range-border c7n-pro-range-wrapper-vertical"
+      >
+        <div
+          class="c7n-pro-range c7n-pro-range-with-marks c7n-pro-range-vertical"
+        >
+          <div
+            class="c7n-pro-range-rail"
+          />
+          <div
+            class="c7n-pro-range-track"
+            style="bottom:0%;height:11.11111111111111%"
+          />
+          <div
+            class="c7n-pro-range-step"
+          >
+            <span
+              class="c7n-pro-range-dot"
+              style="bottom:16.666666666666664%"
+            />
+            <span
+              class="c7n-pro-range-dot"
+              style="bottom:33.33333333333333%"
+            />
+            <span
+              class="c7n-pro-range-dot"
+              style="bottom:44.44444444444444%"
+            />
+            <span
+              class="c7n-pro-range-dot"
+              style="bottom:50%"
+            />
+            <span
+              class="c7n-pro-range-dot"
+              style="bottom:100%"
+            />
+          </div>
+          <div
+            aria-disabled="false"
+            aria-valuemax="100"
+            aria-valuemin="10"
+            aria-valuenow="20"
+            class="c7n-pro-range-handle"
+            role="slider"
+            style="bottom:11.11111111111111%"
+            tabindex="0"
+          />
+          <div
+            class="c7n-pro-range-mark"
+          >
+            <span
+              class="c7n-pro-range-mark-text"
+              style="margin-bottom:-50%;bottom:16.666666666666664%"
+            >
+              <span>
+                温度 25℃
+              </span>
+            </span>
+            <span
+              class="c7n-pro-range-mark-text"
+              style="margin-bottom:-50%;bottom:33.33333333333333%"
+            >
+              <span>
+                温度 40℃
+              </span>
+            </span>
+            <span
+              class="c7n-pro-range-mark-text"
+              style="margin-bottom:-50%;bottom:44.44444444444444%"
+            >
+              <span>
+                温度 50℃
+              </span>
+            </span>
+            <span
+              class="c7n-pro-range-mark-text"
+              style="margin-bottom:-50%;bottom:50%"
+            >
+              <span>
+                温度 55℃
+              </span>
+            </span>
+            <span
+              class="c7n-pro-range-mark-text"
+              style="margin-bottom:-50%;bottom:100%"
+            >
+              <span>
+                温度 100℃
+              </span>
+            </span>
+          </div>
+        </div>
+      </label>
+    </div>
+  </div>
+</DocumentFragment>
+`;
+
+exports[`renders ./components-pro/range/demo/verticalRange.md correctly 1`] = `
+<DocumentFragment>
+  <div
+    style="height:200px"
+  >
+    <label
+      class="c7n-pro-range-wrapper c7n-pro-range-empty c7n-pro-range-border c7n-pro-range-wrapper-vertical"
+    >
+      <div
+        class="c7n-pro-range c7n-pro-range-vertical"
+      >
+        <div
+          class="c7n-pro-range-rail"
+        />
+        <div
+          class="c7n-pro-range-track"
+          style="bottom:0%;height:0%"
+        />
+        <div
+          class="c7n-pro-range-step"
+        />
+        <div
+          aria-disabled="false"
+          aria-valuemax="100"
+          aria-valuemin="0"
+          aria-valuenow="0"
+          class="c7n-pro-range-handle"
+          role="slider"
+          style="bottom:0%"
+          tabindex="0"
+        />
+        <div
+          class="c7n-pro-range-mark"
+        />
+      </div>
+    </label>
+  </div>
+</DocumentFragment>
 `;
